@@ -12,6 +12,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get appTitle => 'Langwij';
 
   @override
+  String get round_skipCorrectCards => 'Preskači tačne';
+
+  @override
   String numberWithSign(int number) {
     return 'br. $number';
   }
@@ -354,10 +357,40 @@ class AppLocalizationsSr extends AppLocalizations {
   String get vocab_trained => 'Uvežbano';
 
   @override
+  String get vocab_inProgress => 'U toku';
+
+  @override
+  String get vocab_notStudied => 'Nije naučeno';
+
+  @override
   String get vocab_lastTrained => 'poslednji trening:';
 
   @override
   String get vocab_termsLabel => 'termina:';
+
+  @override
+  String get vocab_segmentStart => 'Počni';
+
+  @override
+  String get vocab_segmentContinue => 'Nastavi';
+
+  @override
+  String get vocab_segmentRefresh => 'Osveži';
+
+  @override
+  String vocab_segmentTermsDone(int done, int total) {
+    return 'Termini $done/$total';
+  }
+
+  @override
+  String vocab_segmentDecksDone(int done, int total) {
+    return 'Špilovi $done/$total';
+  }
+
+  @override
+  String vocab_segmentLevelsDone(int done, int total) {
+    return 'Nivoi $done/$total';
+  }
 
   @override
   String get vocab_studiedLabel => 'Naučeno:';

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:langwij/entities/dictionary/dictionary.dart';
@@ -24,6 +26,7 @@ class VocabPageService {
     required LanguagePack targetPack,
     required LanguagePack nativePack,
     required Map<String, DeckProgress> deckProgressByDeckId,
+    required Map<String, int> fullyStudiedTermCountByDeckId,
     required Map<String, LevelTier> levelTierByLevelId,
   }) {
     final decksByDeckId = dictionary.decksById;
@@ -35,29 +38,55 @@ class VocabPageService {
       levelsByLevelId: levelsByLevelId,
     );
 
-    return [
-      for (final segment in dictionary.vocabularyLevelSegments)
+    final segmentSections = <VocabSegmentSectionData>[];
+    for (final segment in dictionary.vocabularyLevelSegments) {
+      final levels = [
+        for (final levelId in segment.levelIds)
+          if (levelsByLevelId[levelId] case final level?)
+            VocabLevelDataBuilderService.buildVocabLevelData(
+              level: level,
+              decksByDeckId: decksByDeckId,
+              targetPack: targetPack,
+              nativePack: nativePack,
+              deckProgressByDeckId: deckProgressByDeckId,
+              deckNumberByDeckId: deckNumberByDeckId,
+              levelTier: levelTierByLevelId[level.id] ?? LevelTier.premium,
+            ),
+      ];
+      segmentSections.add(
         VocabSegmentSectionData(
           segmentId: segment.id,
           name: nativePack.vocabularyLevelSegmentMeta[segment.id]?.name ??
               segment.id,
           intro: nativePack.vocabularyLevelSegmentMeta[segment.id]?.intro,
-          levels: [
-            for (final levelId in segment.levelIds)
-              if (levelsByLevelId[levelId] case final level?)
-                VocabLevelDataBuilderService.buildVocabLevelData(
-                  level: level,
-                  decksByDeckId: decksByDeckId,
-                  targetPack: targetPack,
-                  nativePack: nativePack,
-                  deckProgressByDeckId: deckProgressByDeckId,
-                  deckNumberByDeckId: deckNumberByDeckId,
-                  levelTier:
-                      levelTierByLevelId[level.id] ?? LevelTier.premium,
-                ),
-          ],
+          levels: levels,
+          fullyStudiedTermCount: _countFullyStudiedTermsOfLevels(
+            levels: levels,
+            fullyStudiedTermCountByDeckId: fullyStudiedTermCountByDeckId,
+          ),
         ),
-    ];
+      );
+    }
+    return segmentSections;
+  }
+
+  /// The terms studied to the full over all the decks of the levels. A deck
+  /// never counts more of them than the terms it holds, so a term that has
+  /// left the dictionary since it was studied cannot push the count past the
+  /// deck's size.
+  static int _countFullyStudiedTermsOfLevels({
+    required List<VocabLevelData> levels,
+    required Map<String, int> fullyStudiedTermCountByDeckId,
+  }) {
+    var fullyStudiedTermCount = 0;
+    for (final level in levels) {
+      for (final deckCard in level.decks) {
+        final storedCount =
+            fullyStudiedTermCountByDeckId[deckCard.deck.id] ?? 0;
+        fullyStudiedTermCount += math.min(storedCount, deckCard.cardCount);
+      }
+    }
+    return fullyStudiedTermCount;
   }
 
   /// Numbers the decks from 1 in the order the screen lists them: segment by

@@ -53,16 +53,36 @@ class LangwijVocabDeckCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return FlesselCard(
       variant: transparent ? FlesselCardVariant.transparent : FlesselCardVariant.regular,
-      margin: transparent ? FlesselSize.l : FlesselSize.none,
+      margin: transparent ? FlesselSize.m : FlesselSize.none,
       onTap: item.cardCount > 0 ? onTap : null,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildIconWithMasteryStarsBelow(context),
-          const FlesselGap.s(),
-          Expanded(child: _buildTitleWithDetails(context)),
-        ],
+      // The row measures its own height first and gives it to every part,
+      // so that the chevron can stand at the middle of it. The icon column
+      // and the column of title and details fill from their top, so they
+      // stay where they were.
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildIconWithMasteryStarsBelow(context),
+            const FlesselGap.s(),
+            Expanded(child: _buildTitleWithDetails(context)),
+            const FlesselGap.s(),
+            Center(child: _buildChevron(context)),
+          ],
+        ),
       ),
+    );
+  }
+
+  /// The chevron at the end of the row, at the middle of the row's height;
+  /// the same caret the level headers carry.
+  Widget _buildChevron(BuildContext context) {
+    final t = FlesselThemes.of(context);
+
+    return Icon(
+      PhosphorIconsRegular.caretRight,
+      size: FlesselLayout.iconS,
+      color: t.fgSecondary,
     );
   }
 
@@ -169,10 +189,8 @@ class LangwijVocabDeckCard extends StatelessWidget {
           names: item.words,
           length: VocabCountedNameListLength.preview,
         ),
-        if (lastRoundDate != null) ...[
-          const FlesselGap.s(),
+        if (lastRoundDate != null)
           _buildLastTrainedRow(context, lastRoundDate),
-        ],
       ],
     );
   }

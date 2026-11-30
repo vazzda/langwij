@@ -12,6 +12,7 @@ import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
 import 'package:langwij/features/quiz/ui/mode_selection_sheet.dart';
 import 'package:langwij/widgets/vocab/deck_card/ui/vocab_deck_card.dart';
+import 'package:langwij/widgets/vocab/deck_card/ui/vocab_deck_list.dart';
 import 'package:langwij/widgets/vocab/training_summary/ui/vocab_training_summary.dart';
 import 'package:langwij/widgets/vocab/vocab.dart';
 
@@ -115,34 +116,101 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
         ?? l10n.navSpecialized;
 
     final decks = levelData.decks;
+    final studiedDecks = [
+      for (final deck in decks)
+        if (deck.studyPhase != VocabDeckStudyPhase.notStarted) deck,
+    ];
+    final notStudiedDecks = [
+      for (final deck in decks)
+        if (deck.studyPhase == VocabDeckStudyPhase.notStarted) deck,
+    ];
+    final showsGroupHeadings =
+        studiedDecks.isNotEmpty && notStudiedDecks.isNotEmpty;
+    final t = FlesselThemes.of(context);
 
     return LangwijScaffold(
       title: title,
-      child: ListView.separated(
+      child: ListView(
         controller: _scrollController,
         padding: FlesselLayout.screenPaddingInsets(context).copyWith(
           bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
         ),
-        itemCount: decks.length,
-        separatorBuilder: (_, _) => const FlesselGap.m(),
-        itemBuilder: (context, index) {
-          final deck = decks[index];
-          return LangwijVocabDeckCard(
-            item: deck,
-            l10n: l10n,
-            transparent: false,
-            onTap: () => _onDeckTap(
-              context,
-              deck,
-              dictionary,
-              targetPack,
-              nativePack,
-              l10n,
+        children: [
+          if (showsGroupHeadings) ...[
+            _buildGroupHeading(l10n.vocab_inProgress, t),
+            const FlesselGap.s(),
+          ],
+          if (studiedDecks.isNotEmpty)
+            FlesselCard(
+              margin: FlesselSize.none,
+              child: LangwijVocabDeckList(
+                decks: studiedDecks,
+                l10n: l10n,
+                onDeckTap: (deck) => _onDeckTap(
+                  context,
+                  deck,
+                  dictionary,
+                  targetPack,
+                  nativePack,
+                  l10n,
+                ),
+              ),
             ),
-          );
-        },
+          if (showsGroupHeadings) ...[
+            const FlesselGap.xl(),
+            _buildGroupHeading(l10n.vocab_notStudied, t),
+            const FlesselGap.s(),
+          ],
+          ..._buildDeckCards(
+            context,
+            decks: notStudiedDecks,
+            dictionary: dictionary,
+            targetPack: targetPack,
+            nativePack: nativePack,
+            l10n: l10n,
+          ),
+        ],
       ),
     );
+  }
+
+  /// The heading of a group of decks, in capitals. Both headings are built
+  /// here, so that their look cannot drift apart.
+  static Widget _buildGroupHeading(String title, FlesselThemeData t) {
+    return Text(
+      title.toUpperCase(),
+      style: FlesselFonts.contentTitle.copyWith(color: t.fg),
+    );
+  }
+
+  /// The cards of one group of decks, in the group's order, with a gap
+  /// between each two.
+  List<Widget> _buildDeckCards(
+    BuildContext context, {
+    required List<VocabDeckCardData> decks,
+    required Dictionary dictionary,
+    required LanguagePack targetPack,
+    required LanguagePack nativePack,
+    required AppLocalizations l10n,
+  }) {
+    return [
+      for (final (deckIndex, deck) in decks.indexed) ...[
+        if (deckIndex > 0) const FlesselGap.m(),
+        LangwijVocabDeckCard(
+          item: deck,
+          l10n: l10n,
+          transparent: false,
+          onTap: () => _onDeckTap(
+            context,
+            deck,
+            dictionary,
+            targetPack,
+            nativePack,
+            l10n,
+          ),
+        ),
+      ],
+    ];
   }
 
   Level? _findSpecializedLevel(Dictionary dictionary) {

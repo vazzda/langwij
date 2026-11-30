@@ -180,6 +180,26 @@ class DeckProgressRepository {
     };
   }
 
+  /// How many terms of each deck are studied to the full in the language,
+  /// by deck id. A deck without such a term has no entry.
+  Future<Map<String, int>> getFullyStudiedTermCountsByDeck(
+    String targetLang,
+  ) async {
+    const fullyStudiedTermCountColumn = 'fully_studied_term_count';
+    final rows = await _db.rawQuery(
+      'SELECT ${DbSchema.colDeckId}, COUNT(*) AS $fullyStudiedTermCountColumn '
+      'FROM ${DbSchema.tableTermCoverage} '
+      'WHERE ${DbSchema.colTargetLang} = ? AND ${DbSchema.colCoverage} >= ? '
+      'GROUP BY ${DbSchema.colDeckId}',
+      [targetLang, ProgressConstants.coverageMax],
+    );
+    return {
+      for (final row in rows)
+        row[DbSchema.colDeckId] as String:
+            (row[fullyStudiedTermCountColumn] as num).toInt(),
+    };
+  }
+
   Future<bool> recordRound({
     required String targetLang,
     required String deckId,

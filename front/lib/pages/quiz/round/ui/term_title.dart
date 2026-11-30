@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flessel/flessel.dart';
 
+import 'package:langwij/shared/text_case/model/text_case.dart';
+
 /// The word of a card as the card's title: its first letter a capital, in
 /// the title font.
 class TermTitle extends StatelessWidget {
@@ -14,13 +16,8 @@ class TermTitle extends StatelessWidget {
     final t = FlesselThemes.of(context);
 
     return Text(
-      _capitalize(text),
+      LangwijTextCase.capitalizeFirstLetter(text),
       style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
     );
-  }
-
-  String _capitalize(String text) {
-    if (text.isEmpty) return text;
-    return text[0].toUpperCase() + text.substring(1);
   }
 }

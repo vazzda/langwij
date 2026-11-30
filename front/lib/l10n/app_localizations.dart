@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'Langwij'**
   String get appTitle;
 
+  /// No description provided for @round_skipCorrectCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip correct cards'**
+  String get round_skipCorrectCards;
+
   /// No description provided for @numberWithSign.
   ///
   /// In en, this message translates to:
@@ -716,6 +722,18 @@ abstract class AppLocalizations {
   /// **'Trained'**
   String get vocab_trained;
 
+  /// No description provided for @vocab_inProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get vocab_inProgress;
+
+  /// No description provided for @vocab_notStudied.
+  ///
+  /// In en, this message translates to:
+  /// **'Not studied'**
+  String get vocab_notStudied;
+
   /// No description provided for @vocab_lastTrained.
   ///
   /// In en, this message translates to:
@@ -727,6 +745,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'terms:'**
   String get vocab_termsLabel;
+
+  /// No description provided for @vocab_segmentStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get vocab_segmentStart;
+
+  /// No description provided for @vocab_segmentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get vocab_segmentContinue;
+
+  /// No description provided for @vocab_segmentRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get vocab_segmentRefresh;
+
+  /// No description provided for @vocab_segmentTermsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms {done}/{total}'**
+  String vocab_segmentTermsDone(int done, int total);
+
+  /// No description provided for @vocab_segmentDecksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Decks {done}/{total}'**
+  String vocab_segmentDecksDone(int done, int total);
+
+  /// No description provided for @vocab_segmentLevelsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels {done}/{total}'**
+  String vocab_segmentLevelsDone(int done, int total);
 
   /// No description provided for @vocab_studiedLabel.
   ///

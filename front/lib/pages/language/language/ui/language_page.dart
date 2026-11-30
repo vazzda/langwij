@@ -11,6 +11,7 @@ import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
 import 'package:langwij/shared/app/layout/layout.dart';
 import 'package:langwij/shared/flag/ui/flag.dart';
+import 'package:langwij/shared/promo_icon_card/ui/promo_icon_card.dart';
 import '../../picker/ui/lang_picker_page.dart';
 
 class LanguagePage extends ConsumerStatefulWidget {
@@ -164,21 +165,21 @@ List<Widget> _buildLanguageNotes({
         title: nativeNote.title,
         text: nativeNote.text,
         variant: FlesselVariant.regular,
-        backgroundIcon: _MessageBackgroundIcon.speakerNote,
+        backgroundIcon: _MessageBackgroundIcons.speakerNote,
       ),
     if (courseNote != null)
       _LanguageMessageCard(
         title: courseNote.title,
         text: courseNote.text,
         variant: FlesselVariant.regular,
-        backgroundIcon: _MessageBackgroundIcon.courseNote,
+        backgroundIcon: _MessageBackgroundIcons.courseNote,
       ),
     if (isAnyLanguageAiGenerated)
       _LanguageMessageCard(
         title: l10n.language_aiWarningTitle,
         text: l10n.language_aiDictionaryWarning,
         variant: FlesselVariant.danger,
-        backgroundIcon: _MessageBackgroundIcon.aiWarning,
+        backgroundIcon: _MessageBackgroundIcons.aiWarning,
       ),
   ];
 
@@ -344,63 +345,47 @@ class _ChosenLanguageCard extends StatelessWidget {
   }
 }
 
-/// The icon a message of the Language page carries as its background, with
-/// all that sets its look: its size, how much of its colour is seen over the
-/// card, and how far it lies past the card's corner. Each value is set by
+/// The icons the messages of the Language page carry as their background,
+/// each with all that sets its look: its size, how much of its colour is
+/// seen over the card, how far it lies past the card's bottom corner at the
+/// end side, and the room the text keeps beside it. Each value is set by
 /// hand and nothing scales it.
-enum _MessageBackgroundIcon {
+abstract final class _MessageBackgroundIcons {
   /// Behind the warning that a language of the pair is AI generated.
-  aiWarning(
+  static const PromoCardBackgroundIcon aiWarning = PromoCardBackgroundIcon(
     iconData: PhosphorIconsRegular.robot,
     size: 120.0,
     opacity: 0.25,
-    shiftPastCornerHorizontal: 10.0,
-    shiftPastCornerVertical: 28.0,
-  ),
+    shiftPastSideEdge: 10.0,
+    shiftVertical: 28.0,
+    contentClearance: FlesselLayout.gapL,
+  );
 
   /// Behind the note for those who speak the language spoken.
-  speakerNote(
+  static const PromoCardBackgroundIcon speakerNote = PromoCardBackgroundIcon(
     iconData: PhosphorIconsFill.heart,
     size: 120.0,
     opacity: 0.65,
-    shiftPastCornerHorizontal: 10.0,
-    shiftPastCornerVertical: 34.0,
-  ),
+    shiftPastSideEdge: 10.0,
+    shiftVertical: 34.0,
+    contentClearance: FlesselLayout.gapL,
+  );
 
   /// Behind the note of the course.
-  courseNote(
+  static const PromoCardBackgroundIcon courseNote = PromoCardBackgroundIcon(
     iconData: PhosphorIconsRegular.tractor,
     size: 120.0,
     opacity: 0.4,
-    shiftPastCornerHorizontal: 0.0,
-    shiftPastCornerVertical: -6.0,
+    shiftPastSideEdge: 0.0,
+    shiftVertical: -6.0,
+    contentClearance: FlesselLayout.gapL,
   );
-
-  const _MessageBackgroundIcon({
-    required this.iconData,
-    required this.size,
-    required this.opacity,
-    required this.shiftPastCornerHorizontal,
-    required this.shiftPastCornerVertical,
-  });
-
-  final IconData iconData;
-
-  /// The size of the icon in pixels, whatever the size of its card.
-  final double size;
-  final double opacity;
-
-  /// How far the icon lies past the corner of its card to the end side.
-  final double shiftPastCornerHorizontal;
-
-  /// How far the icon lies past the corner of its card to the bottom.
-  final double shiftPastCornerVertical;
 }
 
 /// A message under the pair of chosen languages: a title over its text, in
-/// a card whose [variant] tells its weight: regular for a note, danger for
-/// a warning. The message may carry an icon as its background; the title
-/// and the text keep clear of it by a wider padding at their end side.
+/// a promo card whose [variant] tells its weight: regular for a note, danger
+/// for a warning. The message may carry an icon as its background, in the
+/// corner where the text ends.
 class _LanguageMessageCard extends StatelessWidget {
   const _LanguageMessageCard({
     required this.title,
@@ -413,71 +398,30 @@ class _LanguageMessageCard extends StatelessWidget {
   final String text;
   final FlesselVariant variant;
 
-  /// The icon drawn behind the text, at its own size and cut by the card's
-  /// edges, in the corner where the text ends. It takes the colour the
-  /// card's background begins with, seen through by its own opacity. None
-  /// when the message has no icon.
-  final _MessageBackgroundIcon? backgroundIcon;
-
-  /// The share of an icon's box that the icon set leaves empty on each side.
-  /// The background icon is moved out by it, so that its drawing reaches the
-  /// corner of the card before the shift past that corner is added.
-  static const double _emptyMarginShareOfIconBox = 0.125;
+  /// The icon drawn behind the text; none when the message has no icon.
+  final PromoCardBackgroundIcon? backgroundIcon;
 
   @override
   Widget build(BuildContext context) {
     final t = FlesselThemes.of(context);
-    final surfaceColors = t.surface21.resolve(variant);
-    final cardPadding = FlesselLayout.cardPadding(FlesselSize.m);
+    final textColor = t.surface21.resolve(variant).fg;
 
-    return FlesselCard(
-      surface: FlesselSurface.s21,
-      colorVariant: variant,
-      padding: FlesselSize.none,
+    return LangwijPromoIconCard(
+      variant: variant,
       margin: FlesselSize.none,
-      child: Stack(
+      endIcon: backgroundIcon,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (backgroundIcon case final backgroundIcon?)
-            PositionedDirectional(
-              end: -(backgroundIcon.size * _emptyMarginShareOfIconBox +
-                  backgroundIcon.shiftPastCornerHorizontal),
-              bottom: -(backgroundIcon.size * _emptyMarginShareOfIconBox +
-                  backgroundIcon.shiftPastCornerVertical),
-              child: Opacity(
-                opacity: backgroundIcon.opacity,
-                child: Icon(
-                  backgroundIcon.iconData,
-                  size: backgroundIcon.size,
-                  color: surfaceColors.bg.colorValue,
-                ),
-              ),
-            ),
-          Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: cardPadding,
-              top: cardPadding,
-              bottom: cardPadding,
-              end: cardPadding + FlesselLayout.gapL,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: FlesselFonts.displayL.copyWith(
-                    color: surfaceColors.fg,
-                  ),
-                ),
-                const FlesselGap.s(),
-                Text(
-                  text,
-                  style: FlesselFonts.contentBodyAccent.copyWith(
-                    color: surfaceColors.fg,
-                  ),
-                ),
-              ],
-            ),
+          Text(
+            title,
+            style: FlesselFonts.displayL.copyWith(color: textColor),
+          ),
+          const FlesselGap.s(),
+          Text(
+            text,
+            style: FlesselFonts.contentBodyAccent.copyWith(color: textColor),
           ),
         ],
       ),

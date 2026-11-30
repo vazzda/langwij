@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "appTitle": "Langwij",
+  "round_skipCorrectCards": "Skip correct cards",
   "numberWithSign": "#{number}",
   "@numberWithSign": {
     "placeholders": {
@@ -201,8 +202,34 @@
   "vocab_train": "Train",
   "vocab_studied": "Studied",
   "vocab_trained": "Trained",
+  "vocab_inProgress": "In progress",
+  "vocab_notStudied": "Not studied",
   "vocab_lastTrained": "last trained:",
   "vocab_termsLabel": "terms:",
+  "vocab_segmentStart": "Start",
+  "vocab_segmentContinue": "Continue",
+  "vocab_segmentRefresh": "Refresh",
+  "vocab_segmentTermsDone": "Terms {done}/{total}",
+  "@vocab_segmentTermsDone": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "vocab_segmentDecksDone": "Decks {done}/{total}",
+  "@vocab_segmentDecksDone": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "vocab_segmentLevelsDone": "Levels {done}/{total}",
+  "@vocab_segmentLevelsDone": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
   "vocab_studiedLabel": "Studied:",
   "vocab_masteryLabel": "Mastery:",
   "vocab_nextStarIn": "next star in {percent}%",

@@ -24,6 +24,7 @@ class TermDetailCard extends ConsumerWidget {
     final example = card.targetNote;
 
     return FlesselCard(
+      margin: FlesselSize.none,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

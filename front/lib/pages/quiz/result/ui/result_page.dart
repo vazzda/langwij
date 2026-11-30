@@ -33,6 +33,7 @@ class ResultPage extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             FlesselCard(
+              surface: FlesselSurface.s21,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

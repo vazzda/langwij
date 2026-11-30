@@ -119,7 +119,8 @@ lib/
 │       │   ├── quiz_service.dart                     QuizService (round provider, persist, end, nav state)
 │       │   └── quiz_utils_service.dart               QuizUtilsService (answer normalization/comparison)
 │       ├── ui/
-│       │   ├── answer_tile.dart                     answer display tile
+│       │   ├── answer_grid.dart                     LangwijAnswerGrid (the offered answers in two columns on one shared ground)
+│       │   ├── answer_tile.dart                     LangwijAnswerTile (one answer, painting its part of the shared ground)
 │       │   ├── display_english.dart                  English text display widget
 │       │   └── mode_selection_sheet.dart             quiz mode picker bottom sheet
 │       └── quiz.dart                                barrel
@@ -198,7 +199,8 @@ lib/
 │       │   │   └── vocab_level_data_builder_service.dart VocabLevelDataBuilderService (level + deck display data)
 │       │   ├── ui/
 │       │   │   ├── vocab_deck_card.dart                 LangwijVocabDeckCard widget
-│       │   │   └── vocab_deck_icon.dart                 LangwijVocabDeckIcon widget (deck glyph in a box on the controls surface)
+│       │   │   ├── vocab_deck_icon.dart                 LangwijVocabDeckIcon widget (deck glyph in a box on the controls surface)
+│       │   │   └── vocab_deck_list.dart                 LangwijVocabDeckList widget (decks one under the other on a shared ground, as a level joins them)
 │       │   └── deck_card.dart                         barrel (exports model/ + service/)
 │       ├── elements/                                elements shared by the vocab widgets
 │       │   └── ui/
@@ -209,6 +211,13 @@ lib/
 │       │   └── ui/
 │       │       ├── vocab_level_accordion.dart           LangwijVocabLevelAccordion widget (a segment's levels as one block)
 │       │       └── vocab_level_accordion_item.dart      LangwijVocabLevelAccordionItem widget (one level + its decks)
+│       ├── refresh_choice/                          refresh choice subslice
+│       │   ├── model/
+│       │   │   └── vocab_refresh_deck_order.dart        VocabRefreshDeckOrder + VocabRefreshSortDirection (what the offered decks are sorted by, and in which direction)
+│       │   ├── service/
+│       │   │   └── vocab_refresh_deck_picker_service.dart VocabRefreshDeckPickerService (picks the decks offered for refreshing)
+│       │   └── ui/
+│       │       └── vocab_refresh_choice.dart            LangwijVocabRefreshChoice widget (what to train when a segment is refreshed: a mix and a few fully studied decks; the mix and the texts are still placeholders)
 │       ├── segment_section/                         segment section subslice
 │       │   ├── model/
 │       │   │   └── vocab_segment_section_data.dart      VocabSegmentSectionData
@@ -298,12 +307,20 @@ lib/
 │   │   └── ui/
 │   │       └── keep_unfolded_in_view.dart           LangwijKeepUnfoldedInView (keeps a newly unfolded item's top on screen)
 │   │
-│   └── nav_bar/                                   bottom navigation bar
-│       ├── model/
-│       │   └── main_nav_destination.dart            MainNavDestination enum (bottom-bar destinations + route paths)
-│       └── ui/
-│           ├── langwij_scaffold.dart                 LangwijScaffold (app scaffold with shared navbar + app bar actions)
-│           └── main_nav_bar.dart                    LangwijMainNavBar (navbar items + index resolver)
+│   ├── nav_bar/                                   bottom navigation bar
+│   │   ├── model/
+│   │   │   └── main_nav_destination.dart            MainNavDestination enum (bottom-bar destinations + route paths)
+│   │   └── ui/
+│   │       ├── langwij_scaffold.dart                 LangwijScaffold (app scaffold with shared navbar + app bar actions)
+│   │       └── main_nav_bar.dart                    LangwijMainNavBar (navbar items + index resolver)
+│   │
+│   ├── promo_icon_card/                           promo card with icons behind its content
+│   │   └── ui/
+│   │       └── promo_icon_card.dart                 LangwijPromoIconCard widget + PromoCardBackgroundIcon (one background icon and its look)
+│   │
+│   └── text_case/                                 letter-case changes of texts
+│       └── model/
+│           └── text_case.dart                       LangwijTextCase (capital first letter)
 │
 └── l10n/                                        — localization (outside FSD — Flutter convention)
     ├── app_en.arb                                 English strings (template, source of truth for keys)

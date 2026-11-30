@@ -74,6 +74,42 @@
       "practice": 50,
       "mastery": 1,
       "last_practice_days_ago": 30
+    },
+    {
+      "deck_id": "tech_it",
+      "all_terms_coverage": 100,
+      "practice": 20,
+      "mastery": 6,
+      "last_practice_days_ago": 0
+    },
+    {
+      "deck_id": "extended_food",
+      "all_terms_coverage": 100,
+      "practice": 55,
+      "mastery": 3,
+      "last_practice_days_ago": 1
+    },
+    {
+      "deck_id": "geography",
+      "all_terms_coverage": 100,
+      "practice": 85,
+      "mastery": 1,
+      "last_practice_days_ago": 5
+    },
+    {
+      "deck_id": "business",
+      "all_terms_coverage": 75,
+      "last_round_days_ago": 2
+    },
+    {
+      "deck_id": "sports_fitness",
+      "all_terms_coverage": 40,
+      "last_round_days_ago": 4
+    },
+    {
+      "deck_id": "romance_intimacy",
+      "all_terms_coverage": 15,
+      "last_round_days_ago": 9
     }
   ],
   "activity": {

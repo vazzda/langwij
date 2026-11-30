@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flessel/flessel.dart';
 
+import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/shared/app/layout/layout.dart';
 import 'package:langwij/shared/keep_in_view/ui/keep_unfolded_in_view.dart';
+import '../../deck_card/model/vocab_deck_card_data.dart';
 import '../model/vocab_segment_section_data.dart';
 
 /// A vocabulary segment: a header card with the segment name and the studied
@@ -14,12 +16,21 @@ class LangwijVocabSegmentSection extends StatelessWidget {
     required this.item,
     required this.isExpanded,
     required this.onHeaderTap,
+    required this.onStudyTap,
+    required this.onRefreshTap,
     required this.expandedContent,
   });
 
   final VocabSegmentSectionData item;
   final bool isExpanded;
   final VoidCallback onHeaderTap;
+
+  /// Called with the segment's next deck to study when the study button is
+  /// tapped.
+  final void Function(VocabDeckCardData deckCard) onStudyTap;
+
+  /// Called when the refresh button is tapped.
+  final VoidCallback onRefreshTap;
 
   /// Shown under the header while the segment is expanded.
   final Widget expandedContent;
@@ -41,6 +52,7 @@ class LangwijVocabSegmentSection extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context) {
     final t = FlesselThemes.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final cardPadding = FlesselLayout.cardPadding(FlesselSize.m);
 
     // The card's own padding is taken off and given here instead, so that
@@ -71,27 +83,20 @@ class LangwijVocabSegmentSection extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      item.name,
-                      style: FlesselFonts.displayXl.copyWith(color: t.fg),
+                      item.name.toUpperCase(),
+                      style: FlesselFonts.displayL.copyWith(color: t.fg),
                     ),
                   ),
                   Text(
                     '${item.studiedPercent.round()}%',
-                    style: FlesselFonts.displayXl.copyWith(color: t.fg),
-                  ),
-                  const FlesselGap.m(),
-                  Icon(
-                    isExpanded
-                        ? PhosphorIconsRegular.caretDown
-                        : PhosphorIconsRegular.caretRight,
-                    size: FlesselLayout.iconM,
-                    color: t.fgSecondary,
+                    style: FlesselFonts.displayL.copyWith(color: t.fg),
                   ),
                 ],
               ),
               if (isExpanded) ...[
                 ..._buildIntro(t),
-                ..._buildMockOfCountsAndButtons(t),
+                ..._buildActionButtons(l10n),
+                ..._buildFinishedCounts(t, l10n),
               ],
             ],
           ),
@@ -156,7 +161,7 @@ class LangwijVocabSegmentSection extends StatelessWidget {
                 child: Text(
                   intro,
                   textAlign: TextAlign.center,
-                  style: FlesselFonts.contentBodyAccentItalic.copyWith(
+                  style: FlesselFonts.displayLAccentItalic.copyWith(
                     color: t.fg,
                   ),
                 ),
@@ -183,59 +188,85 @@ class LangwijVocabSegmentSection extends StatelessWidget {
     );
   }
 
-  // PLACEHOLDER, look only. The texts below are English samples, the same
-  // for every segment and outside the translation files, and the buttons
-  // have no action. They serve to judge the layout of the unfolded card and
-  // are to be replaced by real content and translated texts.
-  static const String _mockTermsCount = 'Terms 312/1000';
-  static const String _mockDecksCount = 'Decks 9/34';
-  static const String _mockLevelsCount = 'Levels 2/7';
-  static const String _mockContinueLabel = 'Continue';
-  static const String _mockRefreshLabel = 'Refresh · 4';
-
-  List<Widget> _buildMockOfCountsAndButtons(FlesselThemeData t) {
-    final countStyle = FlesselFonts.controlS.copyWith(color: t.fg);
+  /// The buttons of the unfolded card, at its end side: one to study on,
+  /// shown while the segment has a next deck to study, and one to refresh,
+  /// shown once a deck is fully studied. Nothing when neither shows.
+  ///
+  /// The study button reads "Start" while no deck is begun and "Continue"
+  /// from then on; under either name it opens the next deck to study. The
+  /// refresh button opens the choice of what to train.
+  List<Widget> _buildActionButtons(AppLocalizations l10n) {
+    final nextDeckToStudy = item.nextDeckToStudy;
+    final hasFullyStudiedDeck = item.fullyStudiedDeckCount > 0;
+    if (nextDeckToStudy == null && !hasFullyStudiedDeck) return const [];
 
     return [
       const FlesselGap.m(),
       Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          FlesselButton(
-            label: _mockContinueLabel,
-            variant: FlesselVariant.accent,
-            size: FlesselSize.s,
-            onPressed: () {},
-          ),
-          const FlesselGap.s(),
-          FlesselButton(
-            label: _mockRefreshLabel,
-            variant: FlesselVariant.accent,
-            size: FlesselSize.s,
-            onPressed: () {},
-          ),
+          if (nextDeckToStudy != null)
+            FlesselButton(
+              label: item.isAnyDeckStarted
+                  ? l10n.vocab_segmentContinue
+                  : l10n.vocab_segmentStart,
+              variant: FlesselVariant.accent,
+              size: FlesselSize.m,
+              onPressed: () => onStudyTap(nextDeckToStudy),
+            ),
+          if (nextDeckToStudy != null && hasFullyStudiedDeck)
+            const FlesselGap.s(),
+          if (hasFullyStudiedDeck)
+            FlesselButton(
+              label: l10n.vocab_segmentRefresh,
+              variant: FlesselVariant.accent,
+              size: FlesselSize.m,
+              onPressed: onRefreshTap,
+            ),
         ],
       ),
+    ];
+  }
+
+  /// What the learner has finished of the segment, each count beside the
+  /// size it is measured against: the terms studied to the full, the decks
+  /// fully studied, and the levels whose every deck is fully studied.
+  List<Widget> _buildFinishedCounts(
+    FlesselThemeData t,
+    AppLocalizations l10n,
+  ) {
+    final countStyle = FlesselFonts.controlS.copyWith(color: t.fg);
+
+    return [
       const FlesselGap.s(),
       Row(
         children: [
           Expanded(
             child: Text(
-              _mockTermsCount,
+              l10n.vocab_segmentTermsDone(
+                item.fullyStudiedTermCount,
+                item.termCount,
+              ),
               style: countStyle,
               textAlign: TextAlign.start,
             ),
           ),
           Expanded(
             child: Text(
-              _mockDecksCount,
+              l10n.vocab_segmentDecksDone(
+                item.fullyStudiedDeckCount,
+                item.deckCount,
+              ),
               style: countStyle,
               textAlign: TextAlign.center,
             ),
           ),
           Expanded(
             child: Text(
-              _mockLevelsCount,
+              l10n.vocab_segmentLevelsDone(
+                item.fullyStudiedLevelCount,
+                item.levelCount,
+              ),
               style: countStyle,
               textAlign: TextAlign.end,
             ),

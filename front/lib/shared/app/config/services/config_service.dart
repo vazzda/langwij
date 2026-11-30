@@ -101,6 +101,16 @@ class ConfigService {
     _ref.read(ConfigInternalService.revision.notifier).state++;
   }
 
+  /// Stores whether rounds skip the card of a correct answer, and makes the
+  /// settings be read anew.
+  Future<void> setSkipsCorrectAnswerCard(bool skipsCorrectAnswerCard) async {
+    final repo = await _ref.read(ConfigInternalService.appSettingsRepository.future);
+    await repo.saveSettings(
+      AppSettings(skipsCorrectAnswerCard: skipsCorrectAnswerCard),
+    );
+    _ref.invalidate(ConfigService.appSettings);
+  }
+
   void bumpRevision() {
     _ref.read(ConfigInternalService.revision.notifier).state++;
   }

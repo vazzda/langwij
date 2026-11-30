@@ -20,6 +20,16 @@ class ProgressService {
     return repo.getAllProgress(langSettings.targetLang);
   });
 
+  /// How many terms of each deck are studied to the full in the language
+  /// being learned, by deck id. A deck without such a term has no entry.
+  static final fullyStudiedTermCountByDeckId =
+      FutureProvider<Map<String, int>>((ref) async {
+    ref.watch(ProgressInternalService.revision);
+    final langSettings = await ref.watch(ConfigService.languageSettings.future);
+    final repo = await ref.watch(ProgressInternalService.deckProgressRepository.future);
+    return repo.getFullyStudiedTermCountsByDeck(langSettings.targetLang);
+  });
+
   static final levelProgress = Provider.family<double, String>((ref, levelId) {
     final dict = ref.watch(DictionaryService.dictionary).valueOrNull;
     if (dict == null) return 0.0;

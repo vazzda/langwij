@@ -2,15 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flessel/flessel.dart';
 
 import 'package:langwij/l10n/app_localizations.dart';
-import 'package:langwij/shared/app/layout/layout.dart';
 import 'package:langwij/shared/keep_in_view/ui/keep_unfolded_in_view.dart';
 import '../../deck_card/model/vocab_deck_card_data.dart';
 import '../../deck_card/model/vocab_level_data.dart';
-import '../../deck_card/ui/vocab_deck_card.dart';
+import '../../deck_card/ui/vocab_deck_list.dart';
 
 /// One level of the level accordion: a header with the level name and its
-/// progress, the decks of the level while expanded, and the level training
-/// button once every deck is fully studied.
+/// progress, the decks of the level while expanded.
 class LangwijVocabLevelAccordionItem extends StatelessWidget {
   const LangwijVocabLevelAccordionItem({
     super.key,
@@ -43,10 +41,6 @@ class LangwijVocabLevelAccordionItem extends StatelessWidget {
           children: [
             _buildHeader(context),
             if (isExpanded) _buildExpandedContent(context),
-            if (item.isEveryDeckFullyStudied) ...[
-              const FlesselGap.s(),
-              _buildTrainButtonRow(),
-            ],
           ],
         ),
       ),
@@ -107,41 +101,13 @@ class LangwijVocabLevelAccordionItem extends StatelessWidget {
             ),
             const FlesselGap.s(),
           ],
-          _buildIndentedDeckList(),
+          LangwijVocabDeckList(
+            decks: item.decks,
+            l10n: l10n,
+            onDeckTap: onDeckTap,
+          ),
         ],
       ),
-    );
-  }
-
-  /// The decks sit indented from the left, to read as nested in the level.
-  Widget _buildIndentedDeckList() {
-    return Padding(
-      padding: const EdgeInsets.only(left: LangwijLayout.vocabDeckIndentLeft),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final deckCard in item.decks)
-            LangwijVocabDeckCard(
-              item: deckCard,
-              l10n: l10n,
-              onTap: () => onDeckTap(deckCard),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTrainButtonRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        FlesselButton(
-          surface: FlesselSurface.s21,
-          label: l10n.vocab_train,
-          onPressed: onTrainTap,
-          size: FlesselSize.s,
-        ),
-      ],
     );
   }
 }

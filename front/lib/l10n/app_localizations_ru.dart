@@ -12,6 +12,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Langwij';
 
   @override
+  String get round_skipCorrectCards => 'Пропускать верные';
+
+  @override
   String numberWithSign(int number) {
     return '№ $number';
   }
@@ -356,10 +359,40 @@ class AppLocalizationsRu extends AppLocalizations {
   String get vocab_trained => 'Натренировано';
 
   @override
+  String get vocab_inProgress => 'В процессе';
+
+  @override
+  String get vocab_notStudied => 'Не изучено';
+
+  @override
   String get vocab_lastTrained => 'последняя тренировка:';
 
   @override
   String get vocab_termsLabel => 'терминов:';
+
+  @override
+  String get vocab_segmentStart => 'Начать';
+
+  @override
+  String get vocab_segmentContinue => 'Продолжить';
+
+  @override
+  String get vocab_segmentRefresh => 'Освежить';
+
+  @override
+  String vocab_segmentTermsDone(int done, int total) {
+    return 'Термины $done/$total';
+  }
+
+  @override
+  String vocab_segmentDecksDone(int done, int total) {
+    return 'Колоды $done/$total';
+  }
+
+  @override
+  String vocab_segmentLevelsDone(int done, int total) {
+    return 'Уровни $done/$total';
+  }
 
   @override
   String get vocab_studiedLabel => 'Изучено:';

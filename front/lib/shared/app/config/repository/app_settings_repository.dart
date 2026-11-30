@@ -10,11 +10,23 @@ class AppSettingsRepository {
 
   final Database _db;
 
+  /// The stored settings; a setting never stored keeps its default.
   Future<AppSettings> getSettings() async {
-    return const AppSettings();
+    final storedSkipsCorrectAnswerCard = await _readStoredValueForKey(
+      DbSchema.appSettingsKeySkipsCorrectAnswerCard,
+    );
+    if (storedSkipsCorrectAnswerCard == null) return const AppSettings();
+    return AppSettings(
+      skipsCorrectAnswerCard: jsonDecode(storedSkipsCorrectAnswerCard) as bool,
+    );
   }
 
-  Future<void> saveSettings(AppSettings settings) async {}
+  Future<void> saveSettings(AppSettings settings) async {
+    await _writeStoredValueForKey(
+      DbSchema.appSettingsKeySkipsCorrectAnswerCard,
+      jsonEncode(settings.skipsCorrectAnswerCard),
+    );
+  }
 
   Future<Map<String, bool>> getLevelFoldOverrides(String targetLang) async {
     final storedValue = await _readStoredValueForKey(

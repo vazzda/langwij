@@ -12,6 +12,7 @@ import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
 import 'package:langwij/features/quiz/ui/mode_selection_sheet.dart';
 import 'package:langwij/widgets/vocab/level_accordion/ui/vocab_level_accordion.dart';
+import 'package:langwij/widgets/vocab/refresh_choice/ui/vocab_refresh_choice.dart';
 import 'package:langwij/widgets/vocab/segment_section/ui/vocab_segment_section.dart';
 import 'package:langwij/widgets/vocab/training_summary/ui/vocab_training_summary.dart';
 import 'package:langwij/widgets/vocab/vocab.dart';
@@ -68,6 +69,9 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     final asyncTarget = ref.watch(DictionaryService.targetPack);
     final asyncNative = ref.watch(DictionaryService.nativePack);
     final asyncProgress = ref.watch(ProgressService.allDeckProgress);
+    final asyncFullyStudiedTermCounts = ref.watch(
+      ProgressService.fullyStudiedTermCountByDeckId,
+    );
     final asyncFoldState = ref.watch(VocabPageService.foldState);
     final levelTiers = ref.watch(DictionaryService.levelTiers).valueOrNull ?? {};
 
@@ -105,6 +109,8 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
         targetPack: targetPack,
         nativePack: nativePack,
         deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
+        fullyStudiedTermCountByDeckId:
+            asyncFullyStudiedTermCounts.valueOrNull ?? {},
         levelTierByLevelId: levelTiers,
         unfoldedSegmentId: foldState.unfoldedSegmentId,
         unfoldedLevelId: foldState.unfoldedLevelId,
@@ -130,6 +136,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     required LanguagePack targetPack,
     required LanguagePack nativePack,
     required Map<String, DeckProgress> deckProgressByDeckId,
+    required Map<String, int> fullyStudiedTermCountByDeckId,
     required Map<String, LevelTier> levelTierByLevelId,
     required String? unfoldedSegmentId,
     required String? unfoldedLevelId,
@@ -139,6 +146,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       targetPack: targetPack,
       nativePack: nativePack,
       deckProgressByDeckId: deckProgressByDeckId,
+      fullyStudiedTermCountByDeckId: fullyStudiedTermCountByDeckId,
       levelTierByLevelId: levelTierByLevelId,
     );
 
@@ -156,6 +164,23 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
           onHeaderTap: () => ref
               .read(VocabPageService.foldState.notifier)
               .toggleSegmentFold(segmentId),
+          // The study button opens what a tap on that deck in the list
+          // opens; the page's own context is given, as a deck tap gives it.
+          onStudyTap: (deckCard) => _onDeckTap(
+            this.context,
+            deckCard,
+            dictionary,
+            targetPack,
+            nativePack,
+            l10n,
+          ),
+          onRefreshTap: () => _showRefreshChoice(
+            segmentSection,
+            dictionary,
+            targetPack,
+            nativePack,
+            l10n,
+          ),
           expandedContent: _buildLevelAccordion(
             levels: segmentSection.levels,
             unfoldedLevelId: unfoldedLevelId,
@@ -167,6 +192,36 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
           ),
         );
       },
+    );
+  }
+
+  /// Opens the choice of what to train when a segment is refreshed: a few of
+  /// its fully studied decks are offered. A tap on one closes the choice and
+  /// opens what a tap on that deck in the list opens.
+  void _showRefreshChoice(
+    VocabSegmentSectionData segmentSection,
+    Dictionary dictionary,
+    LanguagePack targetPack,
+    LanguagePack nativePack,
+    AppLocalizations l10n,
+  ) {
+    showFlesselBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => LangwijVocabRefreshChoice(
+        fullyStudiedDecks: segmentSection.fullyStudiedDecks,
+        l10n: l10n,
+        onDeckTap: (deckCard) {
+          Navigator.of(sheetContext).pop();
+          _onDeckTap(
+            context,
+            deckCard,
+            dictionary,
+            targetPack,
+            nativePack,
+            l10n,
+          );
+        },
+      ),
     );
   }
 

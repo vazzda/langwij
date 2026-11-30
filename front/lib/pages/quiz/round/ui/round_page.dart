@@ -9,11 +9,11 @@ import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/entities/group/group.dart';
 import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/features/quiz/quiz.dart';
-import 'package:langwij/features/quiz/ui/answer_tile.dart';
+import 'package:langwij/features/quiz/ui/answer_grid.dart';
 import 'package:langwij/features/quiz/ui/display_english.dart';
+import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/l10n/app_localizations_ext.dart';
-import 'package:langwij/shared/app/layout/layout.dart';
 
 import 'answer_feedback_card.dart';
 import 'term_detail_card.dart';
@@ -35,6 +35,10 @@ class _RoundPageState extends ConsumerState<RoundPage> {
   bool _hasFinalized = false;
 
   AnswerFeedback? _answerFeedback;
+
+  /// The answers picked for the question on screen; none before the first
+  /// question of a pick round is shown.
+  _OfferedAnswers? _offeredAnswers;
 
   final _answerFeedbackPopupNotifier =
       ValueNotifier<({int seq, int col, bool isCorrect})>((
@@ -58,6 +62,9 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     final t = FlesselThemes.of(context);
     final round = ref.watch(QuizService.round);
     final asyncGroups = ref.watch(GroupService.groups);
+    final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
+      ref.watch(ConfigService.appSettings),
+    );
 
     ref.listen<RoundState?>(QuizService.round, (prev, next) {
       if (next != null && next.isFinished && !_hasFinalized) {
@@ -160,6 +167,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                     card is VocabCard
                 ? TermDetailCard(card: card)
                 : FlesselCard(
+                    margin: FlesselSize.none,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,6 +185,19 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                       ],
                     ),
                   ),
+            // A test round shows no answer card at all, so it offers no
+            // choice about skipping one.
+            if (!round.isTest)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FlesselSwitchLabeled(
+                  value: skipsCorrectAnswerCard,
+                  label: l10n.round_skipCorrectCards,
+                  onChanged: (isOn) => ref
+                      .read(ConfigService.instance)
+                      .setSkipsCorrectAnswerCard(isOn),
+                ),
+              ),
             const Spacer(),
             Stack(
               clipBehavior: Clip.none,
@@ -288,6 +309,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
       card,
       allCardsForOptions,
       l10n,
+      answersTakenBefore: round.correctCount + round.wrongCount,
     );
   }
 
@@ -344,7 +366,16 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
   }
 
-  void _handleTestModeAnswer(
+  /// Whether the stored settings ask rounds to skip the card of a correct
+  /// answer; the setting's default while the settings are still being read.
+  bool _skipsCorrectAnswerCardIn(AsyncValue<AppSettings> appSettings) =>
+      (appSettings.valueOrNull ?? const AppSettings()).skipsCorrectAnswerCard;
+
+  /// Records an answer and moves on to the next term with no answer card,
+  /// showing only the brief floating label of the outcome. Every answer of a
+  /// test round goes this way, and so does a correct answer of any other
+  /// round when the learner chose to skip its card.
+  void _recordAnswerWithoutFeedbackCard(
     WidgetRef ref, {
     required bool isCorrect,
     String? userTypedAnswer,
@@ -371,6 +402,14 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     ({String typed, String correct, bool ok})? pairImperfective,
     ({String typed, String correct, bool ok})? pairPerfective,
   }) {
+    final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
+      ref.read(ConfigService.appSettings),
+    );
+    if (isCorrect && skipsCorrectAnswerCard) {
+      _recordAnswerWithoutFeedbackCard(ref, isCorrect: true);
+      return;
+    }
+
     setState(() {
       _answerFeedback = AnswerFeedback(
         isCorrect: isCorrect,
@@ -443,7 +482,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     final isCorrect = ok1 && ok2;
 
     if (round.isTest) {
-      _handleTestModeAnswer(
+      _recordAnswerWithoutFeedbackCard(
         ref,
         isCorrect: isCorrect,
         userTypedAnswer: isCorrect ? null : '$raw1 / $raw2',
@@ -467,62 +506,82 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     _writeController2.clear();
   }
 
+  /// The answers offered for the question on screen: those picked earlier
+  /// for this very question, or a fresh pick when the question is new.
+  _OfferedAnswers _findOrPickOfferedAnswers(
+    QuizMode mode,
+    CardModel question,
+    List<CardModel> allCards,
+    int answersTakenBefore,
+  ) {
+    final keptAnswers = _offeredAnswers;
+    if (keptAnswers != null &&
+        keptAnswers.isFor(question, answersTakenBefore)) {
+      return keptAnswers;
+    }
+
+    final pickedAnswers = mode == QuizMode.targetShown
+        ? _OfferedAnswers(
+            question: question,
+            answersTakenBefore: answersTakenBefore,
+            optionCards: buildMultipleChoiceOptionCards(
+              correctCard: question,
+              allCards: allCards,
+              random: _random,
+            ),
+          )
+        : _OfferedAnswers(
+            question: question,
+            answersTakenBefore: answersTakenBefore,
+            optionTexts: buildMultipleChoiceOptions(
+              mode: mode,
+              correctAnswer: question.targetAnswer,
+              allCards: allCards,
+              random: _random,
+            ),
+          );
+    _offeredAnswers = pickedAnswers;
+    return pickedAnswers;
+  }
+
   Widget _buildOptionsTileGrid(
     QuizMode mode,
     CardModel correctCard,
     List<CardModel> allCards,
-    AppLocalizations l10n,
-  ) {
-    final List<Widget> tiles;
+    AppLocalizations l10n, {
+    required int answersTakenBefore,
+  }) {
+    final offeredAnswers = _findOrPickOfferedAnswers(
+      mode,
+      correctCard,
+      allCards,
+      answersTakenBefore,
+    );
     if (mode == QuizMode.targetShown) {
-      final optionCards = buildMultipleChoiceOptionCards(
-        correctCard: correctCard,
-        allCards: allCards,
-        random: _random,
+      final optionCards = offeredAnswers.optionCards;
+      return LangwijAnswerGrid(
+        labels: [
+          for (final optionCard in optionCards)
+            displayNativeForCard(optionCard, l10n),
+        ],
+        onAnswerSelected: (index) => _onOptionSelectedSerbianShown(
+          correctCard,
+          optionCards[index],
+          allCards,
+          l10n,
+        ),
       );
-      tiles = optionCards.indexed
-          .map(
-            (e) => LangwijAnswerTile(
-              label: displayNativeForCard(e.$2, l10n),
-              onTap: () => _onOptionSelectedSerbianShown(
-                correctCard,
-                e.$2,
-                allCards,
-                l10n,
-              ),
-            ),
-          )
-          .toList();
-    } else {
-      final options = buildMultipleChoiceOptions(
-        mode: mode,
-        correctAnswer: correctCard.targetAnswer,
-        allCards: allCards,
-        random: _random,
-      );
-      tiles = options.indexed
-          .map(
-            (e) => LangwijAnswerTile(
-              label: e.$2,
-              onTap: () => _onOptionSelectedEnglishShown(
-                correctCard,
-                e.$2,
-                allCards,
-                l10n,
-              ),
-            ),
-          )
-          .toList();
     }
 
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: FlesselLayout.gapS,
-      mainAxisSpacing: FlesselLayout.gapS,
-      childAspectRatio: LangwijLayout.roundOptionTileAspectRatio,
-      children: tiles,
+    final optionTexts = offeredAnswers.optionTexts;
+    return LangwijAnswerGrid(
+      labels: optionTexts,
+      onAnswerSelected: (index) => _onOptionSelectedEnglishShown(
+        correctCard,
+        optionTexts[index],
+        allCards,
+        l10n,
+      ),
     );
   }
 
@@ -585,7 +644,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
         .any((a) => normalizeForComparison(a) == normalized);
 
     if (round.isTest) {
-      _handleTestModeAnswer(
+      _recordAnswerWithoutFeedbackCard(
         ref,
         isCorrect: isCorrect,
         userTypedAnswer: isCorrect ? null : raw,
@@ -606,6 +665,36 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
     _writeController.clear();
   }
+}
+
+/// The answers a pick round offers for one question, picked once when the
+/// question is first shown. They are kept until the round has taken another
+/// answer, so a redraw of the page for any other reason shows the same
+/// answers in the same order.
+class _OfferedAnswers {
+  const _OfferedAnswers({
+    required this.question,
+    required this.answersTakenBefore,
+    this.optionCards = const [],
+    this.optionTexts = const [],
+  });
+
+  /// The card the answers were picked for.
+  final CardModel question;
+
+  /// How many answers the round had taken when they were picked. It tells a
+  /// question apart from the same card asked again later in the round.
+  final int answersTakenBefore;
+
+  /// The offered cards, when the question shows the word being learned.
+  final List<CardModel> optionCards;
+
+  /// The offered texts, when the question shows the learner's own word.
+  final List<String> optionTexts;
+
+  bool isFor(CardModel question, int answersTakenBefore) =>
+      identical(this.question, question) &&
+      this.answersTakenBefore == answersTakenBefore;
 }
 
 const _answerFeedbackPopupEnterMs = 100;
