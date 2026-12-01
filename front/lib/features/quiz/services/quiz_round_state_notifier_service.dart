@@ -81,32 +81,35 @@ class QuizRoundStateNotifierService extends Notifier<RoundState?> {
     );
   }
 
-  void startLevelTraining({
-    required List<({VocabDeckModel deck, double practice})> deckPool,
+  /// Starts a training round over several decks: [questionCount] terms are
+  /// drawn by chance from all the terms of [decks]. The round is known by
+  /// [roundId] and titled with [roundName].
+  void startTrainingOverDecks({
+    required List<VocabDeckModel> decks,
     required LanguagePack targetPack,
     required LanguagePack nativePack,
     required QuizMode mode,
     required int questionCount,
-    required String levelId,
-    required String levelName,
+    required String roundId,
+    required String roundName,
     required String originRoute,
     required Map<String, Term> terms,
     double originScrollOffset = 0.0,
   }) {
-    if (deckPool.isEmpty) return;
+    if (decks.isEmpty) return;
 
     final service = CardGenerationService();
     final deckCards = <String, List<VocabCard>>{};
     final deckTermCounts = <String, int>{};
-    for (final entry in deckPool) {
+    for (final deck in decks) {
       final cards = service.buildCards(
-        deck: entry.deck,
+        deck: deck,
         targetPack: targetPack,
         nativePack: nativePack,
         terms: terms,
       );
-      deckCards[entry.deck.id] = cards;
-      deckTermCounts[entry.deck.id] = entry.deck.termIds.length;
+      deckCards[deck.id] = cards;
+      deckTermCounts[deck.id] = deck.termIds.length;
     }
 
     final cardToDeck = <VocabCard, String>{};
@@ -131,14 +134,14 @@ class QuizRoundStateNotifierService extends Notifier<RoundState?> {
     final wordIds = selected.map((c) => c.wordId).toSet();
 
     state = RoundState(
-      deckId: levelId,
-      deckName: levelName,
+      deckId: roundId,
+      deckName: roundName,
       mode: mode,
       requestedCount: questionCount,
       roundType: RoundType.vocabulary,
       originRoute: originRoute,
       originScrollOffset: originScrollOffset,
-      isLevelTraining: true,
+      isTrainingOverDecks: true,
       totalDeckTerms: deckTermCounts.values.fold(0, (s, v) => s + v),
       termDeckMap: termDeckMap,
       deckTermCounts: deckTermCounts,

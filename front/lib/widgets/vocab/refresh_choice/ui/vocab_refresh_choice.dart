@@ -13,17 +13,21 @@ import '../service/vocab_refresh_deck_picker_service.dart';
 /// of the segment's fully studied decks, joined as the decks of a level are
 /// joined on the main page. A row at the top of that card chooses what the
 /// decks are sorted by and in which direction; the first few in that order
-/// are shown, and a tap on one is reported.
+/// are shown, and a tap on one is reported. A tap on the mix card or on its
+/// button is reported too, and so is a tap on the cancel button under the
+/// cards.
 ///
-/// PLACEHOLDER in part. The mix has no action yet, and the mix row, the word
-/// between the cards and the sorting row carry English sample texts, outside
-/// the translation files. They are to get their real content.
+/// PLACEHOLDER in part. The line of the mix row and the sorting row carry
+/// English sample texts, outside the translation files. They are to get
+/// their real content.
 class LangwijVocabRefreshChoice extends StatefulWidget {
   const LangwijVocabRefreshChoice({
     super.key,
     required this.fullyStudiedDecks,
     required this.l10n,
+    required this.onMixTap,
     required this.onDeckTap,
+    required this.onCancelTap,
   });
 
   /// The fully studied decks of the segment, of which a few are offered.
@@ -31,8 +35,14 @@ class LangwijVocabRefreshChoice extends StatefulWidget {
 
   final AppLocalizations l10n;
 
+  /// Called when the learner taps the mix card or its button.
+  final VoidCallback onMixTap;
+
   /// Called with the deck the learner tapped.
   final void Function(VocabDeckCardData deckCard) onDeckTap;
+
+  /// Called when the learner taps cancel.
+  final VoidCallback onCancelTap;
 
   @override
   State<LangwijVocabRefreshChoice> createState() =>
@@ -41,10 +51,8 @@ class LangwijVocabRefreshChoice extends StatefulWidget {
 
 class _LangwijVocabRefreshChoiceState
     extends State<LangwijVocabRefreshChoice> {
-  static const String _mockMixName = 'Mix';
   static const String _mockMixDescription =
       '20 random terms from the decks you have finished';
-  static const String _mockOrTitle = 'or';
   static const String _mockByLevelName = 'By level';
   static const String _mockByDateName = 'By date';
 
@@ -67,9 +75,9 @@ class _LangwijVocabRefreshChoiceState
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildMockOfMixRow(context),
+        _buildMixRow(context),
         const FlesselGap.s(),
-        _buildMockOfOrTitle(context),
+        _buildOrTitle(context),
         const FlesselGap.s(),
         FlesselCard(
           margin: FlesselSize.none,
@@ -99,19 +107,28 @@ class _LangwijVocabRefreshChoiceState
             ),
           ),
         ),
+        const FlesselGap.l(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            FlesselTextButton(
+              label: widget.l10n.cancel,
+              onPressed: widget.onCancelTap,
+            ),
+          ],
+        ),
       ],
     );
   }
 
   /// The word between the two cards, as a title of its own: it tells that
   /// the mix and the decks are two separate choices.
-  Widget _buildMockOfOrTitle(BuildContext context) {
+  Widget _buildOrTitle(BuildContext context) {
     final t = FlesselThemes.of(context);
 
     return Text(
-      _mockOrTitle,
-      textAlign: TextAlign.center,
-      style: FlesselFonts.contentTitle.copyWith(color: t.fg),
+      widget.l10n.vocab_refreshOr.toUpperCase(),
+      style: FlesselFonts.displayL.copyWith(color: t.fg),
     );
   }
 
@@ -191,14 +208,16 @@ class _LangwijVocabRefreshChoiceState
 
   /// The mix on a promo card: a name with a line under it and, at the end
   /// side, a large accent button with the mix icon; the same icon lies
-  /// behind the card's end side.
-  Widget _buildMockOfMixRow(BuildContext context) {
+  /// behind the card's end side. A tap on the card and a tap on the button
+  /// report the same thing. The line is still an English sample.
+  Widget _buildMixRow(BuildContext context) {
     final t = FlesselThemes.of(context);
     final textColor = t.surface21.regular.fg;
 
     return LangwijPromoIconCard(
       margin: FlesselSize.none,
       endIcon: _mixBackgroundIcon,
+      onTap: widget.onMixTap,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -208,7 +227,7 @@ class _LangwijVocabRefreshChoiceState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _mockMixName,
+                  widget.l10n.vocab_mixName,
                   style: FlesselFonts.displayL.copyWith(color: textColor),
                 ),
                 const FlesselGap.xs(),
@@ -226,7 +245,7 @@ class _LangwijVocabRefreshChoiceState
             icon: _mixIcon,
             variant: FlesselVariant.accent,
             size: FlesselSize.l,
-            onPressed: () {},
+            onPressed: widget.onMixTap,
           ),
         ],
       ),

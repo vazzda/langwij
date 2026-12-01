@@ -14,7 +14,7 @@ class RoundState {
     this.adjectiveGroupId,
     this.deckName,
     this.isTest = false,
-    this.isLevelTraining = false,
+    this.isTrainingOverDecks = false,
     this.totalDeckTerms = 0,
     this.termDeckMap,
     this.deckTermCounts,
@@ -38,7 +38,10 @@ class RoundState {
   final String? adjectiveGroupId;
   final String? deckName;
   final bool isTest;
-  final bool isLevelTraining;
+
+  /// True for a training round whose terms are drawn from several decks.
+  final bool isTrainingOverDecks;
+
   final int totalDeckTerms;
   final Map<String, String>? termDeckMap;
   final Map<String, int>? deckTermCounts;
@@ -76,7 +79,7 @@ class RoundState {
       adjectiveGroupId: adjectiveGroupId,
       deckName: deckName,
       isTest: isTest,
-      isLevelTraining: isLevelTraining,
+      isTrainingOverDecks: isTrainingOverDecks,
       totalDeckTerms: totalDeckTerms,
       termDeckMap: termDeckMap,
       deckTermCounts: deckTermCounts,

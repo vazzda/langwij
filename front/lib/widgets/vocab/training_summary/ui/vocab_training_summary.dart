@@ -4,22 +4,17 @@ import 'package:flessel/flessel.dart';
 import 'package:langwij/l10n/app_localizations.dart';
 import '../../deck_card/model/vocab_deck_card_data.dart';
 import '../../deck_card/model/vocab_deck_study_phase.dart';
-import '../../deck_card/model/vocab_level_data.dart';
 import '../../elements/ui/vocab_counted_name_list.dart';
 import '../../elements/ui/vocab_mastery_star.dart';
 import '../../elements/ui/vocab_mastery_stars.dart';
 
-/// What a summary describes. Its title is drawn as the title of a deck
-/// card or as the name in a level header.
-enum _TrainingSubject { deck, level }
-
-/// What is about to be trained, shown in the mode sheet above the modes,
-/// in a card of its own: its title, its term count with the names it holds
-/// (the words of a deck, or the decks of a level), its studied share and,
-/// once it is fully studied, its mastery: the practice box beside the
-/// title, the count of finished practices, what is left to the next one
-/// and the practice share. While it is not fully studied and a test is
-/// offered, the test button stands under the studied share.
+/// The deck that is about to be trained, shown in the mode sheet above the
+/// modes, in a card of its own: its title, its term count with its words,
+/// its studied share and, once it is fully studied, its mastery: the
+/// practice box beside the title, the count of finished practices, what is
+/// left to the next one and the practice share. While it is not fully
+/// studied and a test is offered, the test button stands under the studied
+/// share.
 class LangwijVocabTrainingSummary extends StatelessWidget {
   /// The summary of one deck: its words are listed.
   LangwijVocabTrainingSummary.ofDeck({
@@ -27,8 +22,7 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
     required this.l10n,
     required VocabDeckCardData deck,
     this.onTestTap,
-  })  : _subject = _TrainingSubject.deck,
-        title = deck.numberedName,
+  })  : title = deck.numberedName,
         listedNames = deck.words,
         termCount = deck.cardCount,
         studiedPercent = (deck.coverage ?? 0).toDouble(),
@@ -36,30 +30,13 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
         practicePercent = deck.practice,
         mastery = deck.mastery;
 
-  /// The summary of one level: its decks are listed by name. The level's
-  /// mastery is that of its least mastered deck.
-  LangwijVocabTrainingSummary.ofLevel({
-    super.key,
-    required this.l10n,
-    required VocabLevelData level,
-  })  : _subject = _TrainingSubject.level,
-        title = level.name,
-        listedNames = [for (final deck in level.decks) deck.name],
-        termCount = level.totalCardCount,
-        studiedPercent = level.levelProgress,
-        isFullyStudied = level.isEveryDeckFullyStudied,
-        practicePercent = level.averagePracticePercent,
-        mastery = level.lowestDeckMastery,
-        onTestTap = null;
-
   static const double _fullPercent = 100.0;
   static const FlesselSize _paddingOfContent = FlesselSize.m;
   static const FlesselSize _bottomPaddingWithoutMastery = FlesselSize.xs;
 
   final AppLocalizations l10n;
-  final _TrainingSubject _subject;
 
-  /// The name of the deck or of the level.
+  /// The name of the deck.
   final String title;
 
   final List<String> listedNames;
@@ -68,8 +45,8 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
   /// The studied share, 0 to 100.
   final double studiedPercent;
 
-  /// True once the deck, or every deck of the level, is fully studied; the
-  /// practice box and the mastery section show from then on.
+  /// True once the deck is fully studied; the practice box and the mastery
+  /// section show from then on.
   final bool isFullyStudied;
 
   /// The practice share, 0 to 100.
@@ -78,15 +55,14 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
   /// How many times the practice was finished.
   final int mastery;
 
-  /// Starts a test of the deck; null when no test is offered, as for a
-  /// level.
+  /// Starts a test of the deck; null when no test is offered.
   final VoidCallback? onTestTap;
 
   /// What is left of the practice until it is finished once more, 0 to 100.
   int get _percentLeftToNextStar =>
       (_fullPercent - practicePercent).clamp(0.0, _fullPercent).round();
 
-  /// The test button shows while a test is offered and the subject is not
+  /// The test button shows while a test is offered and the deck is not
   /// fully studied, so it never stands beside the mastery section.
   bool get _showsTestButton => onTestTap != null && !isFullyStudied;
 
@@ -140,7 +116,7 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
     );
   }
 
-  /// The title and, once the subject is fully studied, the practice box at
+  /// The title and, once the deck is fully studied, the practice box at
   /// the end of its line, in the form a deck card shows. The box keeps its
   /// width, so a long title goes on to further lines beside it.
   Widget _buildTitleWithPracticeBox(BuildContext context) {
@@ -159,16 +135,12 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
     );
   }
 
-  /// The title in the font the vocabulary list gives it: that of a deck
-  /// card's title for a deck, that of a level header's name for a level.
+  /// The title in the font the vocabulary list gives the title of a deck
+  /// card.
   Widget _buildTitle(BuildContext context) {
     final t = FlesselThemes.of(context);
-    final titleFont = switch (_subject) {
-      _TrainingSubject.deck => FlesselFonts.displayL,
-      _TrainingSubject.level => FlesselFonts.displayXl,
-    };
 
-    return Text(title, style: titleFont.copyWith(color: t.fg));
+    return Text(title, style: FlesselFonts.displayL.copyWith(color: t.fg));
   }
 
   /// The studied label with the studied share as a percent, as one text:

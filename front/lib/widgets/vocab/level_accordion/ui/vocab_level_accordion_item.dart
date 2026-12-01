@@ -17,7 +17,6 @@ class LangwijVocabLevelAccordionItem extends StatelessWidget {
     required this.isExpanded,
     required this.onHeaderTap,
     required this.onDeckTap,
-    required this.onTrainTap,
   });
 
   static const double _fullProgressPercent = 100.0;
@@ -27,7 +26,6 @@ class LangwijVocabLevelAccordionItem extends StatelessWidget {
   final bool isExpanded;
   final VoidCallback onHeaderTap;
   final void Function(VocabDeckCardData deckCard) onDeckTap;
-  final VoidCallback onTrainTap;
 
   @override
   Widget build(BuildContext context) {

@@ -380,6 +380,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get vocab_segmentRefresh => 'Освежить';
 
   @override
+  String get vocab_refreshOr => 'или';
+
+  @override
+  String get vocab_mixName => 'Микс';
+
+  @override
+  String get vocab_mixDecksTitle => 'Колоды';
+
+  @override
+  String vocab_decksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count колоды',
+      many: '$count колод',
+      few: '$count колоды',
+      one: '$count колода',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String vocab_segmentTermsDone(int done, int total) {
     return 'Термины $done/$total';
   }

@@ -12,8 +12,10 @@ import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
 import 'package:langwij/features/quiz/ui/mode_selection_sheet.dart';
 import 'package:langwij/widgets/vocab/level_accordion/ui/vocab_level_accordion.dart';
+import 'package:langwij/widgets/vocab/refresh_choice/service/vocab_refresh_deck_picker_service.dart';
 import 'package:langwij/widgets/vocab/refresh_choice/ui/vocab_refresh_choice.dart';
 import 'package:langwij/widgets/vocab/segment_section/ui/vocab_segment_section.dart';
+import 'package:langwij/widgets/vocab/training_summary/ui/vocab_mix_summary.dart';
 import 'package:langwij/widgets/vocab/training_summary/ui/vocab_training_summary.dart';
 import 'package:langwij/widgets/vocab/vocab.dart';
 
@@ -188,16 +190,17 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
             dictionary: dictionary,
             targetPack: targetPack,
             nativePack: nativePack,
-            deckProgressByDeckId: deckProgressByDeckId,
           ),
         );
       },
     );
   }
 
-  /// Opens the choice of what to train when a segment is refreshed: a few of
-  /// its fully studied decks are offered. A tap on one closes the choice and
-  /// opens what a tap on that deck in the list opens.
+  /// Opens the choice of what to train when a segment is refreshed: a mix
+  /// and a few of its fully studied decks are offered. A tap on the mix
+  /// closes the choice and starts a mix of the segment. A tap on a deck
+  /// closes the choice and opens what a tap on that deck in the list opens.
+  /// Cancel only closes it.
   void _showRefreshChoice(
     VocabSegmentSectionData segmentSection,
     Dictionary dictionary,
@@ -210,6 +213,17 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       builder: (sheetContext) => LangwijVocabRefreshChoice(
         fullyStudiedDecks: segmentSection.fullyStudiedDecks,
         l10n: l10n,
+        onMixTap: () {
+          Navigator.of(sheetContext).pop();
+          _onMixTap(
+            context,
+            segmentSection,
+            dictionary,
+            targetPack,
+            nativePack,
+            l10n,
+          );
+        },
         onDeckTap: (deckCard) {
           Navigator.of(sheetContext).pop();
           _onDeckTap(
@@ -221,6 +235,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
             l10n,
           );
         },
+        onCancelTap: () => Navigator.of(sheetContext).pop(),
       ),
     );
   }
@@ -239,7 +254,6 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     required Dictionary dictionary,
     required LanguagePack targetPack,
     required LanguagePack nativePack,
-    required Map<String, DeckProgress> deckProgressByDeckId,
   }) {
     return LangwijVocabLevelAccordion(
       levels: levels,
@@ -256,53 +270,32 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
         nativePack,
         l10n,
       ),
-      onLevelTrainTap: (level) => _onTrainTap(
-        context,
-        level,
-        dictionary,
-        targetPack,
-        nativePack,
-        deckProgressByDeckId,
-        l10n,
-        AppRoutes.home,
-      ),
     );
   }
 
-  Future<void> _onTrainTap(
+  /// How many decks one mix draws its terms from.
+  static const int _deckCountOfMix = 4;
+
+  /// Starts a mix of the segment: a few of its fully studied decks are drawn
+  /// by chance, the mode sheet names them above the modes, the count of
+  /// terms is chosen, and a training round over those decks begins.
+  Future<void> _onMixTap(
     BuildContext context,
-    VocabLevelData level,
+    VocabSegmentSectionData segmentSection,
     Dictionary dictionary,
     LanguagePack targetPack,
     LanguagePack nativePack,
-    Map<String, DeckProgress> allProgress,
     AppLocalizations l10n,
-    String originRoute,
   ) async {
-    final pool = <({VocabDeckModel deck, double practice})>[];
-    for (final d in level.decks) {
-      final progress = allProgress[d.deck.id];
-      final practice = progress?.practice ?? 0.0;
-      if (practice < ProgressConstants.practiceMax) {
-        pool.add((deck: d.deck, practice: practice));
-      }
-    }
-
-    final useAll = pool.isNotEmpty;
-    final deckSource = pool.isNotEmpty ? pool : level.decks.map(
-      (d) => (deck: d.deck, practice: allProgress[d.deck.id]?.practice ?? 0.0),
-    ).toList();
-
-    int totalTerms = 0;
-    for (final entry in deckSource) {
-      totalTerms +=
-          VocabLevelDataBuilderService.countTermsTranslatedInBothLanguagePacks(
-        deck: entry.deck,
-        targetPack: targetPack,
-        nativePack: nativePack,
-      );
-    }
-    if (totalTerms <= 0) return;
+    final decksOfMix = VocabRefreshDeckPickerService.drawDecksOfMix(
+      decks: segmentSection.fullyStudiedDecks,
+      count: _deckCountOfMix,
+    );
+    final termCountOfMix = decksOfMix.fold(
+      0,
+      (sum, deckCard) => sum + deckCard.cardCount,
+    );
+    if (termCountOfMix <= 0) return;
 
     final selection = await showLangwijModeSelectionSheet(
       context,
@@ -313,39 +306,31 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       nativeLangName: l10n.langLabel(nativePack.labelKey),
       targetLangName: l10n.langLabel(targetPack.labelKey),
       summaryBuilder: (_) =>
-          LangwijVocabTrainingSummary.ofLevel(l10n: l10n, level: level),
+          LangwijVocabMixSummary(l10n: l10n, decks: decksOfMix),
     );
     if (selection == null || !context.mounted) return;
 
-    final int selectedCount;
-    if (selection.isTest) {
-      selectedCount = totalTerms;
-    } else {
-      final picked = await showLangwijQuestionCountSheet(
-        context,
-        l10n,
-        totalCount: totalTerms,
-        showAll: useAll,
-      );
-      if (picked == null || !context.mounted) return;
-      selectedCount = picked;
-    }
+    final questionCount = await showLangwijQuestionCountSheet(
+      context,
+      l10n,
+      totalCount: termCountOfMix,
+      showAll: false,
+    );
+    if (questionCount == null || !context.mounted) return;
 
     final scrollOffset = _scrollController.hasClients
         ? _scrollController.offset
         : 0.0;
 
-    final levelName = nativePack.levelMeta[level.level.id]?.name ?? level.level.id;
-
-    ref.read(QuizService.round.notifier).startLevelTraining(
-      deckPool: deckSource.toList(),
+    ref.read(QuizService.round.notifier).startTrainingOverDecks(
+      decks: [for (final deckCard in decksOfMix) deckCard.deck],
       targetPack: targetPack,
       nativePack: nativePack,
       mode: selection.mode,
-      questionCount: selectedCount,
-      levelId: level.level.id,
-      levelName: levelName,
-      originRoute: originRoute,
+      questionCount: questionCount,
+      roundId: segmentSection.segmentId,
+      roundName: l10n.vocab_mixName,
+      originRoute: AppRoutes.home,
       originScrollOffset: scrollOffset,
       terms: dictionary.terms,
     );

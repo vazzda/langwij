@@ -204,7 +204,7 @@ lib/
 │       │   └── deck_card.dart                         barrel (exports model/ + service/)
 │       ├── elements/                                elements shared by the vocab widgets
 │       │   └── ui/
-│       │       ├── vocab_counted_name_list.dart         LangwijVocabCountedNameList widget (term count + names; preview or full)
+│       │       ├── vocab_counted_name_list.dart         LangwijVocabCountedNameList widget (count of terms or decks + names; preview or full)
 │       │       ├── vocab_mastery_star.dart              LangwijVocabMasteryStar widget (one star of the practice box, by kind)
 │       │       └── vocab_mastery_stars.dart             LangwijVocabMasteryStars widget (practice box: finished practices as stars; collapsed or expanded)
 │       ├── level_accordion/                         level accordion subslice
@@ -215,9 +215,9 @@ lib/
 │       │   ├── model/
 │       │   │   └── vocab_refresh_deck_order.dart        VocabRefreshDeckOrder + VocabRefreshSortDirection (what the offered decks are sorted by, and in which direction)
 │       │   ├── service/
-│       │   │   └── vocab_refresh_deck_picker_service.dart VocabRefreshDeckPickerService (picks the decks offered for refreshing)
+│       │   │   └── vocab_refresh_deck_picker_service.dart VocabRefreshDeckPickerService (picks the decks offered for refreshing; draws the decks of a mix)
 │       │   └── ui/
-│       │       └── vocab_refresh_choice.dart            LangwijVocabRefreshChoice widget (what to train when a segment is refreshed: a mix and a few fully studied decks; the mix and the texts are still placeholders)
+│       │       └── vocab_refresh_choice.dart            LangwijVocabRefreshChoice widget (what to train when a segment is refreshed: a mix and a few fully studied decks; the mix line and the sorting texts are still placeholders)
 │       ├── segment_section/                         segment section subslice
 │       │   ├── model/
 │       │   │   └── vocab_segment_section_data.dart      VocabSegmentSectionData
@@ -226,7 +226,8 @@ lib/
 │       │   └── segment_section.dart                   barrel (exports model/)
 │       ├── training_summary/                        training summary subslice
 │       │   └── ui/
-│       │       └── vocab_training_summary.dart          LangwijVocabTrainingSummary widget (what the mode sheet is about to train: title, counted names, studied and mastery bars, practice box, test button)
+│       │       ├── vocab_mix_summary.dart               LangwijVocabMixSummary widget (the decks a mix is about to train, in the mode sheet: title + counted deck names)
+│       │       └── vocab_training_summary.dart          LangwijVocabTrainingSummary widget (the deck the mode sheet is about to train: title, counted names, studied and mastery bars, practice box, test button)
 │       └── vocab.dart                               slice barrel (re-exports deck_card, segment_section)
 │
 ├── shared/                                      — infrastructure, no domain

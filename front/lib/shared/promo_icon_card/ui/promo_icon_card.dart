@@ -57,6 +57,7 @@ class LangwijPromoIconCard extends StatelessWidget {
     this.startIcon,
     this.endIcon,
     this.margin = FlesselSize.m,
+    this.onTap,
   });
 
   final Widget child;
@@ -71,6 +72,9 @@ class LangwijPromoIconCard extends StatelessWidget {
   final PromoCardBackgroundIcon? endIcon;
 
   final FlesselSize margin;
+
+  /// Called on a tap anywhere on the card; without it the card takes no tap.
+  final VoidCallback? onTap;
 
   /// The share of an icon's box that the icon set leaves empty on each side.
   /// A background icon is moved out by it, so that its drawing reaches the
@@ -90,6 +94,7 @@ class LangwijPromoIconCard extends StatelessWidget {
       colorVariant: variant,
       padding: FlesselSize.none,
       margin: margin,
+      onTap: onTap,
       child: Stack(
         children: [
           if (startIcon != null)

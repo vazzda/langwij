@@ -35,7 +35,6 @@ class VocabLevelDataBuilderService {
     }
 
     final levelMeta = nativePack.levelMeta[level.id];
-    final isEveryDeckFullyStudied = _isEveryDeckFullyStudied(deckCards);
     return VocabLevelData(
       level: level,
       name: levelMeta?.name ?? level.id,
@@ -45,11 +44,7 @@ class VocabLevelDataBuilderService {
       decks: deckCards,
       latestDate: _latestRoundDateOfDecks(deckCards),
       totalCardCount: _totalCardCountOfDecks(deckCards),
-      isEveryDeckFullyStudied: isEveryDeckFullyStudied,
-      lowestDeckMastery: _lowestMasteryOfDecks(deckCards),
-      averagePracticePercent: isEveryDeckFullyStudied
-          ? _averagePracticePercentOfDecks(deckCards)
-          : 0.0,
+      isEveryDeckFullyStudied: _isEveryDeckFullyStudied(deckCards),
     );
   }
 
@@ -159,26 +154,5 @@ class VocabLevelDataBuilderService {
               deckCard.coverage != null &&
               deckCard.coverage! >= ProgressConstants.coverageMax,
         );
-  }
-
-  static int _lowestMasteryOfDecks(List<VocabDeckCardData> deckCards) {
-    if (deckCards.isEmpty) return 0;
-    return deckCards
-        .map((deckCard) => deckCard.mastery)
-        .reduce(
-          (lowestMastery, mastery) =>
-              mastery < lowestMastery ? mastery : lowestMastery,
-        );
-  }
-
-  static double _averagePracticePercentOfDecks(
-    List<VocabDeckCardData> deckCards,
-  ) {
-    if (deckCards.isEmpty) return 0.0;
-    final practicePercentSum = deckCards.fold(
-      0.0,
-      (sum, deckCard) => sum + deckCard.practice,
-    );
-    return practicePercentSum / deckCards.length;
   }
 }

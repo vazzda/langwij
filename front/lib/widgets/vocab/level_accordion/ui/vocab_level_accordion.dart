@@ -18,7 +18,6 @@ class LangwijVocabLevelAccordion extends StatelessWidget {
     required this.l10n,
     required this.onLevelHeaderTap,
     required this.onDeckTap,
-    required this.onLevelTrainTap,
   });
 
   final List<VocabLevelData> levels;
@@ -26,7 +25,6 @@ class LangwijVocabLevelAccordion extends StatelessWidget {
   final AppLocalizations l10n;
   final void Function(VocabLevelData level) onLevelHeaderTap;
   final void Function(VocabDeckCardData deckCard) onDeckTap;
-  final void Function(VocabLevelData level) onLevelTrainTap;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +83,6 @@ class LangwijVocabLevelAccordion extends StatelessWidget {
       isExpanded: level.level.id == unfoldedLevelId,
       onHeaderTap: () => onLevelHeaderTap(level),
       onDeckTap: onDeckTap,
-      onTrainTap: () => onLevelTrainTap(level),
     );
   }
 }

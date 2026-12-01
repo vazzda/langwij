@@ -378,6 +378,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vocab_segmentRefresh => 'Rinfresca';
 
   @override
+  String get vocab_refreshOr => 'o';
+
+  @override
+  String get vocab_mixName => 'Mix';
+
+  @override
+  String get vocab_mixDecksTitle => 'Mazzi';
+
+  @override
+  String vocab_decksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mazzi',
+      one: '$count mazzo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String vocab_segmentTermsDone(int done, int total) {
     return 'Termini $done/$total';
   }

@@ -82,8 +82,8 @@ class QuizService {
       return;
     }
 
-    if (roundState.isLevelTraining) {
-      await _persistLevelTrainingRound(roundState, roundScore);
+    if (roundState.isTrainingOverDecks) {
+      await _persistTrainingOverDecks(roundState, roundScore);
       return;
     }
 
@@ -104,6 +104,8 @@ class QuizService {
       mode: roundState.mode,
       cardResults: cardResults,
       totalDeckTerms: roundState.totalDeckTerms,
+      // The round was on this deck alone, so its terms are the whole round.
+      roundTermCount: cardResults.length,
     );
 
     _ref.read(lastRoundContributed.notifier).state = true;
@@ -122,7 +124,7 @@ class QuizService {
     _ref.read(lastRoundContributed.notifier).state = true;
   }
 
-  Future<void> _persistLevelTrainingRound(RoundState roundState, double roundScore) async {
+  Future<void> _persistTrainingOverDecks(RoundState roundState, double roundScore) async {
     if (roundState.mode != QuizMode.write) {
       _ref.read(lastRoundContributed.notifier).state = false;
       return;
@@ -158,6 +160,9 @@ class QuizService {
         mode: roundState.mode,
         cardResults: cardResults,
         totalDeckTerms: deckTermCounts[deckId] ?? 0,
+        // The round was spread over several decks; each deck's raise is
+        // measured against all the terms of the round.
+        roundTermCount: roundState.roundWordIds.length,
       );
     }
 

@@ -764,6 +764,30 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get vocab_segmentRefresh;
 
+  /// No description provided for @vocab_refreshOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get vocab_refreshOr;
+
+  /// No description provided for @vocab_mixName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix'**
+  String get vocab_mixName;
+
+  /// No description provided for @vocab_mixDecksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decks'**
+  String get vocab_mixDecksTitle;
+
+  /// No description provided for @vocab_decksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 deck} other{{count} decks}}'**
+  String vocab_decksCount(int count);
+
   /// No description provided for @vocab_segmentTermsDone.
   ///
   /// In en, this message translates to:

@@ -209,6 +209,17 @@
   "vocab_segmentStart": "Start",
   "vocab_segmentContinue": "Continue",
   "vocab_segmentRefresh": "Refresh",
+  "vocab_refreshOr": "or",
+  "vocab_mixName": "Mix",
+  "vocab_mixDecksTitle": "Decks",
+  "vocab_decksCount": "{count, plural, =1{1 deck} other{{count} decks}}",
+  "@vocab_decksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "vocab_segmentTermsDone": "Terms {done}/{total}",
   "@vocab_segmentTermsDone": {
     "placeholders": {

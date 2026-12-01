@@ -68,12 +68,19 @@ class DeckProgressRepository {
     );
   }
 
+  /// Records what one deck took part in of a vocabulary round.
+  ///
+  /// [cardResults] are the terms of this deck that the round asked.
+  /// [roundTermCount] is the number of terms of the whole round: the same
+  /// number when the round was on this deck alone, a larger one when the
+  /// round was spread over several decks.
   Future<void> recordVocabRound({
     required String targetLang,
     required String deckId,
     required QuizMode mode,
     required List<CardResult> cardResults,
     required int totalDeckTerms,
+    required int roundTermCount,
   }) async {
     final now = DateTime.now();
 
@@ -134,8 +141,8 @@ class DeckProgressRepository {
         final correctCount =
             cardResults.where((r) => !r.hadWrongAttempt).length;
         final practiceGain = ProgressCalculator.calculateRoundPracticeGain(
-          correctCount,
-          cardResults.length,
+          correctTermCountOfDeck: correctCount,
+          termCountOfRound: roundTermCount,
         );
         newPractice = math.min(
           newPractice + practiceGain,

@@ -93,9 +93,14 @@ Future<ModeSelection?> showLangwijModeSelectionSheet(
             ],
           ),
           const FlesselGap.l(),
-          FlesselTextButton(
-            label: l10n.cancel,
-            onPressed: () => Navigator.of(context).pop(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              FlesselTextButton(
+                label: l10n.cancel,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
           ),
         ],
       ),
@@ -161,9 +166,14 @@ Future<int?> showLangwijQuestionCountSheet(
             ],
           ),
           const FlesselGap.l(),
-          FlesselTextButton(
-            label: l10n.cancel,
-            onPressed: () => Navigator.of(context).pop(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              FlesselTextButton(
+                label: l10n.cancel,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
           ),
         ],
       ),
