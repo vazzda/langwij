@@ -3,24 +3,29 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../model/dictionary.dart';
+import '../model/form_scheme.dart';
 import '../model/lang_entry.dart';
 import '../model/language_entry.dart';
 import '../model/language_pack.dart';
 import '../model/deck_meta.dart';
 import '../model/level_meta.dart';
+import '../model/part_of_speech.dart';
 import '../model/vocabulary_level_segment_meta.dart';
 
 class DictionaryRepository {
   static const String _dictionaryPath = 'assets/data/dictionary.json';
   static const String _levelsPath     = 'assets/data/levels.json';
+  static const String _formSchemesPath = 'assets/data/form_schemes.json';
   static const String _translationsDir = 'assets/data/translations';
 
   static const String _metaJsonKey = 'meta';
   static const String _levelMetaJsonKey = 'levels';
   static const String _deckMetaJsonKey = 'decks';
   static const String _vocabularyLevelSegmentMetaJsonKey = 'segments';
+  static const String _formSchemeLanguagesJsonKey = 'languages';
 
   Dictionary? _cachedDictionary;
+  Map<String, dynamic>? _cachedFormSchemeLanguagesJson;
   final Map<String, LanguagePack> _cachedPacks = {};
 
   Future<Dictionary> loadDictionary() async {
@@ -53,6 +58,7 @@ class DictionaryRepository {
       isPublic: isPublic,
       translations: _parseTranslationsByTermId(translationDocument),
       totalTerms: dictionary.terms.length,
+      formSchemesByPos: await _loadFormSchemesByPos(langCode),
       levelMeta: _parseMetaEntriesById(
         metaJson,
         _levelMetaJsonKey,
@@ -91,6 +97,20 @@ class DictionaryRepository {
       );
     }
     return packs;
+  }
+
+  /// The forms each type of word holds in one language, from the file of
+  /// sets; none for a language the file does not name.
+  Future<Map<PartOfSpeech, WordFormScheme>> _loadFormSchemesByPos(
+    String langCode,
+  ) async {
+    final languagesJson = _cachedFormSchemeLanguagesJson ??=
+        (await _loadJsonAsset(_formSchemesPath))[_formSchemeLanguagesJsonKey]
+            as Map<String, dynamic>;
+    final languageJson = languagesJson[langCode] as Map<String, dynamic>?;
+    if (languageJson == null) return const {};
+
+    return WordFormScheme.schemesByPosFromJson(languageJson);
   }
 
   static Future<Map<String, dynamic>> _loadJsonAsset(String assetPath) async {

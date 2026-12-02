@@ -14,7 +14,6 @@ class TermInfoSection extends StatelessWidget {
 
   static const String _labelValueSeparator = ' ';
   static const String _typeDetailSeparator = ', ';
-  static const String _genderFormSeparator = '/';
 
   final VocabCard card;
 
@@ -47,7 +46,7 @@ class TermInfoSection extends StatelessWidget {
   }
 
   /// The type of the word and, after a comma each, what is particular to the
-  /// word within its type: "Noun, neuter", "Adjective, vruć/vruća/vruće".
+  /// word within its type: "Noun, neuter", "Verb, perfective".
   String _buildTypeLine(AppLocalizations l10n) {
     final pos = card.pos;
 
@@ -58,8 +57,9 @@ class TermInfoSection extends StatelessWidget {
   }
 
   /// What is particular to the word within its type: the gender and the
-  /// article of a noun, the aspect of a verb that stands alone, the gender
-  /// forms of an adjective. An aspect pair has its own lines instead.
+  /// article of a noun, the aspect of a verb that stands alone. An aspect
+  /// pair has its own lines instead. The forms of the word stand on the
+  /// card's line of forms, not here.
   List<String> _detailsOfType(AppLocalizations l10n) => switch (card) {
         SimpleVocabCard simple => _detailsOfSimpleCard(simple, l10n),
         PairVocabCard() => const [],
@@ -77,8 +77,6 @@ class TermInfoSection extends StatelessWidget {
       if (gender != null) _nameOfGender(gender, l10n),
       if (article != null) article,
       if (aspect != null) _nameOfAspect(aspect, l10n),
-      if (simple.genderForms.isNotEmpty)
-        simple.genderForms.join(_genderFormSeparator),
     ];
   }
 

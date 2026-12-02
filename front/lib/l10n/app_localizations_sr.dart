@@ -147,6 +147,81 @@ class AppLocalizationsSr extends AppLocalizations {
   String get pageInfoTooltip => 'O ovoj stranici';
 
   @override
+  String get termCard_showMoreForms => 'prikaži više';
+
+  @override
+  String get forms_groupPlural => 'Množina';
+
+  @override
+  String get forms_groupPast => 'Prošlo vreme';
+
+  @override
+  String get forms_groupParticiple => 'Prošli particip';
+
+  @override
+  String get forms_groupObject => 'Oblik objekta';
+
+  @override
+  String get forms_groupCases => 'Padeži';
+
+  @override
+  String get forms_groupCasesSingular => 'Padeži, jednina';
+
+  @override
+  String get forms_groupPresent => 'Sadašnje vreme';
+
+  @override
+  String get forms_groupShort => 'Kratki oblici';
+
+  @override
+  String get forms_groupVariant => 'Drugi oblik';
+
+  @override
+  String get forms_groupStressed => 'Posle predloga';
+
+  @override
+  String get forms_caseNominative => 'Nominativ';
+
+  @override
+  String get forms_caseGenitive => 'Genitiv';
+
+  @override
+  String get forms_caseDative => 'Dativ';
+
+  @override
+  String get forms_caseAccusative => 'Akuzativ';
+
+  @override
+  String get forms_caseVocative => 'Vokativ';
+
+  @override
+  String get forms_caseInstrumental => 'Instrumental';
+
+  @override
+  String get forms_caseLocative => 'Lokativ';
+
+  @override
+  String get forms_casePrepositional => 'Predloški padež';
+
+  @override
+  String get forms_personI => 'ja';
+
+  @override
+  String get forms_personYou => 'ti';
+
+  @override
+  String get forms_personHe => 'on / ona';
+
+  @override
+  String get forms_personWe => 'mi';
+
+  @override
+  String get forms_personYouPlural => 'vi';
+
+  @override
+  String get forms_personThey => 'oni';
+
+  @override
   String get pageNotFound => 'Stranica nije pronađena';
 
   @override

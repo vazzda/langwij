@@ -20,16 +20,21 @@ class ConfigValidationService {
     return coreIds;
   }
 
+  /// [formSchemesData] is the content of form_schemes.json; the forms of
+  /// the entries are checked against it.
   static void validateTranslation(
     String langCode,
     Map<String, dynamic> data,
     CoreValidationIds coreIds,
+    Map<String, dynamic> formSchemesData,
   ) {
+    final formTypesByLanguage = _validateFormSchemes(formSchemesData);
     _validateTranslation(
       langCode,
       data,
       coreIds,
       LangGrammarProfiles.of(langCode),
+      _formTypesOfLanguage(formTypesByLanguage, langCode),
     );
   }
 
@@ -37,6 +42,7 @@ class ConfigValidationService {
     required Map<String, dynamic> planData,
     required Map<String, dynamic> dictionaryData,
     required Map<String, dynamic> levelsData,
+    required Map<String, dynamic> formSchemesData,
     required Map<String, Map<String, dynamic>> translationsByCode,
   }) {
     final coreIds = _validateDictionaryAndLevels(dictionaryData, levelsData);
@@ -46,12 +52,14 @@ class ConfigValidationService {
       coreIds.termIds,
       translationsByCode.keys.toSet(),
     );
+    final formTypesByLanguage = _validateFormSchemes(formSchemesData);
     for (final entry in translationsByCode.entries) {
       _validateTranslation(
         entry.key,
         entry.value,
         coreIds,
         LangGrammarProfiles.of(entry.key),
+        _formTypesOfLanguage(formTypesByLanguage, entry.key),
       );
     }
   }
@@ -60,19 +68,23 @@ class ConfigValidationService {
     Map<String, dynamic> dictionaryData,
     Map<String, dynamic> levelsData,
   ) {
-    final termIds = _validateDictionary(dictionaryData);
+    final posByTermId = _validateDictionary(dictionaryData);
+    final termIds = posByTermId.keys.toSet();
     final deckIds = _validateDecks(levelsData, termIds);
     final levelIds = _validateLevelsList(levelsData, deckIds);
     final segmentIds = _validateSegmentsList(levelsData, levelIds);
     return CoreValidationIds(
       termIds: termIds,
+      posByTermId: posByTermId,
       deckIds: deckIds,
       levelIds: levelIds,
       segmentIds: segmentIds,
     );
   }
 
-  static Set<String> _validateDictionary(Map<String, dynamic> data) {
+  /// Checks the terms of dictionary.json and gives the type of word of each
+  /// by its id.
+  static Map<String, String> _validateDictionary(Map<String, dynamic> data) {
     final termsRaw = data['terms'];
     if (termsRaw == null) {
       throw const ConfigValidationError(
@@ -85,7 +97,7 @@ class ConfigValidationService {
       );
     }
 
-    final termIds = <String>{};
+    final posByTermId = <String, String>{};
     for (final entry in termsRaw.entries) {
       final id = entry.key;
       final value = entry.value;
@@ -100,15 +112,15 @@ class ConfigValidationService {
           'dictionary.json: term "$id" missing required field "pos"',
         );
       }
-      if (!_allowedPos.contains(pos)) {
+      if (pos is! String || !_allowedPos.contains(pos)) {
         throw ConfigValidationError(
           'dictionary.json: term "$id" has invalid pos "$pos". '
           'Allowed: ${_allowedPos.join(", ")}',
         );
       }
-      termIds.add(id);
+      posByTermId[id] = pos;
     }
-    return termIds;
+    return posByTermId;
   }
 
   static Set<String> _validateDecks(
@@ -534,6 +546,7 @@ class ConfigValidationService {
     Map<String, dynamic> data,
     CoreValidationIds coreIds,
     LanguageGrammarProfile profile,
+    Map<String, dynamic> formTypesByPos,
   ) {
     for (final entry in data.entries) {
       if (entry.key == 'meta') continue;
@@ -550,6 +563,12 @@ class ConfigValidationService {
         );
       }
       _validateLangEntry(langCode, termId, value, profile);
+      _validateFormsOfEntry(
+        langCode,
+        termId,
+        value,
+        formTypesByPos[coreIds.posByTermId[termId]] as Map<String, dynamic>?,
+      );
     }
 
     final meta = data['meta'];
@@ -712,6 +731,340 @@ class ConfigValidationService {
           'translations/$langCode.json: "$termId".text must be a string',
         );
       }
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // The forms of words. form_schemes.json names, for each language and each
+  // type of word, the groups of forms a word holds; an entry holds them
+  // under its "forms" field. The same rules are kept by the tool that writes
+  // the forms, tools/top1000/write-word-forms.js.
+
+  static const String _formSchemesFileName = 'form_schemes.json';
+  static const String _formsKey = 'forms';
+  static const String _schemeLanguagesKey = 'languages';
+  static const String _schemeKeyFormsKey = 'keyForms';
+  static const String _schemeWordPrefixLeftOutKey = 'wordPrefixLeftOut';
+  static const String _schemeGroupsKey = 'groups';
+  static const String _schemeGroupNameKey = 'group';
+  static const String _schemeSlotsKey = 'slots';
+  static const String _schemeSlotOfWordKey = 'slotOfWord';
+  static const String _schemeGroupSlotSeparator = '.';
+  static const List<String> _aspectPairKeys = ['imperfective', 'perfective'];
+  static const int _minShapesOfOneForm = 2;
+
+  /// The short line is the word and its key forms, three texts at most.
+  static const int _maxKeyFormCount = 2;
+
+  /// The names a group of forms may bear; the app's FormGroupName holds the
+  /// same.
+  static const _allowedFormGroupNames = {
+    'plural',
+    'past',
+    'participle',
+    'object',
+    'cases',
+    'present',
+    'short',
+    'variant',
+    'genitive',
+    'stressed',
+  };
+
+  /// The names a slot of a row may bear; the app's FormSlotName holds the
+  /// same.
+  static const _allowedFormSlotNames = {
+    'nom',
+    'gen',
+    'dat',
+    'acc',
+    'voc',
+    'ins',
+    'loc',
+    'prep',
+    'sg1',
+    'sg2',
+    'sg3',
+    'pl1',
+    'pl2',
+    'pl3',
+  };
+
+  /// Checks the layout of form_schemes.json and gives its languages: for
+  /// each language code, the types of word that hold forms.
+  static Map<String, dynamic> _validateFormSchemes(Map<String, dynamic> data) {
+    final languages = data[_schemeLanguagesKey];
+    if (languages is! Map<String, dynamic>) {
+      throw const ConfigValidationError(
+        '$_formSchemesFileName: missing required object "$_schemeLanguagesKey"',
+      );
+    }
+    for (final languageEntry in languages.entries) {
+      final types = languageEntry.value;
+      if (types is! Map<String, dynamic>) {
+        throw ConfigValidationError(
+          '$_formSchemesFileName: "${languageEntry.key}" must be an object',
+        );
+      }
+      for (final typeEntry in types.entries) {
+        _validateFormType(
+          '$_formSchemesFileName: ${languageEntry.key} ${typeEntry.key}',
+          typeEntry.key,
+          typeEntry.value,
+        );
+      }
+    }
+    return languages;
+  }
+
+  static void _validateFormType(String place, String pos, Object? type) {
+    if (!_allowedPos.contains(pos)) {
+      throw ConfigValidationError('$place: "$pos" is not a type of word');
+    }
+    if (type is! Map<String, dynamic>) {
+      throw ConfigValidationError('$place must be an object');
+    }
+    final wordPrefixLeftOut = type[_schemeWordPrefixLeftOutKey];
+    if (wordPrefixLeftOut != null && wordPrefixLeftOut is! String) {
+      throw ConfigValidationError(
+        '$place: "$_schemeWordPrefixLeftOutKey" must be a text',
+      );
+    }
+    final groups = type[_schemeGroupsKey];
+    if (groups is! List<dynamic> || groups.isEmpty) {
+      throw ConfigValidationError('$place lists no groups');
+    }
+
+    final slotsByGroupName = <String, List<dynamic>?>{};
+    for (final group in groups) {
+      if (group is! Map<String, dynamic>) {
+        throw ConfigValidationError('$place: a group must be an object');
+      }
+      final groupName = group[_schemeGroupNameKey];
+      if (groupName is! String || !_allowedFormGroupNames.contains(groupName)) {
+        throw ConfigValidationError(
+          '$place holds a group with an unknown name "$groupName". '
+          'Allowed: ${_allowedFormGroupNames.join(", ")}',
+        );
+      }
+      final slots = group[_schemeSlotsKey];
+      final areSlotsNames = slots is List<dynamic> &&
+          slots.isNotEmpty &&
+          slots.every(_allowedFormSlotNames.contains);
+      if (slots != null && !areSlotsNames) {
+        throw ConfigValidationError(
+          '$place $groupName: the slots are not a list of known names. '
+          'Allowed: ${_allowedFormSlotNames.join(", ")}',
+        );
+      }
+      final slotOfWord = group[_schemeSlotOfWordKey];
+      if (slotOfWord != null && !(slots as List<dynamic>? ?? const []).contains(slotOfWord)) {
+        throw ConfigValidationError(
+          '$place $groupName: "$slotOfWord" is not one of its slots',
+        );
+      }
+      slotsByGroupName[groupName] = slots as List<dynamic>?;
+    }
+
+    _validateKeyForms(place, type[_schemeKeyFormsKey], slotsByGroupName);
+  }
+
+  /// The key forms of a type: a list of at most [_maxKeyFormCount] forms of
+  /// the type's own groups, each named by its group, or by group and slot
+  /// for a form of a row.
+  static void _validateKeyForms(
+    String place,
+    Object? keyForms,
+    Map<String, List<dynamic>?> slotsByGroupName,
+  ) {
+    if (keyForms is! List<dynamic> || keyForms.length > _maxKeyFormCount) {
+      throw ConfigValidationError(
+        '$place: "$_schemeKeyFormsKey" must be a list of '
+        'at most $_maxKeyFormCount forms',
+      );
+    }
+    for (final keyForm in keyForms) {
+      if (keyForm is! String) {
+        throw ConfigValidationError(
+          '$place: a key form must be a text',
+        );
+      }
+      final nameParts = keyForm.split(_schemeGroupSlotSeparator);
+      final groupName = nameParts.first;
+      final slotName = nameParts.length > 1 ? nameParts[1] : null;
+      final slots = slotsByGroupName[groupName];
+      final namesFormOfGroup = nameParts.length <= 2 &&
+          slotsByGroupName.containsKey(groupName) &&
+          (slots == null ? slotName == null : slots.contains(slotName));
+      if (!namesFormOfGroup) {
+        throw ConfigValidationError(
+          '$place: the key form "$keyForm" names no form of the type',
+        );
+      }
+    }
+  }
+
+  /// The types of word of one language that hold forms; none for a language
+  /// the file of sets does not name.
+  static Map<String, dynamic> _formTypesOfLanguage(
+    Map<String, dynamic> formTypesByLanguage,
+    String langCode,
+  ) {
+    return formTypesByLanguage[langCode] as Map<String, dynamic>? ?? const {};
+  }
+
+  /// Checks the forms an entry holds against the set of its type. An entry
+  /// without the field is not collected yet and passes; null says the word
+  /// has no forms.
+  static void _validateFormsOfEntry(
+    String langCode,
+    String termId,
+    Map<String, dynamic> entry,
+    Map<String, dynamic>? formType,
+  ) {
+    if (!entry.containsKey(_formsKey)) return;
+    final place = 'translations/$langCode.json: "$termId".$_formsKey';
+    if (_genderFormKeys.any(entry.containsKey)) {
+      throw ConfigValidationError(
+        '$place: a word stored with its gender forms holds no others',
+      );
+    }
+    if (formType == null) {
+      throw ConfigValidationError(
+        '$place: words of this type hold no forms in this language',
+      );
+    }
+    final forms = entry[_formsKey];
+    if (forms == null) return;
+    final groups =
+        (formType[_schemeGroupsKey] as List<dynamic>).cast<Map<String, dynamic>>();
+
+    final isAspectPair = _aspectPairKeys.any(entry.containsKey);
+    if (!isAspectPair) {
+      _validateFormGroups(place, forms, groups, entry['text'] as String);
+      return;
+    }
+    if (forms is! Map<String, dynamic>) {
+      throw ConfigValidationError(
+        '$place must hold the two verbs of the pair',
+      );
+    }
+    _validateExactKeys(place, forms, _aspectPairKeys);
+    if (_aspectPairKeys.every((verbKey) => forms[verbKey] == null)) {
+      throw ConfigValidationError(
+        '$place holds no form at all; it must be null',
+      );
+    }
+    for (final verbKey in _aspectPairKeys) {
+      if (forms[verbKey] == null) continue;
+      _validateFormGroups(
+        '$place.$verbKey',
+        forms[verbKey],
+        groups,
+        entry[verbKey] as String,
+      );
+    }
+  }
+
+  /// Checks the forms of one word against the groups of its set: every group
+  /// stands there, a group with slots as an object of all its slots or as
+  /// null, and at least one form is filled.
+  static void _validateFormGroups(
+    String place,
+    Object? forms,
+    List<Map<String, dynamic>> groups,
+    String word,
+  ) {
+    if (forms is! Map<String, dynamic>) {
+      throw ConfigValidationError('$place must be an object of groups');
+    }
+    _validateExactKeys(
+      place,
+      forms,
+      [for (final group in groups) group[_schemeGroupNameKey] as String],
+    );
+
+    var filledFormCount = 0;
+    for (final group in groups) {
+      final groupName = group[_schemeGroupNameKey] as String;
+      final groupPlace = '$place.$groupName';
+      final slots = (group[_schemeSlotsKey] as List<dynamic>?)?.cast<String>();
+      final held = forms[groupName];
+      if (slots == null) {
+        _validateForm(groupPlace, held);
+        if (held != null) filledFormCount += 1;
+        continue;
+      }
+      if (held == null) continue;
+      if (held is! Map<String, dynamic>) {
+        throw ConfigValidationError(
+          '$groupPlace must be an object of its slots or null',
+        );
+      }
+      _validateExactKeys(groupPlace, held, slots);
+      for (final slot in slots) {
+        _validateForm('$groupPlace.$slot', held[slot]);
+        if (held[slot] != null) filledFormCount += 1;
+      }
+      if (slots.every((slot) => held[slot] == null)) {
+        throw ConfigValidationError(
+          '$groupPlace holds nothing; it must be null',
+        );
+      }
+      final slotOfWord = group[_schemeSlotOfWordKey] as String?;
+      if (slotOfWord != null && !_holdsFormText(held[slotOfWord], word)) {
+        throw ConfigValidationError(
+          '$groupPlace.$slotOfWord must repeat the word itself, "$word"',
+        );
+      }
+    }
+    if (filledFormCount == 0) {
+      throw ConfigValidationError(
+        '$place holds no form at all; it must be null',
+      );
+    }
+  }
+
+  /// A form is a text, a list of two or more different texts, or null.
+  static void _validateForm(String place, Object? form) {
+    if (form == null) return;
+    if (form is String) {
+      if (form.trim().isEmpty) {
+        throw ConfigValidationError('$place must not be an empty text');
+      }
+      return;
+    }
+    final isListOfShapes = form is List<dynamic> &&
+        form.length >= _minShapesOfOneForm &&
+        form.every((shape) => shape is String && shape.trim().isNotEmpty) &&
+        form.toSet().length == form.length;
+    if (!isListOfShapes) {
+      throw ConfigValidationError(
+        '$place must be a text, a list of two or more different texts, or null',
+      );
+    }
+  }
+
+  static bool _holdsFormText(Object? form, String text) {
+    return form is List<dynamic> ? form.contains(text) : form == text;
+  }
+
+  static void _validateExactKeys(
+    String place,
+    Map<String, dynamic> holder,
+    List<String> expectedKeys,
+  ) {
+    final unknownKeys =
+        holder.keys.where((key) => !expectedKeys.contains(key)).toList();
+    if (unknownKeys.isNotEmpty) {
+      throw ConfigValidationError(
+        '$place holds the unknown ${unknownKeys.join(", ")}',
+      );
+    }
+    final lackingKeys =
+        expectedKeys.where((key) => !holder.containsKey(key)).toList();
+    if (lackingKeys.isNotEmpty) {
+      throw ConfigValidationError('$place lacks ${lackingKeys.join(", ")}');
     }
   }
 }

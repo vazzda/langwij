@@ -1,6 +1,8 @@
 import 'deck_meta.dart';
+import 'form_scheme.dart';
 import 'lang_entry.dart';
 import 'level_meta.dart';
+import 'part_of_speech.dart';
 import 'plan_note.dart';
 import 'vocabulary_level_segment_meta.dart';
 
@@ -11,6 +13,7 @@ class LanguagePack {
     required this.isPublic,
     required this.translations,
     required this.totalTerms,
+    this.formSchemesByPos = const {},
     this.levelMeta = const {},
     this.deckMeta = const {},
     this.vocabularyLevelSegmentMeta = const {},
@@ -23,6 +26,10 @@ class LanguagePack {
   final String labelKey;
   final bool isPublic;
   final Map<String, LangEntry> translations;
+
+  /// The forms each type of word holds in this language, and how they read
+  /// as a line. A type that holds no forms is absent.
+  final Map<PartOfSpeech, WordFormScheme> formSchemesByPos;
   final int totalTerms;
   final Map<String, LevelMeta> levelMeta;
   final Map<String, DeckMeta> deckMeta;

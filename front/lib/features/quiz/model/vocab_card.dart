@@ -1,6 +1,8 @@
 import 'package:langwij/entities/dictionary/dictionary.dart';
 import 'package:langwij/entities/group/group.dart';
 
+import 'word_form_line.dart';
+
 sealed class VocabCard implements CardModel {
   const VocabCard({
     required this.termId,
@@ -27,6 +29,11 @@ sealed class VocabCard implements CardModel {
   String get wordId => termId;
 
   String get speechText => targetText;
+
+  /// The lines of forms the term card shows under the word, top to bottom:
+  /// one for a single word, one for each verb of a pair. A word with
+  /// nothing to show has none.
+  List<WordFormLine> get shownFormLines;
 }
 
 class SimpleVocabCard extends VocabCard {
@@ -41,7 +48,7 @@ class SimpleVocabCard extends VocabCard {
     this.gender,
     this.article,
     this.aspect,
-    this.genderForms = const [],
+    this.formLine,
   });
 
   @override
@@ -50,13 +57,20 @@ class SimpleVocabCard extends VocabCard {
   final String? article;
   final VerbAspect? aspect;
 
-  /// Every gender form of a word that changes by gender, the masculine
-  /// first; empty for a word of one form. [targetText] is the one of them
-  /// that stands for the word.
-  final List<String> genderForms;
+  /// The forms of the word: its gender forms when it is stored with them,
+  /// the forms of its set otherwise; null for a word that holds none.
+  final WordFormLine? formLine;
 
   @override
   String get targetAnswer => targetText;
+
+  /// Every form of the word that is taken as a right typed answer.
+  Set<String> get acceptedForms => formLine?.acceptedForms ?? const {};
+
+  @override
+  List<WordFormLine> get shownFormLines => [
+        if (formLine case final line? when line.isShown) line,
+      ];
 }
 
 class PairVocabCard extends VocabCard {
@@ -69,10 +83,32 @@ class PairVocabCard extends VocabCard {
     super.nativeNote,
     super.targetNote,
     super.coca,
+    this.imperfectiveFormLine,
+    this.perfectiveFormLine,
   });
 
   final String imperfectiveText;
   final String perfectiveText;
+
+  /// The forms of the imperfective verb; null when it holds none.
+  final WordFormLine? imperfectiveFormLine;
+
+  /// The forms of the perfective verb; null when it holds none.
+  final WordFormLine? perfectiveFormLine;
+
+  /// Every form of the imperfective verb taken as a right typed answer.
+  Set<String> get imperfectiveAcceptedForms =>
+      imperfectiveFormLine?.acceptedForms ?? const {};
+
+  /// Every form of the perfective verb taken as a right typed answer.
+  Set<String> get perfectiveAcceptedForms =>
+      perfectiveFormLine?.acceptedForms ?? const {};
+
+  @override
+  List<WordFormLine> get shownFormLines => [
+        if (imperfectiveFormLine case final line? when line.isShown) line,
+        if (perfectiveFormLine case final line? when line.isShown) line,
+      ];
 
   @override
   String get targetText => '$imperfectiveText / $perfectiveText';

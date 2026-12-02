@@ -470,12 +470,15 @@ class _RoundPageState extends ConsumerState<RoundPage> {
 
     final raw1 = _writeController.text.trim();
     final raw2 = _writeController2.text.trim();
-    final ok1 =
-        normalizeForComparison(raw1) ==
-        normalizeForComparison(card.imperfectiveText);
-    final ok2 =
-        normalizeForComparison(raw2) ==
-        normalizeForComparison(card.perfectiveText);
+    // Each field takes its own verb, or any form of that verb.
+    final ok1 = isTypedAnswerOneOf(raw1, [
+      card.imperfectiveText,
+      ...card.imperfectiveAcceptedForms,
+    ]);
+    final ok2 = isTypedAnswerOneOf(raw2, [
+      card.perfectiveText,
+      ...card.perfectiveAcceptedForms,
+    ]);
     final isCorrect = ok1 && ok2;
 
     if (round.isTest) {
@@ -631,14 +634,14 @@ class _RoundPageState extends ConsumerState<RoundPage> {
         ? card.nativeText
         : card.targetAnswer;
     final raw = _writeController.text.trim();
-    final normalized = normalizeForComparison(raw);
-    final validAnswers = validAnswersForPrompt(
-      currentCard: card,
-      mode: round.mode,
-      allCards: allCards,
+    final isCorrect = isTypedAnswerOneOf(
+      raw,
+      validTypedAnswersForPrompt(
+        currentCard: card,
+        mode: round.mode,
+        allCards: allCards,
+      ),
     );
-    final isCorrect = validAnswers
-        .any((a) => normalizeForComparison(a) == normalized);
 
     if (round.isTest) {
       _recordAnswerWithoutFeedbackCard(

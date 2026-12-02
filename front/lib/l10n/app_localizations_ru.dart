@@ -149,6 +149,81 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pageInfoTooltip => 'Об этой странице';
 
   @override
+  String get termCard_showMoreForms => 'показать ещё';
+
+  @override
+  String get forms_groupPlural => 'Множественное число';
+
+  @override
+  String get forms_groupPast => 'Прошедшее время';
+
+  @override
+  String get forms_groupParticiple => 'Причастие прошедшего времени';
+
+  @override
+  String get forms_groupObject => 'Объектная форма';
+
+  @override
+  String get forms_groupCases => 'Падежи';
+
+  @override
+  String get forms_groupCasesSingular => 'Падежи, единственное число';
+
+  @override
+  String get forms_groupPresent => 'Настоящее время';
+
+  @override
+  String get forms_groupShort => 'Краткие формы';
+
+  @override
+  String get forms_groupVariant => 'Другая форма';
+
+  @override
+  String get forms_groupStressed => 'После предлога';
+
+  @override
+  String get forms_caseNominative => 'Именительный';
+
+  @override
+  String get forms_caseGenitive => 'Родительный';
+
+  @override
+  String get forms_caseDative => 'Дательный';
+
+  @override
+  String get forms_caseAccusative => 'Винительный';
+
+  @override
+  String get forms_caseVocative => 'Звательный';
+
+  @override
+  String get forms_caseInstrumental => 'Творительный';
+
+  @override
+  String get forms_caseLocative => 'Местный';
+
+  @override
+  String get forms_casePrepositional => 'Предложный';
+
+  @override
+  String get forms_personI => 'я';
+
+  @override
+  String get forms_personYou => 'ты';
+
+  @override
+  String get forms_personHe => 'он / она';
+
+  @override
+  String get forms_personWe => 'мы';
+
+  @override
+  String get forms_personYouPlural => 'вы';
+
+  @override
+  String get forms_personThey => 'они';
+
+  @override
   String get pageNotFound => 'Страница не найдена';
 
   @override

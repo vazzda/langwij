@@ -1,8 +1,12 @@
 import 'grammatical_gender.dart';
 import 'verb_aspect.dart';
+import 'word_forms.dart';
 
 sealed class LangEntry {
   const LangEntry({this.note});
+
+  /// The field of an entry that holds the forms of its word.
+  static const String _formsJsonKey = 'forms';
 
   final String? note;
 
@@ -24,10 +28,15 @@ class SimpleEntry extends LangEntry {
     this.gender,
     this.article,
     this.aspect,
+    this.forms,
     super.note,
   });
 
   final String text;
+
+  /// The forms the word holds beside itself; null when it holds none, or
+  /// none yet.
+  final WordForms? forms;
 
   /// The gender of a noun, in the languages whose nouns have one.
   final GrammaticalGender? gender;
@@ -50,6 +59,7 @@ class SimpleEntry extends LangEntry {
       gender: genderCode == null ? null : GrammaticalGender.fromCode(genderCode),
       article: json['article'] as String?,
       aspect: aspectCode == null ? null : VerbAspect.values.byName(aspectCode),
+      forms: WordForms.fromJsonOrNull(json[LangEntry._formsJsonKey]),
       note: json['note'] as String?,
     );
   }
@@ -59,21 +69,44 @@ class AspectPairEntry extends LangEntry {
   const AspectPairEntry({
     required this.imperfective,
     required this.perfective,
+    this.imperfectiveForms,
+    this.perfectiveForms,
     super.note,
   });
+
+  static const String _imperfectiveJsonKey = 'imperfective';
+  static const String _perfectiveJsonKey = 'perfective';
 
   final String imperfective;
   final String perfective;
 
+  /// The forms of the imperfective verb; null when it holds none, or none
+  /// yet.
+  final WordForms? imperfectiveForms;
+
+  /// The forms of the perfective verb; null when it holds none, or none
+  /// yet.
+  final WordForms? perfectiveForms;
+
   @override
   String get headword => imperfective;
 
-  factory AspectPairEntry.fromJson(Map<String, dynamic> json) =>
-      AspectPairEntry(
-        imperfective: json['imperfective'] as String,
-        perfective: json['perfective'] as String,
-        note: json['note'] as String?,
-      );
+  /// The forms of a pair stand under the names of its two verbs, each verb
+  /// with its own set.
+  factory AspectPairEntry.fromJson(Map<String, dynamic> json) {
+    final formsJson = json[LangEntry._formsJsonKey];
+    final formsByVerb =
+        formsJson is Map<String, dynamic> ? formsJson : const <String, dynamic>{};
+
+    return AspectPairEntry(
+      imperfective: json[_imperfectiveJsonKey] as String,
+      perfective: json[_perfectiveJsonKey] as String,
+      imperfectiveForms:
+          WordForms.fromJsonOrNull(formsByVerb[_imperfectiveJsonKey]),
+      perfectiveForms: WordForms.fromJsonOrNull(formsByVerb[_perfectiveJsonKey]),
+      note: json['note'] as String?,
+    );
+  }
 }
 
 /// A word that changes by gender, stored with one form for each gender: an

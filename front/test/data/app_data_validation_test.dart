@@ -8,6 +8,7 @@ const String _dataDirectoryPath = 'assets/data';
 const String _planFileName = 'plan.json';
 const String _dictionaryFileName = 'dictionary.json';
 const String _levelsFileName = 'levels.json';
+const String _formSchemesFileName = 'form_schemes.json';
 const String _translationsDirectoryName = 'translations';
 const String _jsonFileNameSuffix = '.json';
 
@@ -18,6 +19,7 @@ void main() {
         planData: _readJsonFileOfDataDirectory(_planFileName),
         dictionaryData: _readJsonFileOfDataDirectory(_dictionaryFileName),
         levelsData: _readJsonFileOfDataDirectory(_levelsFileName),
+        formSchemesData: _readJsonFileOfDataDirectory(_formSchemesFileName),
         translationsByCode: _readTranslationsByLanguageCode(),
       ),
       returnsNormally,

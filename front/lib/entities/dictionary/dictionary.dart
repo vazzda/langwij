@@ -1,4 +1,6 @@
 export 'model/dictionary.dart';
+export 'model/form_names.dart';
+export 'model/form_scheme.dart';
 export 'model/grammatical_gender.dart';
 export 'model/lang_entry.dart';
 export 'model/language_entry.dart';
@@ -16,4 +18,5 @@ export 'model/verb_aspect.dart';
 export 'model/vocab_deck_model.dart';
 export 'model/vocabulary_level_segment.dart';
 export 'model/vocabulary_level_segment_meta.dart';
+export 'model/word_forms.dart';
 export 'services/dictionary_service.dart';

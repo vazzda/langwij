@@ -338,6 +338,156 @@ abstract class AppLocalizations {
   /// **'About this page'**
   String get pageInfoTooltip;
 
+  /// No description provided for @termCard_showMoreForms.
+  ///
+  /// In en, this message translates to:
+  /// **'show more'**
+  String get termCard_showMoreForms;
+
+  /// No description provided for @forms_groupPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'Plural'**
+  String get forms_groupPlural;
+
+  /// No description provided for @forms_groupPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get forms_groupPast;
+
+  /// No description provided for @forms_groupParticiple.
+  ///
+  /// In en, this message translates to:
+  /// **'Past participle'**
+  String get forms_groupParticiple;
+
+  /// No description provided for @forms_groupObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Object form'**
+  String get forms_groupObject;
+
+  /// No description provided for @forms_groupCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases'**
+  String get forms_groupCases;
+
+  /// No description provided for @forms_groupCasesSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases, singular'**
+  String get forms_groupCasesSingular;
+
+  /// No description provided for @forms_groupPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get forms_groupPresent;
+
+  /// No description provided for @forms_groupShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short forms'**
+  String get forms_groupShort;
+
+  /// No description provided for @forms_groupVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Other shape'**
+  String get forms_groupVariant;
+
+  /// No description provided for @forms_groupStressed.
+  ///
+  /// In en, this message translates to:
+  /// **'After a preposition'**
+  String get forms_groupStressed;
+
+  /// No description provided for @forms_caseNominative.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominative'**
+  String get forms_caseNominative;
+
+  /// No description provided for @forms_caseGenitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Genitive'**
+  String get forms_caseGenitive;
+
+  /// No description provided for @forms_caseDative.
+  ///
+  /// In en, this message translates to:
+  /// **'Dative'**
+  String get forms_caseDative;
+
+  /// No description provided for @forms_caseAccusative.
+  ///
+  /// In en, this message translates to:
+  /// **'Accusative'**
+  String get forms_caseAccusative;
+
+  /// No description provided for @forms_caseVocative.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocative'**
+  String get forms_caseVocative;
+
+  /// No description provided for @forms_caseInstrumental.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrumental'**
+  String get forms_caseInstrumental;
+
+  /// No description provided for @forms_caseLocative.
+  ///
+  /// In en, this message translates to:
+  /// **'Locative'**
+  String get forms_caseLocative;
+
+  /// No description provided for @forms_casePrepositional.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepositional'**
+  String get forms_casePrepositional;
+
+  /// No description provided for @forms_personI.
+  ///
+  /// In en, this message translates to:
+  /// **'I'**
+  String get forms_personI;
+
+  /// No description provided for @forms_personYou.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get forms_personYou;
+
+  /// No description provided for @forms_personHe.
+  ///
+  /// In en, this message translates to:
+  /// **'he / she'**
+  String get forms_personHe;
+
+  /// No description provided for @forms_personWe.
+  ///
+  /// In en, this message translates to:
+  /// **'we'**
+  String get forms_personWe;
+
+  /// No description provided for @forms_personYouPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'you (plural)'**
+  String get forms_personYouPlural;
+
+  /// No description provided for @forms_personThey.
+  ///
+  /// In en, this message translates to:
+  /// **'they'**
+  String get forms_personThey;
+
   /// No description provided for @pageNotFound.
   ///
   /// In en, this message translates to:

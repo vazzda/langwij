@@ -7,12 +7,14 @@ import 'package:langwij/features/pronunciation/pronunciation.dart';
 import 'package:langwij/features/quiz/model/vocab_card.dart';
 
 import 'term_example.dart';
+import 'term_forms_line.dart';
 import 'term_info_section.dart';
 import 'term_title.dart';
 
 /// What the dictionary holds about the word of a card. Above, two columns:
-/// on the left the word and under it the info section; on the right the
-/// sound button. Below them, the example.
+/// on the left the word, under it the forms of the word where it has any,
+/// and under them the info section; on the right the sound button. Below
+/// them, the example.
 class TermDetailCard extends ConsumerWidget {
   const TermDetailCard({super.key, required this.card});
 
@@ -46,13 +48,18 @@ class TermDetailCard extends ConsumerWidget {
     );
   }
 
-  /// The word, and under it the info section.
+  /// The word, under it the line of its forms where it has any, and under
+  /// that the info section.
   Widget _buildWordColumn() {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TermTitle(text: card.targetText),
+        if (card.shownFormLines.isNotEmpty) ...[
+          const FlesselGap.xs(),
+          TermFormsLine(card: card),
+        ],
         const FlesselGap.xs(),
         TermInfoSection(card: card),
       ],

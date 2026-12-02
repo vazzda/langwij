@@ -35,6 +35,9 @@
   },
   "airport": {
     "text": "airport",
+    "forms": {
+      "plural": "airports"
+    },
     "note": "Take me to the *airport*."
   },
   "algorithm": {
@@ -128,6 +131,10 @@
   },
   "to_ask": {
     "text": "to ask",
+    "forms": {
+      "past": "asked",
+      "participle": "asked"
+    },
     "note": "Can I *ask* something?"
   },
   "at_least": {
@@ -189,6 +196,9 @@
   },
   "bathroom": {
     "text": "bathroom",
+    "forms": {
+      "plural": "bathrooms"
+    },
     "note": "Where is the *bathroom*?"
   },
   "battery": {
@@ -196,6 +206,13 @@
   },
   "to_be": {
     "text": "to be",
+    "forms": {
+      "past": [
+        "was",
+        "were"
+      ],
+      "participle": "been"
+    },
     "note": "I *was* a student."
   },
   "to_be_allowed_to": {
@@ -333,6 +350,7 @@
   },
   "bread": {
     "text": "bread",
+    "forms": null,
     "note": "Fresh *bread*, please."
   },
   "to_break": {
@@ -402,6 +420,10 @@
   },
   "to_buy": {
     "text": "to buy",
+    "forms": {
+      "past": "bought",
+      "participle": "bought"
+    },
     "note": "I want to *buy* a ticket."
   },
   "cabinet": {
@@ -420,6 +442,10 @@
   },
   "to_can": {
     "text": "to can",
+    "forms": {
+      "past": "could",
+      "participle": null
+    },
     "note": "I *can* help you."
   },
   "canvas": {
@@ -441,6 +467,7 @@
   },
   "cash": {
     "text": "cash",
+    "forms": null,
     "note": "Can I pay in *cash*?"
   },
   "cat": {
@@ -584,6 +611,9 @@
   },
   "coffee": {
     "text": "coffee",
+    "forms": {
+      "plural": "coffees"
+    },
     "note": "Two *coffees*, please."
   },
   "cold": {
@@ -598,6 +628,10 @@
   },
   "to_come": {
     "text": "to come",
+    "forms": {
+      "past": "came",
+      "participle": "come"
+    },
     "note": "*Come* tomorrow at ten."
   },
   "company": {
@@ -715,6 +749,9 @@
   },
   "danger": {
     "text": "danger",
+    "forms": {
+      "plural": "dangers"
+    },
     "note": "*Danger*! Do not enter."
   },
   "dark": {
@@ -818,10 +855,17 @@
   },
   "to_do": {
     "text": "to do",
+    "forms": {
+      "past": "did",
+      "participle": "done"
+    },
     "note": "I have to *do* it."
   },
   "doctor": {
     "text": "doctor",
+    "forms": {
+      "plural": "doctors"
+    },
     "note": "I need a *doctor*."
   },
   "dog": {
@@ -867,6 +911,10 @@
   },
   "to_drink": {
     "text": "to drink",
+    "forms": {
+      "past": "drank",
+      "participle": "drunk"
+    },
     "note": "I need to *drink* water."
   },
   "to_drive": {
@@ -896,6 +944,10 @@
   },
   "to_eat": {
     "text": "to eat",
+    "forms": {
+      "past": "ate",
+      "participle": "eaten"
+    },
     "note": "Let's *eat* something."
   },
   "to_eat_breakfast": {
@@ -1077,6 +1129,10 @@
   },
   "to_find": {
     "text": "to find",
+    "forms": {
+      "past": "found",
+      "participle": "found"
+    },
     "note": "I can't *find* my key."
   },
   "to_find_out": {
@@ -1133,6 +1189,9 @@
   },
   "food": {
     "text": "food",
+    "forms": {
+      "plural": "foods"
+    },
     "note": "The *food* is ready."
   },
   "foot": {
@@ -1168,6 +1227,9 @@
   },
   "friend": {
     "text": "friend",
+    "forms": {
+      "plural": "friends"
+    },
     "note": "This is my *friend*."
   },
   "frog": {
@@ -1175,6 +1237,9 @@
   },
   "fruit": {
     "text": "fruit",
+    "forms": {
+      "plural": "fruits"
+    },
     "note": "The *fruit* is sweet."
   },
   "fuel": {
@@ -1204,6 +1269,13 @@
   },
   "to_get": {
     "text": "to get",
+    "forms": {
+      "past": "got",
+      "participle": [
+        "got",
+        "gotten"
+      ]
+    },
     "note": "Where do I *get* a ticket?"
   },
   "to_get_up": {
@@ -1225,6 +1297,10 @@
   },
   "to_give": {
     "text": "to give",
+    "forms": {
+      "past": "gave",
+      "participle": "given"
+    },
     "note": "*Give* me the key, please."
   },
   "to_give_up": {
@@ -1250,6 +1326,10 @@
   },
   "to_go": {
     "text": "to go",
+    "forms": {
+      "past": "went",
+      "participle": "gone"
+    },
     "note": "Let's *go* now."
   },
   "goal": {
@@ -1342,14 +1422,26 @@
   },
   "to_have": {
     "text": "to have",
+    "forms": {
+      "past": "had",
+      "participle": "had"
+    },
     "note": "It is good to *have* friends."
   },
   "to_have_to": {
     "text": "to have to",
+    "forms": {
+      "past": "had to",
+      "participle": "had to"
+    },
     "note": "I *have to* go."
   },
   "he": {
     "text": "he",
+    "forms": {
+      "object": "him",
+      "plural": null
+    },
     "note": "*He* is my friend."
   },
   "head": {
@@ -1375,6 +1467,10 @@
   },
   "to_help": {
     "text": "to help",
+    "forms": {
+      "past": "helped",
+      "participle": "helped"
+    },
     "note": "My friend *helps* me."
   },
   "her": {
@@ -1437,6 +1533,9 @@
   },
   "hospital": {
     "text": "hospital",
+    "forms": {
+      "plural": "hospitals"
+    },
     "note": "The *hospital* is nearby."
   },
   "hostel": {
@@ -1448,6 +1547,9 @@
   },
   "hotel": {
     "text": "hotel",
+    "forms": {
+      "plural": "hotels"
+    },
     "note": "Where is the *hotel*?"
   },
   "hour": {
@@ -1456,10 +1558,12 @@
   },
   "how": {
     "text": "how",
+    "forms": null,
     "note": "*How* do I get there?"
   },
   "how_much": {
     "text": "how much",
+    "forms": null,
     "note": "*How much* does it cost?"
   },
   "however": {
@@ -1484,6 +1588,10 @@
   },
   "i": {
     "text": "I",
+    "forms": {
+      "object": "me",
+      "plural": null
+    },
     "note": "*I* like this place."
   },
   "ice": {
@@ -1567,6 +1675,10 @@
   },
   "it": {
     "text": "it",
+    "forms": {
+      "object": "it",
+      "plural": null
+    },
     "note": "*It* is on the table."
   },
   "ivory": {
@@ -1638,6 +1750,10 @@
   },
   "to_know": {
     "text": "to know",
+    "forms": {
+      "past": "knew",
+      "participle": "known"
+    },
     "note": "I don't *know*."
   },
   "laboratory": {
@@ -1747,6 +1863,10 @@
   },
   "to_like": {
     "text": "to like",
+    "forms": {
+      "past": "liked",
+      "participle": "liked"
+    },
     "note": "I *like* this city."
   },
   "lion": {
@@ -1866,10 +1986,14 @@
   },
   "meat": {
     "text": "meat",
+    "forms": null,
     "note": "I don't eat *meat*."
   },
   "medicine": {
     "text": "medicine",
+    "forms": {
+      "plural": "medicines"
+    },
     "note": "Take your *medicine*."
   },
   "to_meet": {
@@ -1914,6 +2038,7 @@
   },
   "money": {
     "text": "money",
+    "forms": null,
     "note": "I have no *money*."
   },
   "monkey": {
@@ -1983,6 +2108,7 @@
   },
   "my": {
     "text": "my",
+    "forms": null,
     "note": "This is *my* phone."
   },
   "nail_clipper": {
@@ -2012,6 +2138,10 @@
   },
   "to_need": {
     "text": "to need",
+    "forms": {
+      "past": "needed",
+      "participle": "needed"
+    },
     "note": "I *need* help."
   },
   "to_negotiate": {
@@ -2240,6 +2370,9 @@
   },
   "phone": {
     "text": "phone",
+    "forms": {
+      "plural": "phones"
+    },
     "note": "Where is my *phone*?"
   },
   "photo": {
@@ -2297,6 +2430,7 @@
   },
   "police": {
     "text": "police",
+    "forms": null,
     "note": "Call the *police*."
   },
   "poor": {
@@ -2471,6 +2605,9 @@
   },
   "restaurant": {
     "text": "restaurant",
+    "forms": {
+      "plural": "restaurants"
+    },
     "note": "The *restaurant* is full."
   },
   "rice": {
@@ -2666,6 +2803,10 @@
   },
   "she": {
     "text": "she",
+    "forms": {
+      "object": "her",
+      "plural": null
+    },
     "note": "*She* works at the hotel."
   },
   "sheep": {
@@ -2822,6 +2963,10 @@
   },
   "to_speak": {
     "text": "to speak",
+    "forms": {
+      "past": "spoke",
+      "participle": "spoken"
+    },
     "note": "Do you *speak* English?"
   },
   "species": {
@@ -2868,6 +3013,16 @@
   },
   "to_stay": {
     "text": "to stay / to remain",
+    "forms": {
+      "past": [
+        "stayed",
+        "remained"
+      ],
+      "participle": [
+        "stayed",
+        "remained"
+      ]
+    },
     "note": "I will *stay* two days."
   },
   "to_steam": {
@@ -2976,6 +3131,10 @@
   },
   "to_take": {
     "text": "to take",
+    "forms": {
+      "past": "took",
+      "participle": "taken"
+    },
     "note": "I will *take* this one."
   },
   "to_take_off": {
@@ -3039,6 +3198,10 @@
   },
   "that": {
     "text": "that",
+    "forms": {
+      "object": "that",
+      "plural": "those"
+    },
     "note": "Is *that* seat free?"
   },
   "that_o": {
@@ -3067,6 +3230,10 @@
   },
   "they": {
     "text": "they",
+    "forms": {
+      "object": "them",
+      "plural": null
+    },
     "note": "*They* live in Belgrade."
   },
   "thing": {
@@ -3074,6 +3241,10 @@
   },
   "to_think": {
     "text": "to think",
+    "forms": {
+      "past": "thought",
+      "participle": "thought"
+    },
     "note": "I *think* so."
   },
   "thirsty": {
@@ -3081,6 +3252,10 @@
   },
   "this": {
     "text": "this",
+    "forms": {
+      "object": "this",
+      "plural": "these"
+    },
     "note": "*This* is my house."
   },
   "thousand": {
@@ -3099,6 +3274,9 @@
   },
   "ticket": {
     "text": "ticket",
+    "forms": {
+      "plural": "tickets"
+    },
     "note": "Show me your *ticket*."
   },
   "time": {
@@ -3245,6 +3423,10 @@
   },
   "to_understand": {
     "text": "to understand",
+    "forms": {
+      "past": "understood",
+      "participle": "understood"
+    },
     "note": "I don't *understand*."
   },
   "unless": {
@@ -3262,6 +3444,10 @@
   },
   "to_use": {
     "text": "to use",
+    "forms": {
+      "past": "used",
+      "participle": "used"
+    },
     "note": "Can I *use* your phone?"
   },
   "usually": {
@@ -3281,6 +3467,9 @@
   },
   "vegetable": {
     "text": "vegetable",
+    "forms": {
+      "plural": "vegetables"
+    },
     "note": "Eat your *vegetables*."
   },
   "vehicle": {
@@ -3350,6 +3539,10 @@
   },
   "to_want": {
     "text": "to want",
+    "forms": {
+      "past": "wanted",
+      "participle": "wanted"
+    },
     "note": "I *want* to go home."
   },
   "war": {
@@ -3380,6 +3573,7 @@
   },
   "water": {
     "text": "water",
+    "forms": null,
     "note": "Can I have *water*?"
   },
   "waterfall": {
@@ -3393,6 +3587,10 @@
   },
   "we": {
     "text": "we",
+    "forms": {
+      "object": "us",
+      "plural": null
+    },
     "note": "*We* are going to the airport."
   },
   "weak": {
@@ -3425,6 +3623,9 @@
   },
   "what": {
     "text": "what",
+    "forms": {
+      "object": "what"
+    },
     "note": "*What* is this?"
   },
   "wheel": {
@@ -3432,10 +3633,12 @@
   },
   "when": {
     "text": "when",
+    "forms": null,
     "note": "*When* does the shop open?"
   },
   "where": {
     "text": "where",
+    "forms": null,
     "note": "*Where* is the station?"
   },
   "whether": {
@@ -3453,6 +3656,7 @@
   },
   "why": {
     "text": "why",
+    "forms": null,
     "note": "*Why* are you here?"
   },
   "wide": {
@@ -3550,6 +3754,10 @@
   },
   "you": {
     "text": "you",
+    "forms": {
+      "object": "you",
+      "plural": null
+    },
     "note": "*You* look great today."
   },
   "young": {
@@ -3557,6 +3765,7 @@
   },
   "your": {
     "text": "your",
+    "forms": null,
     "note": "Is this *your* key?"
   },
   "zero": {

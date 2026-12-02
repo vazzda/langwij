@@ -1,0 +1,212 @@
+{
+  "about": "Which forms a word holds beside itself, by language and by type of word, and which of them the short line of the term card shows. Only the same word as it changes by case, number, gender or person is collected; a word made from it is another term. Each type lists its groups in the order they are shown. A group with slots holds one form for each slot; a group without slots holds one form. In an entry the forms stand under the field \"forms\", one key for each group. A form is a text, a list of texts when the word has two shapes for it, or null when the word lacks it; \"forms\": null says the word has no forms at all. \"slotOfWord\" names the slot that must repeat the word itself. A type that is not listed holds no forms in that language; words stored with their gender forms (m, f, n) show those and hold nothing here. Each verb of an aspect pair holds its own set, under \"imperfective\" and \"perfective\". The short line: the word itself, without the \"wordPrefixLeftOut\" where one is named, and after it the \"keyForms\", two at most; a key form is named by its group, or by group and slot with a dot between them.",
+  "languages": {
+    "en": {
+      "noun": {
+        "keyForms": ["plural"],
+        "groups": [
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["past", "participle"],
+        "wordPrefixLeftOut": "to ",
+        "groups": [
+          { "group": "past" },
+          { "group": "participle" }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["object", "plural"],
+        "groups": [
+          { "group": "object" },
+          { "group": "plural" }
+        ]
+      },
+      "interrogative": {
+        "keyForms": ["object"],
+        "groups": [
+          { "group": "object" }
+        ]
+      }
+    },
+    "sr": {
+      "noun": {
+        "keyForms": ["cases.gen", "plural"],
+        "groups": [
+          { "group": "cases", "slots": ["nom", "gen", "dat", "acc", "voc", "ins", "loc"], "slotOfWord": "nom" },
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.pl3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["cases.gen", "short.gen"],
+        "groups": [
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins"] },
+          { "group": "short", "slots": ["gen", "dat", "acc"] }
+        ]
+      },
+      "interrogative": {
+        "keyForms": ["cases.gen", "cases.dat"],
+        "groups": [
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins"] }
+        ]
+      },
+      "preposition": {
+        "keyForms": ["variant"],
+        "groups": [
+          { "group": "variant" }
+        ]
+      }
+    },
+    "ru": {
+      "noun": {
+        "keyForms": ["cases.gen", "plural"],
+        "groups": [
+          { "group": "cases", "slots": ["nom", "gen", "dat", "acc", "ins", "prep"], "slotOfWord": "nom" },
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.pl3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["cases.gen", "cases.dat"],
+        "groups": [
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins", "prep"] }
+        ]
+      },
+      "interrogative": {
+        "keyForms": ["cases.gen", "cases.dat"],
+        "groups": [
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins", "prep"] }
+        ]
+      },
+      "preposition": {
+        "keyForms": ["variant"],
+        "groups": [
+          { "group": "variant" }
+        ]
+      }
+    },
+    "de": {
+      "noun": {
+        "keyForms": ["genitive", "plural"],
+        "groups": [
+          { "group": "genitive" },
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.sg3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["cases.acc", "cases.dat"],
+        "groups": [
+          { "group": "cases", "slots": ["acc", "dat"] }
+        ]
+      },
+      "interrogative": {
+        "keyForms": ["cases.acc", "cases.dat"],
+        "groups": [
+          { "group": "cases", "slots": ["acc", "dat"] }
+        ]
+      }
+    },
+    "es": {
+      "noun": {
+        "keyForms": ["plural"],
+        "groups": [
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.pl3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["object.acc", "stressed"],
+        "groups": [
+          { "group": "object", "slots": ["acc", "dat"] },
+          { "group": "stressed" }
+        ]
+      }
+    },
+    "fr": {
+      "noun": {
+        "keyForms": ["plural"],
+        "groups": [
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.pl3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["object.acc", "stressed"],
+        "groups": [
+          { "group": "object", "slots": ["acc", "dat"] },
+          { "group": "stressed" }
+        ]
+      }
+    },
+    "it": {
+      "noun": {
+        "keyForms": ["plural"],
+        "groups": [
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.pl3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["object.acc", "stressed"],
+        "groups": [
+          { "group": "object", "slots": ["acc", "dat"] },
+          { "group": "stressed" }
+        ]
+      }
+    },
+    "pt": {
+      "noun": {
+        "keyForms": ["plural"],
+        "groups": [
+          { "group": "plural" }
+        ]
+      },
+      "verb": {
+        "keyForms": ["present.sg1", "present.pl3"],
+        "groups": [
+          { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
+        ]
+      },
+      "pronoun": {
+        "keyForms": ["object.acc", "stressed"],
+        "groups": [
+          { "group": "object", "slots": ["acc", "dat"] },
+          { "group": "stressed" }
+        ]
+      }
+    }
+  }
+}

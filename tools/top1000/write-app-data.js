@@ -59,6 +59,7 @@ const EntryKey = Object.freeze({
   feminine: 'f',
   neuter: 'n',
   defaultForm: 'default',
+  forms: 'forms',
   note: 'note',
 });
 const Pos = Object.freeze({
@@ -171,8 +172,12 @@ function readDrafts(draftsDirectory, languageCodes) {
 
 // ------------------------------------------------------------------ checking
 
+// The note and the forms may stand in an entry of any shape. What the forms
+// hold is judged by write-word-forms.js, against the sets of the languages.
 function hasOnlyKeys(entry, allowedKeys) {
-  return Object.keys(entry).every((key) => allowedKeys.includes(key) || key === EntryKey.note);
+  return Object.keys(entry).every(
+    (key) => allowedKeys.includes(key) || key === EntryKey.note || key === EntryKey.forms,
+  );
 }
 
 function isFilledText(value) {
@@ -470,6 +475,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  EntryKey,
   LANGUAGE_SHAPES,
   ARTICLE_BY_GENDER,
   DRAFTS_DIRECTORY_NAME,

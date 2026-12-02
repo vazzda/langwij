@@ -36,6 +36,9 @@
   "airport": {
     "text": "aeropuerto",
     "gender": "m",
+    "forms": {
+      "plural": "aeropuertos"
+    },
     "note": "Llévame al *aeropuerto*."
   },
   "algorithm": {
@@ -144,6 +147,16 @@
   },
   "to_ask": {
     "text": "preguntar",
+    "forms": {
+      "present": {
+        "sg1": "pregunto",
+        "sg2": "preguntas",
+        "sg3": "pregunta",
+        "pl1": "preguntamos",
+        "pl2": "preguntáis",
+        "pl3": "preguntan"
+      }
+    },
     "note": "¿Puedo *preguntar* algo?"
   },
   "at_least": {
@@ -223,6 +236,9 @@
   "bathroom": {
     "text": "baño",
     "gender": "m",
+    "forms": {
+      "plural": "baños"
+    },
     "note": "¿Dónde está el *baño*?"
   },
   "battery": {
@@ -231,6 +247,16 @@
   },
   "to_be": {
     "text": "ser",
+    "forms": {
+      "present": {
+        "sg1": "soy",
+        "sg2": "eres",
+        "sg3": "es",
+        "pl1": "somos",
+        "pl2": "sois",
+        "pl3": "son"
+      }
+    },
     "note": "Yo *era* estudiante."
   },
   "to_be_allowed_to": {
@@ -395,6 +421,9 @@
   "bread": {
     "text": "pan",
     "gender": "m",
+    "forms": {
+      "plural": "panes"
+    },
     "note": "*Pan* fresco, por favor."
   },
   "to_break": {
@@ -468,6 +497,16 @@
   },
   "to_buy": {
     "text": "comprar",
+    "forms": {
+      "present": {
+        "sg1": "compro",
+        "sg2": "compras",
+        "sg3": "compra",
+        "pl1": "compramos",
+        "pl2": "compráis",
+        "pl3": "compran"
+      }
+    },
     "note": "Quiero *comprar* una entrada."
   },
   "cabinet": {
@@ -486,6 +525,16 @@
   },
   "to_can": {
     "text": "poder",
+    "forms": {
+      "present": {
+        "sg1": "puedo",
+        "sg2": "puedes",
+        "sg3": "puede",
+        "pl1": "podemos",
+        "pl2": "podéis",
+        "pl3": "pueden"
+      }
+    },
     "note": "*Puedo* ayudarte."
   },
   "canvas": {
@@ -509,6 +558,7 @@
   "cash": {
     "text": "efectivo",
     "gender": "m",
+    "forms": null,
     "note": "¿Puedo pagar en *efectivo*?"
   },
   "cat": {
@@ -680,6 +730,9 @@
   "coffee": {
     "text": "café",
     "gender": "m",
+    "forms": {
+      "plural": "cafés"
+    },
     "note": "Dos *cafés*, por favor."
   },
   "cold": {
@@ -697,6 +750,16 @@
   },
   "to_come": {
     "text": "venir",
+    "forms": {
+      "present": {
+        "sg1": "vengo",
+        "sg2": "vienes",
+        "sg3": "viene",
+        "pl1": "venimos",
+        "pl2": "venís",
+        "pl3": "vienen"
+      }
+    },
     "note": "*Ven* mañana a las diez."
   },
   "company": {
@@ -837,6 +900,9 @@
   "danger": {
     "text": "peligro",
     "gender": "m",
+    "forms": {
+      "plural": "peligros"
+    },
     "note": "¡*Peligro*! No entrar."
   },
   "dark": {
@@ -962,11 +1028,24 @@
   },
   "to_do": {
     "text": "hacer",
+    "forms": {
+      "present": {
+        "sg1": "hago",
+        "sg2": "haces",
+        "sg3": "hace",
+        "pl1": "hacemos",
+        "pl2": "hacéis",
+        "pl3": "hacen"
+      }
+    },
     "note": "Tengo que *hacer* esto."
   },
   "doctor": {
     "text": "médico",
     "gender": "m",
+    "forms": {
+      "plural": "médicos"
+    },
     "note": "Necesito un *médico*."
   },
   "dog": {
@@ -1020,6 +1099,16 @@
   },
   "to_drink": {
     "text": "beber",
+    "forms": {
+      "present": {
+        "sg1": "bebo",
+        "sg2": "bebes",
+        "sg3": "bebe",
+        "pl1": "bebemos",
+        "pl2": "bebéis",
+        "pl3": "beben"
+      }
+    },
     "note": "Necesito *beber* agua."
   },
   "to_drive": {
@@ -1054,6 +1143,16 @@
   },
   "to_eat": {
     "text": "comer",
+    "forms": {
+      "present": {
+        "sg1": "como",
+        "sg2": "comes",
+        "sg3": "come",
+        "pl1": "comemos",
+        "pl2": "coméis",
+        "pl3": "comen"
+      }
+    },
     "note": "*Comamos* algo."
   },
   "to_eat_breakfast": {
@@ -1259,6 +1358,16 @@
   },
   "to_find": {
     "text": "encontrar",
+    "forms": {
+      "present": {
+        "sg1": "encuentro",
+        "sg2": "encuentras",
+        "sg3": "encuentra",
+        "pl1": "encontramos",
+        "pl2": "encontráis",
+        "pl3": "encuentran"
+      }
+    },
     "note": "No *encuentro* mi llave."
   },
   "to_find_out": {
@@ -1319,6 +1428,9 @@
   "food": {
     "text": "comida",
     "gender": "f",
+    "forms": {
+      "plural": "comidas"
+    },
     "note": "La *comida* está lista."
   },
   "foot": {
@@ -1361,6 +1473,9 @@
   "friend": {
     "text": "amigo",
     "gender": "m",
+    "forms": {
+      "plural": "amigos"
+    },
     "note": "Este es mi *amigo*."
   },
   "frog": {
@@ -1370,6 +1485,9 @@
   "fruit": {
     "text": "fruta",
     "gender": "f",
+    "forms": {
+      "plural": "frutas"
+    },
     "note": "La *fruta* está dulce."
   },
   "fuel": {
@@ -1406,6 +1524,16 @@
   },
   "to_get": {
     "text": "obtener",
+    "forms": {
+      "present": {
+        "sg1": "obtengo",
+        "sg2": "obtienes",
+        "sg3": "obtiene",
+        "pl1": "obtenemos",
+        "pl2": "obtenéis",
+        "pl3": "obtienen"
+      }
+    },
     "note": "¿Dónde puedo *obtener* una entrada?"
   },
   "to_get_up": {
@@ -1429,6 +1557,16 @@
   },
   "to_give": {
     "text": "dar",
+    "forms": {
+      "present": {
+        "sg1": "doy",
+        "sg2": "das",
+        "sg3": "da",
+        "pl1": "damos",
+        "pl2": "dais",
+        "pl3": "dan"
+      }
+    },
     "note": "¿Me *das* la llave, por favor?"
   },
   "to_give_up": {
@@ -1456,6 +1594,16 @@
   },
   "to_go": {
     "text": "ir",
+    "forms": {
+      "present": {
+        "sg1": "voy",
+        "sg2": "vas",
+        "sg3": "va",
+        "pl1": "vamos",
+        "pl2": "vais",
+        "pl3": "van"
+      }
+    },
     "note": "*Vamos* ahora."
   },
   "goal": {
@@ -1562,14 +1710,41 @@
   },
   "to_have": {
     "text": "tener",
+    "forms": {
+      "present": {
+        "sg1": "tengo",
+        "sg2": "tienes",
+        "sg3": "tiene",
+        "pl1": "tenemos",
+        "pl2": "tenéis",
+        "pl3": "tienen"
+      }
+    },
     "note": "Es bueno *tener* amigos."
   },
   "to_have_to": {
     "text": "tener que",
+    "forms": {
+      "present": {
+        "sg1": "tengo que",
+        "sg2": "tienes que",
+        "sg3": "tiene que",
+        "pl1": "tenemos que",
+        "pl2": "tenéis que",
+        "pl3": "tienen que"
+      }
+    },
     "note": "*Tengo que* irme."
   },
   "he": {
     "text": "él",
+    "forms": {
+      "object": {
+        "acc": "lo",
+        "dat": "le"
+      },
+      "stressed": "él"
+    },
     "note": "*Él* es mi amigo."
   },
   "head": {
@@ -1597,6 +1772,16 @@
   },
   "to_help": {
     "text": "ayudar",
+    "forms": {
+      "present": {
+        "sg1": "ayudo",
+        "sg2": "ayudas",
+        "sg3": "ayuda",
+        "pl1": "ayudamos",
+        "pl2": "ayudáis",
+        "pl3": "ayudan"
+      }
+    },
     "note": "Mi amigo me *ayuda*."
   },
   "her": {
@@ -1669,6 +1854,9 @@
   "hospital": {
     "text": "hospital",
     "gender": "m",
+    "forms": {
+      "plural": "hospitales"
+    },
     "note": "El *hospital* está cerca."
   },
   "hostel": {
@@ -1683,6 +1871,9 @@
   "hotel": {
     "text": "hotel",
     "gender": "m",
+    "forms": {
+      "plural": "hoteles"
+    },
     "note": "¿Dónde está el *hotel*?"
   },
   "hour": {
@@ -1721,6 +1912,13 @@
   },
   "i": {
     "text": "yo",
+    "forms": {
+      "object": {
+        "acc": "me",
+        "dat": "me"
+      },
+      "stressed": "mí"
+    },
     "note": "*Yo* amo este lugar."
   },
   "ice": {
@@ -1819,6 +2017,7 @@
   },
   "it": {
     "text": "eso",
+    "forms": null,
     "note": "*Eso* está en la mesa."
   },
   "ivory": {
@@ -1902,6 +2101,16 @@
   },
   "to_know": {
     "text": "saber",
+    "forms": {
+      "present": {
+        "sg1": "sé",
+        "sg2": "sabes",
+        "sg3": "sabe",
+        "pl1": "sabemos",
+        "pl2": "sabéis",
+        "pl3": "saben"
+      }
+    },
     "note": "No lo *sé*."
   },
   "laboratory": {
@@ -2026,6 +2235,16 @@
   },
   "to_like": {
     "text": "gustar",
+    "forms": {
+      "present": {
+        "sg1": "gusto",
+        "sg2": "gustas",
+        "sg3": "gusta",
+        "pl1": "gustamos",
+        "pl2": "gustáis",
+        "pl3": "gustan"
+      }
+    },
     "note": "Me *gusta* esta ciudad."
   },
   "lion": {
@@ -2160,11 +2379,17 @@
   "meat": {
     "text": "carne",
     "gender": "f",
+    "forms": {
+      "plural": "carnes"
+    },
     "note": "No como *carne*."
   },
   "medicine": {
     "text": "medicina",
     "gender": "f",
+    "forms": {
+      "plural": "medicinas"
+    },
     "note": "Toma tu *medicina*."
   },
   "to_meet": {
@@ -2216,6 +2441,7 @@
   "money": {
     "text": "dinero",
     "gender": "m",
+    "forms": null,
     "note": "No tengo *dinero*."
   },
   "monkey": {
@@ -2294,6 +2520,7 @@
   },
   "my": {
     "text": "mi",
+    "forms": null,
     "note": "Este es *mi* teléfono."
   },
   "nail_clipper": {
@@ -2329,6 +2556,16 @@
   },
   "to_need": {
     "text": "necesitar",
+    "forms": {
+      "present": {
+        "sg1": "necesito",
+        "sg2": "necesitas",
+        "sg3": "necesita",
+        "pl1": "necesitamos",
+        "pl2": "necesitáis",
+        "pl3": "necesitan"
+      }
+    },
     "note": "*Necesito* ayuda."
   },
   "to_negotiate": {
@@ -2600,6 +2837,9 @@
   "phone": {
     "text": "teléfono",
     "gender": "m",
+    "forms": {
+      "plural": "teléfonos"
+    },
     "note": "¿Dónde está mi *teléfono*?"
   },
   "photo": {
@@ -2671,6 +2911,7 @@
   "police": {
     "text": "policía",
     "gender": "f",
+    "forms": null,
     "note": "Llama a la *policía*."
   },
   "poor": {
@@ -2865,6 +3106,9 @@
   "restaurant": {
     "text": "restaurante",
     "gender": "m",
+    "forms": {
+      "plural": "restaurantes"
+    },
     "note": "El *restaurante* está lleno."
   },
   "rice": {
@@ -3092,6 +3336,13 @@
   },
   "she": {
     "text": "ella",
+    "forms": {
+      "object": {
+        "acc": "la",
+        "dat": "le"
+      },
+      "stressed": "ella"
+    },
     "note": "*Ella* trabaja en el hotel."
   },
   "sheep": {
@@ -3271,6 +3522,16 @@
   },
   "to_speak": {
     "text": "hablar",
+    "forms": {
+      "present": {
+        "sg1": "hablo",
+        "sg2": "hablas",
+        "sg3": "habla",
+        "pl1": "hablamos",
+        "pl2": "habláis",
+        "pl3": "hablan"
+      }
+    },
     "note": "¿*Hablas* inglés?"
   },
   "species": {
@@ -3325,6 +3586,16 @@
   },
   "to_stay": {
     "text": "quedarse",
+    "forms": {
+      "present": {
+        "sg1": "me quedo",
+        "sg2": "te quedas",
+        "sg3": "se queda",
+        "pl1": "nos quedamos",
+        "pl2": "os quedáis",
+        "pl3": "se quedan"
+      }
+    },
     "note": "*Me quedo* dos días."
   },
   "to_steam": {
@@ -3452,6 +3723,16 @@
   },
   "to_take": {
     "text": "tomar",
+    "forms": {
+      "present": {
+        "sg1": "tomo",
+        "sg2": "tomas",
+        "sg3": "toma",
+        "pl1": "tomamos",
+        "pl2": "tomáis",
+        "pl3": "toman"
+      }
+    },
     "note": "Voy a *tomar* este."
   },
   "to_take_off": {
@@ -3562,6 +3843,16 @@
   },
   "to_think": {
     "text": "pensar",
+    "forms": {
+      "present": {
+        "sg1": "pienso",
+        "sg2": "piensas",
+        "sg3": "piensa",
+        "pl1": "pensamos",
+        "pl2": "pensáis",
+        "pl3": "piensan"
+      }
+    },
     "note": "*Pienso* que sí."
   },
   "thirsty": {
@@ -3592,6 +3883,9 @@
   "ticket": {
     "text": "entrada",
     "gender": "f",
+    "forms": {
+      "plural": "entradas"
+    },
     "note": "Enséñame tu *entrada*."
   },
   "time": {
@@ -3756,6 +4050,16 @@
   },
   "to_understand": {
     "text": "entender",
+    "forms": {
+      "present": {
+        "sg1": "entiendo",
+        "sg2": "entiendes",
+        "sg3": "entiende",
+        "pl1": "entendemos",
+        "pl2": "entendéis",
+        "pl3": "entienden"
+      }
+    },
     "note": "No *entiendo*."
   },
   "unless": {
@@ -3773,6 +4077,16 @@
   },
   "to_use": {
     "text": "usar",
+    "forms": {
+      "present": {
+        "sg1": "uso",
+        "sg2": "usas",
+        "sg3": "usa",
+        "pl1": "usamos",
+        "pl2": "usáis",
+        "pl3": "usan"
+      }
+    },
     "note": "¿Puedo *usar* tu teléfono?"
   },
   "usually": {
@@ -3797,6 +4111,9 @@
   "vegetable": {
     "text": "verdura",
     "gender": "f",
+    "forms": {
+      "plural": "verduras"
+    },
     "note": "Come tus *verduras*."
   },
   "vehicle": {
@@ -3876,6 +4193,16 @@
   },
   "to_want": {
     "text": "querer",
+    "forms": {
+      "present": {
+        "sg1": "quiero",
+        "sg2": "quieres",
+        "sg3": "quiere",
+        "pl1": "queremos",
+        "pl2": "queréis",
+        "pl3": "quieren"
+      }
+    },
     "note": "*Quiero* ir a casa."
   },
   "war": {
@@ -3909,6 +4236,7 @@
   "water": {
     "text": "agua",
     "gender": "f",
+    "forms": null,
     "note": "¿Me das *agua*?"
   },
   "waterfall": {
@@ -4104,6 +4432,13 @@
   },
   "you": {
     "text": "tú",
+    "forms": {
+      "object": {
+        "acc": "te",
+        "dat": "te"
+      },
+      "stressed": "ti"
+    },
     "note": "*Tú* te ves muy bien hoy."
   },
   "young": {
@@ -4112,6 +4447,7 @@
   },
   "your": {
     "text": "tu",
+    "forms": null,
     "note": "¿Es esta *tu* llave?"
   },
   "zero": {

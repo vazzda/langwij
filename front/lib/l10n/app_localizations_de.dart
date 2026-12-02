@@ -145,6 +145,81 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pageInfoTooltip => 'Über diese Seite';
 
   @override
+  String get termCard_showMoreForms => 'mehr anzeigen';
+
+  @override
+  String get forms_groupPlural => 'Plural';
+
+  @override
+  String get forms_groupPast => 'Präteritum';
+
+  @override
+  String get forms_groupParticiple => 'Partizip II';
+
+  @override
+  String get forms_groupObject => 'Objektform';
+
+  @override
+  String get forms_groupCases => 'Fälle';
+
+  @override
+  String get forms_groupCasesSingular => 'Fälle, Singular';
+
+  @override
+  String get forms_groupPresent => 'Präsens';
+
+  @override
+  String get forms_groupShort => 'Kurzformen';
+
+  @override
+  String get forms_groupVariant => 'Andere Form';
+
+  @override
+  String get forms_groupStressed => 'Nach einer Präposition';
+
+  @override
+  String get forms_caseNominative => 'Nominativ';
+
+  @override
+  String get forms_caseGenitive => 'Genitiv';
+
+  @override
+  String get forms_caseDative => 'Dativ';
+
+  @override
+  String get forms_caseAccusative => 'Akkusativ';
+
+  @override
+  String get forms_caseVocative => 'Vokativ';
+
+  @override
+  String get forms_caseInstrumental => 'Instrumental';
+
+  @override
+  String get forms_caseLocative => 'Lokativ';
+
+  @override
+  String get forms_casePrepositional => 'Präpositiv';
+
+  @override
+  String get forms_personI => 'ich';
+
+  @override
+  String get forms_personYou => 'du';
+
+  @override
+  String get forms_personHe => 'er / sie';
+
+  @override
+  String get forms_personWe => 'wir';
+
+  @override
+  String get forms_personYouPlural => 'ihr';
+
+  @override
+  String get forms_personThey => 'sie';
+
+  @override
   String get pageNotFound => 'Seite nicht gefunden';
 
   @override

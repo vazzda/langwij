@@ -41,6 +41,10 @@
     "text": "Flughafen",
     "gender": "m",
     "article": "der",
+    "forms": {
+      "genitive": "Flughafens",
+      "plural": "Flughäfen"
+    },
     "note": "Bring mich zum *Flughafen*."
   },
   "algorithm": {
@@ -164,6 +168,16 @@
   },
   "to_ask": {
     "text": "fragen",
+    "forms": {
+      "present": {
+        "sg1": "frage",
+        "sg2": "fragst",
+        "sg3": "fragt",
+        "pl1": "fragen",
+        "pl2": "fragt",
+        "pl3": "fragen"
+      }
+    },
     "note": "Kann ich etwas *fragen*?"
   },
   "at_least": {
@@ -258,6 +272,10 @@
     "text": "Badezimmer",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Badezimmers",
+      "plural": "Badezimmer"
+    },
     "note": "Wo ist das *Badezimmer*?"
   },
   "battery": {
@@ -267,6 +285,16 @@
   },
   "to_be": {
     "text": "sein",
+    "forms": {
+      "present": {
+        "sg1": "bin",
+        "sg2": "bist",
+        "sg3": "ist",
+        "pl1": "sind",
+        "pl2": "seid",
+        "pl3": "sind"
+      }
+    },
     "note": "Ich *war* Student."
   },
   "to_be_allowed_to": {
@@ -448,6 +476,13 @@
     "text": "Brot",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": [
+        "Brotes",
+        "Brots"
+      ],
+      "plural": "Brote"
+    },
     "note": "Frisches *Brot*, bitte."
   },
   "to_break": {
@@ -529,6 +564,16 @@
   },
   "to_buy": {
     "text": "kaufen",
+    "forms": {
+      "present": {
+        "sg1": "kaufe",
+        "sg2": "kaufst",
+        "sg3": "kauft",
+        "pl1": "kaufen",
+        "pl2": "kauft",
+        "pl3": "kaufen"
+      }
+    },
     "note": "Ich will eine Karte *kaufen*."
   },
   "cabinet": {
@@ -549,6 +594,16 @@
   },
   "to_can": {
     "text": "können",
+    "forms": {
+      "present": {
+        "sg1": "kann",
+        "sg2": "kannst",
+        "sg3": "kann",
+        "pl1": "können",
+        "pl2": "könnt",
+        "pl3": "können"
+      }
+    },
     "note": "Ich *kann* dir helfen."
   },
   "canvas": {
@@ -576,6 +631,13 @@
     "text": "Bargeld",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": [
+        "Bargeldes",
+        "Bargelds"
+      ],
+      "plural": null
+    },
     "note": "Kann ich mit *Bargeld* zahlen?"
   },
   "cat": {
@@ -778,6 +840,10 @@
     "text": "Kaffee",
     "gender": "m",
     "article": "der",
+    "forms": {
+      "genitive": "Kaffees",
+      "plural": "Kaffees"
+    },
     "note": "Zwei *Kaffee*, bitte."
   },
   "cold": {
@@ -794,6 +860,16 @@
   },
   "to_come": {
     "text": "kommen",
+    "forms": {
+      "present": {
+        "sg1": "komme",
+        "sg2": "kommst",
+        "sg3": "kommt",
+        "pl1": "kommen",
+        "pl2": "kommt",
+        "pl3": "kommen"
+      }
+    },
     "note": "*Komm* morgen um zehn."
   },
   "company": {
@@ -956,6 +1032,10 @@
     "text": "Gefahr",
     "gender": "f",
     "article": "die",
+    "forms": {
+      "genitive": "Gefahr",
+      "plural": "Gefahren"
+    },
     "note": "*Gefahr*! Nicht betreten."
   },
   "dark": {
@@ -1093,12 +1173,26 @@
   },
   "to_do": {
     "text": "tun",
+    "forms": {
+      "present": {
+        "sg1": "tue",
+        "sg2": "tust",
+        "sg3": "tut",
+        "pl1": "tun",
+        "pl2": "tut",
+        "pl3": "tun"
+      }
+    },
     "note": "Ich muss es *tun*."
   },
   "doctor": {
     "text": "Arzt",
     "gender": "m",
     "article": "der",
+    "forms": {
+      "genitive": "Arztes",
+      "plural": "Ärzte"
+    },
     "note": "Ich brauche einen *Arzt*."
   },
   "dog": {
@@ -1161,6 +1255,16 @@
   },
   "to_drink": {
     "text": "trinken",
+    "forms": {
+      "present": {
+        "sg1": "trinke",
+        "sg2": "trinkst",
+        "sg3": "trinkt",
+        "pl1": "trinken",
+        "pl2": "trinkt",
+        "pl3": "trinken"
+      }
+    },
     "note": "Ich muss Wasser *trinken*."
   },
   "to_drive": {
@@ -1197,6 +1301,16 @@
   },
   "to_eat": {
     "text": "essen",
+    "forms": {
+      "present": {
+        "sg1": "esse",
+        "sg2": "isst",
+        "sg3": "isst",
+        "pl1": "essen",
+        "pl2": "esst",
+        "pl3": "essen"
+      }
+    },
     "note": "Lass uns etwas *essen*."
   },
   "to_eat_breakfast": {
@@ -1433,6 +1547,16 @@
   },
   "to_find": {
     "text": "finden",
+    "forms": {
+      "present": {
+        "sg1": "finde",
+        "sg2": "findest",
+        "sg3": "findet",
+        "pl1": "finden",
+        "pl2": "findet",
+        "pl3": "finden"
+      }
+    },
     "note": "Ich *finde* meinen Schlüssel nicht."
   },
   "to_find_out": {
@@ -1502,6 +1626,10 @@
     "text": "Essen",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Essens",
+      "plural": "Essen"
+    },
     "note": "Das *Essen* ist fertig."
   },
   "foot": {
@@ -1552,6 +1680,13 @@
     "text": "Freund",
     "gender": "m",
     "article": "der",
+    "forms": {
+      "genitive": [
+        "Freundes",
+        "Freunds"
+      ],
+      "plural": "Freunde"
+    },
     "note": "Das ist mein *Freund*."
   },
   "frog": {
@@ -1563,6 +1698,10 @@
     "text": "Frucht",
     "gender": "f",
     "article": "die",
+    "forms": {
+      "genitive": "Frucht",
+      "plural": "Früchte"
+    },
     "note": "Die *Frucht* ist süß."
   },
   "fuel": {
@@ -1603,6 +1742,16 @@
   },
   "to_get": {
     "text": "bekommen",
+    "forms": {
+      "present": {
+        "sg1": "bekomme",
+        "sg2": "bekommst",
+        "sg3": "bekommt",
+        "pl1": "bekommen",
+        "pl2": "bekommt",
+        "pl3": "bekommen"
+      }
+    },
     "note": "Wo *bekomme* ich eine Karte?"
   },
   "to_get_up": {
@@ -1630,6 +1779,16 @@
   },
   "to_give": {
     "text": "geben",
+    "forms": {
+      "present": {
+        "sg1": "gebe",
+        "sg2": "gibst",
+        "sg3": "gibt",
+        "pl1": "geben",
+        "pl2": "gebt",
+        "pl3": "geben"
+      }
+    },
     "note": "*Gib* mir bitte den Schlüssel."
   },
   "to_give_up": {
@@ -1662,6 +1821,16 @@
   },
   "to_go": {
     "text": "gehen",
+    "forms": {
+      "present": {
+        "sg1": "gehe",
+        "sg2": "gehst",
+        "sg3": "geht",
+        "pl1": "gehen",
+        "pl2": "geht",
+        "pl3": "gehen"
+      }
+    },
     "note": "*Gehen* wir jetzt."
   },
   "goal": {
@@ -1773,14 +1942,40 @@
   },
   "to_have": {
     "text": "haben",
+    "forms": {
+      "present": {
+        "sg1": "habe",
+        "sg2": "hast",
+        "sg3": "hat",
+        "pl1": "haben",
+        "pl2": "habt",
+        "pl3": "haben"
+      }
+    },
     "note": "Es ist gut, Freunde zu *haben*."
   },
   "to_have_to": {
     "text": "müssen",
+    "forms": {
+      "present": {
+        "sg1": "muss",
+        "sg2": "musst",
+        "sg3": "muss",
+        "pl1": "müssen",
+        "pl2": "müsst",
+        "pl3": "müssen"
+      }
+    },
     "note": "Ich *muss* gehen."
   },
   "he": {
     "text": "er",
+    "forms": {
+      "cases": {
+        "acc": "ihn",
+        "dat": "ihm"
+      }
+    },
     "note": "*Er* ist mein Freund."
   },
   "head": {
@@ -1808,6 +2003,16 @@
   },
   "to_help": {
     "text": "helfen",
+    "forms": {
+      "present": {
+        "sg1": "helfe",
+        "sg2": "hilfst",
+        "sg3": "hilft",
+        "pl1": "helfen",
+        "pl2": "helft",
+        "pl3": "helfen"
+      }
+    },
     "note": "Mein Freund *hilft* mir."
   },
   "her": {
@@ -1891,6 +2096,10 @@
     "text": "Krankenhaus",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Krankenhauses",
+      "plural": "Krankenhäuser"
+    },
     "note": "Das *Krankenhaus* ist in der Nähe."
   },
   "hostel": {
@@ -1906,6 +2115,10 @@
     "text": "Hotel",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Hotels",
+      "plural": "Hotels"
+    },
     "note": "Wo ist das *Hotel*?"
   },
   "hour": {
@@ -1915,10 +2128,12 @@
   },
   "how": {
     "text": "wie",
+    "forms": null,
     "note": "*Wie* komme ich dorthin?"
   },
   "how_much": {
     "text": "wie viel",
+    "forms": null,
     "note": "*Wie viel* kostet das?"
   },
   "however": {
@@ -1947,6 +2162,12 @@
   },
   "i": {
     "text": "ich",
+    "forms": {
+      "cases": {
+        "acc": "mich",
+        "dat": "mir"
+      }
+    },
     "note": "*Ich* mag diesen Ort."
   },
   "ice": {
@@ -2058,6 +2279,12 @@
   },
   "it": {
     "text": "es",
+    "forms": {
+      "cases": {
+        "acc": "es",
+        "dat": "ihm"
+      }
+    },
     "note": "*Es* liegt auf dem Tisch."
   },
   "ivory": {
@@ -2155,6 +2382,16 @@
   },
   "to_know": {
     "text": "wissen",
+    "forms": {
+      "present": {
+        "sg1": "weiß",
+        "sg2": "weißt",
+        "sg3": "weiß",
+        "pl1": "wissen",
+        "pl2": "wisst",
+        "pl3": "wissen"
+      }
+    },
     "note": "Ich *weiß* es nicht."
   },
   "laboratory": {
@@ -2297,6 +2534,16 @@
   },
   "to_like": {
     "text": "mögen",
+    "forms": {
+      "present": {
+        "sg1": "mag",
+        "sg2": "magst",
+        "sg3": "mag",
+        "pl1": "mögen",
+        "pl2": "mögt",
+        "pl3": "mögen"
+      }
+    },
     "note": "Ich *mag* diese Stadt."
   },
   "lion": {
@@ -2448,12 +2695,23 @@
     "text": "Fleisch",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": [
+        "Fleisches",
+        "Fleischs"
+      ],
+      "plural": null
+    },
     "note": "Ich esse kein *Fleisch*."
   },
   "medicine": {
     "text": "Medizin",
     "gender": "f",
     "article": "die",
+    "forms": {
+      "genitive": "Medizin",
+      "plural": null
+    },
     "note": "Nimm deine *Medizin*."
   },
   "to_meet": {
@@ -2516,6 +2774,13 @@
     "text": "Geld",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": [
+        "Geldes",
+        "Gelds"
+      ],
+      "plural": "Gelder"
+    },
     "note": "Ich habe kein *Geld*."
   },
   "monkey": {
@@ -2606,6 +2871,7 @@
   },
   "my": {
     "text": "mein",
+    "forms": null,
     "note": "Das ist *mein* Telefon."
   },
   "nail_clipper": {
@@ -2642,6 +2908,16 @@
   },
   "to_need": {
     "text": "brauchen",
+    "forms": {
+      "present": {
+        "sg1": "brauche",
+        "sg2": "brauchst",
+        "sg3": "braucht",
+        "pl1": "brauchen",
+        "pl2": "braucht",
+        "pl3": "brauchen"
+      }
+    },
     "note": "Ich *brauche* Hilfe."
   },
   "to_negotiate": {
@@ -2954,6 +3230,10 @@
     "text": "Telefon",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Telefons",
+      "plural": "Telefone"
+    },
     "note": "Wo ist mein *Telefon*?"
   },
   "photo": {
@@ -3038,6 +3318,10 @@
     "text": "Polizei",
     "gender": "f",
     "article": "die",
+    "forms": {
+      "genitive": "Polizei",
+      "plural": null
+    },
     "note": "Ruf die *Polizei*."
   },
   "poor": {
@@ -3254,6 +3538,10 @@
     "text": "Restaurant",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Restaurants",
+      "plural": "Restaurants"
+    },
     "note": "Das *Restaurant* ist voll."
   },
   "rice": {
@@ -3514,6 +3802,12 @@
   },
   "she": {
     "text": "sie",
+    "forms": {
+      "cases": {
+        "acc": "sie",
+        "dat": "ihr"
+      }
+    },
     "note": "*Sie* arbeitet im Hotel."
   },
   "sheep": {
@@ -3705,6 +3999,16 @@
   },
   "to_speak": {
     "text": "sprechen",
+    "forms": {
+      "present": {
+        "sg1": "spreche",
+        "sg2": "sprichst",
+        "sg3": "spricht",
+        "pl1": "sprechen",
+        "pl2": "sprecht",
+        "pl3": "sprechen"
+      }
+    },
     "note": "*Sprichst* du Englisch?"
   },
   "species": {
@@ -3768,6 +4072,16 @@
   },
   "to_stay": {
     "text": "bleiben",
+    "forms": {
+      "present": {
+        "sg1": "bleibe",
+        "sg2": "bleibst",
+        "sg3": "bleibt",
+        "pl1": "bleiben",
+        "pl2": "bleibt",
+        "pl3": "bleiben"
+      }
+    },
     "note": "Ich *bleibe* zwei Tage."
   },
   "to_steam": {
@@ -3914,6 +4228,16 @@
   },
   "to_take": {
     "text": "nehmen",
+    "forms": {
+      "present": {
+        "sg1": "nehme",
+        "sg2": "nimmst",
+        "sg3": "nimmt",
+        "pl1": "nehmen",
+        "pl2": "nehmt",
+        "pl3": "nehmen"
+      }
+    },
     "note": "Ich *nehme* das hier."
   },
   "to_take_off": {
@@ -3992,6 +4316,7 @@
   },
   "that": {
     "text": "das",
+    "forms": null,
     "note": "Ist *das* frei?"
   },
   "that_o": {
@@ -4022,6 +4347,12 @@
   },
   "they": {
     "text": "sie",
+    "forms": {
+      "cases": {
+        "acc": "sie",
+        "dat": "ihnen"
+      }
+    },
     "note": "*Sie* wohnen in Belgrad."
   },
   "thing": {
@@ -4031,6 +4362,16 @@
   },
   "to_think": {
     "text": "denken",
+    "forms": {
+      "present": {
+        "sg1": "denke",
+        "sg2": "denkst",
+        "sg3": "denkt",
+        "pl1": "denken",
+        "pl2": "denkt",
+        "pl3": "denken"
+      }
+    },
     "note": "Ich *denke* schon."
   },
   "thirsty": {
@@ -4038,6 +4379,7 @@
   },
   "this": {
     "text": "dies",
+    "forms": null,
     "note": "*Dies* ist mein Haus."
   },
   "thousand": {
@@ -4059,6 +4401,10 @@
     "text": "Karte",
     "gender": "f",
     "article": "die",
+    "forms": {
+      "genitive": "Karte",
+      "plural": "Karten"
+    },
     "note": "Zeig mir deine *Karte*."
   },
   "time": {
@@ -4243,6 +4589,16 @@
   },
   "to_understand": {
     "text": "verstehen",
+    "forms": {
+      "present": {
+        "sg1": "verstehe",
+        "sg2": "verstehst",
+        "sg3": "versteht",
+        "pl1": "verstehen",
+        "pl2": "versteht",
+        "pl3": "verstehen"
+      }
+    },
     "note": "Ich *verstehe* nicht."
   },
   "unless": {
@@ -4260,6 +4616,16 @@
   },
   "to_use": {
     "text": "verwenden",
+    "forms": {
+      "present": {
+        "sg1": "verwende",
+        "sg2": "verwendest",
+        "sg3": "verwendet",
+        "pl1": "verwenden",
+        "pl2": "verwendet",
+        "pl3": "verwenden"
+      }
+    },
     "note": "Kann ich dein Telefon *verwenden*?"
   },
   "usually": {
@@ -4289,6 +4655,10 @@
     "text": "Gemüse",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Gemüses",
+      "plural": "Gemüse"
+    },
     "note": "Iss dein *Gemüse*."
   },
   "vehicle": {
@@ -4381,6 +4751,16 @@
   },
   "to_want": {
     "text": "wollen",
+    "forms": {
+      "present": {
+        "sg1": "will",
+        "sg2": "willst",
+        "sg3": "will",
+        "pl1": "wollen",
+        "pl2": "wollt",
+        "pl3": "wollen"
+      }
+    },
     "note": "Ich *will* nach Hause gehen."
   },
   "war": {
@@ -4417,6 +4797,10 @@
     "text": "Wasser",
     "gender": "n",
     "article": "das",
+    "forms": {
+      "genitive": "Wassers",
+      "plural": null
+    },
     "note": "Kann ich *Wasser* haben?"
   },
   "waterfall": {
@@ -4434,6 +4818,12 @@
   },
   "we": {
     "text": "wir",
+    "forms": {
+      "cases": {
+        "acc": "uns",
+        "dat": "uns"
+      }
+    },
     "note": "*Wir* fahren zum Flughafen."
   },
   "weak": {
@@ -4477,6 +4867,12 @@
   },
   "what": {
     "text": "was",
+    "forms": {
+      "cases": {
+        "acc": "was",
+        "dat": null
+      }
+    },
     "note": "*Was* ist das?"
   },
   "wheel": {
@@ -4486,10 +4882,12 @@
   },
   "when": {
     "text": "wann",
+    "forms": null,
     "note": "*Wann* öffnet der Laden?"
   },
   "where": {
     "text": "wo",
+    "forms": null,
     "note": "*Wo* ist der Bahnhof?"
   },
   "whether": {
@@ -4506,6 +4904,7 @@
   },
   "why": {
     "text": "warum",
+    "forms": null,
     "note": "*Warum* bist du hier?"
   },
   "wide": {
@@ -4632,6 +5031,12 @@
   },
   "you": {
     "text": "du",
+    "forms": {
+      "cases": {
+        "acc": "dich",
+        "dat": "dir"
+      }
+    },
     "note": "*Du* siehst heute toll aus."
   },
   "young": {
@@ -4639,6 +5044,7 @@
   },
   "your": {
     "text": "dein",
+    "forms": null,
     "note": "Ist das *dein* Schlüssel?"
   },
   "zero": {

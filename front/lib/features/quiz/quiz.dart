@@ -3,6 +3,7 @@ export 'model/mode_selection.dart';
 export 'model/round_state.dart';
 export 'model/round_type.dart';
 export 'model/vocab_card.dart';
+export 'model/word_form_line.dart';
 export 'services/agreement_round_builder_service.dart';
 export 'services/card_generation_service.dart';
 export 'services/quiz_options_service.dart';

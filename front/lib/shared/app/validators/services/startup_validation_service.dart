@@ -9,6 +9,7 @@ class StartupValidationService {
   static const String _planPath = 'assets/data/plan.json';
   static const String _dictionaryPath = 'assets/data/dictionary.json';
   static const String _levelsPath = 'assets/data/levels.json';
+  static const String _formSchemesPath = 'assets/data/form_schemes.json';
   static const String _translationsDir = 'assets/data/translations';
 
   static Future<void> validate({
@@ -20,6 +21,7 @@ class StartupValidationService {
 
     final dictRaw = await rootBundle.loadString(_dictionaryPath);
     final levelsRaw = await rootBundle.loadString(_levelsPath);
+    final formSchemesData = await _loadFormSchemesData();
 
     final ids = ConfigValidationService.validateCore(
       planData: planData,
@@ -33,7 +35,12 @@ class StartupValidationService {
       try {
         final raw = await rootBundle.loadString(path);
         final data = jsonDecode(raw) as Map<String, dynamic>;
-        ConfigValidationService.validateTranslation(code, data, ids);
+        ConfigValidationService.validateTranslation(
+          code,
+          data,
+          ids,
+          formSchemesData,
+        );
       } catch (e) {
         if (e is ConfigValidationError) rethrow;
         throw ConfigValidationError(
@@ -91,7 +98,13 @@ class StartupValidationService {
       planData: planData,
       dictionaryData: jsonDecode(dictRaw) as Map<String, dynamic>,
       levelsData: jsonDecode(levelsRaw) as Map<String, dynamic>,
+      formSchemesData: await _loadFormSchemesData(),
       translationsByCode: translationsByCode,
     );
+  }
+
+  static Future<Map<String, dynamic>> _loadFormSchemesData() async {
+    final formSchemesRaw = await rootBundle.loadString(_formSchemesPath);
+    return jsonDecode(formSchemesRaw) as Map<String, dynamic>;
   }
 }

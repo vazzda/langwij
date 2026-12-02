@@ -35,7 +35,7 @@ final class _NoButtons extends _HeaderEndSide {
 /// an info icon after the title on the pages that have info, and the
 /// buttons of the end side. The header draws its ground and its bottom
 /// border from the theme's top-bar values and keeps clear of the status bar
-/// itself.
+/// itself. On those pages a tap on the title or the icon opens the info.
 class LangwijHeader extends StatefulWidget implements PreferredSizeWidget {
   /// The header of a screen of the app proper: the progress and settings
   /// buttons stand at its end side.
@@ -173,7 +173,7 @@ class _LangwijHeaderState extends State<LangwijHeader> {
                   const FlesselGap.s(),
                 ],
                 Expanded(
-                  child: _buildTitleWithInfoButton(
+                  child: _buildTitleWithInfoIcon(
                     title: title,
                     infoText: infoText,
                     l10n: l10n,
@@ -188,24 +188,41 @@ class _LangwijHeaderState extends State<LangwijHeader> {
     );
   }
 
-  /// The title and, directly after it, the info button of a page that has
-  /// info. Together they take the room between the back button and the end
-  /// side; the title gives way to the info button when the room is short.
-  Widget _buildTitleWithInfoButton({
+  /// The title and, directly after it, the info icon of a page that has
+  /// info. On such a page the two are one tap area that opens the info. They
+  /// take the room between the back button and the end side; the title gives
+  /// way to the icon when the room is short.
+  Widget _buildTitleWithInfoIcon({
     required String? title,
     required String? infoText,
     required AppLocalizations l10n,
   }) {
-    return Row(
-      children: [
-        if (title != null) Flexible(child: _buildTitle(title)),
-        if (infoText != null)
-          _buildIconButton(
-            icon: PhosphorIconsRegular.info,
-            tooltip: l10n.pageInfoTooltip,
-            onPressed: () => _showPageInfo(infoText),
-          ),
-      ],
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: GestureDetector(
+        onTap: infoText == null ? null : () => _showPageInfo(infoText),
+        behavior: HitTestBehavior.opaque,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (title != null) Flexible(child: _buildTitle(title)),
+            if (infoText != null) _buildInfoIcon(l10n),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The info icon, with the space that sets it apart from the title.
+  Widget _buildInfoIcon(AppLocalizations l10n) {
+    return Padding(
+      padding: const EdgeInsets.all(FlesselLayout.navbarIconPadding),
+      child: Icon(
+        PhosphorIconsFill.info,
+        size: FlesselLayout.iconM,
+        color: FlesselThemes.of(context).appBarIconColor,
+        semanticLabel: l10n.pageInfoTooltip,
+      ),
     );
   }
 

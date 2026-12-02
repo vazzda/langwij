@@ -5,22 +5,37 @@
   },
   "what": {
     "text": "šta",
+    "forms": {
+      "cases": {
+        "gen": "čega",
+        "dat": "čemu",
+        "acc": "šta",
+        "ins": [
+          "čim",
+          "čime"
+        ]
+      }
+    },
     "note": "*Šta* je ovo?"
   },
   "where": {
     "text": "gde",
+    "forms": null,
     "note": "*Gde* je stanica?"
   },
   "when": {
     "text": "kada",
+    "forms": null,
     "note": "*Kada* se otvara prodavnica?"
   },
   "how_much": {
     "text": "koliko",
+    "forms": null,
     "note": "*Koliko* košta?"
   },
   "why": {
     "text": "zašto",
+    "forms": null,
     "note": "*Zašto* si ovde?"
   },
   "here": {
@@ -34,31 +49,106 @@
   "hotel": {
     "text": "hotel",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "hotel",
+        "gen": "hotela",
+        "dat": "hotelu",
+        "acc": "hotel",
+        "voc": "hotele",
+        "ins": "hotelom",
+        "loc": "hotelu"
+      },
+      "plural": "hoteli"
+    },
     "note": "Gde je *hotel*?"
   },
   "bathroom": {
     "text": "toalet",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "toalet",
+        "gen": "toaleta",
+        "dat": "toaletu",
+        "acc": "toalet",
+        "voc": "toalete",
+        "ins": "toaletom",
+        "loc": "toaletu"
+      },
+      "plural": "toaleti"
+    },
     "note": "Gde je *toalet*?"
   },
   "meat": {
     "text": "meso",
     "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "meso",
+        "gen": "mesa",
+        "dat": "mesu",
+        "acc": "meso",
+        "voc": "meso",
+        "ins": "mesom",
+        "loc": "mesu"
+      },
+      "plural": "mesa"
+    },
     "note": "Ne jedem *meso*."
   },
   "fruit": {
     "text": "voće",
     "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "voće",
+        "gen": "voća",
+        "dat": "voću",
+        "acc": "voće",
+        "voc": "voće",
+        "ins": "voćem",
+        "loc": "voću"
+      },
+      "plural": null
+    },
     "note": "*Voće* je slatko."
   },
   "danger": {
     "text": "opasnost",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "opasnost",
+        "gen": "opasnosti",
+        "dat": "opasnosti",
+        "acc": "opasnost",
+        "voc": "opasnosti",
+        "ins": [
+          "opasnošću",
+          "opasnosti"
+        ],
+        "loc": "opasnosti"
+      },
+      "plural": "opasnosti"
+    },
     "note": "*Opasnost*! Ne ulazi."
   },
   "medicine": {
     "text": "lek",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "lek",
+        "gen": "leka",
+        "dat": "leku",
+        "acc": "lek",
+        "voc": "leče",
+        "ins": "lekom",
+        "loc": "leku"
+      },
+      "plural": "lekovi"
+    },
     "note": "Uzmi svoj *lek*."
   },
   "closed": {
@@ -86,11 +176,35 @@
   "ticket": {
     "text": "karta",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "karta",
+        "gen": "karte",
+        "dat": "karti",
+        "acc": "kartu",
+        "voc": "karto",
+        "ins": "kartom",
+        "loc": "karti"
+      },
+      "plural": "karte"
+    },
     "note": "Pokaži mi svoju *kartu*."
   },
   "restaurant": {
     "text": "restoran",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "restoran",
+        "gen": "restorana",
+        "dat": "restoranu",
+        "acc": "restoran",
+        "voc": "restorane",
+        "ins": "restoranom",
+        "loc": "restoranu"
+      },
+      "plural": "restorani"
+    },
     "note": "*Restoran* je pun."
   },
   "hello": {
@@ -111,10 +225,36 @@
   },
   "i": {
     "text": "ja",
+    "forms": {
+      "cases": {
+        "gen": "mene",
+        "dat": "meni",
+        "acc": "mene",
+        "ins": "mnom"
+      },
+      "short": {
+        "gen": "me",
+        "dat": "mi",
+        "acc": "me"
+      }
+    },
     "note": "*Ja* volim ovo mesto."
   },
   "you": {
     "text": "ti",
+    "forms": {
+      "cases": {
+        "gen": "tebe",
+        "dat": "tebi",
+        "acc": "tebe",
+        "ins": "tobom"
+      },
+      "short": {
+        "gen": "te",
+        "dat": "ti",
+        "acc": "te"
+      }
+    },
     "note": "*Ti* danas izgledaš odlično."
   },
   "yes": {
@@ -136,11 +276,55 @@
   "to_buy": {
     "imperfective": "kupovati",
     "perfective": "kupiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "kupujem",
+          "sg2": "kupuješ",
+          "sg3": "kupuje",
+          "pl1": "kupujemo",
+          "pl2": "kupujete",
+          "pl3": "kupuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "kupim",
+          "sg2": "kupiš",
+          "sg3": "kupi",
+          "pl1": "kupimo",
+          "pl2": "kupite",
+          "pl3": "kupe"
+        }
+      }
+    },
     "note": "Hoću da *kupim* kartu."
   },
   "to_give": {
     "imperfective": "davati",
     "perfective": "dati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "dajem",
+          "sg2": "daješ",
+          "sg3": "daje",
+          "pl1": "dajemo",
+          "pl2": "dajete",
+          "pl3": "daju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "dam",
+          "sg2": "daš",
+          "sg3": "da",
+          "pl1": "damo",
+          "pl2": "date",
+          "pl3": "daju"
+        }
+      }
+    },
     "note": "*Daj* mi ključ, molim."
   },
   "to_sell": {
@@ -190,14 +374,44 @@
   },
   "to_speak": {
     "text": "govoriti",
+    "forms": {
+      "present": {
+        "sg1": "govorim",
+        "sg2": "govoriš",
+        "sg3": "govori",
+        "pl1": "govorimo",
+        "pl2": "govorite",
+        "pl3": "govore"
+      }
+    },
     "note": "Da li *govoriš* engleski?"
   },
   "to_use": {
     "text": "koristiti",
+    "forms": {
+      "present": {
+        "sg1": "koristim",
+        "sg2": "koristiš",
+        "sg3": "koristi",
+        "pl1": "koristimo",
+        "pl2": "koristite",
+        "pl3": "koriste"
+      }
+    },
     "note": "Mogu li da *koristim* tvoj telefon?"
   },
   "to_think": {
     "text": "misliti",
+    "forms": {
+      "present": {
+        "sg1": "mislim",
+        "sg2": "misliš",
+        "sg3": "misli",
+        "pl1": "mislimo",
+        "pl2": "mislite",
+        "pl3": "misle"
+      }
+    },
     "note": "Tako *mislim*."
   },
   "to_pay": {
@@ -243,6 +457,16 @@
   },
   "to_have": {
     "text": "imati",
+    "forms": {
+      "present": {
+        "sg1": "imam",
+        "sg2": "imaš",
+        "sg3": "ima",
+        "pl1": "imamo",
+        "pl2": "imate",
+        "pl3": "imaju"
+      }
+    },
     "note": "Dobro je *imati* prijatelje."
   },
   "to_cook": {
@@ -250,6 +474,16 @@
   },
   "to_have_to": {
     "text": "morati",
+    "forms": {
+      "present": {
+        "sg1": "moram",
+        "sg2": "moraš",
+        "sg3": "mora",
+        "pl1": "moramo",
+        "pl2": "morate",
+        "pl3": "moraju"
+      }
+    },
     "note": "*Moram* da idem."
   },
   "to_sing": {
@@ -267,6 +501,16 @@
   },
   "to_can": {
     "text": "moći",
+    "forms": {
+      "present": {
+        "sg1": "mogu",
+        "sg2": "možeš",
+        "sg3": "može",
+        "pl1": "možemo",
+        "pl2": "možete",
+        "pl3": "mogu"
+      }
+    },
     "note": "*Mogu* da ti pomognem."
   },
   "to_wear": {
@@ -277,6 +521,16 @@
   },
   "to_like": {
     "text": "sviđati se",
+    "forms": {
+      "present": {
+        "sg1": "sviđam se",
+        "sg2": "sviđaš se",
+        "sg3": "sviđa se",
+        "pl1": "sviđamo se",
+        "pl2": "sviđate se",
+        "pl3": "sviđaju se"
+      }
+    },
     "note": "*Sviđa* mi *se* ovaj grad."
   },
   "to_train": {
@@ -293,6 +547,16 @@
   },
   "to_know": {
     "text": "znati",
+    "forms": {
+      "present": {
+        "sg1": "znam",
+        "sg2": "znaš",
+        "sg3": "zna",
+        "pl1": "znamo",
+        "pl2": "znate",
+        "pl3": "znaju"
+      }
+    },
     "note": "Ne *znam*."
   },
   "to_lie": {
@@ -300,6 +564,16 @@
   },
   "to_help": {
     "text": "pomagati",
+    "forms": {
+      "present": {
+        "sg1": "pomažem",
+        "sg2": "pomažeš",
+        "sg3": "pomaže",
+        "pl1": "pomažemo",
+        "pl2": "pomažete",
+        "pl3": "pomažu"
+      }
+    },
     "note": "Prijatelj mi *pomaže*."
   },
   "to_show": {
@@ -347,10 +621,30 @@
   "to_come": {
     "text": "doći",
     "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "dođem",
+        "sg2": "dođeš",
+        "sg3": "dođe",
+        "pl1": "dođemo",
+        "pl2": "dođete",
+        "pl3": "dođu"
+      }
+    },
     "note": "*Dođi* sutra u deset."
   },
   "to_go": {
     "text": "ići",
+    "forms": {
+      "present": {
+        "sg1": "idem",
+        "sg2": "ideš",
+        "sg3": "ide",
+        "pl1": "idemo",
+        "pl2": "idete",
+        "pl3": "idu"
+      }
+    },
     "note": "*Idemo* sada."
   },
   "to_bake": {
@@ -358,6 +652,16 @@
   },
   "to_understand": {
     "text": "razumeti",
+    "forms": {
+      "present": {
+        "sg1": "razumem",
+        "sg2": "razumeš",
+        "sg3": "razume",
+        "pl1": "razumemo",
+        "pl2": "razumete",
+        "pl3": "razumeju"
+      }
+    },
     "note": "Ne *razumem*."
   },
   "to_be_allowed_to": {
@@ -369,10 +673,48 @@
   },
   "to_be": {
     "text": "biti",
+    "forms": {
+      "present": {
+        "sg1": [
+          "sam",
+          "jesam"
+        ],
+        "sg2": [
+          "si",
+          "jesi"
+        ],
+        "sg3": [
+          "je",
+          "jeste"
+        ],
+        "pl1": [
+          "smo",
+          "jesmo"
+        ],
+        "pl2": [
+          "ste",
+          "jeste"
+        ],
+        "pl3": [
+          "su",
+          "jesu"
+        ]
+      }
+    },
     "note": "*Bio* sam student."
   },
   "to_want": {
     "text": "hteti",
+    "forms": {
+      "present": {
+        "sg1": "hoću",
+        "sg2": "hoćeš",
+        "sg3": "hoće",
+        "pl1": "hoćemo",
+        "pl2": "hoćete",
+        "pl3": "hoće"
+      }
+    },
     "note": "*Hoću* da idem kući."
   },
   "to_finish": {
@@ -416,10 +758,30 @@
   },
   "to_eat": {
     "text": "jesti",
+    "forms": {
+      "present": {
+        "sg1": "jedem",
+        "sg2": "jedeš",
+        "sg3": "jede",
+        "pl1": "jedemo",
+        "pl2": "jedete",
+        "pl3": "jedu"
+      }
+    },
     "note": "Hajde da *jedemo* nešto."
   },
   "to_drink": {
     "text": "piti",
+    "forms": {
+      "present": {
+        "sg1": "pijem",
+        "sg2": "piješ",
+        "sg3": "pije",
+        "pl1": "pijemo",
+        "pl2": "pijete",
+        "pl3": "piju"
+      }
+    },
     "note": "Moram da *pijem* vodu."
   },
   "to_kill": {
@@ -521,6 +883,16 @@
   "to_find": {
     "text": "naći",
     "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "nađem",
+        "sg2": "nađeš",
+        "sg3": "nađe",
+        "pl1": "nađemo",
+        "pl2": "nađete",
+        "pl3": "nađu"
+      }
+    },
     "note": "Ne mogu da *nađem* ključ."
   },
   "to_fall": {
@@ -574,10 +946,30 @@
   "to_do": {
     "text": "uraditi",
     "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "uradim",
+        "sg2": "uradiš",
+        "sg3": "uradi",
+        "pl1": "uradimo",
+        "pl2": "uradite",
+        "pl3": "urade"
+      }
+    },
     "note": "Moram to da *uradim*."
   },
   "to_get": {
     "text": "dobijati",
+    "forms": {
+      "present": {
+        "sg1": "dobijam",
+        "sg2": "dobijaš",
+        "sg3": "dobija",
+        "pl1": "dobijamo",
+        "pl2": "dobijate",
+        "pl3": "dobijaju"
+      }
+    },
     "note": "Gde se *dobija* karta?"
   },
   "to_look_for": {
@@ -595,6 +987,16 @@
   "to_take": {
     "text": "uzeti",
     "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "uzmem",
+        "sg2": "uzmeš",
+        "sg3": "uzme",
+        "pl1": "uzmemo",
+        "pl2": "uzmete",
+        "pl3": "uzmu"
+      }
+    },
     "note": "*Uzeću* ovaj."
   },
   "to_find_out": {
@@ -620,10 +1022,30 @@
   },
   "to_ask": {
     "text": "pitati",
+    "forms": {
+      "present": {
+        "sg1": "pitam",
+        "sg2": "pitaš",
+        "sg3": "pita",
+        "pl1": "pitamo",
+        "pl2": "pitate",
+        "pl3": "pitaju"
+      }
+    },
     "note": "Mogu li nešto da *pitam*?"
   },
   "to_need": {
     "text": "trebati",
+    "forms": {
+      "present": {
+        "sg1": "trebam",
+        "sg2": "trebaš",
+        "sg3": "treba",
+        "pl1": "trebamo",
+        "pl2": "trebate",
+        "pl3": "trebaju"
+      }
+    },
     "note": "*Treba* mi pomoć."
   },
   "to_feel": {
@@ -786,6 +1208,16 @@
   "to_stay": {
     "text": "ostati",
     "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "ostanem",
+        "sg2": "ostaneš",
+        "sg3": "ostane",
+        "pl1": "ostanemo",
+        "pl2": "ostanete",
+        "pl3": "ostanu"
+      }
+    },
     "note": "*Ostaću* dva dana."
   },
   "to_reach": {
@@ -925,6 +1357,7 @@
   },
   "in": {
     "text": "u",
+    "forms": null,
     "note": "Ja sam *u* hotelu."
   },
   "inside": {
@@ -1075,6 +1508,18 @@
   "friend": {
     "text": "prijatelj",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "prijatelj",
+        "gen": "prijatelja",
+        "dat": "prijatelju",
+        "acc": "prijatelja",
+        "voc": "prijatelju",
+        "ins": "prijateljem",
+        "loc": "prijatelju"
+      },
+      "plural": "prijatelji"
+    },
     "note": "Ovo je moj *prijatelj*."
   },
   "family": {
@@ -1115,11 +1560,35 @@
   "doctor": {
     "text": "doktor",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "doktor",
+        "gen": "doktora",
+        "dat": "doktoru",
+        "acc": "doktora",
+        "voc": "doktore",
+        "ins": "doktorom",
+        "loc": "doktoru"
+      },
+      "plural": "doktori"
+    },
     "note": "Treba mi *doktor*."
   },
   "police": {
     "text": "policija",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "policija",
+        "gen": "policije",
+        "dat": "policiji",
+        "acc": "policiju",
+        "voc": "policijo",
+        "ins": "policijom",
+        "loc": "policiji"
+      },
+      "plural": null
+    },
     "note": "Zovi *policiju*."
   },
   "home": {
@@ -1145,6 +1614,18 @@
   "hospital": {
     "text": "bolnica",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "bolnica",
+        "gen": "bolnice",
+        "dat": "bolnici",
+        "acc": "bolnicu",
+        "voc": "bolnice",
+        "ins": "bolnicom",
+        "loc": "bolnici"
+      },
+      "plural": "bolnice"
+    },
     "note": "*Bolnica* je blizu."
   },
   "park": {
@@ -1178,6 +1659,18 @@
   "airport": {
     "text": "aerodrom",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "aerodrom",
+        "gen": "aerodroma",
+        "dat": "aerodromu",
+        "acc": "aerodrom",
+        "voc": "aerodrome",
+        "ins": "aerodromom",
+        "loc": "aerodromu"
+      },
+      "plural": "aerodromi"
+    },
     "note": "Odvezi me na *aerodrom*."
   },
   "thing": {
@@ -1199,31 +1692,103 @@
   "money": {
     "text": "novac",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "novac",
+        "gen": "novca",
+        "dat": "novcu",
+        "acc": "novac",
+        "voc": "novče",
+        "ins": "novcem",
+        "loc": "novcu"
+      },
+      "plural": null
+    },
     "note": "Nemam *novca*."
   },
   "water": {
     "text": "voda",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "voda",
+        "gen": "vode",
+        "dat": "vodi",
+        "acc": "vodu",
+        "voc": "vodo",
+        "ins": "vodom",
+        "loc": "vodi"
+      },
+      "plural": "vode"
+    },
     "note": "Mogu li dobiti *vodu*?"
   },
   "food": {
     "text": "hrana",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "hrana",
+        "gen": "hrane",
+        "dat": "hrani",
+        "acc": "hranu",
+        "voc": "hrano",
+        "ins": "hranom",
+        "loc": "hrani"
+      },
+      "plural": null
+    },
     "note": "*Hrana* je spremna."
   },
   "bread": {
     "text": "hleb",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "hleb",
+        "gen": "hleba",
+        "dat": "hlebu",
+        "acc": "hleb",
+        "voc": "hlebe",
+        "ins": "hlebom",
+        "loc": "hlebu"
+      },
+      "plural": "hlebovi"
+    },
     "note": "Svež *hleb*, molim."
   },
   "coffee": {
     "text": "kafa",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "kafa",
+        "gen": "kafe",
+        "dat": "kafi",
+        "acc": "kafu",
+        "voc": "kafo",
+        "ins": "kafom",
+        "loc": "kafi"
+      },
+      "plural": "kafe"
+    },
     "note": "Dve *kafe*, molim."
   },
   "phone": {
     "text": "telefon",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "telefon",
+        "gen": "telefona",
+        "dat": "telefonu",
+        "acc": "telefon",
+        "voc": "telefone",
+        "ins": "telefonom",
+        "loc": "telefonu"
+      },
+      "plural": "telefoni"
+    },
     "note": "Gde je moj *telefon*?"
   },
   "computer": {
@@ -2000,6 +2565,18 @@
   "vegetable": {
     "text": "povrće",
     "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "povrće",
+        "gen": "povrća",
+        "dat": "povrću",
+        "acc": "povrće",
+        "voc": "povrće",
+        "ins": "povrćem",
+        "loc": "povrću"
+      },
+      "plural": null
+    },
     "note": "Jedi *povrće*."
   },
   "apple": {
@@ -2184,14 +2761,62 @@
   },
   "he": {
     "text": "on",
+    "forms": {
+      "cases": {
+        "gen": "njega",
+        "dat": "njemu",
+        "acc": "njega",
+        "ins": [
+          "njim",
+          "njime"
+        ]
+      },
+      "short": {
+        "gen": "ga",
+        "dat": "mu",
+        "acc": "ga"
+      }
+    },
     "note": "*On* je moj prijatelj."
   },
   "she": {
     "text": "ona",
+    "forms": {
+      "cases": {
+        "gen": "nje",
+        "dat": "njoj",
+        "acc": "nju",
+        "ins": [
+          "njom",
+          "njome"
+        ]
+      },
+      "short": {
+        "gen": "je",
+        "dat": "joj",
+        "acc": [
+          "je",
+          "ju"
+        ]
+      }
+    },
     "note": "*Ona* radi u hotelu."
   },
   "we": {
     "text": "mi",
+    "forms": {
+      "cases": {
+        "gen": "nas",
+        "dat": "nama",
+        "acc": "nas",
+        "ins": "nama"
+      },
+      "short": {
+        "gen": "nas",
+        "dat": "nam",
+        "acc": "nas"
+      }
+    },
     "note": "*Mi* idemo na aerodrom."
   },
   "they": {
@@ -2202,6 +2827,22 @@
   },
   "it": {
     "text": "ono",
+    "forms": {
+      "cases": {
+        "gen": "njega",
+        "dat": "njemu",
+        "acc": "njega",
+        "ins": [
+          "njim",
+          "njime"
+        ]
+      },
+      "short": {
+        "gen": "ga",
+        "dat": "mu",
+        "acc": "ga"
+      }
+    },
     "note": "*Ono* je na stolu."
   },
   "my": {
@@ -2542,6 +3183,18 @@
   "cash": {
     "text": "gotovina",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "gotovina",
+        "gen": "gotovine",
+        "dat": "gotovini",
+        "acc": "gotovinu",
+        "voc": "gotovino",
+        "ins": "gotovinom",
+        "loc": "gotovini"
+      },
+      "plural": null
+    },
     "note": "Mogu li da platim *gotovinom*?"
   },
   "neighbor": {
@@ -2699,6 +3352,7 @@
   },
   "how": {
     "text": "kako",
+    "forms": null,
     "note": "*Kako* da stignem tamo?"
   },
   "but": {
@@ -4443,6 +5097,9 @@
   },
   "with": {
     "text": "sa",
+    "forms": {
+      "variant": "s"
+    },
     "note": "Kafu *sa* mlekom, molim."
   },
   "at": {
