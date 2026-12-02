@@ -37,6 +37,7 @@
   "reviewWrongSubtitle": "Cartes avec une mauvaise réponse",
   "again": "Encore",
   "back": "Retour",
+  "pageInfoTooltip": "À propos de cette page",
   "pageNotFound": "Page introuvable",
   "loadError": "Impossible de charger les groupes. Réessaie.",
   "correctAnswerLabel": "Bonne réponse :",

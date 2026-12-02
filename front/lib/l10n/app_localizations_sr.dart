@@ -144,6 +144,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get back => 'Nazad';
 
   @override
+  String get pageInfoTooltip => 'O ovoj stranici';
+
+  @override
   String get pageNotFound => 'Stranica nije pronađena';
 
   @override

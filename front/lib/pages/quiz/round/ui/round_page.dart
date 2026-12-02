@@ -13,6 +13,7 @@ import 'package:langwij/features/quiz/ui/answer_grid.dart';
 import 'package:langwij/features/quiz/ui/display_english.dart';
 import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
+import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
 import 'package:langwij/l10n/app_localizations_ext.dart';
 
 import 'answer_feedback_card.dart';
@@ -119,15 +120,11 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     final promptNote = _findNoteOfPromptWord(card, round.mode);
 
     return FlesselScaffold(
-      title: title,
-      uppercaseTitle: true,
-      appBarActions: [
-        IconButton(
-          icon: const Icon(PhosphorIconsRegular.x),
-          tooltip: l10n.exitRound,
-          onPressed: () => _showExitConfirm(context, ref, l10n),
-        ),
-      ],
+      topBar: LangwijHeader.withExitButton(
+        title: title,
+        exitTooltip: l10n.exitRound,
+        onExitPressed: () => _showExitConfirm(context, ref, l10n),
+      ),
       child: Padding(
         padding: FlesselLayout.screenPaddingInsets(context),
         child: Column(

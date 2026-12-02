@@ -312,7 +312,8 @@ lib/
 │   │   ├── model/
 │   │   │   └── main_nav_destination.dart            MainNavDestination enum (bottom-bar destinations + route paths)
 │   │   └── ui/
-│   │       ├── langwij_scaffold.dart                 LangwijScaffold (app scaffold with shared navbar + app bar actions)
+│   │       ├── langwij_header.dart                   LangwijHeader (the app's own top bar: back button, title, info icon of the main pages, end-side buttons; developer taps on settings)
+│   │       ├── langwij_scaffold.dart                 LangwijScaffold (app scaffold with shared navbar + the app's header)
 │   │       └── main_nav_bar.dart                    LangwijMainNavBar (navbar items + index resolver)
 │   │
 │   ├── promo_icon_card/                           promo card with icons behind its content

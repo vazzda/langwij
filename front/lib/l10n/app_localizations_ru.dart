@@ -146,6 +146,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get back => 'Назад';
 
   @override
+  String get pageInfoTooltip => 'Об этой странице';
+
+  @override
   String get pageNotFound => 'Страница не найдена';
 
   @override

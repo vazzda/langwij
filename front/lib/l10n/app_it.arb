@@ -37,6 +37,7 @@
   "reviewWrongSubtitle": "Carte con risposta sbagliata",
   "again": "Ancora",
   "back": "Indietro",
+  "pageInfoTooltip": "Informazioni su questa pagina",
   "pageNotFound": "Pagina non trovata",
   "loadError": "Impossibile caricare i gruppi. Riprova.",
   "correctAnswerLabel": "Risposta corretta:",

@@ -10,6 +10,7 @@ import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/features/quiz/ui/display_english.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/bug_report/ui/bug_report_sheet.dart';
+import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
 
 class ResultPage extends ConsumerWidget {
   const ResultPage({super.key});
@@ -25,8 +26,7 @@ class ResultPage extends ConsumerWidget {
     }
 
     return FlesselScaffold(
-      title: l10n.resultTitle,
-      uppercaseTitle: true,
+      topBar: LangwijHeader.withTitleAlone(title: l10n.resultTitle),
       child: SingleChildScrollView(
         padding: FlesselLayout.screenPaddingInsets(context),
         child: Column(

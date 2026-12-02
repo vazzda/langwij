@@ -21,13 +21,22 @@ class LangwijMainNavBar {
     ];
   }
 
+  /// The destination shown by the current route, or null when the current
+  /// route is not a bottom-bar destination.
+  static MainNavDestination? currentDestination(BuildContext context) {
+    final path = GoRouterState.of(context).uri.path;
+    for (final destination in MainNavDestination.values) {
+      if (destination.routePath == path) return destination;
+    }
+    return null;
+  }
+
   /// Position of the destination shown by the current route, or -1 when the
   /// current route is not a bottom-bar destination.
   static int currentIndex(BuildContext context) {
-    final path = GoRouterState.of(context).uri.path;
-    return MainNavDestination.values.indexWhere(
-      (destination) => destination.routePath == path,
-    );
+    const indexOfNoDestination = -1;
+
+    return currentDestination(context)?.index ?? indexOfNoDestination;
   }
 
   static IconData _outlineIconForDestination(MainNavDestination destination) {

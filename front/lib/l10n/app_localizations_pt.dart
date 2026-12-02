@@ -142,6 +142,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get back => 'Voltar';
 
   @override
+  String get pageInfoTooltip => 'Sobre esta página';
+
+  @override
   String get pageNotFound => 'Página não encontrada';
 
   @override

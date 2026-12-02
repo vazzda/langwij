@@ -37,6 +37,7 @@
   "reviewWrongSubtitle": "Karten mit falscher Antwort",
   "again": "Nochmal",
   "back": "Zurück",
+  "pageInfoTooltip": "Über diese Seite",
   "pageNotFound": "Seite nicht gefunden",
   "loadError": "Gruppen konnten nicht geladen werden. Versuch es noch einmal.",
   "correctAnswerLabel": "Richtige Antwort:",

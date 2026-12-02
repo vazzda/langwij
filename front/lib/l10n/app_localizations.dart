@@ -332,6 +332,12 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get back;
 
+  /// No description provided for @pageInfoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'About this page'**
+  String get pageInfoTooltip;
+
   /// No description provided for @pageNotFound.
   ///
   /// In en, this message translates to:

@@ -37,6 +37,7 @@
   "reviewWrongSubtitle": "Cartões com resposta errada",
   "again": "Outra vez",
   "back": "Voltar",
+  "pageInfoTooltip": "Sobre esta página",
   "pageNotFound": "Página não encontrada",
   "loadError": "Não foi possível carregar os grupos. Tenta outra vez.",
   "correctAnswerLabel": "Resposta certa:",

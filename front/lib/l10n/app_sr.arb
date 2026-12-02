@@ -37,6 +37,7 @@
   "reviewWrongSubtitle": "Kartice sa netačnim odgovorom",
   "again": "Ponovo",
   "back": "Nazad",
+  "pageInfoTooltip": "O ovoj stranici",
   "pageNotFound": "Stranica nije pronađena",
   "loadError": "Učitavanje grupa nije uspelo. Pokušaj ponovo.",
   "correctAnswerLabel": "Tačan odgovor:",

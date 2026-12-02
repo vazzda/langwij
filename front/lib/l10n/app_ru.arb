@@ -37,6 +37,7 @@
   "reviewWrongSubtitle": "Карточки с неверным ответом",
   "again": "Ещё раз",
   "back": "Назад",
+  "pageInfoTooltip": "Об этой странице",
   "pageNotFound": "Страница не найдена",
   "loadError": "Не удалось загрузить группы. Попробуй ещё раз.",
   "correctAnswerLabel": "Верный ответ:",

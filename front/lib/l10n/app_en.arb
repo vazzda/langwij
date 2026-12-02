@@ -72,6 +72,7 @@
   "reviewWrongSubtitle": "Cards you got wrong",
   "again": "Again",
   "back": "Back",
+  "pageInfoTooltip": "About this page",
   "pageNotFound": "Page not found",
   "loadError": "Could not load groups. Please try again.",
   "correctAnswerLabel": "Correct answer:",

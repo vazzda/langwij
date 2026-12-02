@@ -142,6 +142,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get back => 'Zurück';
 
   @override
+  String get pageInfoTooltip => 'Über diese Seite';
+
+  @override
   String get pageNotFound => 'Seite nicht gefunden';
 
   @override
