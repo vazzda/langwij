@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
+import 'card_result.dart';
 import 'progress_constants.dart';
+import 'quiz_mode.dart';
 
 class ProgressCalculator {
   const ProgressCalculator._();
@@ -27,18 +31,77 @@ class ProgressCalculator {
     );
   }
 
-  /// How much a round raises the practice of one deck: the deck's share of
-  /// the round's full raise, by the terms of the deck answered right at the
-  /// first try out of all the terms of the round. The decks of one round
-  /// thus share one full raise between them, and a round on a single deck
-  /// gives that deck the whole of what it earned.
-  static double calculateRoundPracticeGain({
-    required int correctTermCountOfDeck,
-    required int termCountOfRound,
+  /// The points one term adds in a round: more when its answers are typed
+  /// than when they are picked, and only a share of them when the term was
+  /// answered wrong at least once in the round. Study and practice both
+  /// count by these points.
+  static double calculatePointsOfTerm({
+    required QuizMode mode,
+    required bool hadWrongAttempt,
   }) {
-    if (termCountOfRound <= 0) return 0.0;
-    return ProgressConstants.practiceGainPerRound *
-        correctTermCountOfDeck /
-        termCountOfRound;
+    final pointsOfRightAnswer = switch (mode) {
+      QuizMode.write => ProgressConstants.termWriteIncrement,
+      QuizMode.targetShown ||
+      QuizMode.nativeShown =>
+        ProgressConstants.termPickIncrement,
+    }
+        .toDouble();
+
+    return hadWrongAttempt
+        ? pointsOfRightAnswer * ProgressConstants.wrongAnswerShareOfTermPoints
+        : pointsOfRightAnswer;
+  }
+
+  /// The studied value of a term, 0 to 100, after a round that asked it.
+  ///
+  /// The term's points are added up to the limit of the round's mode:
+  /// picking lifts a term only part of the way, typing all the way. A term
+  /// never falls. A term is studied to the full only by an answer right at
+  /// the first try: where the points of a term answered wrong would bring
+  /// it to the full, they are not added.
+  static double calculateStudiedValueOfTermAfterRound({
+    required double valueBeforeRound,
+    required QuizMode mode,
+    required bool hadWrongAttempt,
+  }) {
+    final limitOfMode = switch (mode) {
+      QuizMode.write => ProgressConstants.coverageMax,
+      QuizMode.targetShown ||
+      QuizMode.nativeShown =>
+        ProgressConstants.coveragePickCap,
+    }
+        .toDouble();
+    if (valueBeforeRound >= limitOfMode) return valueBeforeRound;
+
+    final raisedValue = valueBeforeRound +
+        calculatePointsOfTerm(mode: mode, hadWrongAttempt: hadWrongAttempt);
+    if (hadWrongAttempt && raisedValue >= ProgressConstants.coverageMax) {
+      return valueBeforeRound;
+    }
+    return math.min(raisedValue, limitOfMode);
+  }
+
+  /// How much a round raises the practice of a fully studied deck: the
+  /// points of every term of the deck that the round asked, over the number
+  /// of terms the deck holds. So practice rises the way the studied share
+  /// of a deck does, and a round on a few terms raises it by less than a
+  /// round on the whole deck.
+  static double calculateRoundPracticeGain({
+    required QuizMode mode,
+    required List<CardResult> cardResultsOfDeck,
+    required int termCountOfDeck,
+  }) {
+    if (termCountOfDeck <= 0) return 0.0;
+
+    final pointsOfAskedTerms = cardResultsOfDeck.fold(
+      0.0,
+      (sum, cardResult) =>
+          sum +
+          calculatePointsOfTerm(
+            mode: mode,
+            hadWrongAttempt: cardResult.hadWrongAttempt,
+          ),
+    );
+    return pointsOfAskedTerms / termCountOfDeck;
   }
 }

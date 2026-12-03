@@ -534,6 +534,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get result_correctSubtitle => 'Слова с верным ответом';
 
   @override
+  String get result_cardsLimitNote =>
+      'Карточки больше не продвигают эту колоду. Чтобы идти дальше, теперь нужен ввод.';
+
+  @override
+  String result_deckProgressGain(int percent) {
+    return '+$percent%';
+  }
+
+  @override
   String get bugReport_title => 'Сообщить о проблеме';
 
   @override

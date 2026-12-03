@@ -293,6 +293,15 @@
 
   "result_correctTitle": "Review Correct",
   "result_correctSubtitle": "Words you answered correctly",
+  "result_cardsLimitNote": "Cards can take this deck no further. To move on, use typing from now.",
+  "result_deckProgressGain": "+{percent}%",
+  "@result_deckProgressGain": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
 
   "bugReport_title": "Report Issue",
   "bugReport_typeBadTranslation": "Bad translation",

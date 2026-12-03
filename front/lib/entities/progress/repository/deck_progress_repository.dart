@@ -70,17 +70,16 @@ class DeckProgressRepository {
 
   /// Records what one deck took part in of a vocabulary round.
   ///
-  /// [cardResults] are the terms of this deck that the round asked.
-  /// [roundTermCount] is the number of terms of the whole round: the same
-  /// number when the round was on this deck alone, a larger one when the
-  /// round was spread over several decks.
+  /// [cardResults] are the terms of this deck that the round asked. While
+  /// the deck is being studied, the round lifts the studied values of those
+  /// terms and, through them, the studied share of the deck. Once the deck
+  /// is fully studied, the round raises its practice.
   Future<void> recordVocabRound({
     required String targetLang,
     required String deckId,
     required QuizMode mode,
     required List<CardResult> cardResults,
     required int totalDeckTerms,
-    required int roundTermCount,
   }) async {
     final now = DateTime.now();
 
@@ -137,12 +136,13 @@ class DeckProgressRepository {
         );
       }
 
-      if (deckCoverage >= ProgressConstants.coverageMax) {
-        final correctCount =
-            cardResults.where((r) => !r.hadWrongAttempt).length;
+      // Practice is raised only for a deck that was fully studied before the
+      // round, so the round that completes the study adds nothing to it.
+      if (coverageLocked) {
         final practiceGain = ProgressCalculator.calculateRoundPracticeGain(
-          correctTermCountOfDeck: correctCount,
-          termCountOfRound: roundTermCount,
+          mode: mode,
+          cardResultsOfDeck: cardResults,
+          termCountOfDeck: totalDeckTerms,
         );
         newPractice = math.min(
           newPractice + practiceGain,
@@ -171,7 +171,9 @@ class DeckProgressRepository {
     });
   }
 
-  Future<Map<String, int>> getTermCoverages(
+  /// The studied value of each term of the deck that has one, 0 to 100, by
+  /// term id. A term no round has asked yet has no entry.
+  Future<Map<String, double>> getTermCoverages(
     String targetLang,
     String deckId,
   ) async {
@@ -183,7 +185,7 @@ class DeckProgressRepository {
     return {
       for (final row in rows)
         row[DbSchema.colTermId] as String:
-            (row[DbSchema.colCoverage] as num).toInt(),
+            (row[DbSchema.colCoverage] as num).toDouble(),
     };
   }
 
@@ -308,28 +310,16 @@ class DeckProgressRepository {
           '${DbSchema.colTargetLang} = ? AND ${DbSchema.colDeckId} = ? AND ${DbSchema.colTermId} = ?',
       whereArgs: [targetLang, deckId, termId],
     );
-    int coverage =
-        rows.isEmpty ? 0 : (rows.first[DbSchema.colCoverage] as num).toInt();
-
-    final isWrite = mode == QuizMode.write;
-
-    if (isWrite &&
-        hadWrongAttempt &&
-        coverage > ProgressConstants.coverageWriteFloor) {
-      coverage = ProgressConstants.coverageWriteFloor;
-    }
-
-    if (isWrite) {
-      coverage = math.min(
-        coverage + ProgressConstants.coverageWriteIncrement,
-        ProgressConstants.coverageMax,
-      );
-    } else if (coverage < ProgressConstants.coveragePickCap) {
-      coverage = math.min(
-        coverage + ProgressConstants.coveragePickIncrement,
-        ProgressConstants.coveragePickCap,
-      );
-    }
+    // A value may hold half points. The column is declared for whole
+    // numbers; the database keeps a value with a fraction in it as it is.
+    final coverageBeforeRound = rows.isEmpty
+        ? 0.0
+        : (rows.first[DbSchema.colCoverage] as num).toDouble();
+    final coverage = ProgressCalculator.calculateStudiedValueOfTermAfterRound(
+      valueBeforeRound: coverageBeforeRound,
+      mode: mode,
+      hadWrongAttempt: hadWrongAttempt,
+    );
 
     await txn.insert(
       DbSchema.tableTermCoverage,

@@ -77,8 +77,8 @@ lib/
 │   └── progress/                                  per-deck progress + retention tracking
 │       ├── model/
 │       │   ├── deck_progress.dart                   DeckProgress data class
-│       │   ├── progress_calculator.dart             retention formulas
-│       │   ├── progress_constants.dart              caps, thresholds, base contribution
+│       │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the practice raise of a round
+│       │   ├── progress_constants.dart              term points by mode, the share of a wrong answer, caps, thresholds, base contribution
 │       │   ├── quiz_mode.dart                       QuizMode enum (targetShown, nativeShown, write)
 │       │   ├── retention_level.dart                 RetentionLevel enum
 │       │   └── round_record.dart                    RoundRecord data class
@@ -109,18 +109,20 @@ lib/
 │   │
 │   └── quiz/                                      quiz round lifecycle
 │       ├── model/
+│       │   ├── deck_progress_gain.dart              DeckProgressGain, sealed: StudiedShareGain, StudiedShareHeldAtPickLimit, PracticeShareGain (how far a deck moved forward in a round: the share's end state and the points gained; none for a share picking can lift no further)
 │       │   ├── missed_entry.dart                    MissedEntry (card + user typed answer)
 │       │   ├── mode_selection.dart                  ModeSelection (mode + isTest)
-│       │   ├── round_state.dart                     RoundState (queue, scores, origin route)
-│       │   ├── round_type.dart                      RoundType enum (vocabulary, conjugations, agreement)
+│       │   ├── round_kind.dart                      RoundKind, sealed: DeckTrainingRound, DeckTestRound, TrainingOverDecksRound, ConjugationRound, AgreementRound (the rules a round goes by and the data of its kind)
+│       │   ├── round_state.dart                     RoundState (kind, title, mode, queue, scores, origin route)
 │       │   ├── vocab_card.dart                      VocabCard extends CardModel
 │       │   └── word_form_line.dart                  WordFormLine + ShownFormGroup (the forms of a word as a line of up to six words, as groups for tables and as accepted answers)
 │       ├── services/
 │       │   ├── agreement_round_builder_service.dart  AgreementRoundBuilderService (agreement queue builder)
 │       │   ├── card_generation_service.dart          CardGenerationService (vocab card building)
+│       │   ├── deck_progress_gain_builder_service.dart DeckProgressGainBuilderService (a deck's gain from its progress before a round and after it)
 │       │   ├── quiz_options_service.dart             QuizOptionsService (multiple choice options)
-│       │   ├── quiz_round_state_notifier_service.dart QuizRoundStateNotifierService (round state Notifier)
-│       │   ├── quiz_service.dart                     QuizService (round provider, persist, end, nav state)
+│       │   ├── quiz_round_state_notifier_service.dart QuizRoundStateNotifierService (round state Notifier: a starter for each kind of round, the two answer methods, restart)
+│       │   ├── quiz_service.dart                     QuizService (round provider, persist by the round's kind, the last round's deck progress gains, end, nav state)
 │       │   ├── quiz_utils_service.dart               QuizUtilsService (answer normalization/comparison, typed answers with word forms)
 │       │   └── word_form_line_builder_service.dart   WordFormLineBuilderService (a word's line and groups of forms from its forms and its type's scheme)
 │       ├── ui/
@@ -148,10 +150,15 @@ lib/
 │   ├── quiz/                                      quiz screens (subslices)
 │   │   ├── result/                                  quiz result subslice
 │   │   │   └── ui/
+│   │   │       ├── result_cards_limit_note.dart        ResultCardsLimitNote widget (the danger note under a deck that cards can take no further)
+│   │   │       ├── result_deck_progress_gain_card.dart ResultDeckProgressGainCard widget (a deck's title with its practice box, the bar of the share's end state and the points gained)
 │   │   │       └── result_page.dart                    quiz result screen
 │   │   └── round/                                   quiz round subslice
 │   │       └── ui/
-│   │           ├── round_page.dart                     quiz round screen
+│   │           ├── round_page.dart                     quiz round screen (the one path of every answer: card or no card, then record)
+│   │           ├── round_pick_answer_area.dart         RoundPickAnswerArea widget (the grid of offered answers; judges the picked one)
+│   │           ├── round_question_card.dart            RoundQuestionCard widget (the word asked, its note, the hint for a pair of verbs)
+│   │           ├── round_typed_answer_area.dart        RoundTypedAnswerArea widget (one field for a word, two for a pair of verbs; judges what is typed)
 │   │           ├── term_aspect_pair_lines.dart         TermAspectPairLines widget (the two verbs of an aspect pair, each behind the name of its aspect)
 │   │           ├── term_example.dart                   TermExample widget (a term's example behind its label, its marked word in bold)
 │   │           ├── term_forms_line.dart                TermFormsLine widget (a term's forms as one bold line with a link to the sheet of tables, "more" or "table"; two lines for a pair of verbs)
@@ -213,6 +220,7 @@ lib/
 │       ├── elements/                                elements shared by the vocab widgets
 │       │   └── ui/
 │       │       ├── vocab_counted_name_list.dart         LangwijVocabCountedNameList widget (count of terms or decks + names; preview or full)
+│       │       ├── vocab_deck_title_with_mastery_stars.dart LangwijVocabDeckTitleWithMasteryStars widget (a deck's title with the practice box at the end of its line for a fully studied deck)
 │       │       ├── vocab_mastery_star.dart              LangwijVocabMasteryStar widget (one star of the practice box, by kind)
 │       │       └── vocab_mastery_stars.dart             LangwijVocabMasteryStars widget (practice box: finished practices as stars; collapsed or expanded)
 │       ├── level_accordion/                         level accordion subslice

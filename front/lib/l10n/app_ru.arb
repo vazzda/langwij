@@ -163,6 +163,8 @@
 
   "result_correctTitle": "Верные ответы",
   "result_correctSubtitle": "Слова с верным ответом",
+  "result_cardsLimitNote": "Карточки больше не продвигают эту колоду. Чтобы идти дальше, теперь нужен ввод.",
+  "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Сообщить о проблеме",
   "bugReport_typeBadTranslation": "Плохой перевод",

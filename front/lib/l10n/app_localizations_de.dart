@@ -530,6 +530,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get result_correctSubtitle => 'Wörter mit richtiger Antwort';
 
   @override
+  String get result_cardsLimitNote =>
+      'Mit Karten kommt dieser Stapel nicht weiter. Um voranzukommen, nutze ab jetzt das Tippen.';
+
+  @override
+  String result_deckProgressGain(int percent) {
+    return '+$percent%';
+  }
+
+  @override
   String get bugReport_title => 'Problem melden';
 
   @override

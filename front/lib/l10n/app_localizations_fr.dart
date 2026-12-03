@@ -535,6 +535,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get result_correctSubtitle => 'Mots avec une bonne réponse';
 
   @override
+  String get result_cardsLimitNote =>
+      'Les cartes ne peuvent plus faire avancer ce paquet. Pour continuer, passe désormais à la saisie.';
+
+  @override
+  String result_deckProgressGain(int percent) {
+    return '+$percent%';
+  }
+
+  @override
   String get bugReport_title => 'Signaler un problème';
 
   @override

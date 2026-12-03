@@ -163,6 +163,8 @@
 
   "result_correctTitle": "Richtige Antworten",
   "result_correctSubtitle": "Wörter mit richtiger Antwort",
+  "result_cardsLimitNote": "Mit Karten kommt dieser Stapel nicht weiter. Um voranzukommen, nutze ab jetzt das Tippen.",
+  "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Problem melden",
   "bugReport_typeBadTranslation": "Schlechte Übersetzung",

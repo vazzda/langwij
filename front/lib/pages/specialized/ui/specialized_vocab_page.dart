@@ -251,36 +251,39 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
     );
     if (selection == null || !context.mounted) return;
 
-    final int selectedCount;
-    if (selection.isTest) {
-      selectedCount = cardCount;
-    } else {
-      final picked = await showLangwijQuestionCountSheet(
-        context,
-        l10n,
-        totalCount: cardCount,
-      );
-      if (picked == null || !context.mounted) return;
-      selectedCount = picked;
-    }
-
     final scrollOffset = _scrollController.hasClients
         ? _scrollController.offset
         : 0.0;
 
-    ref
-        .read(QuizService.round.notifier)
-        .startVocab(
-          deck: deck,
-          targetPack: targetPack,
-          nativePack: nativePack,
-          mode: selection.mode,
-          questionCount: selectedCount,
-          originRoute: AppRoutes.specialized,
-          originScrollOffset: scrollOffset,
-          isTest: selection.isTest,
-          terms: dictionary.terms,
-        );
+    if (selection.isTest) {
+      ref.read(QuizService.round.notifier).startDeckTest(
+            deck: deck,
+            targetPack: targetPack,
+            nativePack: nativePack,
+            originRoute: AppRoutes.specialized,
+            originScrollOffset: scrollOffset,
+            terms: dictionary.terms,
+          );
+    } else {
+      final questionCount = await showLangwijQuestionCountSheet(
+        context,
+        l10n,
+        totalCount: cardCount,
+      );
+      if (questionCount == null || !context.mounted) return;
+
+      await ref.read(QuizService.round.notifier).startDeckTraining(
+            deck: deck,
+            deckName: deckCard.numberedName,
+            targetPack: targetPack,
+            nativePack: nativePack,
+            mode: selection.mode,
+            questionCount: questionCount,
+            originRoute: AppRoutes.specialized,
+            originScrollOffset: scrollOffset,
+            terms: dictionary.terms,
+          );
+    }
     if (context.mounted) context.go(AppRoutes.round);
   }
 }

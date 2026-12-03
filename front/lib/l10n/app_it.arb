@@ -163,6 +163,8 @@
 
   "result_correctTitle": "Risposte corrette",
   "result_correctSubtitle": "Parole con risposta corretta",
+  "result_cardsLimitNote": "Le carte non possono più far avanzare questo mazzo. Per andare avanti, usa la scrittura d'ora in poi.",
+  "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Segnala un problema",
   "bugReport_typeBadTranslation": "Traduzione errata",

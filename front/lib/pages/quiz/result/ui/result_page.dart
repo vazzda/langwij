@@ -12,6 +12,9 @@ import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/bug_report/ui/bug_report_sheet.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
 
+import 'result_cards_limit_note.dart';
+import 'result_deck_progress_gain_card.dart';
+
 class ResultPage extends ConsumerWidget {
   const ResultPage({super.key});
 
@@ -20,6 +23,7 @@ class ResultPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final t = FlesselThemes.of(context);
     final round = ref.watch(QuizService.round);
+    final deckProgressGains = ref.watch(QuizService.lastRoundDeckProgressGains);
 
     if (round == null) {
       return const Scaffold(body: Center(child: FlesselSpinner()));
@@ -49,6 +53,20 @@ class ResultPage extends ConsumerWidget {
                 ],
               ),
             ),
+            // How far each deck of the round moved forward, a card for each
+            // deck whose share rose; nothing for a round without such gains.
+            for (final (gainIndex, gain) in deckProgressGains.indexed) ...[
+              if (gainIndex > 0) const FlesselGap.s(),
+              ResultDeckProgressGainCard(gain: gain),
+            ],
+            // Under a deck that a round of cards could not move: why it
+            // stands still and what moves it on.
+            if (deckProgressGains.any(
+              (gain) => gain is StudiedShareHeldAtPickLimit,
+            )) ...[
+              const FlesselGap.s(),
+              const ResultCardsLimitNote(),
+            ],
             const FlesselGap.xl(),
             Row(
               children: [
@@ -56,55 +74,15 @@ class ResultPage extends ConsumerWidget {
                   child: FlesselButton(
                     variant: FlesselVariant.accent,
                     label: l10n.again,
-                    onPressed: () {
-                      final round = ref.read(QuizService.round);
-                      if (round == null) return;
+                    onPressed: () async {
+                      if (ref.read(QuizService.round) == null) return;
 
-                      if (round.allCards != null) {
-                        ref.read(QuizService.round.notifier).restartFromAllCards();
-                        if (context.mounted) {
-                          context.go(AppRoutes.round);
-                        }
-                        return;
+                      await ref
+                          .read(QuizService.round.notifier)
+                          .restartFromAllCards();
+                      if (context.mounted) {
+                        context.go(AppRoutes.round);
                       }
-
-                      final groups = ref.read(GroupService.groups).valueOrNull;
-                      if (groups == null) return;
-                      if (round.roundType == RoundType.agreement) {
-                        final adjId = round.adjectiveGroupId;
-                        if (adjId == null) return;
-                        try {
-                          final adjGroup = groups.firstWhere(
-                            (g) => g.id == adjId,
-                          );
-                          ref.read(QuizService.round.notifier).startAgreement(
-                                adjectiveGroup: adjGroup,
-                                allGroups: groups,
-                                mode: round.mode,
-                                questionCount: round.requestedCount,
-                                originRoute: round.originRoute,
-                              );
-                          if (context.mounted) {
-                            context.go(AppRoutes.round);
-                          }
-                        } catch (_) {}
-                        return;
-                      }
-
-                      try {
-                        final group = groups.firstWhere(
-                          (g) => g.id == round.deckId,
-                        );
-                        ref.read(QuizService.round.notifier).start(
-                              group: group,
-                              mode: round.mode,
-                              questionCount: round.requestedCount,
-                              originRoute: round.originRoute,
-                            );
-                        if (context.mounted) {
-                          context.go(AppRoutes.round);
-                        }
-                      } catch (_) {}
                     },
                   ),
                 ),

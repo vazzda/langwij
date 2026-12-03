@@ -324,11 +324,14 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
 
     ref.read(QuizService.round.notifier).startTrainingOverDecks(
       decks: [for (final deckCard in decksOfMix) deckCard.deck],
+      deckNameByDeckId: {
+        for (final deckCard in decksOfMix)
+          deckCard.deck.id: deckCard.numberedName,
+      },
       targetPack: targetPack,
       nativePack: nativePack,
       mode: selection.mode,
       questionCount: questionCount,
-      roundId: segmentSection.segmentId,
       roundName: l10n.vocab_mixName,
       originRoute: AppRoutes.home,
       originScrollOffset: scrollOffset,
@@ -368,36 +371,39 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     );
     if (selection == null || !context.mounted) return;
 
-    final int selectedCount;
-    if (selection.isTest) {
-      selectedCount = cardCount;
-    } else {
-      final picked = await showLangwijQuestionCountSheet(
-        context,
-        l10n,
-        totalCount: cardCount,
-      );
-      if (picked == null || !context.mounted) return;
-      selectedCount = picked;
-    }
-
     final scrollOffset = _scrollController.hasClients
         ? _scrollController.offset
         : 0.0;
 
-    ref
-        .read(QuizService.round.notifier)
-        .startVocab(
-          deck: deck,
-          targetPack: targetPack,
-          nativePack: nativePack,
-          mode: selection.mode,
-          questionCount: selectedCount,
-          originRoute: AppRoutes.home,
-          originScrollOffset: scrollOffset,
-          isTest: selection.isTest,
-          terms: dictionary.terms,
-        );
+    if (selection.isTest) {
+      ref.read(QuizService.round.notifier).startDeckTest(
+            deck: deck,
+            targetPack: targetPack,
+            nativePack: nativePack,
+            originRoute: AppRoutes.home,
+            originScrollOffset: scrollOffset,
+            terms: dictionary.terms,
+          );
+    } else {
+      final questionCount = await showLangwijQuestionCountSheet(
+        context,
+        l10n,
+        totalCount: cardCount,
+      );
+      if (questionCount == null || !context.mounted) return;
+
+      await ref.read(QuizService.round.notifier).startDeckTraining(
+            deck: deck,
+            deckName: deckCard.numberedName,
+            targetPack: targetPack,
+            nativePack: nativePack,
+            mode: selection.mode,
+            questionCount: questionCount,
+            originRoute: AppRoutes.home,
+            originScrollOffset: scrollOffset,
+            terms: dictionary.terms,
+          );
+    }
     if (context.mounted) context.go(AppRoutes.round);
   }
 }

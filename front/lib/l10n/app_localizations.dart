@@ -1028,6 +1028,18 @@ abstract class AppLocalizations {
   /// **'Words you answered correctly'**
   String get result_correctSubtitle;
 
+  /// No description provided for @result_cardsLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards can take this deck no further. To move on, use typing from now.'**
+  String get result_cardsLimitNote;
+
+  /// No description provided for @result_deckProgressGain.
+  ///
+  /// In en, this message translates to:
+  /// **'+{percent}%'**
+  String result_deckProgressGain(int percent);
+
   /// No description provided for @bugReport_title.
   ///
   /// In en, this message translates to:

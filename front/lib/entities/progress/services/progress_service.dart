@@ -77,7 +77,6 @@ class ProgressService {
     required QuizMode mode,
     required List<CardResult> cardResults,
     required int totalDeckTerms,
-    required int roundTermCount,
   }) async {
     final langSettings = await _ref.read(ConfigService.languageSettings.future);
     final repo = await _ref.read(ProgressInternalService.deckProgressRepository.future);
@@ -87,9 +86,19 @@ class ProgressService {
       mode: mode,
       cardResults: cardResults,
       totalDeckTerms: totalDeckTerms,
-      roundTermCount: roundTermCount,
     );
     _ref.read(ProgressInternalService.revision.notifier).state++;
+  }
+
+  /// The studied value of each term of the deck that has one, 0 to 100, in
+  /// the language being learned, by term id. A term no round has asked yet
+  /// has no entry.
+  Future<Map<String, double>> readStudiedValueByTermIdOfDeck(
+    String deckId,
+  ) async {
+    final langSettings = await _ref.read(ConfigService.languageSettings.future);
+    final repo = await _ref.read(ProgressInternalService.deckProgressRepository.future);
+    return repo.getTermCoverages(langSettings.targetLang, deckId);
   }
 
   Future<bool> recordRound({

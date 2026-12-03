@@ -5,8 +5,8 @@ import 'package:langwij/l10n/app_localizations.dart';
 import '../../deck_card/model/vocab_deck_card_data.dart';
 import '../../deck_card/model/vocab_deck_study_phase.dart';
 import '../../elements/ui/vocab_counted_name_list.dart';
+import '../../elements/ui/vocab_deck_title_with_mastery_stars.dart';
 import '../../elements/ui/vocab_mastery_star.dart';
-import '../../elements/ui/vocab_mastery_stars.dart';
 
 /// The deck that is about to be trained, shown in the mode sheet above the
 /// modes, in a card of its own: its title, its term count with its words,
@@ -96,7 +96,12 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildTitleWithPracticeBox(context),
+            // The practice box stands beside the title once the deck is
+            // fully studied.
+            LangwijVocabDeckTitleWithMasteryStars(
+              title: title,
+              finishedPracticeCount: isFullyStudied ? mastery : null,
+            ),
             const FlesselGap.m(),
             LangwijVocabCountedNameList(
               l10n: l10n,
@@ -114,33 +119,6 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  /// The title and, once the deck is fully studied, the practice box at
-  /// the end of its line, in the form a deck card shows. The box keeps its
-  /// width, so a long title goes on to further lines beside it.
-  Widget _buildTitleWithPracticeBox(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: _buildTitle(context)),
-        if (isFullyStudied) ...[
-          const FlesselGap.s(),
-          LangwijVocabMasteryStars(
-            finishedPracticeCount: mastery,
-            form: VocabMasteryStarsForm.collapsed,
-          ),
-        ],
-      ],
-    );
-  }
-
-  /// The title in the font the vocabulary list gives the title of a deck
-  /// card.
-  Widget _buildTitle(BuildContext context) {
-    final t = FlesselThemes.of(context);
-
-    return Text(title, style: FlesselFonts.displayL.copyWith(color: t.fg));
   }
 
   /// The studied label with the studied share as a percent, as one text:

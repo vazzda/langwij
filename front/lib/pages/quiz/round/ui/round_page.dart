@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,18 +7,23 @@ import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/entities/group/group.dart';
 import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/features/quiz/quiz.dart';
-import 'package:langwij/features/quiz/ui/answer_grid.dart';
-import 'package:langwij/features/quiz/ui/display_english.dart';
 import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
-import 'package:langwij/l10n/app_localizations_ext.dart';
 
 import 'answer_feedback_card.dart';
+import 'round_pick_answer_area.dart';
+import 'round_question_card.dart';
+import 'round_typed_answer_area.dart';
 import 'term_detail_card.dart';
-import 'term_example.dart';
-import 'term_title.dart';
 
+/// The screen of a round in progress: the question, the area where it is
+/// answered and, after an answer, the card with its outcome.
+///
+/// Every answer, picked or typed, goes one way: the answer area judges it
+/// and hands it to the page, which shows its card or records it at once, by
+/// the rules of the round's kind and the learner's choice to skip the cards
+/// of correct answers.
 class RoundPage extends ConsumerStatefulWidget {
   const RoundPage({super.key});
 
@@ -29,17 +32,10 @@ class RoundPage extends ConsumerStatefulWidget {
 }
 
 class _RoundPageState extends ConsumerState<RoundPage> {
-  final _writeController = TextEditingController();
-  final _writeController2 = TextEditingController();
-  final _writeFocusNode = FocusNode();
-  final _random = Random();
   bool _hasFinalized = false;
 
+  /// The answer whose card is on screen; none while a question is asked.
   AnswerFeedback? _answerFeedback;
-
-  /// The answers picked for the question on screen; none before the first
-  /// question of a pick round is shown.
-  _OfferedAnswers? _offeredAnswers;
 
   final _answerFeedbackPopupNotifier =
       ValueNotifier<({int seq, int col, bool isCorrect})>((
@@ -50,9 +46,6 @@ class _RoundPageState extends ConsumerState<RoundPage> {
 
   @override
   void dispose() {
-    _writeController.dispose();
-    _writeController2.dispose();
-    _writeFocusNode.dispose();
     _answerFeedbackPopupNotifier.dispose();
     super.dispose();
   }
@@ -62,7 +55,6 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     final l10n = AppLocalizations.of(context)!;
     final t = FlesselThemes.of(context);
     final round = ref.watch(QuizService.round);
-    final asyncGroups = ref.watch(GroupService.groups);
     final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
       ref.watch(ConfigService.appSettings),
     );
@@ -87,41 +79,11 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     }
 
     final card = round.currentCard!;
-
-    GroupModel? group;
-    if (round.allCards == null) {
-      final groupsList = asyncGroups.valueOrNull;
-      final lookupId = round.roundType == RoundType.agreement
-          ? round.adjectiveGroupId
-          : round.deckId;
-      if (lookupId != null && groupsList != null) {
-        try {
-          group = groupsList.firstWhere((g) => g.id == lookupId);
-        } catch (_) {
-          group = null;
-        }
-      }
-      if (round.roundType != RoundType.agreement && group == null) {
-        return const Scaffold(body: Center(child: FlesselSpinner()));
-      }
-    }
-
-    final title =
-        round.deckName ??
-        (group != null
-            ? l10n.groupLabel(group.labelKey)
-            : (round.roundType == RoundType.agreement
-                  ? l10n.parentAgreement
-                  : ''));
-    final allCardsForOptions =
-        round.allCards ??
-        (round.roundType == RoundType.agreement ? round.queue : group!.cards);
-    final promptText = _buildPromptText(card, round.mode, l10n);
-    final promptNote = _findNoteOfPromptWord(card, round.mode);
+    final shownAnswer = _answerFeedback;
 
     return FlesselScaffold(
       topBar: LangwijHeader.withExitButton(
-        title: title,
+        title: round.title,
         exitTooltip: l10n.exitRound,
         onExitPressed: () => _showExitConfirm(context, ref, l10n),
       ),
@@ -158,33 +120,12 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                 ),
               ),
             ),
-            _answerFeedback != null &&
-                    _answerFeedback!.isCorrect &&
-                    !round.isTest &&
-                    card is VocabCard
+            shownAnswer != null && shownAnswer.isCorrect && card is VocabCard
                 ? TermDetailCard(card: card)
-                : FlesselCard(
-                    margin: FlesselSize.none,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TermTitle(text: promptText),
-                        if (promptNote != null) ...[
-                          const FlesselGap.s(),
-                          TermExample(example: promptNote),
-                        ],
-                        if (card is PairVocabCard &&
-                            round.mode == QuizMode.write) ...[
-                          const FlesselGap.s(),
-                          FlesselNote(text: l10n.quiz_aspectPairPrompt),
-                        ],
-                      ],
-                    ),
-                  ),
-            // A test round shows no answer card at all, so it offers no
-            // choice about skipping one.
-            if (!round.isTest)
+                : RoundQuestionCard(card: card, mode: round.mode),
+            // A round that shows no answer cards offers no choice about
+            // skipping one.
+            if (round.kind.showsAnswerCards)
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: FlesselSwitchLabeled(
@@ -200,15 +141,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
               clipBehavior: Clip.none,
               children: [
                 _AnswerFeedbackPopup(notifier: _answerFeedbackPopupNotifier),
-                _buildInteractiveSection(
-                  context,
-                  round,
-                  card,
-                  allCardsForOptions,
-                  ref,
-                  l10n,
-                  t,
-                ),
+                _buildAnswerSection(round, card),
               ],
             ),
           ],
@@ -217,97 +150,82 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
   }
 
-  Widget _buildInteractiveSection(
-    BuildContext context,
-    RoundState round,
-    CardModel card,
-    List<CardModel> allCardsForOptions,
-    WidgetRef ref,
-    AppLocalizations l10n,
-    FlesselThemeData t,
-  ) {
-    if (_answerFeedback != null) {
+  /// The card of the answer just given, or the area where the question on
+  /// screen is answered: typing fields or a grid of offered answers, by the
+  /// mode of the round.
+  Widget _buildAnswerSection(RoundState round, CardModel card) {
+    final shownAnswer = _answerFeedback;
+    if (shownAnswer != null) {
       return AnswerFeedbackCard(
-        feedback: _answerFeedback!,
+        feedback: shownAnswer,
         mode: round.mode,
-        onNext: () => _onNextAfterFeedback(ref),
+        onNext: () => _recordAnswerShownOnCard(shownAnswer),
       );
     }
 
-    if (round.mode == QuizMode.write) {
-      if (card is PairVocabCard) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.quiz_aspectImperfective,
-              style: FlesselFonts.contentL.copyWith(color: t.fg),
-            ),
-            const FlesselGap.s(),
-            FlesselTextInput(
-              controller: _writeController,
-              focusNode: _writeFocusNode,
-              autofocus: true,
-              textInputAction: TextInputAction.next,
-              autocorrect: false,
-              enableSuggestions: false,
-            ),
-            const FlesselGap.m(),
-            Text(
-              l10n.quiz_aspectPerfective,
-              style: FlesselFonts.contentL.copyWith(color: t.fg),
-            ),
-            const FlesselGap.s(),
-            FlesselTextInput(
-              controller: _writeController2,
-              onSubmitted: (_) => _submitWritePair(ref),
-              textInputAction: TextInputAction.done,
-              autocorrect: false,
-              enableSuggestions: false,
-            ),
-            const FlesselGap.l(),
-            FlesselButton(
-              variant: FlesselVariant.accent,
-              label: l10n.submit,
-              onPressed: () => _submitWritePair(ref),
-            ),
-          ],
-        );
-      }
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.yourAnswer,
-            style: FlesselFonts.contentL.copyWith(color: t.fg),
-          ),
-          const FlesselGap.s(),
-          FlesselTextInput(
-            controller: _writeController,
-            focusNode: _writeFocusNode,
-            onSubmitted: (_) => _submitWrite(context, ref),
-            autofocus: true,
-            textInputAction: TextInputAction.done,
-            autocorrect: false,
-            enableSuggestions: false,
-          ),
-          const FlesselGap.l(),
-          FlesselButton(
-            variant: FlesselVariant.accent,
-            label: l10n.submit,
-            onPressed: () => _submitWrite(context, ref),
-          ),
-        ],
-      );
+    return switch (round.mode) {
+      QuizMode.write => RoundTypedAnswerArea(
+          card: card,
+          allCards: round.allCards,
+          onAnswered: _takeAnswer,
+        ),
+      QuizMode.targetShown || QuizMode.nativeShown => RoundPickAnswerArea(
+          card: card,
+          mode: round.mode,
+          allCards: round.allCards,
+          answersTakenBefore: round.correctCount + round.wrongCount,
+          onAnswered: _takeAnswer,
+        ),
+    };
+  }
+
+  /// Takes the answer the learner gave, whichever way it was given. Its
+  /// card is shown where the round shows answer cards and the learner did
+  /// not choose to skip it; otherwise the answer is recorded at once, with
+  /// only the brief floating label of the outcome.
+  void _takeAnswer(AnswerFeedback answer) {
+    final round = ref.read(QuizService.round);
+    if (round == null) return;
+
+    if (_showsCardOfAnswer(answer, round.kind)) {
+      setState(() {
+        _answerFeedback = answer;
+      });
+      return;
     }
 
-    return _buildOptionsTileGrid(
-      round.mode,
-      card,
-      allCardsForOptions,
-      l10n,
-      answersTakenBefore: round.correctCount + round.wrongCount,
+    _fireAnswerFeedbackPopup(isCorrect: answer.isCorrect);
+    _recordAnswer(answer);
+  }
+
+  /// Whether [answer] gets its card: never in a round of a kind that shows
+  /// none, and not for a correct answer when the learner chose to skip the
+  /// cards of those.
+  bool _showsCardOfAnswer(AnswerFeedback answer, RoundKind kind) {
+    if (!kind.showsAnswerCards) return false;
+
+    final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
+      ref.read(ConfigService.appSettings),
     );
+    return !(answer.isCorrect && skipsCorrectAnswerCard);
+  }
+
+  /// Records the answer whose card is on screen and takes the card away,
+  /// which brings the next question.
+  void _recordAnswerShownOnCard(AnswerFeedback answer) {
+    _recordAnswer(answer);
+    setState(() {
+      _answerFeedback = null;
+    });
+  }
+
+  void _recordAnswer(AnswerFeedback answer) {
+    final roundNotifier = ref.read(QuizService.round.notifier);
+    if (answer.isCorrect) {
+      roundNotifier.answerCorrect();
+    } else {
+      roundNotifier.answerWrong(userTypedAnswer: answer.userTypedAnswer);
+    }
   }
 
   void _fireAnswerFeedbackPopup({required bool isCorrect, int col = -1}) {
@@ -367,334 +285,6 @@ class _RoundPageState extends ConsumerState<RoundPage> {
   /// answer; the setting's default while the settings are still being read.
   bool _skipsCorrectAnswerCardIn(AsyncValue<AppSettings> appSettings) =>
       (appSettings.valueOrNull ?? const AppSettings()).skipsCorrectAnswerCard;
-
-  /// Records an answer and moves on to the next term with no answer card,
-  /// showing only the brief floating label of the outcome. Every answer of a
-  /// test round goes this way, and so does a correct answer of any other
-  /// round when the learner chose to skip its card.
-  void _recordAnswerWithoutFeedbackCard(
-    WidgetRef ref, {
-    required bool isCorrect,
-    String? userTypedAnswer,
-  }) {
-    _fireAnswerFeedbackPopup(isCorrect: isCorrect);
-    if (isCorrect) {
-      ref.read(QuizService.round.notifier).answerCorrect();
-    } else {
-      ref
-          .read(QuizService.round.notifier)
-          .answerWrong(userTypedAnswer: userTypedAnswer);
-    }
-    _writeController.clear();
-    _writeController2.clear();
-    _requestWriteFocus();
-  }
-
-  void _showAnswerFeedbackDetail({
-    required bool isCorrect,
-    required String correctAnswer,
-    String? correctAnswerDisplay,
-    String? userTypedAnswer,
-    String? userAnswerDisplay,
-    ({String typed, String correct, bool ok})? pairImperfective,
-    ({String typed, String correct, bool ok})? pairPerfective,
-  }) {
-    final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
-      ref.read(ConfigService.appSettings),
-    );
-    if (isCorrect && skipsCorrectAnswerCard) {
-      _recordAnswerWithoutFeedbackCard(ref, isCorrect: true);
-      return;
-    }
-
-    setState(() {
-      _answerFeedback = AnswerFeedback(
-        isCorrect: isCorrect,
-        correctAnswer: correctAnswer,
-        correctAnswerDisplay: correctAnswerDisplay,
-        userTypedAnswer: userTypedAnswer,
-        userAnswerDisplay: userAnswerDisplay,
-        pairImperfective: pairImperfective,
-        pairPerfective: pairPerfective,
-      );
-    });
-  }
-
-  void _onNextAfterFeedback(WidgetRef ref) {
-    final feedback = _answerFeedback!;
-    if (feedback.isCorrect) {
-      ref.read(QuizService.round.notifier).answerCorrect();
-    } else {
-      ref
-          .read(QuizService.round.notifier)
-          .answerWrong(userTypedAnswer: feedback.userTypedAnswer);
-    }
-    setState(() {
-      _answerFeedback = null;
-    });
-    _writeController.clear();
-    _writeController2.clear();
-    _requestWriteFocus();
-  }
-
-  void _requestWriteFocus() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _writeFocusNode.requestFocus();
-    });
-  }
-
-  String _buildPromptText(
-    CardModel card,
-    QuizMode mode,
-    AppLocalizations l10n,
-  ) {
-    if (card is EndingCard) {
-      return mode == QuizMode.targetShown
-          ? '${card.pronoun} ${card.targetText}'
-          : displayNativeForCard(card, l10n);
-    }
-    return mode == QuizMode.targetShown ? card.targetText : card.nativeText;
-  }
-
-  /// The note of the word shown as the question, in that word's own language;
-  /// null when the card has none.
-  String? _findNoteOfPromptWord(CardModel card, QuizMode mode) {
-    if (card is! VocabCard) return null;
-    return mode == QuizMode.targetShown ? card.targetNote : card.nativeNote;
-  }
-
-  void _submitWritePair(WidgetRef ref) {
-    final round = ref.read(QuizService.round);
-    if (round == null || round.currentCard == null) return;
-    final card = round.currentCard! as PairVocabCard;
-
-    final raw1 = _writeController.text.trim();
-    final raw2 = _writeController2.text.trim();
-    // Each field takes its own verb, or any form of that verb.
-    final ok1 = isTypedAnswerOneOf(raw1, [
-      card.imperfectiveText,
-      ...card.imperfectiveAcceptedForms,
-    ]);
-    final ok2 = isTypedAnswerOneOf(raw2, [
-      card.perfectiveText,
-      ...card.perfectiveAcceptedForms,
-    ]);
-    final isCorrect = ok1 && ok2;
-
-    if (round.isTest) {
-      _recordAnswerWithoutFeedbackCard(
-        ref,
-        isCorrect: isCorrect,
-        userTypedAnswer: isCorrect ? null : '$raw1 / $raw2',
-      );
-      return;
-    }
-
-    _showAnswerFeedbackDetail(
-      isCorrect: isCorrect,
-      correctAnswer: card.targetAnswer,
-      userTypedAnswer: '$raw1 / $raw2',
-      userAnswerDisplay: '$raw1 / $raw2',
-      pairImperfective: isCorrect
-          ? null
-          : (typed: raw1, correct: card.imperfectiveText, ok: ok1),
-      pairPerfective: isCorrect
-          ? null
-          : (typed: raw2, correct: card.perfectiveText, ok: ok2),
-    );
-    _writeController.clear();
-    _writeController2.clear();
-  }
-
-  /// The answers offered for the question on screen: those picked earlier
-  /// for this very question, or a fresh pick when the question is new.
-  _OfferedAnswers _findOrPickOfferedAnswers(
-    QuizMode mode,
-    CardModel question,
-    List<CardModel> allCards,
-    int answersTakenBefore,
-  ) {
-    final keptAnswers = _offeredAnswers;
-    if (keptAnswers != null &&
-        keptAnswers.isFor(question, answersTakenBefore)) {
-      return keptAnswers;
-    }
-
-    final pickedAnswers = mode == QuizMode.targetShown
-        ? _OfferedAnswers(
-            question: question,
-            answersTakenBefore: answersTakenBefore,
-            optionCards: buildMultipleChoiceOptionCards(
-              correctCard: question,
-              allCards: allCards,
-              random: _random,
-            ),
-          )
-        : _OfferedAnswers(
-            question: question,
-            answersTakenBefore: answersTakenBefore,
-            optionTexts: buildMultipleChoiceOptions(
-              mode: mode,
-              correctAnswer: question.targetAnswer,
-              allCards: allCards,
-              random: _random,
-            ),
-          );
-    _offeredAnswers = pickedAnswers;
-    return pickedAnswers;
-  }
-
-  Widget _buildOptionsTileGrid(
-    QuizMode mode,
-    CardModel correctCard,
-    List<CardModel> allCards,
-    AppLocalizations l10n, {
-    required int answersTakenBefore,
-  }) {
-    final offeredAnswers = _findOrPickOfferedAnswers(
-      mode,
-      correctCard,
-      allCards,
-      answersTakenBefore,
-    );
-    if (mode == QuizMode.targetShown) {
-      final optionCards = offeredAnswers.optionCards;
-      return LangwijAnswerGrid(
-        labels: [
-          for (final optionCard in optionCards)
-            displayNativeForCard(optionCard, l10n),
-        ],
-        onAnswerSelected: (index) => _onOptionSelectedSerbianShown(
-          correctCard,
-          optionCards[index],
-          allCards,
-          l10n,
-        ),
-      );
-    }
-
-    final optionTexts = offeredAnswers.optionTexts;
-    return LangwijAnswerGrid(
-      labels: optionTexts,
-      onAnswerSelected: (index) => _onOptionSelectedEnglishShown(
-        correctCard,
-        optionTexts[index],
-        allCards,
-        l10n,
-      ),
-    );
-  }
-
-  void _onOptionSelectedSerbianShown(
-    CardModel correctCard,
-    CardModel chosenCard,
-    List<CardModel> allCards,
-    AppLocalizations l10n,
-  ) {
-    final validAnswers = validAnswersForPrompt(
-      currentCard: correctCard,
-      mode: QuizMode.targetShown,
-      allCards: allCards,
-    );
-    final isCorrect = validAnswers.contains(chosenCard.nativeText);
-    _showAnswerFeedbackDetail(
-      isCorrect: isCorrect,
-      correctAnswer: correctCard.nativeText,
-      correctAnswerDisplay: displayNativeForCard(correctCard, l10n),
-      userAnswerDisplay: displayNativeForCard(chosenCard, l10n),
-    );
-  }
-
-  void _onOptionSelectedEnglishShown(
-    CardModel correctCard,
-    String chosen,
-    List<CardModel> allCards,
-    AppLocalizations l10n,
-  ) {
-    final validAnswers = validAnswersForPrompt(
-      currentCard: correctCard,
-      mode: QuizMode.nativeShown,
-      allCards: allCards,
-    );
-    final isCorrect = validAnswers.contains(chosen);
-    _showAnswerFeedbackDetail(
-      isCorrect: isCorrect,
-      correctAnswer: correctCard.targetAnswer,
-      correctAnswerDisplay: correctCard.targetAnswer,
-      userAnswerDisplay: chosen,
-    );
-  }
-
-  void _submitWrite(BuildContext context, WidgetRef ref) {
-    final round = ref.read(QuizService.round);
-    if (round == null || round.currentCard == null) return;
-    final card = round.currentCard!;
-    final allCards = round.allCards ?? [];
-    final correctAnswer = round.mode == QuizMode.targetShown
-        ? card.nativeText
-        : card.targetAnswer;
-    final raw = _writeController.text.trim();
-    final isCorrect = isTypedAnswerOneOf(
-      raw,
-      validTypedAnswersForPrompt(
-        currentCard: card,
-        mode: round.mode,
-        allCards: allCards,
-      ),
-    );
-
-    if (round.isTest) {
-      _recordAnswerWithoutFeedbackCard(
-        ref,
-        isCorrect: isCorrect,
-        userTypedAnswer: isCorrect ? null : raw,
-      );
-      return;
-    }
-
-    final l10n = AppLocalizations.of(context)!;
-    final display = round.mode == QuizMode.targetShown
-        ? displayNativeForCard(card, l10n)
-        : correctAnswer;
-    _showAnswerFeedbackDetail(
-      isCorrect: isCorrect,
-      correctAnswer: correctAnswer,
-      correctAnswerDisplay: display,
-      userTypedAnswer: raw,
-      userAnswerDisplay: raw,
-    );
-    _writeController.clear();
-  }
-}
-
-/// The answers a pick round offers for one question, picked once when the
-/// question is first shown. They are kept until the round has taken another
-/// answer, so a redraw of the page for any other reason shows the same
-/// answers in the same order.
-class _OfferedAnswers {
-  const _OfferedAnswers({
-    required this.question,
-    required this.answersTakenBefore,
-    this.optionCards = const [],
-    this.optionTexts = const [],
-  });
-
-  /// The card the answers were picked for.
-  final CardModel question;
-
-  /// How many answers the round had taken when they were picked. It tells a
-  /// question apart from the same card asked again later in the round.
-  final int answersTakenBefore;
-
-  /// The offered cards, when the question shows the word being learned.
-  final List<CardModel> optionCards;
-
-  /// The offered texts, when the question shows the learner's own word.
-  final List<String> optionTexts;
-
-  bool isFor(CardModel question, int answersTakenBefore) =>
-      identical(this.question, question) &&
-      this.answersTakenBefore == answersTakenBefore;
 }
 
 const _answerFeedbackPopupEnterMs = 100;

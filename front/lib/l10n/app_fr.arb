@@ -163,6 +163,8 @@
 
   "result_correctTitle": "Bonnes réponses",
   "result_correctSubtitle": "Mots avec une bonne réponse",
+  "result_cardsLimitNote": "Les cartes ne peuvent plus faire avancer ce paquet. Pour continuer, passe désormais à la saisie.",
+  "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Signaler un problème",
   "bugReport_typeBadTranslation": "Mauvaise traduction",

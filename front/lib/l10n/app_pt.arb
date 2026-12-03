@@ -163,6 +163,8 @@
 
   "result_correctTitle": "Respostas certas",
   "result_correctSubtitle": "Palavras com resposta certa",
+  "result_cardsLimitNote": "Os cartões já não fazem avançar este baralho. Para continuar, usa a digitação a partir de agora.",
+  "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Comunicar problema",
   "bugReport_typeBadTranslation": "Má tradução",

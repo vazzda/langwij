@@ -46,3 +46,7 @@ Validation at two stages:
 
 Extension: `app_localizations_ext.dart` — bridges data-driven label keys to gen-l10n. `plan.json` stores compact string keys (`"lang_english"`, `"groupEndingsImEAti"`); this extension resolves them to localized getters at runtime. `langLabel()` throws on unknown key (missing language = bug). `groupLabel()` returns raw key on miss (groups vary by language pack). New language or group: add ARB entry + case here.
 
+## Rounds
+
+A round is described once, when it starts, and its shared code obeys the description. `RoundKind` (sealed) names the kinds: `DeckTrainingRound`, `DeckTestRound`, `TrainingOverDecksRound`, `ConjugationRound`, `AgreementRound`. Each kind states its rules (`asksWrongCardAgain`, `showsAnswerCards`) and carries the data only it needs. `RoundState` holds the kind, the title, the mode and the queue; `QuizRoundStateNotifierService` has a starter for each kind and two answer methods for all of them. Nothing in the round asks which kind it runs: the notifier and `RoundPage` read the rules by name, and `QuizService.persistRound` stores the result through one exhaustive `switch` over the kinds, so a new kind does not compile until its storing is written. The mode decides only how an answer is given: `RoundPage` shows `RoundTypedAnswerArea` or `RoundPickAnswerArea`; each judges its answer and hands the page one `AnswerFeedback`, and the page alone decides whether its card is shown before it is recorded. Changing how one kind of round behaves is an edit to that kind's description.
+

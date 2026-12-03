@@ -1,25 +1,21 @@
 import 'package:langwij/entities/group/group.dart';
-import 'missed_entry.dart';
 import 'package:langwij/entities/progress/progress.dart';
-import 'round_type.dart';
 
+import 'missed_entry.dart';
+import 'round_kind.dart';
+
+/// A round in progress: what kind of round it is, the cards still to be
+/// asked and what has been answered so far.
 class RoundState {
   const RoundState({
-    required this.deckId,
+    required this.kind,
+    required this.title,
     required this.mode,
     required this.requestedCount,
-    required this.roundType,
     required this.originRoute,
+    required this.allCards,
     this.originScrollOffset = 0.0,
-    this.adjectiveGroupId,
-    this.deckName,
-    this.isTest = false,
-    this.isTrainingOverDecks = false,
-    this.totalDeckTerms = 0,
-    this.termDeckMap,
-    this.deckTermCounts,
     this.queue = const [],
-    this.allCards,
     this.correctCount = 0,
     this.wrongCount = 0,
     this.firstPassCorrect = 0,
@@ -29,24 +25,24 @@ class RoundState {
     this.roundWordIds = const {},
   });
 
-  final String deckId;
+  /// What the round is; it holds the rules the round goes by.
+  final RoundKind kind;
+
+  /// The name the round is shown under.
+  final String title;
+
+  /// How the answers are given: picked among offered ones, or typed.
   final QuizMode mode;
+
   final int requestedCount;
-  final RoundType roundType;
   final String originRoute;
   final double originScrollOffset;
-  final String? adjectiveGroupId;
-  final String? deckName;
-  final bool isTest;
-
-  /// True for a training round whose terms are drawn from several decks.
-  final bool isTrainingOverDecks;
-
-  final int totalDeckTerms;
-  final Map<String, String>? termDeckMap;
-  final Map<String, int>? deckTermCounts;
   final List<CardModel> queue;
-  final List<CardModel>? allCards;
+
+  /// Every card the round draws from: its queue was drawn from them, and
+  /// the offered wrong answers are taken from them.
+  final List<CardModel> allCards;
+
   final int correctCount;
   final int wrongCount;
   final int firstPassCorrect;
@@ -70,21 +66,14 @@ class RoundState {
     Set<String>? roundWordIds,
   }) {
     return RoundState(
-      deckId: deckId,
+      kind: kind,
+      title: title,
       mode: mode,
       requestedCount: requestedCount,
-      roundType: roundType,
       originRoute: originRoute,
-      originScrollOffset: originScrollOffset,
-      adjectiveGroupId: adjectiveGroupId,
-      deckName: deckName,
-      isTest: isTest,
-      isTrainingOverDecks: isTrainingOverDecks,
-      totalDeckTerms: totalDeckTerms,
-      termDeckMap: termDeckMap,
-      deckTermCounts: deckTermCounts,
-      queue: queue ?? this.queue,
       allCards: allCards,
+      originScrollOffset: originScrollOffset,
+      queue: queue ?? this.queue,
       correctCount: correctCount ?? this.correctCount,
       wrongCount: wrongCount ?? this.wrongCount,
       firstPassCorrect: firstPassCorrect ?? this.firstPassCorrect,

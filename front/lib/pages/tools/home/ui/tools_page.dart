@@ -191,7 +191,9 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
     final groupCards = <DrillGroupCardData>[];
 
     for (final group in groups) {
-      final progressId = isAgreement ? 'agreement:${group.id}' : group.id;
+      final progressId = isAgreement
+          ? AgreementRound.progressIdOfAdjectiveGroup(group.id)
+          : group.id;
       final progress = allProgress[progressId];
       final count = wordCount(group);
       final preview = GroupService.groupPreviewText(group);
@@ -245,15 +247,17 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
             allGroups: allGroups,
             mode: QuizMode.write,
             questionCount: selectedCount,
+            roundName: l10n.parentAgreement,
             originRoute: AppRoutes.tools,
             originScrollOffset: scrollOffset,
           );
     } else {
       ref.read(QuizService.instance).selectGroup(group);
-      ref.read(QuizService.round.notifier).start(
+      ref.read(QuizService.round.notifier).startConjugation(
             group: group,
             mode: QuizMode.write,
             questionCount: selectedCount,
+            roundName: groupData.name,
             originRoute: AppRoutes.tools,
             originScrollOffset: scrollOffset,
           );

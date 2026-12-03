@@ -528,6 +528,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get result_correctSubtitle => 'Palavras com resposta certa';
 
   @override
+  String get result_cardsLimitNote =>
+      'Os cartões já não fazem avançar este baralho. Para continuar, usa a digitação a partir de agora.';
+
+  @override
+  String result_deckProgressGain(int percent) {
+    return '+$percent%';
+  }
+
+  @override
   String get bugReport_title => 'Comunicar problema';
 
   @override

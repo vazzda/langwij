@@ -6,14 +6,27 @@ import 'package:langwij/entities/group/group.dart';
 import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 
+import '../model/deck_progress_gain.dart';
+import '../model/round_kind.dart';
 import '../model/round_state.dart';
-import '../model/round_type.dart';
 import '../model/vocab_card.dart';
+import 'deck_progress_gain_builder_service.dart';
 import 'quiz_round_state_notifier_service.dart';
 
 class QuizService {
   QuizService(this._ref);
   final Ref _ref;
+
+  /// The share of its group that a drill round is counted to have covered.
+  ///
+  /// A drill round has never been told how many terms its group holds, so
+  /// the share has always been counted as none. With it the round adds
+  /// nothing to the progress of the group, and only the date of the group's
+  /// last round is stored. This is the conduct found in the code; it is
+  /// kept as found.
+  static const double _coveredShareOfDrillGroup = 0.0;
+
+  static const double _fullScorePercent = 100.0;
 
   static final instance = Provider((ref) => QuizService(ref));
 
@@ -22,6 +35,12 @@ class QuizService {
   );
 
   static final lastRoundContributed = StateProvider<bool>((ref) => true);
+
+  /// How far each deck of the last stored round moved forward in it, in
+  /// the order of the round's decks. Only the decks whose share rose are
+  /// here; a round of a kind that shows no such gains leaves none.
+  static final lastRoundDeckProgressGains =
+      StateProvider<List<DeckProgressGain>>((ref) => const []);
 
   static final selectedGroup = StateProvider<GroupModel?>((ref) => null);
 
@@ -43,6 +62,8 @@ class QuizService {
     _ref.read(scrollOffsetToRestore.notifier).state = null;
   }
 
+  /// Stores the finished round: its answers in the day's activity, then its
+  /// result in the way of its kind.
   Future<void> persistRound() async {
     try {
       final roundState = _ref.read(round);
@@ -50,99 +71,119 @@ class QuizService {
         debugPrint('QuizService.persistRound: round is null');
         return;
       }
+      _ref.read(lastRoundDeckProgressGains.notifier).state = const [];
       await _ref.read(ActivityService.instance).addRound(
         correct: roundState.correctCount,
         wrong: roundState.wrongCount,
         wordIds: roundState.roundWordIds,
       );
 
-      final total = roundState.correctCount + roundState.wrongCount;
-      final score = total > 0 ? (roundState.correctCount * 100.0 / total) : 0.0;
-
-      if (roundState.roundType == RoundType.vocabulary) {
-        await _persistVocabRound(roundState, score);
-      } else {
-        await _persistNonVocabRound(roundState, score);
-      }
-
-      if (roundState.allCards != null) {
-        final termIds = roundState.roundWordIds
-            .map((wid) => wid.split(':').first)
-            .toSet();
-        await _ref.read(ProgressService.instance).addTermsTouched(termIds);
+      switch (roundState.kind) {
+        case final DeckTrainingRound deckTraining:
+          await _persistAndPublishDeckProgressGains(
+            deckNameByDeckId: {deckTraining.deckId: deckTraining.deckName},
+            mode: roundState.mode,
+            persist: () => _persistDeckTraining(roundState, deckTraining),
+          );
+          await _addMetTermsOfRound(roundState);
+        case final DeckTestRound deckTest:
+          await _persistDeckTest(roundState, deckTest);
+          await _addMetTermsOfRound(roundState);
+        case final TrainingOverDecksRound trainingOverDecks:
+          await _persistAndPublishDeckProgressGains(
+            deckNameByDeckId: trainingOverDecks.deckNameByDeckId,
+            mode: roundState.mode,
+            persist: () =>
+                _persistTrainingOverDecks(roundState, trainingOverDecks),
+          );
+          await _addMetTermsOfRound(roundState);
+        case ConjugationRound(:final progressId) ||
+              AgreementRound(:final progressId):
+          await _persistDrillRound(roundState, progressId);
       }
     } catch (e, st) {
       debugPrint('QuizService.persistRound error: $e\n$st');
     }
   }
 
-  Future<void> _persistVocabRound(RoundState roundState, double roundScore) async {
-    if (roundState.isTest) {
-      await _persistTestRound(roundState);
-      return;
-    }
+  /// Runs [persist], which stores a round answered in [mode], and publishes
+  /// how far each deck named in [deckNameByDeckId] moved forward by it: the
+  /// progress of the decks is read before the storing and after it.
+  Future<void> _persistAndPublishDeckProgressGains({
+    required Map<String, String> deckNameByDeckId,
+    required QuizMode mode,
+    required Future<void> Function() persist,
+  }) async {
+    final progressBeforeByDeckId =
+        await _ref.read(ProgressService.allDeckProgress.future);
+    await persist();
+    final progressAfterByDeckId =
+        await _ref.read(ProgressService.allDeckProgress.future);
 
-    if (roundState.isTrainingOverDecks) {
-      await _persistTrainingOverDecks(roundState, roundScore);
-      return;
-    }
+    _ref.read(lastRoundDeckProgressGains.notifier).state = [
+      for (final MapEntry(key: deckId, value: deckName)
+          in deckNameByDeckId.entries)
+        if (DeckProgressGainBuilderService.buildGainOrNull(
+              deckName: deckName,
+              before: progressBeforeByDeckId[deckId] ??
+                  DeckProgress(deckId: deckId),
+              after: progressAfterByDeckId[deckId] ??
+                  DeckProgress(deckId: deckId),
+              mode: mode,
+            )
+            case final gain?)
+          gain,
+    ];
+  }
 
-    final missedTermIds = <String>{};
-    for (final entry in roundState.missedEntries) {
-      if (entry.card is VocabCard) {
-        missedTermIds.add((entry.card as VocabCard).wordId);
-      }
-    }
-
-    final cardResults = roundState.roundWordIds.map((termId) => CardResult(
-      termId: termId,
-      hadWrongAttempt: missedTermIds.contains(termId),
-    )).toList();
+  Future<void> _persistDeckTraining(
+    RoundState roundState,
+    DeckTrainingRound deckTraining,
+  ) async {
+    final missedTermIds = _findMissedTermIds(roundState);
+    final cardResults = [
+      for (final termId in roundState.roundWordIds)
+        CardResult(
+          termId: termId,
+          hadWrongAttempt: missedTermIds.contains(termId),
+        ),
+    ];
 
     await _ref.read(ProgressService.instance).recordVocabRound(
-      deckId: roundState.deckId,
+      deckId: deckTraining.deckId,
       mode: roundState.mode,
       cardResults: cardResults,
-      totalDeckTerms: roundState.totalDeckTerms,
-      // The round was on this deck alone, so its terms are the whole round.
-      roundTermCount: cardResults.length,
+      totalDeckTerms: deckTraining.termCountOfDeck,
     );
 
     _ref.read(lastRoundContributed.notifier).state = true;
   }
 
-  Future<void> _persistTestRound(RoundState roundState) async {
-    final testCoverage = roundState.totalDeckTerms > 0
-        ? (roundState.firstPassCorrect / roundState.totalDeckTerms) * 100.0
+  Future<void> _persistDeckTest(
+    RoundState roundState,
+    DeckTestRound deckTest,
+  ) async {
+    final termCountOfDeck = deckTest.termCountOfDeck;
+    final testCoverage = termCountOfDeck > 0
+        ? (roundState.firstPassCorrect / termCountOfDeck) * _fullScorePercent
         : 0.0;
 
     await _ref.read(ProgressService.instance).recordTestResult(
-      deckId: roundState.deckId,
+      deckId: deckTest.deckId,
       testCoverage: testCoverage,
     );
 
     _ref.read(lastRoundContributed.notifier).state = true;
   }
 
-  Future<void> _persistTrainingOverDecks(RoundState roundState, double roundScore) async {
-    if (roundState.mode != QuizMode.write) {
-      _ref.read(lastRoundContributed.notifier).state = false;
-      return;
-    }
-
-    final termDeckMap = roundState.termDeckMap!;
-    final deckTermCounts = roundState.deckTermCounts!;
-
-    final missedTermIds = <String>{};
-    for (final entry in roundState.missedEntries) {
-      if (entry.card is VocabCard) {
-        missedTermIds.add((entry.card as VocabCard).wordId);
-      }
-    }
-
+  Future<void> _persistTrainingOverDecks(
+    RoundState roundState,
+    TrainingOverDecksRound trainingOverDecks,
+  ) async {
+    final missedTermIds = _findMissedTermIds(roundState);
     final resultsByDeck = <String, List<CardResult>>{};
     for (final termId in roundState.roundWordIds) {
-      final deckId = termDeckMap[termId];
+      final deckId = trainingOverDecks.deckIdByTermId[termId];
       if (deckId == null) continue;
       resultsByDeck.putIfAbsent(deckId, () => []).add(
         CardResult(
@@ -159,34 +200,52 @@ class QuizService {
         deckId: deckId,
         mode: roundState.mode,
         cardResults: cardResults,
-        totalDeckTerms: deckTermCounts[deckId] ?? 0,
-        // The round was spread over several decks; each deck's raise is
-        // measured against all the terms of the round.
-        roundTermCount: roundState.roundWordIds.length,
+        totalDeckTerms: trainingOverDecks.termCountByDeckId[deckId] ?? 0,
       );
     }
 
     _ref.read(lastRoundContributed.notifier).state = true;
   }
 
-  Future<void> _persistNonVocabRound(RoundState roundState, double roundScore) async {
-    final modeCap = _modeCap(roundState.mode);
-    final totalTerms = roundState.totalDeckTerms;
-    final coverage = totalTerms > 0
-        ? roundState.roundTermCount / totalTerms
+  /// Stores a drill round of the tools, a conjugation or an agreement one,
+  /// under [progressId].
+  Future<void> _persistDrillRound(
+    RoundState roundState,
+    String progressId,
+  ) async {
+    final answerCount = roundState.correctCount + roundState.wrongCount;
+    final score = answerCount > 0
+        ? roundState.correctCount * _fullScorePercent / answerCount
         : 0.0;
-    final total = roundState.correctCount + roundState.wrongCount;
-    final accuracy = total > 0 ? roundState.correctCount / total : 0.0;
+    final accuracy =
+        answerCount > 0 ? roundState.correctCount / answerCount : 0.0;
 
-    _ref.read(lastRoundContributed.notifier).state = await _ref.read(ProgressService.instance).recordRound(
-      deckId: roundState.deckId,
-      score: roundScore,
-      mode: roundState.mode,
-      modeCap: modeCap,
-      coverage: coverage,
-      accuracy: accuracy,
-    );
+    _ref.read(lastRoundContributed.notifier).state =
+        await _ref.read(ProgressService.instance).recordRound(
+              deckId: progressId,
+              score: score,
+              mode: roundState.mode,
+              modeCap: _modeCap(roundState.mode),
+              coverage: _coveredShareOfDrillGroup,
+              accuracy: accuracy,
+            );
+  }
 
+  /// Adds the terms of a vocabulary round to the terms the learner has met.
+  Future<void> _addMetTermsOfRound(RoundState roundState) async {
+    final termIds = roundState.roundWordIds
+        .map((wordId) => wordId.split(':').first)
+        .toSet();
+    await _ref.read(ProgressService.instance).addTermsTouched(termIds);
+  }
+
+  /// The ids of the terms that were answered wrong at least once in the
+  /// round.
+  static Set<String> _findMissedTermIds(RoundState roundState) {
+    return {
+      for (final entry in roundState.missedEntries)
+        if (entry.card case final VocabCard missedCard) missedCard.wordId,
+    };
   }
 
   static double _modeCap(QuizMode mode) {

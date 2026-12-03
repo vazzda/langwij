@@ -163,6 +163,8 @@
 
   "result_correctTitle": "Tačni odgovori",
   "result_correctSubtitle": "Reči sa tačnim odgovorom",
+  "result_cardsLimitNote": "Kartice više ne mogu da pomere ovaj špil. Da ideš dalje, od sada koristi kucanje.",
+  "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Prijavi problem",
   "bugReport_typeBadTranslation": "Loš prevod",

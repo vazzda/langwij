@@ -530,6 +530,15 @@ class AppLocalizationsSr extends AppLocalizations {
   String get result_correctSubtitle => 'Reči sa tačnim odgovorom';
 
   @override
+  String get result_cardsLimitNote =>
+      'Kartice više ne mogu da pomere ovaj špil. Da ideš dalje, od sada koristi kucanje.';
+
+  @override
+  String result_deckProgressGain(int percent) {
+    return '+$percent%';
+  }
+
+  @override
   String get bugReport_title => 'Prijavi problem';
 
   @override
