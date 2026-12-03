@@ -149,7 +149,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pageInfoTooltip => 'Об этой странице';
 
   @override
-  String get termCard_showMoreForms => 'показать ещё';
+  String get termCard_showMoreForms => 'ещё';
+
+  @override
+  String get termCard_viewFormsTable => 'таблица';
 
   @override
   String get forms_groupPlural => 'Множественное число';
@@ -594,34 +597,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get termCard_example => 'Пример:';
 
   @override
-  String get termCard_typePhrase => 'Фраза';
+  String get termCard_typePhrase => 'фраза';
 
   @override
-  String get termCard_typeInterrogative => 'Вопросительное слово';
+  String get termCard_typeInterrogative => 'вопросительное слово';
 
   @override
-  String get termCard_typePronoun => 'Местоимение';
+  String get termCard_typePronoun => 'местоимение';
 
   @override
-  String get termCard_typePreposition => 'Предлог';
+  String get termCard_typePreposition => 'предлог';
 
   @override
-  String get termCard_typeConjunction => 'Союз';
+  String get termCard_typeConjunction => 'союз';
 
   @override
-  String get termCard_typeNumeral => 'Числительное';
+  String get termCard_typeNumeral => 'числительное';
 
   @override
-  String get termCard_typeVerb => 'Глагол';
+  String get termCard_typeVerb => 'глагол';
 
   @override
-  String get termCard_typeAdverb => 'Наречие';
+  String get termCard_typeAdverb => 'наречие';
 
   @override
-  String get termCard_typeAdjective => 'Прилагательное';
+  String get termCard_typeAdjective => 'прилагательное';
 
   @override
-  String get termCard_typeNoun => 'Существительное';
+  String get termCard_typeNoun => 'существительное';
 
   @override
   String get termCard_genderMasculine => 'мужской';

@@ -85,7 +85,17 @@
     "gender": "m"
   },
   "to_answer": {
-    "text": "responder"
+    "text": "responder",
+    "forms": {
+      "present": {
+        "sg1": "respondo",
+        "sg2": "respondes",
+        "sg3": "responde",
+        "pl1": "respondemos",
+        "pl2": "respondéis",
+        "pl3": "responden"
+      }
+    }
   },
   "answer_n": {
     "text": "respuesta",
@@ -112,7 +122,10 @@
   },
   "apple": {
     "text": "manzana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "manzanas"
+    }
   },
   "april": {
     "text": "abril",
@@ -135,7 +148,17 @@
     "gender": "m"
   },
   "to_arrive": {
-    "text": "llegar"
+    "text": "llegar",
+    "forms": {
+      "present": {
+        "sg1": "llego",
+        "sg2": "llegas",
+        "sg3": "llega",
+        "pl1": "llegamos",
+        "pl2": "llegáis",
+        "pl3": "llegan"
+      }
+    }
   },
   "artery": {
     "text": "arteria",
@@ -196,7 +219,10 @@
   },
   "baby": {
     "text": "bebé",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bebés"
+    }
   },
   "back_body": {
     "text": "espalda",
@@ -227,7 +253,10 @@
   },
   "bank": {
     "text": "banco",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bancos"
+    }
   },
   "basket": {
     "text": "cesta",
@@ -281,11 +310,17 @@
   },
   "bed": {
     "text": "cama",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "camas"
+    }
   },
   "bedroom": {
     "text": "dormitorio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dormitorios"
+    }
   },
   "bee": {
     "text": "abeja",
@@ -299,7 +334,17 @@
     "text": "antes"
   },
   "to_begin": {
-    "text": "comenzar"
+    "text": "comenzar",
+    "forms": {
+      "present": {
+        "sg1": "comienzo",
+        "sg2": "comienzas",
+        "sg3": "comienza",
+        "pl1": "comenzamos",
+        "pl2": "comenzáis",
+        "pl3": "comienzan"
+      }
+    }
   },
   "behind": {
     "text": "detrás"
@@ -400,7 +445,10 @@
   },
   "boy": {
     "text": "niño",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "niños"
+    }
   },
   "boyfriend": {
     "text": "novio",
@@ -438,7 +486,10 @@
   },
   "bridge": {
     "text": "puente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "puentes"
+    }
   },
   "bright": {
     "m": "brillante",
@@ -456,7 +507,10 @@
   },
   "brother": {
     "text": "hermano",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "hermanos"
+    }
   },
   "brown": {
     "m": "marrón",
@@ -486,7 +540,10 @@
   },
   "bus": {
     "text": "autobús",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "autobuses"
+    }
   },
   "but": {
     "text": "pero"
@@ -514,7 +571,17 @@
     "gender": "m"
   },
   "to_call": {
-    "text": "llamar"
+    "text": "llamar",
+    "forms": {
+      "present": {
+        "sg1": "llamo",
+        "sg2": "llamas",
+        "sg3": "llama",
+        "pl1": "llamamos",
+        "pl2": "llamáis",
+        "pl3": "llaman"
+      }
+    }
   },
   "to_call_back": {
     "text": "devolver la llamada"
@@ -547,7 +614,10 @@
   },
   "car": {
     "text": "coche",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "coches"
+    }
   },
   "to_care": {
     "text": "cuidar"
@@ -590,7 +660,10 @@
   },
   "chair": {
     "text": "silla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sillas"
+    }
   },
   "champion": {
     "text": "campeón",
@@ -619,7 +692,10 @@
   },
   "cheese": {
     "text": "queso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "quesos"
+    }
   },
   "chemical": {
     "text": "químico",
@@ -635,11 +711,17 @@
   },
   "chicken_meat": {
     "text": "pollo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pollos"
+    }
   },
   "child": {
     "text": "hijo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "hijos"
+    }
   },
   "chocolate": {
     "text": "chocolate",
@@ -658,7 +740,10 @@
   },
   "city": {
     "text": "ciudad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ciudades"
+    }
   },
   "classroom": {
     "text": "aula",
@@ -688,7 +773,17 @@
     "gender": "m"
   },
   "to_close": {
-    "text": "cerrar"
+    "text": "cerrar",
+    "forms": {
+      "present": {
+        "sg1": "cierro",
+        "sg2": "cierras",
+        "sg3": "cierra",
+        "pl1": "cerramos",
+        "pl2": "cerráis",
+        "pl3": "cierran"
+      }
+    }
   },
   "closed": {
     "m": "cerrado",
@@ -827,7 +922,17 @@
     "gender": "m"
   },
   "to_count": {
-    "text": "contar"
+    "text": "contar",
+    "forms": {
+      "present": {
+        "sg1": "cuento",
+        "sg2": "cuentas",
+        "sg3": "cuenta",
+        "pl1": "contamos",
+        "pl2": "contáis",
+        "pl3": "cuentan"
+      }
+    }
   },
   "country": {
     "text": "país",
@@ -877,7 +982,10 @@
   },
   "cup": {
     "text": "taza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tazas"
+    }
   },
   "currency": {
     "text": "moneda",
@@ -923,7 +1031,10 @@
   },
   "day": {
     "text": "día",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "días"
+    }
   },
   "dead": {
     "m": "muerto",
@@ -1058,7 +1169,10 @@
   },
   "door": {
     "text": "puerta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "puertas"
+    }
   },
   "dough": {
     "text": "masa",
@@ -1166,7 +1280,10 @@
   },
   "egg": {
     "text": "huevo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "huevos"
+    }
   },
   "eight": {
     "text": "ocho"
@@ -1235,7 +1352,10 @@
   },
   "evening": {
     "text": "tarde",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tardes"
+    }
   },
   "everywhere": {
     "text": "en todas partes"
@@ -1302,7 +1422,10 @@
   },
   "family": {
     "text": "familia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "familias"
+    }
   },
   "fantasy": {
     "text": "fantasía",
@@ -1322,7 +1445,10 @@
   },
   "father": {
     "text": "padre",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "padres"
+    }
   },
   "to_fear": {
     "text": "temer"
@@ -1382,7 +1508,17 @@
     "gender": "m"
   },
   "to_finish": {
-    "text": "terminar"
+    "text": "terminar",
+    "forms": {
+      "present": {
+        "sg1": "termino",
+        "sg2": "terminas",
+        "sg3": "termina",
+        "pl1": "terminamos",
+        "pl2": "termináis",
+        "pl3": "terminan"
+      }
+    }
   },
   "fire": {
     "text": "fuego",
@@ -1394,7 +1530,10 @@
   },
   "fish": {
     "text": "pescado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pescados"
+    }
   },
   "fish_animal": {
     "text": "pez",
@@ -1409,7 +1548,10 @@
   },
   "floor": {
     "text": "piso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pisos"
+    }
   },
   "flour": {
     "text": "harina",
@@ -1450,7 +1592,10 @@
   },
   "fork": {
     "text": "tenedor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tenedores"
+    }
   },
   "forward": {
     "text": "adelante"
@@ -1468,7 +1613,10 @@
   },
   "friday": {
     "text": "viernes",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "viernes"
+    }
   },
   "friend": {
     "text": "amigo",
@@ -1549,7 +1697,10 @@
   },
   "girl": {
     "text": "niña",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "niñas"
+    }
   },
   "girlfriend": {
     "text": "novia",
@@ -1574,7 +1725,10 @@
   },
   "glass_cup": {
     "text": "vaso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vasos"
+    }
   },
   "glass_material": {
     "text": "vidrio",
@@ -1756,7 +1910,17 @@
     "f": "saludable"
   },
   "to_hear": {
-    "text": "oír"
+    "text": "oír",
+    "forms": {
+      "present": {
+        "sg1": "oigo",
+        "sg2": "oyes",
+        "sg3": "oye",
+        "pl1": "oímos",
+        "pl2": "oís",
+        "pl3": "oyen"
+      }
+    }
   },
   "heart_organ": {
     "text": "corazón",
@@ -1785,7 +1949,8 @@
     "note": "Mi amigo me *ayuda*."
   },
   "her": {
-    "text": "su"
+    "text": "su",
+    "forms": null
   },
   "here": {
     "text": "aquí",
@@ -1803,14 +1968,28 @@
     "text": "contratar"
   },
   "his": {
-    "text": "su"
+    "text": "su",
+    "forms": null
   },
   "to_hold": {
-    "text": "sostener"
+    "text": "sostener",
+    "forms": {
+      "present": {
+        "sg1": "sostengo",
+        "sg2": "sostienes",
+        "sg3": "sostiene",
+        "pl1": "sostenemos",
+        "pl2": "sostenéis",
+        "pl3": "sostienen"
+      }
+    }
   },
   "home": {
     "text": "hogar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "hogares"
+    }
   },
   "homework": {
     "text": "tarea",
@@ -1878,7 +2057,10 @@
   },
   "hour": {
     "text": "hora",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "horas"
+    }
   },
   "how": {
     "text": "cómo",
@@ -1904,7 +2086,10 @@
   },
   "husband": {
     "text": "esposo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "esposos"
+    }
   },
   "hypothesis": {
     "text": "hipótesis",
@@ -2075,7 +2260,10 @@
   },
   "key": {
     "text": "llave",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "llaves"
+    }
   },
   "kidney": {
     "text": "riñón",
@@ -2089,7 +2277,10 @@
   },
   "kitchen": {
     "text": "cocina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cocinas"
+    }
   },
   "knee": {
     "text": "rodilla",
@@ -2097,7 +2288,10 @@
   },
   "knife_utensil": {
     "text": "cuchillo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cuchillos"
+    }
   },
   "to_know": {
     "text": "saber",
@@ -2131,7 +2325,10 @@
   },
   "lamp": {
     "text": "lámpara",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "lámparas"
+    }
   },
   "land": {
     "text": "tierra",
@@ -2172,14 +2369,34 @@
     "gender": "f"
   },
   "to_learn": {
-    "text": "aprender"
+    "text": "aprender",
+    "forms": {
+      "present": {
+        "sg1": "aprendo",
+        "sg2": "aprendes",
+        "sg3": "aprende",
+        "pl1": "aprendemos",
+        "pl2": "aprendéis",
+        "pl3": "aprenden"
+      }
+    }
   },
   "leather": {
     "text": "cuero",
     "gender": "m"
   },
   "to_leave": {
-    "text": "partir"
+    "text": "partir",
+    "forms": {
+      "present": {
+        "sg1": "parto",
+        "sg2": "partes",
+        "sg3": "parte",
+        "pl1": "partimos",
+        "pl2": "partís",
+        "pl3": "parten"
+      }
+    }
   },
   "lecture": {
     "text": "conferencia",
@@ -2252,13 +2469,33 @@
     "gender": "m"
   },
   "to_listen": {
-    "text": "escuchar"
+    "text": "escuchar",
+    "forms": {
+      "present": {
+        "sg1": "escucho",
+        "sg2": "escuchas",
+        "sg3": "escucha",
+        "pl1": "escuchamos",
+        "pl2": "escucháis",
+        "pl3": "escuchan"
+      }
+    }
   },
   "little": {
     "text": "poco"
   },
   "to_live": {
-    "text": "vivir"
+    "text": "vivir",
+    "forms": {
+      "present": {
+        "sg1": "vivo",
+        "sg2": "vives",
+        "sg3": "vive",
+        "pl1": "vivimos",
+        "pl2": "vivís",
+        "pl3": "viven"
+      }
+    }
   },
   "liver": {
     "text": "hígado",
@@ -2281,7 +2518,17 @@
     "f": "larga"
   },
   "to_look_at": {
-    "text": "mirar"
+    "text": "mirar",
+    "forms": {
+      "present": {
+        "sg1": "miro",
+        "sg2": "miras",
+        "sg3": "mira",
+        "pl1": "miramos",
+        "pl2": "miráis",
+        "pl3": "miran"
+      }
+    }
   },
   "to_look_for": {
     "text": "buscar"
@@ -2325,7 +2572,17 @@
     "gender": "m"
   },
   "to_make": {
-    "text": "hacer"
+    "text": "hacer",
+    "forms": {
+      "present": {
+        "sg1": "hago",
+        "sg2": "haces",
+        "sg3": "hace",
+        "pl1": "hacemos",
+        "pl2": "hacéis",
+        "pl3": "hacen"
+      }
+    }
   },
   "makeup": {
     "text": "maquillaje",
@@ -2333,11 +2590,17 @@
   },
   "man": {
     "text": "hombre",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "hombres"
+    }
   },
   "map": {
     "text": "mapa",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mapas"
+    }
   },
   "march": {
     "text": "marzo",
@@ -2348,7 +2611,10 @@
   },
   "market": {
     "text": "mercado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mercados"
+    }
   },
   "maroon": {
     "m": "granate",
@@ -2393,7 +2659,17 @@
     "note": "Toma tu *medicina*."
   },
   "to_meet": {
-    "text": "conocer"
+    "text": "conocer",
+    "forms": {
+      "present": {
+        "sg1": "conozco",
+        "sg2": "conoces",
+        "sg3": "conoce",
+        "pl1": "conocemos",
+        "pl2": "conocéis",
+        "pl3": "conocen"
+      }
+    }
   },
   "to_meet_up": {
     "text": "encontrarse"
@@ -2420,11 +2696,15 @@
   },
   "milk": {
     "text": "leche",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "minute": {
     "text": "minuto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "minutos"
+    }
   },
   "mirror": {
     "text": "espejo",
@@ -2436,7 +2716,10 @@
   },
   "monday": {
     "text": "lunes",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lunes"
+    }
   },
   "money": {
     "text": "dinero",
@@ -2465,14 +2748,20 @@
   },
   "morning": {
     "text": "mañana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mañanas"
+    }
   },
   "mostly": {
     "text": "mayormente"
   },
   "mother": {
     "text": "madre",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "madres"
+    }
   },
   "mountain": {
     "text": "montaña",
@@ -2595,7 +2884,10 @@
   },
   "night": {
     "text": "noche",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "noches"
+    }
   },
   "nightstand": {
     "text": "mesita de noche",
@@ -2653,7 +2945,10 @@
   },
   "office": {
     "text": "oficina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "oficinas"
+    }
   },
   "often": {
     "text": "a menudo"
@@ -2686,7 +2981,17 @@
     "text": "solo"
   },
   "to_open": {
-    "text": "abrir"
+    "text": "abrir",
+    "forms": {
+      "present": {
+        "sg1": "abro",
+        "sg2": "abres",
+        "sg3": "abre",
+        "pl1": "abrimos",
+        "pl2": "abrís",
+        "pl3": "abren"
+      }
+    }
   },
   "or": {
     "text": "o",
@@ -2748,7 +3053,10 @@
   },
   "parent": {
     "text": "padre",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "padres"
+    }
   },
   "park": {
     "text": "parque",
@@ -2793,14 +3101,27 @@
     "gender": "m"
   },
   "to_pay": {
-    "text": "pagar"
+    "text": "pagar",
+    "forms": {
+      "present": {
+        "sg1": "pago",
+        "sg2": "pagas",
+        "sg3": "paga",
+        "pl1": "pagamos",
+        "pl2": "pagáis",
+        "pl3": "pagan"
+      }
+    }
   },
   "to_pay_for": {
     "text": "pagar"
   },
   "payment": {
     "text": "pago",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pagos"
+    }
   },
   "peace": {
     "text": "paz",
@@ -2832,7 +3153,10 @@
   },
   "person": {
     "text": "persona",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "personas"
+    }
   },
   "phone": {
     "text": "teléfono",
@@ -2872,7 +3196,10 @@
   },
   "plane": {
     "text": "avión",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "aviones"
+    }
   },
   "plastic": {
     "text": "plástico",
@@ -2880,14 +3207,27 @@
   },
   "plate": {
     "text": "plato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "platos"
+    }
   },
   "plateau": {
     "text": "meseta",
     "gender": "f"
   },
   "to_play": {
-    "text": "jugar"
+    "text": "jugar",
+    "forms": {
+      "present": {
+        "sg1": "juego",
+        "sg2": "juegas",
+        "sg3": "juega",
+        "pl1": "jugamos",
+        "pl2": "jugáis",
+        "pl3": "juegan"
+      }
+    }
   },
   "to_play_instrument": {
     "text": "tocar"
@@ -2928,7 +3268,10 @@
   },
   "potato": {
     "text": "papa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "papas"
+    }
   },
   "power": {
     "text": "poder",
@@ -2955,7 +3298,10 @@
   },
   "price": {
     "text": "precio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "precios"
+    }
   },
   "problem": {
     "text": "problema",
@@ -2997,7 +3343,17 @@
     "text": "empujar"
   },
   "to_put": {
-    "text": "poner"
+    "text": "poner",
+    "forms": {
+      "present": {
+        "sg1": "pongo",
+        "sg2": "pones",
+        "sg3": "pone",
+        "pl1": "ponemos",
+        "pl2": "ponéis",
+        "pl3": "ponen"
+      }
+    }
   },
   "to_put_on": {
     "text": "ponerse"
@@ -3048,7 +3404,17 @@
     "gender": "f"
   },
   "to_read": {
-    "text": "leer"
+    "text": "leer",
+    "forms": {
+      "present": {
+        "sg1": "leo",
+        "sg2": "lees",
+        "sg3": "lee",
+        "pl1": "leemos",
+        "pl2": "leéis",
+        "pl3": "leen"
+      }
+    }
   },
   "reality": {
     "text": "realidad",
@@ -3060,7 +3426,10 @@
   },
   "receipt": {
     "text": "recibo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "recibos"
+    }
   },
   "to_receive": {
     "text": "recibir"
@@ -3113,7 +3482,8 @@
   },
   "rice": {
     "text": "arroz",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "rich": {
     "m": "rico",
@@ -3133,7 +3503,10 @@
   },
   "road": {
     "text": "camino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "caminos"
+    }
   },
   "to_roast": {
     "text": "asar"
@@ -3144,7 +3517,10 @@
   },
   "room": {
     "text": "habitación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "habitaciones"
+    }
   },
   "rope": {
     "text": "cuerda",
@@ -3159,7 +3535,17 @@
     "gender": "f"
   },
   "to_run": {
-    "text": "correr"
+    "text": "correr",
+    "forms": {
+      "present": {
+        "sg1": "corro",
+        "sg2": "corres",
+        "sg3": "corre",
+        "pl1": "corremos",
+        "pl2": "corréis",
+        "pl3": "corren"
+      }
+    }
   },
   "sad": {
     "m": "triste",
@@ -3175,7 +3561,8 @@
   },
   "salt": {
     "text": "sal",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "salty": {
     "m": "salado",
@@ -3187,7 +3574,10 @@
   },
   "saturday": {
     "text": "sábado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sábados"
+    }
   },
   "sauce": {
     "text": "salsa",
@@ -3205,7 +3595,17 @@
     "gender": "f"
   },
   "to_say": {
-    "text": "decir"
+    "text": "decir",
+    "forms": {
+      "present": {
+        "sg1": "digo",
+        "sg2": "dices",
+        "sg3": "dice",
+        "pl1": "decimos",
+        "pl2": "decís",
+        "pl3": "dicen"
+      }
+    }
   },
   "scarf": {
     "text": "bufanda",
@@ -3268,13 +3668,33 @@
     "gender": "f"
   },
   "to_see": {
-    "text": "ver"
+    "text": "ver",
+    "forms": {
+      "present": {
+        "sg1": "veo",
+        "sg2": "ves",
+        "sg3": "ve",
+        "pl1": "vemos",
+        "pl2": "veis",
+        "pl3": "ven"
+      }
+    }
   },
   "to_seem": {
     "text": "parecer"
   },
   "to_sell": {
-    "text": "vender"
+    "text": "vender",
+    "forms": {
+      "present": {
+        "sg1": "vendo",
+        "sg2": "vendes",
+        "sg3": "vende",
+        "pl1": "vendemos",
+        "pl2": "vendéis",
+        "pl3": "venden"
+      }
+    }
   },
   "semester": {
     "text": "semestre",
@@ -3380,7 +3800,17 @@
     "text": "gritar"
   },
   "to_show": {
-    "text": "mostrar"
+    "text": "mostrar",
+    "forms": {
+      "present": {
+        "sg1": "muestro",
+        "sg2": "muestras",
+        "sg3": "muestra",
+        "pl1": "mostramos",
+        "pl2": "mostráis",
+        "pl3": "muestran"
+      }
+    }
   },
   "show_n": {
     "text": "espectáculo",
@@ -3418,10 +3848,23 @@
   },
   "sister": {
     "text": "hermana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "hermanas"
+    }
   },
   "to_sit": {
-    "text": "sentarse"
+    "text": "sentarse",
+    "forms": {
+      "present": {
+        "sg1": "me siento",
+        "sg2": "te sientas",
+        "sg3": "se sienta",
+        "pl1": "nos sentamos",
+        "pl2": "os sentáis",
+        "pl3": "se sientan"
+      }
+    }
   },
   "to_sit_down": {
     "text": "sentarse"
@@ -3445,7 +3888,17 @@
     "gender": "m"
   },
   "to_sleep": {
-    "text": "dormir"
+    "text": "dormir",
+    "forms": {
+      "present": {
+        "sg1": "duermo",
+        "sg2": "duermes",
+        "sg3": "duerme",
+        "pl1": "dormimos",
+        "pl2": "dormís",
+        "pl3": "duermen"
+      }
+    }
   },
   "slow": {
     "m": "lento",
@@ -3563,7 +4016,10 @@
   },
   "spoon": {
     "text": "cuchara",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cucharas"
+    }
   },
   "spring": {
     "text": "primavera",
@@ -3574,7 +4030,17 @@
     "gender": "f"
   },
   "to_stand": {
-    "text": "estar de pie"
+    "text": "estar de pie",
+    "forms": {
+      "present": {
+        "sg1": "estoy de pie",
+        "sg2": "estás de pie",
+        "sg3": "está de pie",
+        "pl1": "estamos de pie",
+        "pl2": "estáis de pie",
+        "pl3": "están de pie"
+      }
+    }
   },
   "star": {
     "text": "estrella",
@@ -3582,7 +4048,10 @@
   },
   "station": {
     "text": "estación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "estaciones"
+    }
   },
   "to_stay": {
     "text": "quedarse",
@@ -3614,11 +4083,24 @@
     "gender": "f"
   },
   "to_stop": {
-    "text": "detener"
+    "text": "detener",
+    "forms": {
+      "present": {
+        "sg1": "detengo",
+        "sg2": "detienes",
+        "sg3": "detiene",
+        "pl1": "detenemos",
+        "pl2": "detenéis",
+        "pl3": "detienen"
+      }
+    }
   },
   "store": {
     "text": "tienda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tiendas"
+    }
   },
   "storm": {
     "text": "tormenta",
@@ -3638,7 +4120,10 @@
   },
   "street": {
     "text": "calle",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "calles"
+    }
   },
   "stripe": {
     "text": "raya",
@@ -3653,7 +4138,17 @@
     "gender": "m"
   },
   "to_study": {
-    "text": "estudiar"
+    "text": "estudiar",
+    "forms": {
+      "present": {
+        "sg1": "estudio",
+        "sg2": "estudias",
+        "sg3": "estudia",
+        "pl1": "estudiamos",
+        "pl2": "estudiáis",
+        "pl3": "estudian"
+      }
+    }
   },
   "to_succeed": {
     "text": "triunfar"
@@ -3670,7 +4165,8 @@
   },
   "sugar": {
     "text": "azúcar",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_suggest": {
     "text": "sugerir"
@@ -3685,7 +4181,10 @@
   },
   "sunday": {
     "text": "domingo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "domingos"
+    }
   },
   "sunscreen": {
     "text": "protector solar",
@@ -3719,7 +4218,10 @@
   },
   "table": {
     "text": "mesa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mesas"
+    }
   },
   "to_take": {
     "text": "tomar",
@@ -3739,7 +4241,17 @@
     "text": "quitarse"
   },
   "to_talk": {
-    "text": "hablar"
+    "text": "hablar",
+    "forms": {
+      "present": {
+        "sg1": "hablo",
+        "sg2": "hablas",
+        "sg3": "habla",
+        "pl1": "hablamos",
+        "pl2": "habláis",
+        "pl3": "hablan"
+      }
+    }
   },
   "tall": {
     "m": "alto",
@@ -3758,14 +4270,27 @@
   },
   "taxi": {
     "text": "taxi",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "taxis"
+    }
   },
   "tea": {
     "text": "té",
     "gender": "m"
   },
   "to_teach": {
-    "text": "enseñar"
+    "text": "enseñar",
+    "forms": {
+      "present": {
+        "sg1": "enseño",
+        "sg2": "enseñas",
+        "sg3": "enseña",
+        "pl1": "enseñamos",
+        "pl2": "enseñáis",
+        "pl3": "enseñan"
+      }
+    }
   },
   "teacher": {
     "text": "maestro",
@@ -3809,14 +4334,16 @@
     "note": "¿*Ese* asiento está libre?"
   },
   "that_o": {
-    "text": "que"
+    "text": "que",
+    "forms": null
   },
   "theater": {
     "text": "teatro",
     "gender": "m"
   },
   "their": {
-    "text": "su"
+    "text": "su",
+    "forms": null
   },
   "then": {
     "text": "entonces"
@@ -3878,7 +4405,10 @@
   },
   "thursday": {
     "text": "jueves",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "jueves"
+    }
   },
   "ticket": {
     "text": "entrada",
@@ -3890,7 +4420,10 @@
   },
   "time": {
     "text": "tiempo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tiempos"
+    }
   },
   "tire": {
     "text": "llanta",
@@ -3969,7 +4502,10 @@
   },
   "train_vehicle": {
     "text": "tren",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "trenes"
+    }
   },
   "training_n": {
     "text": "entrenamiento",
@@ -4000,7 +4536,10 @@
   },
   "trip": {
     "text": "viaje",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "viajes"
+    }
   },
   "trust_n": {
     "text": "confianza",
@@ -4011,14 +4550,27 @@
     "gender": "f"
   },
   "to_try": {
-    "text": "intentar"
+    "text": "intentar",
+    "forms": {
+      "present": {
+        "sg1": "intento",
+        "sg2": "intentas",
+        "sg3": "intenta",
+        "pl1": "intentamos",
+        "pl2": "intentáis",
+        "pl3": "intentan"
+      }
+    }
   },
   "to_try_on": {
     "text": "probarse"
   },
   "tuesday": {
     "text": "martes",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "martes"
+    }
   },
   "to_turn": {
     "text": "girar"
@@ -4172,7 +4724,17 @@
     "gender": "m"
   },
   "to_wait": {
-    "text": "esperar"
+    "text": "esperar",
+    "forms": {
+      "present": {
+        "sg1": "espero",
+        "sg2": "esperas",
+        "sg3": "espera",
+        "pl1": "esperamos",
+        "pl2": "esperáis",
+        "pl3": "esperan"
+      }
+    }
   },
   "to_wait_for": {
     "text": "esperar"
@@ -4185,11 +4747,24 @@
     "text": "despertarse"
   },
   "to_walk": {
-    "text": "caminar"
+    "text": "caminar",
+    "forms": {
+      "present": {
+        "sg1": "camino",
+        "sg2": "caminas",
+        "sg3": "camina",
+        "pl1": "caminamos",
+        "pl2": "camináis",
+        "pl3": "caminan"
+      }
+    }
   },
   "wall": {
     "text": "pared",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "paredes"
+    }
   },
   "to_want": {
     "text": "querer",
@@ -4228,7 +4803,17 @@
     "gender": "f"
   },
   "to_watch": {
-    "text": "mirar"
+    "text": "mirar",
+    "forms": {
+      "present": {
+        "sg1": "miro",
+        "sg2": "miras",
+        "sg3": "mira",
+        "pl1": "miramos",
+        "pl2": "miráis",
+        "pl3": "miran"
+      }
+    }
   },
   "to_watch_out": {
     "text": "tener cuidado"
@@ -4276,11 +4861,17 @@
   },
   "wednesday": {
     "text": "miércoles",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "miércoles"
+    }
   },
   "week": {
     "text": "semana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "semanas"
+    }
   },
   "wet": {
     "m": "mojado",
@@ -4329,7 +4920,10 @@
   },
   "wife": {
     "text": "esposa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "esposas"
+    }
   },
   "to_win": {
     "text": "ganar"
@@ -4340,7 +4934,10 @@
   },
   "window": {
     "text": "ventana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ventanas"
+    }
   },
   "wine": {
     "text": "vino",
@@ -4371,7 +4968,10 @@
   },
   "woman": {
     "text": "mujer",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mujeres"
+    }
   },
   "wood": {
     "text": "madera",
@@ -4382,7 +4982,17 @@
     "gender": "f"
   },
   "to_work": {
-    "text": "trabajar"
+    "text": "trabajar",
+    "forms": {
+      "present": {
+        "sg1": "trabajo",
+        "sg2": "trabajas",
+        "sg3": "trabaja",
+        "pl1": "trabajamos",
+        "pl2": "trabajáis",
+        "pl3": "trabajan"
+      }
+    }
   },
   "work_n": {
     "text": "trabajo",
@@ -4405,7 +5015,17 @@
     "gender": "f"
   },
   "to_write": {
-    "text": "escribir"
+    "text": "escribir",
+    "forms": {
+      "present": {
+        "sg1": "escribo",
+        "sg2": "escribes",
+        "sg3": "escribe",
+        "pl1": "escribimos",
+        "pl2": "escribís",
+        "pl3": "escriben"
+      }
+    }
   },
   "wrong": {
     "m": "equivocado",
@@ -4496,70 +5116,126 @@
   },
   "people": {
     "text": "gente",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "kid": {
     "text": "chiquillo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "chiquillos"
+    }
   },
   "mom": {
     "text": "mamá",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mamás"
+    }
   },
   "dad": {
     "text": "papá",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "papás"
+    }
   },
   "son": {
     "text": "hijo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "hijos"
+    }
   },
   "daughter": {
     "text": "hija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "hijas"
+    }
   },
   "grandmother": {
     "text": "abuela",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "abuelas"
+    }
   },
   "grandfather": {
     "text": "abuelo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "abuelos"
+    }
   },
   "uncle": {
     "text": "tío",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tíos"
+    }
   },
   "aunt": {
     "text": "tía",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tías"
+    }
   },
   "cousin": {
     "text": "primo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "primos"
+    }
   },
   "to_tell": {
-    "text": "contar"
+    "text": "contar",
+    "forms": {
+      "present": {
+        "sg1": "cuento",
+        "sg2": "cuentas",
+        "sg3": "cuenta",
+        "pl1": "contamos",
+        "pl2": "contáis",
+        "pl3": "cuentan"
+      }
+    }
   },
   "noon": {
     "text": "mediodía",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mediodías"
+    }
   },
   "afternoon": {
     "text": "tarde",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tardes"
+    }
   },
   "midnight": {
     "text": "medianoche",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "medianoches"
+    }
   },
   "weekend": {
     "text": "fin de semana",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fines de semana"
+    }
   },
   "color": {
     "text": "color",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "colores"
+    }
   },
   "eleven": {
     "text": "once"
@@ -4616,47 +5292,87 @@
     "text": "mil millones"
   },
   "to_start": {
-    "text": "iniciar"
+    "text": "iniciar",
+    "forms": {
+      "present": {
+        "sg1": "inicio",
+        "sg2": "inicias",
+        "sg3": "inicia",
+        "pl1": "iniciamos",
+        "pl2": "iniciáis",
+        "pl3": "inician"
+      }
+    }
   },
   "house": {
     "text": "casa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "casas"
+    }
   },
   "toilet": {
     "text": "inodoro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "inodoros"
+    }
   },
   "meal": {
     "text": "comida",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "comidas"
+    }
   },
   "breakfast": {
     "text": "desayuno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "desayunos"
+    }
   },
   "lunch": {
     "text": "almuerzo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "almuerzos"
+    }
   },
   "dinner": {
     "text": "cena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cenas"
+    }
   },
   "drink": {
     "text": "bebida",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bebidas"
+    }
   },
   "menu": {
     "text": "menú",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "menús"
+    }
   },
   "bill": {
     "text": "cuenta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cuentas"
+    }
   },
   "tip": {
     "text": "propina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "propinas"
+    }
   },
   "better": {
     "m": "mejor",
@@ -4668,34 +5384,48 @@
   },
   "date": {
     "text": "fecha",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fechas"
+    }
   },
   "birthday": {
     "text": "cumpleaños",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cumpleaños"
+    }
   },
   "holiday": {
     "text": "día festivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "días festivos"
+    }
   },
   "which": {
-    "text": "cuál"
+    "text": "cuál",
+    "forms": null
   },
   "whose": {
-    "text": "de quién"
+    "text": "de quién",
+    "forms": null
   },
   "its": {
-    "text": "su"
+    "text": "su",
+    "forms": null
   },
   "every": {
-    "text": "cada"
+    "text": "cada",
+    "forms": null
   },
   "some": {
     "m": "algunos",
     "f": "algunas"
   },
   "any": {
-    "text": "cualquier"
+    "text": "cualquier",
+    "forms": null
   },
   "each": {
     "m": "cada uno",
@@ -4729,7 +5459,8 @@
     "f": "ninguna"
   },
   "plenty": {
-    "text": "un montón"
+    "text": "un montón",
+    "forms": null
   },
   "certain": {
     "m": "cierto",
@@ -4783,79 +5514,136 @@
   },
   "town": {
     "text": "localidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "localidades"
+    }
   },
   "corner": {
     "text": "esquina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "esquinas"
+    }
   },
   "square": {
     "text": "plaza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "plazas"
+    }
   },
   "building": {
     "text": "edificio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "edificios"
+    }
   },
   "shop": {
     "text": "comercio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "comercios"
+    }
   },
   "supermarket": {
     "text": "supermercado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "supermercados"
+    }
   },
   "bakery": {
     "text": "panadería",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "panaderías"
+    }
   },
   "pharmacy": {
     "text": "farmacia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "farmacias"
+    }
   },
   "cafe": {
     "text": "cafetería",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cafeterías"
+    }
   },
   "subway": {
     "text": "metro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "metros"
+    }
   },
   "flight": {
     "text": "vuelo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vuelos"
+    }
   },
   "platform": {
     "text": "andén",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "andenes"
+    }
   },
   "seat": {
     "text": "asiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "asientos"
+    }
   },
   "coin": {
     "text": "moneda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "monedas"
+    }
   },
   "wallet": {
     "text": "cartera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "carteras"
+    }
   },
   "customer": {
     "text": "cliente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "clientes"
+    }
   },
   "discount": {
     "text": "descuento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "descuentos"
+    }
   },
   "exchange": {
     "text": "intercambio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "intercambios"
+    }
   },
   "fee": {
     "text": "tarifa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tarifas"
+    }
   },
   "body": {
     "text": "cuerpo",

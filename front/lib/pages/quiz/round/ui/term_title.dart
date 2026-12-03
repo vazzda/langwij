@@ -17,7 +17,7 @@ class TermTitle extends StatelessWidget {
 
     return Text(
       LangwijTextCase.capitalizeFirstLetter(text),
-      style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
+      style: FlesselFonts.content4xlAccent.copyWith(color: t.fg),
     );
   }
 }

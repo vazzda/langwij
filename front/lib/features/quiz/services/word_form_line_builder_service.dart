@@ -7,18 +7,30 @@ import '../model/word_form_line.dart';
 class WordFormLineBuilderService {
   WordFormLineBuilderService._();
 
+  /// How many words the line of forms shows at most.
+  static const int _maxTextsOnLine = 6;
+
   /// Stands between the shapes of one form: "njim/njime".
   static const String _shapeSeparator = '/';
 
   /// Parts two words that share one entry: "to stay / to remain".
   static const String _wordAlternativeSeparator = ' / ';
 
-  /// The forms of a word stored with its gender forms: the short line shows
-  /// them all, in the order the entry gives them.
+  /// The forms of a word stored with its gender forms. [genderForms] holds
+  /// them in the order of the genders, the masculine first; the line shows
+  /// them all.
   static WordFormLine buildLineOfGenderForms(List<String> genderForms) {
     return WordFormLine(
-      keyTexts: genderForms,
-      groups: const [],
+      lineTexts: genderForms,
+      isCut: false,
+      groups: [
+        ShownGenderForms(
+          textsByGender: {
+            for (final (formIndex, form) in genderForms.indexed)
+              GrammaticalGender.values[formIndex]: form,
+          },
+        ),
+      ],
       acceptedForms: genderForms.toSet(),
     );
   }
@@ -26,9 +38,11 @@ class WordFormLineBuilderService {
   /// The forms of a word that holds [forms] of the set [scheme]; null when
   /// the word holds no forms or its type has no set.
   ///
-  /// The short line is the word and, after it, the key forms of its type. A
-  /// key form the word lacks is passed over, and so is one spelled like the
-  /// word. A line that would hold the word alone is empty.
+  /// The line lists the forms in the order of the groups and their slots,
+  /// with the word itself in front where the scheme says so. A group that
+  /// drops repeats leaves out a form the line shows already. The line is
+  /// cut after [_maxTextsOnLine] words. A line that would hold the word
+  /// alone is empty.
   static WordFormLine? buildLineOfForms({
     required String word,
     required WordForms? forms,
@@ -37,54 +51,65 @@ class WordFormLineBuilderService {
     if (forms == null || scheme == null) return null;
 
     final wordOnLine = _buildWordOnLine(word, scheme.wordPrefixLeftOut);
-    final keyFormTexts = [
-      for (final keyForm in scheme.keyForms)
-        if (forms.shapesOf(keyForm) case final shapes?) _joinShapes(shapes),
-    ].where((text) => text != wordOnLine).toList();
+    final allTexts = <String>[if (scheme.leadsWithWord) wordOnLine];
+    final shownGroups = <ShownFormGroup>[];
+    for (final group in scheme.groups) {
+      final shownGroup = _buildShownGroup(group, forms.groupsByName[group.name]);
+      if (shownGroup == null) continue;
+      shownGroups.add(shownGroup);
+      for (final text in _textsOf(shownGroup)) {
+        if (group.dropsRepeats && allTexts.contains(text)) continue;
+        allTexts.add(text);
+      }
+    }
 
+    final holdsWordAlone = allTexts.isEmpty ||
+        (allTexts.length == 1 && allTexts.single == wordOnLine);
     return WordFormLine(
-      keyTexts: keyFormTexts.isEmpty ? const [] : [wordOnLine, ...keyFormTexts],
-      groups: _buildShownGroups(forms, scheme),
+      lineTexts:
+          holdsWordAlone ? const [] : allTexts.take(_maxTextsOnLine).toList(),
+      isCut: !holdsWordAlone && allTexts.length > _maxTextsOnLine,
+      groups: shownGroups,
       acceptedForms: forms.allShapes.toSet(),
     );
   }
 
-  /// The groups the word holds, in the order of the set, each form as one
-  /// text.
-  static List<ShownFormGroup> _buildShownGroups(
-    WordForms forms,
-    WordFormScheme scheme,
+  /// One group of the set as a table shows it, each form as one text; null
+  /// for a group the word lacks.
+  static ShownFormGroup? _buildShownGroup(
+    FormGroupScheme group,
+    FormGroup? heldGroup,
   ) {
-    final shownGroups = <ShownFormGroup>[];
-    for (final group in scheme.groups) {
-      switch (forms.groupsByName[group.name]) {
-        case SingleForm(:final shapes):
-          shownGroups.add(
-            ShownSingleForm(groupName: group.name, text: _joinShapes(shapes)),
-          );
-        case FormRow(:final shapesBySlot):
-          shownGroups.add(
-            ShownFormRow(
-              groupName: group.name,
-              textsBySlot: {
-                for (final slot in group.slots)
-                  if (shapesBySlot[slot] case final shapes?)
-                    slot: _joinShapes(shapes),
-              },
-            ),
-          );
-        case null:
-          break;
-      }
-    }
-    return shownGroups;
+    return switch (heldGroup) {
+      SingleForm(:final shapes) => ShownSingleForm(
+          groupName: group.name,
+          text: _joinShapes(shapes),
+        ),
+      FormRow(:final shapesBySlot) => ShownFormRow(
+          groupName: group.name,
+          textsBySlot: {
+            for (final slot in group.slots)
+              if (shapesBySlot[slot] case final shapes?)
+                slot: _joinShapes(shapes),
+          },
+        ),
+      null => null,
+    };
+  }
+
+  static Iterable<String> _textsOf(ShownFormGroup shownGroup) {
+    return switch (shownGroup) {
+      ShownSingleForm(:final text) => [text],
+      ShownFormRow(:final textsBySlot) => textsBySlot.values,
+      ShownGenderForms(:final textsByGender) => textsByGender.values,
+    };
   }
 
   static String _joinShapes(List<String> shapes) =>
       shapes.join(_shapeSeparator);
 
-  /// The word as the short line shows it: each of the words of the entry
-  /// without the prefix the scheme leaves out.
+  /// The word as the line shows it: each of the words of the entry without
+  /// the prefix the scheme leaves out.
   static String _buildWordOnLine(String word, String? prefixLeftOut) {
     return word
         .split(_wordAlternativeSeparator)

@@ -145,7 +145,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pageInfoTooltip => 'Über diese Seite';
 
   @override
-  String get termCard_showMoreForms => 'mehr anzeigen';
+  String get termCard_showMoreForms => 'mehr';
+
+  @override
+  String get termCard_viewFormsTable => 'Tabelle';
 
   @override
   String get forms_groupPlural => 'Plural';

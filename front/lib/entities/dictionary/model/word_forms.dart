@@ -1,5 +1,4 @@
 import 'form_names.dart';
-import 'form_scheme.dart';
 
 /// One group of the forms a word holds.
 sealed class FormGroup {
@@ -41,17 +40,6 @@ class WordForms {
   /// Every shape of every form of the word.
   Iterable<String> get allShapes =>
       groupsByName.values.expand((group) => group.allShapes);
-
-  /// The shapes of the form [reference] names; null when the word lacks it.
-  List<String>? shapesOf(FormReference reference) {
-    final slotName = reference.slotName;
-    return switch (groupsByName[reference.groupName]) {
-      SingleForm(:final shapes) when slotName == null => shapes,
-      FormRow(:final shapesBySlot) when slotName != null =>
-        shapesBySlot[slotName],
-      _ => null,
-    };
-  }
 
   /// The forms as an entry of the translation files holds them: an object
   /// with one key for each group, where a form is a text, a list of texts or

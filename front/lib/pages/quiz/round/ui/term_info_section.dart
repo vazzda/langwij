@@ -4,16 +4,18 @@ import 'package:flessel/flessel.dart';
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/entities/dictionary/dictionary.dart';
 import 'package:langwij/features/quiz/model/vocab_card.dart';
+import 'package:langwij/shared/text_case/model/text_case.dart';
 
-/// The facts the dictionary holds about the word of a card, line under line
-/// with no gap between the lines: its frequency rank, then its type with
-/// what is particular to the word within that type, then the two verbs of an
-/// aspect pair.
+/// What the dictionary knows about the word of a card, as one line: its
+/// frequency rank, its type and what is particular to the word within that
+/// type, with commas between them: "#198, noun, masculine". The line begins
+/// with a capital and is cut with an ellipsis where it is too long for its
+/// room. The two verbs of an aspect pair and the forms of the word have
+/// their own places on the card, not here.
 class TermInfoSection extends StatelessWidget {
   const TermInfoSection({super.key, required this.card});
 
-  static const String _labelValueSeparator = ' ';
-  static const String _typeDetailSeparator = ', ';
+  static const String _partSeparator = ', ';
 
   final VocabCard card;
 
@@ -21,45 +23,34 @@ class TermInfoSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = FlesselThemes.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final lineStyle = FlesselFonts.contentCaption.copyWith(color: t.fg);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final line in _linesOfInfo(l10n)) Text(line, style: lineStyle),
-      ],
+    return Text(
+      LangwijTextCase.capitalizeFirstLetter(
+        _partsOfInfo(l10n).join(_partSeparator),
+      ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: FlesselFonts.contentCaption.copyWith(color: t.fg),
     );
   }
 
-  /// Every line of the section, top to bottom: the frequency rank, the type
-  /// line, then the two verbs of an aspect pair.
-  List<String> _linesOfInfo(AppLocalizations l10n) {
+  /// Every part of the line, in order: the frequency rank with its number
+  /// sign, the type of the word, then what is particular to the word within
+  /// its type.
+  List<String> _partsOfInfo(AppLocalizations l10n) {
     final frequencyRank = card.coca;
-    final typeLine = _buildTypeLine(l10n);
-
-    return [
-      if (frequencyRank != null) l10n.numberWithSign(frequencyRank),
-      if (typeLine.isNotEmpty) typeLine,
-      ..._linesOfAspectPair(l10n),
-    ];
-  }
-
-  /// The type of the word and, after a comma each, what is particular to the
-  /// word within its type: "Noun, neuter", "Verb, perfective".
-  String _buildTypeLine(AppLocalizations l10n) {
     final pos = card.pos;
 
     return [
+      if (frequencyRank != null) l10n.numberWithSign(frequencyRank),
       if (pos != null) _nameOfPartOfSpeech(pos, l10n),
       ..._detailsOfType(l10n),
-    ].join(_typeDetailSeparator);
+    ];
   }
 
   /// What is particular to the word within its type: the gender and the
   /// article of a noun, the aspect of a verb that stands alone. An aspect
-  /// pair has its own lines instead. The forms of the word stand on the
-  /// card's line of forms, not here.
+  /// pair has none.
   List<String> _detailsOfType(AppLocalizations l10n) => switch (card) {
         SimpleVocabCard simple => _detailsOfSimpleCard(simple, l10n),
         PairVocabCard() => const [],
@@ -79,18 +70,6 @@ class TermInfoSection extends StatelessWidget {
       if (aspect != null) _nameOfAspect(aspect, l10n),
     ];
   }
-
-  /// Both verbs of an aspect pair, each behind the name of its aspect; no
-  /// lines for a word that is not a pair.
-  List<String> _linesOfAspectPair(AppLocalizations l10n) => switch (card) {
-        SimpleVocabCard() => const [],
-        PairVocabCard pair => [
-            '${l10n.quiz_aspectImperfective}$_labelValueSeparator'
-                '${pair.imperfectiveText}',
-            '${l10n.quiz_aspectPerfective}$_labelValueSeparator'
-                '${pair.perfectiveText}',
-          ],
-      };
 
   String _nameOfPartOfSpeech(PartOfSpeech pos, AppLocalizations l10n) =>
       switch (pos) {

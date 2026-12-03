@@ -31,7 +31,7 @@ lib/
 │   │   │   ├── deck_meta.dart                       DeckMeta
 │   │   │   ├── dictionary.dart                      Dictionary data class
 │   │   │   ├── form_names.dart                      FormGroupName + FormSlotName enums (the names a group and a slot of forms may bear)
-│   │   │   ├── form_scheme.dart                     WordFormScheme + FormGroupScheme + FormReference (the forms a type of word holds in a language, and its key forms)
+│   │   │   ├── form_scheme.dart                     WordFormScheme + FormGroupScheme (the forms a type of word holds in a language, and how they read as a line)
 │   │   │   ├── grammatical_gender.dart              GrammaticalGender enum (gender of a noun)
 │   │   │   ├── lang_entry.dart                      LangEntry
 │   │   │   ├── language_entry.dart                   LanguageEntry
@@ -114,7 +114,7 @@ lib/
 │       │   ├── round_state.dart                     RoundState (queue, scores, origin route)
 │       │   ├── round_type.dart                      RoundType enum (vocabulary, conjugations, agreement)
 │       │   ├── vocab_card.dart                      VocabCard extends CardModel
-│       │   └── word_form_line.dart                  WordFormLine + ShownFormGroup (the forms of a word as the short line, as groups for tables and as accepted answers)
+│       │   └── word_form_line.dart                  WordFormLine + ShownFormGroup (the forms of a word as a line of up to six words, as groups for tables and as accepted answers)
 │       ├── services/
 │       │   ├── agreement_round_builder_service.dart  AgreementRoundBuilderService (agreement queue builder)
 │       │   ├── card_generation_service.dart          CardGenerationService (vocab card building)
@@ -122,7 +122,7 @@ lib/
 │       │   ├── quiz_round_state_notifier_service.dart QuizRoundStateNotifierService (round state Notifier)
 │       │   ├── quiz_service.dart                     QuizService (round provider, persist, end, nav state)
 │       │   ├── quiz_utils_service.dart               QuizUtilsService (answer normalization/comparison, typed answers with word forms)
-│       │   └── word_form_line_builder_service.dart   WordFormLineBuilderService (a word's short line and groups of forms from its forms and its type's scheme)
+│       │   └── word_form_line_builder_service.dart   WordFormLineBuilderService (a word's line and groups of forms from its forms and its type's scheme)
 │       ├── ui/
 │       │   ├── answer_grid.dart                     LangwijAnswerGrid (the offered answers in two columns on one shared ground)
 │       │   ├── answer_tile.dart                     LangwijAnswerTile (one answer, painting its part of the shared ground)
@@ -152,10 +152,11 @@ lib/
 │   │   └── round/                                   quiz round subslice
 │   │       └── ui/
 │   │           ├── round_page.dart                     quiz round screen
+│   │           ├── term_aspect_pair_lines.dart         TermAspectPairLines widget (the two verbs of an aspect pair, each behind the name of its aspect)
 │   │           ├── term_example.dart                   TermExample widget (a term's example behind its label, its marked word in bold)
-│   │           ├── term_forms_line.dart                TermFormsLine widget (a term's key forms as a short bold line, with "show more" where it has others; two lines for a pair of verbs)
+│   │           ├── term_forms_line.dart                TermFormsLine widget (a term's forms as one bold line with a link to the sheet of tables, "more" or "table"; two lines for a pair of verbs)
 │   │           ├── term_forms_sheet.dart               showTermFormsSheet (the sheet with every form of a term's word in labelled tables)
-│   │           ├── term_info_section.dart              TermInfoSection widget (a term's frequency, type and specifics, line under line)
+│   │           ├── term_info_section.dart              TermInfoSection widget (a term's rank, type and specifics as one line with commas)
 │   │           └── term_title.dart                     TermTitle widget (the word of a card as its title, capitalised)
 │   │
 │   ├── settings/                                  app settings

@@ -37,70 +37,129 @@
   },
   "people": {
     "text": "gente",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "kid": {
     "text": "ragazzino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ragazzini"
+    }
   },
   "mom": {
     "text": "mamma",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mamme"
+    }
   },
   "dad": {
     "text": "papà",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "papà"
+    }
   },
   "son": {
     "text": "figlio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "figli"
+    }
   },
   "daughter": {
     "text": "figlia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "figlie"
+    }
   },
   "grandmother": {
     "text": "nonna",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "nonne"
+    }
   },
   "grandfather": {
     "text": "nonno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "nonni"
+    }
   },
   "uncle": {
     "text": "zio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "zii"
+    }
   },
   "aunt": {
     "text": "zia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "zie"
+    }
   },
   "cousin": {
     "text": "cugino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cugini"
+    }
   },
   "to_tell": {
-    "text": "raccontare"
+    "text": "raccontare",
+    "forms": {
+      "present": {
+        "sg1": "racconto",
+        "sg2": "racconti",
+        "sg3": "racconta",
+        "pl1": "raccontiamo",
+        "pl2": "raccontate",
+        "pl3": "raccontano"
+      }
+    }
   },
   "noon": {
     "text": "mezzogiorno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mezzogiorni"
+    }
   },
   "afternoon": {
     "text": "pomeriggio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pomeriggi"
+    }
   },
   "midnight": {
     "text": "mezzanotte",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": [
+        "mezzenotti",
+        "mezzanotti"
+      ]
+    }
   },
   "weekend": {
     "text": "fine settimana",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fine settimana"
+    }
   },
   "color": {
     "text": "colore",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "colori"
+    }
   },
   "eleven": {
     "text": "undici"
@@ -157,47 +216,87 @@
     "text": "miliardo"
   },
   "to_start": {
-    "text": "avviare"
+    "text": "avviare",
+    "forms": {
+      "present": {
+        "sg1": "avvio",
+        "sg2": "avvii",
+        "sg3": "avvia",
+        "pl1": "avviamo",
+        "pl2": "avviate",
+        "pl3": "avviano"
+      }
+    }
   },
   "house": {
     "text": "casa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "case"
+    }
   },
   "toilet": {
     "text": "gabinetto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "gabinetti"
+    }
   },
   "meal": {
     "text": "pasto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pasti"
+    }
   },
   "breakfast": {
     "text": "colazione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "colazioni"
+    }
   },
   "lunch": {
     "text": "pranzo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pranzi"
+    }
   },
   "dinner": {
     "text": "cena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cene"
+    }
   },
   "drink": {
     "text": "bevanda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bevande"
+    }
   },
   "menu": {
     "text": "menù",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "menù"
+    }
   },
   "bill": {
     "text": "conto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "conti"
+    }
   },
   "tip": {
     "text": "mancia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mance"
+    }
   },
   "better": {
     "m": "migliore",
@@ -209,35 +308,48 @@
   },
   "date": {
     "text": "data",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "date"
+    }
   },
   "birthday": {
     "text": "compleanno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "compleanni"
+    }
   },
   "holiday": {
     "text": "festa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "feste"
+    }
   },
   "which": {
-    "text": "quale"
+    "text": "quale",
+    "forms": null
   },
   "whose": {
-    "text": "di chi"
+    "text": "di chi",
+    "forms": null
   },
   "its": {
     "m": "suo",
     "f": "sua"
   },
   "every": {
-    "text": "ogni"
+    "text": "ogni",
+    "forms": null
   },
   "some": {
     "m": "alcuni",
     "f": "alcune"
   },
   "any": {
-    "text": "qualsiasi"
+    "text": "qualsiasi",
+    "forms": null
   },
   "each": {
     "m": "ciascuno",
@@ -271,7 +383,8 @@
     "f": "nessuna"
   },
   "plenty": {
-    "text": "un sacco"
+    "text": "un sacco",
+    "forms": null
   },
   "certain": {
     "m": "certo",
@@ -325,79 +438,136 @@
   },
   "town": {
     "text": "cittadina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cittadine"
+    }
   },
   "corner": {
     "text": "angolo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "angoli"
+    }
   },
   "square": {
     "text": "piazza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "piazze"
+    }
   },
   "building": {
     "text": "edificio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "edifici"
+    }
   },
   "shop": {
     "text": "bottega",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "botteghe"
+    }
   },
   "supermarket": {
     "text": "supermercato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "supermercati"
+    }
   },
   "bakery": {
     "text": "panetteria",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "panetterie"
+    }
   },
   "pharmacy": {
     "text": "farmacia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "farmacie"
+    }
   },
   "cafe": {
     "text": "caffè",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "caffè"
+    }
   },
   "subway": {
     "text": "metropolitana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "metropolitane"
+    }
   },
   "flight": {
     "text": "volo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "voli"
+    }
   },
   "platform": {
     "text": "binario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "binari"
+    }
   },
   "seat": {
     "text": "posto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "posti"
+    }
   },
   "coin": {
     "text": "moneta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "monete"
+    }
   },
   "wallet": {
     "text": "portafoglio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "portafogli"
+    }
   },
   "customer": {
     "text": "cliente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "clienti"
+    }
   },
   "discount": {
     "text": "sconto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sconti"
+    }
   },
   "exchange": {
     "text": "scambio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "scambi"
+    }
   },
   "fee": {
     "text": "tariffa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tariffe"
+    }
   },
   "body": {
     "text": "corpo",

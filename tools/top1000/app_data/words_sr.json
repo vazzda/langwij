@@ -12,13 +12,18 @@
     "text": "kao"
   },
   "of": {
-    "text": "od"
+    "text": "od",
+    "forms": null
   },
   "to": {
-    "text": "ka"
+    "text": "ka",
+    "forms": {
+      "variant": "k"
+    }
   },
   "for": {
-    "text": "za"
+    "text": "za",
+    "forms": null
   },
   "with": {
     "text": "sa",
@@ -28,13 +33,16 @@
     "note": "Kafu *sa* mlekom, molim."
   },
   "at": {
-    "text": "kod"
+    "text": "kod",
+    "forms": null
   },
   "from": {
-    "text": "iz"
+    "text": "iz",
+    "forms": null
   },
   "by": {
-    "text": "pored"
+    "text": "pored",
+    "forms": null
   },
   "not": {
     "text": "ne",
@@ -43,86 +51,312 @@
   "people": {
     "text": "ljudi",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "ljudi",
+        "gen": "ljudi",
+        "dat": "ljudima",
+        "acc": "ljude",
+        "voc": "ljudi",
+        "ins": "ljudima",
+        "loc": "ljudima"
+      },
+      "plural": null
+    },
     "note": "*Ljudi* su ovde ljubazni."
   },
   "kid": {
     "text": "klinac",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "klinac",
+        "gen": "klinca",
+        "dat": "klincu",
+        "acc": "klinca",
+        "voc": "klinče",
+        "ins": "klincem",
+        "loc": "klincu"
+      },
+      "plural": "klinci"
+    },
     "note": "*Klinac* hoće sladoled."
   },
   "mom": {
     "text": "mama",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "mama",
+        "gen": "mame",
+        "dat": "mami",
+        "acc": "mamu",
+        "voc": [
+          "mama",
+          "mamo"
+        ],
+        "ins": "mamom",
+        "loc": "mami"
+      },
+      "plural": "mame"
+    },
     "note": "*Mama*, gde si?"
   },
   "dad": {
     "text": "tata",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "tata",
+        "gen": "tate",
+        "dat": "tati",
+        "acc": "tatu",
+        "voc": [
+          "tata",
+          "tato"
+        ],
+        "ins": "tatom",
+        "loc": "tati"
+      },
+      "plural": "tate"
+    },
     "note": "*Tata* je kod kuće."
   },
   "son": {
     "text": "sin",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sin",
+        "gen": "sina",
+        "dat": "sinu",
+        "acc": "sina",
+        "voc": "sine",
+        "ins": "sinom",
+        "loc": "sinu"
+      },
+      "plural": "sinovi"
+    },
     "note": "Moj *sin* ide u školu."
   },
   "daughter": {
     "text": "ćerka",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ćerka",
+        "gen": "ćerke",
+        "dat": "ćerki",
+        "acc": "ćerku",
+        "voc": "ćerko",
+        "ins": "ćerkom",
+        "loc": "ćerki"
+      },
+      "plural": "ćerke"
+    },
     "note": "Moja *ćerka* voli muziku."
   },
   "grandmother": {
     "text": "baka",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "baka",
+        "gen": "bake",
+        "dat": "baki",
+        "acc": "baku",
+        "voc": "bako",
+        "ins": "bakom",
+        "loc": "baki"
+      },
+      "plural": "bake"
+    },
     "note": "Moja *baka* odlično kuva."
   },
   "grandfather": {
     "text": "deda",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "deda",
+        "gen": "dede",
+        "dat": "dedi",
+        "acc": "dedu",
+        "voc": [
+          "deda",
+          "dedo"
+        ],
+        "ins": "dedom",
+        "loc": "dedi"
+      },
+      "plural": "dede"
+    },
     "note": "Moj *deda* priča dobre priče."
   },
   "uncle": {
     "text": "ujak",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "ujak",
+        "gen": "ujaka",
+        "dat": "ujaku",
+        "acc": "ujaka",
+        "voc": "ujače",
+        "ins": "ujakom",
+        "loc": "ujaku"
+      },
+      "plural": "ujaci"
+    },
     "note": "Moj *ujak* ima farmu."
   },
   "aunt": {
     "text": "tetka",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "tetka",
+        "gen": "tetke",
+        "dat": "tetki",
+        "acc": "tetku",
+        "voc": "tetko",
+        "ins": "tetkom",
+        "loc": "tetki"
+      },
+      "plural": "tetke"
+    },
     "note": "Moja *tetka* živi blizu."
   },
   "cousin": {
     "text": "rođak",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "rođak",
+        "gen": "rođaka",
+        "dat": "rođaku",
+        "acc": "rođaka",
+        "voc": "rođače",
+        "ins": "rođakom",
+        "loc": "rođaku"
+      },
+      "plural": "rođaci"
+    },
     "note": "Moj *rođak* je kod nas u gostima."
   },
   "to_tell": {
     "imperfective": "pričati",
     "perfective": "ispričati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pričam",
+          "sg2": "pričaš",
+          "sg3": "priča",
+          "pl1": "pričamo",
+          "pl2": "pričate",
+          "pl3": "pričaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "ispričam",
+          "sg2": "ispričaš",
+          "sg3": "ispriča",
+          "pl1": "ispričamo",
+          "pl2": "ispričate",
+          "pl3": "ispričaju"
+        }
+      }
+    },
     "note": "*Ispričaj* mi priču."
   },
   "noon": {
     "text": "podne",
     "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "podne",
+        "gen": "podneva",
+        "dat": "podnevu",
+        "acc": "podne",
+        "voc": "podne",
+        "ins": "podnevom",
+        "loc": "podnevu"
+      },
+      "plural": "podneva"
+    },
     "note": "Vidimo se u *podne*."
   },
   "afternoon": {
     "text": "popodne",
     "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "popodne",
+        "gen": "popodneva",
+        "dat": "popodnevu",
+        "acc": "popodne",
+        "voc": "popodne",
+        "ins": "popodnevom",
+        "loc": "popodnevu"
+      },
+      "plural": "popodneva"
+    },
     "note": "Slobodan sam ovo *popodne*."
   },
   "midnight": {
     "text": "ponoć",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ponoć",
+        "gen": "ponoći",
+        "dat": "ponoći",
+        "acc": "ponoć",
+        "voc": "ponoći",
+        "ins": [
+          "ponoću",
+          "ponoći"
+        ],
+        "loc": "ponoći"
+      },
+      "plural": "ponoći"
+    },
     "note": "Bar se zatvara u *ponoć*."
   },
   "weekend": {
     "text": "vikend",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vikend",
+        "gen": "vikenda",
+        "dat": "vikendu",
+        "acc": "vikend",
+        "voc": "vikende",
+        "ins": "vikendom",
+        "loc": "vikendu"
+      },
+      "plural": "vikendi"
+    },
     "note": "Lep *vikend*!"
   },
   "color": {
     "text": "boja",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "boja",
+        "gen": "boje",
+        "dat": "boji",
+        "acc": "boju",
+        "voc": "bojo",
+        "ins": "bojom",
+        "loc": "boji"
+      },
+      "plural": "boje"
+    },
     "note": "Koje je *boje* tvoj auto?"
   },
   "eleven": {
@@ -183,51 +417,196 @@
   },
   "to_start": {
     "imperfective": "kretati",
-    "perfective": "krenuti"
+    "perfective": "krenuti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "krećem",
+          "sg2": "krećeš",
+          "sg3": "kreće",
+          "pl1": "krećemo",
+          "pl2": "krećete",
+          "pl3": "kreću"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "krenem",
+          "sg2": "kreneš",
+          "sg3": "krene",
+          "pl1": "krenemo",
+          "pl2": "krenete",
+          "pl3": "krenu"
+        }
+      }
+    }
   },
   "house": {
     "text": "kuća",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "kuća",
+        "gen": "kuće",
+        "dat": "kući",
+        "acc": "kuću",
+        "voc": "kućo",
+        "ins": "kućom",
+        "loc": "kući"
+      },
+      "plural": "kuće"
+    }
   },
   "toilet": {
     "text": "toalet",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "toalet",
+        "gen": "toaleta",
+        "dat": "toaletu",
+        "acc": "toalet",
+        "voc": "toalete",
+        "ins": "toaletom",
+        "loc": "toaletu"
+      },
+      "plural": "toaleti"
+    }
   },
   "meal": {
     "text": "obrok",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "obrok",
+        "gen": "obroka",
+        "dat": "obroku",
+        "acc": "obrok",
+        "voc": "obroče",
+        "ins": "obrokom",
+        "loc": "obroku"
+      },
+      "plural": "obroci"
+    },
     "note": "Doručak je moj omiljeni *obrok*."
   },
   "breakfast": {
     "text": "doručak",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "doručak",
+        "gen": "doručka",
+        "dat": "doručku",
+        "acc": "doručak",
+        "voc": "doručku",
+        "ins": "doručkom",
+        "loc": "doručku"
+      },
+      "plural": "doručci"
+    },
     "note": "*Doručak* je uključen."
   },
   "lunch": {
     "text": "ručak",
     "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "ručak",
+        "gen": "ručka",
+        "dat": "ručku",
+        "acc": "ručak",
+        "voc": "ručku",
+        "ins": "ručkom",
+        "loc": "ručku"
+      },
+      "plural": "ručkovi"
+    },
     "note": "Šta ima za *ručak*?"
   },
   "dinner": {
     "text": "večera",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "večera",
+        "gen": "večere",
+        "dat": "večeri",
+        "acc": "večeru",
+        "voc": "večero",
+        "ins": "večerom",
+        "loc": "večeri"
+      },
+      "plural": "večere"
+    },
     "note": "*Večera* je spremna."
   },
   "drink": {
     "text": "piće",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "piće",
+        "gen": "pića",
+        "dat": "piću",
+        "acc": "piće",
+        "voc": "piće",
+        "ins": "pićem",
+        "loc": "piću"
+      },
+      "plural": "pića"
+    }
   },
   "menu": {
     "text": "jelovnik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "jelovnik",
+        "gen": "jelovnika",
+        "dat": "jelovniku",
+        "acc": "jelovnik",
+        "voc": "jelovniče",
+        "ins": "jelovnikom",
+        "loc": "jelovniku"
+      },
+      "plural": "jelovnici"
+    }
   },
   "bill": {
     "text": "račun",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "račun",
+        "gen": "računa",
+        "dat": "računu",
+        "acc": "račun",
+        "voc": "račune",
+        "ins": "računom",
+        "loc": "računu"
+      },
+      "plural": "računi"
+    }
   },
   "tip": {
     "text": "napojnica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "napojnica",
+        "gen": "napojnice",
+        "dat": "napojnici",
+        "acc": "napojnicu",
+        "voc": [
+          "napojnice",
+          "napojnico"
+        ],
+        "ins": "napojnicom",
+        "loc": "napojnici"
+      },
+      "plural": "napojnice"
+    }
   },
   "better": {
     "m": "bolji",
@@ -241,15 +620,51 @@
   },
   "date": {
     "text": "datum",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "datum",
+        "gen": "datuma",
+        "dat": "datumu",
+        "acc": "datum",
+        "voc": "datume",
+        "ins": "datumom",
+        "loc": "datumu"
+      },
+      "plural": "datumi"
+    }
   },
   "birthday": {
     "text": "rođendan",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "rođendan",
+        "gen": "rođendana",
+        "dat": "rođendanu",
+        "acc": "rođendan",
+        "voc": "rođendane",
+        "ins": "rođendanom",
+        "loc": "rođendanu"
+      },
+      "plural": "rođendani"
+    }
   },
   "holiday": {
     "text": "praznik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "praznik",
+        "gen": "praznika",
+        "dat": "prazniku",
+        "acc": "praznik",
+        "voc": "prazniče",
+        "ins": "praznikom",
+        "loc": "prazniku"
+      },
+      "plural": "praznici"
+    }
   },
   "which": {
     "m": "koji",
@@ -293,10 +708,12 @@
     "n": "oba"
   },
   "few": {
-    "text": "malo njih"
+    "text": "malo njih",
+    "forms": null
   },
   "several": {
-    "text": "nekoliko"
+    "text": "nekoliko",
+    "forms": null
   },
   "most": {
     "text": "najviše"
@@ -317,7 +734,8 @@
     "n": "nijedno"
   },
   "plenty": {
-    "text": "napretek"
+    "text": "napretek",
+    "forms": null
   },
   "certain": {
     "m": "izvestan",
@@ -330,34 +748,45 @@
     "n": "sopstveno"
   },
   "about": {
-    "text": "o"
+    "text": "o",
+    "forms": null
   },
   "into": {
-    "text": "u"
+    "text": "u",
+    "forms": null
   },
   "through": {
-    "text": "kroz"
+    "text": "kroz",
+    "forms": {
+      "variant": "kroza"
+    }
   },
   "without": {
-    "text": "bez"
+    "text": "bez",
+    "forms": null
   },
   "against": {
-    "text": "protiv"
+    "text": "protiv",
+    "forms": null
   },
   "around": {
     "text": "okolo"
   },
   "among": {
-    "text": "među"
+    "text": "među",
+    "forms": null
   },
   "within": {
-    "text": "unutar"
+    "text": "unutar",
+    "forms": null
   },
   "toward": {
-    "text": "prema"
+    "text": "prema",
+    "forms": null
   },
   "along": {
-    "text": "duž"
+    "text": "duž",
+    "forms": null
   },
   "out": {
     "text": "napolje"
@@ -373,79 +802,313 @@
   },
   "town": {
     "text": "varoš",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "varoš",
+        "gen": "varoši",
+        "dat": "varoši",
+        "acc": "varoš",
+        "voc": "varoši",
+        "ins": [
+          "varošju",
+          "varoši"
+        ],
+        "loc": "varoši"
+      },
+      "plural": "varoši"
+    }
   },
   "corner": {
     "text": "ugao",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "ugao",
+        "gen": "ugla",
+        "dat": "uglu",
+        "acc": "ugao",
+        "voc": "ugle",
+        "ins": "uglom",
+        "loc": "uglu"
+      },
+      "plural": "uglovi"
+    }
   },
   "square": {
     "text": "trg",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "trg",
+        "gen": "trga",
+        "dat": "trgu",
+        "acc": "trg",
+        "voc": [
+          "trže",
+          "trgu"
+        ],
+        "ins": "trgom",
+        "loc": "trgu"
+      },
+      "plural": "trgovi"
+    }
   },
   "building": {
     "text": "zgrada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "zgrada",
+        "gen": "zgrade",
+        "dat": "zgradi",
+        "acc": "zgradu",
+        "voc": "zgrado",
+        "ins": "zgradom",
+        "loc": "zgradi"
+      },
+      "plural": "zgrade"
+    }
   },
   "shop": {
     "text": "radnja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "radnja",
+        "gen": "radnje",
+        "dat": "radnji",
+        "acc": "radnju",
+        "voc": "radnjo",
+        "ins": "radnjom",
+        "loc": "radnji"
+      },
+      "plural": "radnje"
+    }
   },
   "supermarket": {
     "text": "supermarket",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "supermarket",
+        "gen": "supermarketa",
+        "dat": "supermarketu",
+        "acc": "supermarket",
+        "voc": "supermarkete",
+        "ins": "supermarketom",
+        "loc": "supermarketu"
+      },
+      "plural": "supermarketi"
+    }
   },
   "bakery": {
     "text": "pekara",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "pekara",
+        "gen": "pekare",
+        "dat": "pekari",
+        "acc": "pekaru",
+        "voc": "pekaro",
+        "ins": "pekarom",
+        "loc": "pekari"
+      },
+      "plural": "pekare"
+    }
   },
   "pharmacy": {
     "text": "apoteka",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "apoteka",
+        "gen": "apoteke",
+        "dat": "apoteci",
+        "acc": "apoteku",
+        "voc": "apoteko",
+        "ins": "apotekom",
+        "loc": "apoteci"
+      },
+      "plural": "apoteke"
+    }
   },
   "cafe": {
     "text": "kafić",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kafić",
+        "gen": "kafića",
+        "dat": "kafiću",
+        "acc": "kafić",
+        "voc": "kafiću",
+        "ins": "kafićem",
+        "loc": "kafiću"
+      },
+      "plural": "kafići"
+    }
   },
   "subway": {
     "text": "metro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "metro",
+        "gen": "metroa",
+        "dat": "metrou",
+        "acc": "metro",
+        "voc": "metro",
+        "ins": "metroom",
+        "loc": "metrou"
+      },
+      "plural": "metroi"
+    }
   },
   "flight": {
     "text": "let",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "let",
+        "gen": "leta",
+        "dat": "letu",
+        "acc": "let",
+        "voc": "lete",
+        "ins": "letom",
+        "loc": "letu"
+      },
+      "plural": "letovi"
+    }
   },
   "platform": {
     "text": "peron",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "peron",
+        "gen": "perona",
+        "dat": "peronu",
+        "acc": "peron",
+        "voc": "perone",
+        "ins": "peronom",
+        "loc": "peronu"
+      },
+      "plural": "peroni"
+    }
   },
   "seat": {
     "text": "sedište",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "sedište",
+        "gen": "sedišta",
+        "dat": "sedištu",
+        "acc": "sedište",
+        "voc": "sedište",
+        "ins": "sedištem",
+        "loc": "sedištu"
+      },
+      "plural": "sedišta"
+    }
   },
   "coin": {
     "text": "novčić",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "novčić",
+        "gen": "novčića",
+        "dat": "novčiću",
+        "acc": "novčić",
+        "voc": "novčiću",
+        "ins": "novčićem",
+        "loc": "novčiću"
+      },
+      "plural": "novčići"
+    }
   },
   "wallet": {
     "text": "novčanik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "novčanik",
+        "gen": "novčanika",
+        "dat": "novčaniku",
+        "acc": "novčanik",
+        "voc": "novčaniče",
+        "ins": "novčanikom",
+        "loc": "novčaniku"
+      },
+      "plural": "novčanici"
+    }
   },
   "customer": {
     "text": "kupac",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kupac",
+        "gen": "kupca",
+        "dat": "kupcu",
+        "acc": "kupca",
+        "voc": "kupče",
+        "ins": "kupcem",
+        "loc": "kupcu"
+      },
+      "plural": "kupci"
+    }
   },
   "discount": {
     "text": "popust",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "popust",
+        "gen": "popusta",
+        "dat": "popustu",
+        "acc": "popust",
+        "voc": "popuste",
+        "ins": "popustom",
+        "loc": "popustu"
+      },
+      "plural": "popusti"
+    }
   },
   "exchange": {
     "text": "razmena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "razmena",
+        "gen": "razmene",
+        "dat": "razmeni",
+        "acc": "razmenu",
+        "voc": "razmeno",
+        "ins": "razmenom",
+        "loc": "razmeni"
+      },
+      "plural": "razmene"
+    }
   },
   "fee": {
     "text": "naknada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "naknada",
+        "gen": "naknade",
+        "dat": "naknadi",
+        "acc": "naknadu",
+        "voc": "naknado",
+        "ins": "naknadom",
+        "loc": "naknadi"
+      },
+      "plural": "naknade"
+    }
   },
   "body": {
     "text": "telo",

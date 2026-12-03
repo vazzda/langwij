@@ -93,7 +93,17 @@
     "article": "der"
   },
   "to_answer": {
-    "text": "antworten"
+    "text": "antworten",
+    "forms": {
+      "present": {
+        "sg1": "antworte",
+        "sg2": "antwortest",
+        "sg3": "antwortet",
+        "pl1": "antworten",
+        "pl2": "antwortet",
+        "pl3": "antworten"
+      }
+    }
   },
   "answer_n": {
     "text": "Antwort",
@@ -126,7 +136,11 @@
   "apple": {
     "text": "Apfel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Apfels",
+      "plural": "Äpfel"
+    }
   },
   "april": {
     "text": "April",
@@ -154,7 +168,17 @@
     "article": "die"
   },
   "to_arrive": {
-    "text": "ankommen"
+    "text": "ankommen",
+    "forms": {
+      "present": {
+        "sg1": "komme an",
+        "sg2": "kommst an",
+        "sg3": "kommt an",
+        "pl1": "kommen an",
+        "pl2": "kommt an",
+        "pl3": "kommen an"
+      }
+    }
   },
   "artery": {
     "text": "Arterie",
@@ -226,7 +250,11 @@
   "baby": {
     "text": "Baby",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Babys",
+      "plural": "Babys"
+    }
   },
   "back_body": {
     "text": "Rücken",
@@ -261,7 +289,11 @@
   "bank": {
     "text": "Bank",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bank",
+      "plural": "Banken"
+    }
   },
   "basket": {
     "text": "Korb",
@@ -320,12 +352,23 @@
   "bed": {
     "text": "Bett",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Bettes",
+        "Betts"
+      ],
+      "plural": "Betten"
+    }
   },
   "bedroom": {
     "text": "Schlafzimmer",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Schlafzimmers",
+      "plural": "Schlafzimmer"
+    }
   },
   "bee": {
     "text": "Biene",
@@ -341,7 +384,17 @@
     "text": "vor"
   },
   "to_begin": {
-    "text": "beginnen"
+    "text": "beginnen",
+    "forms": {
+      "present": {
+        "sg1": "beginne",
+        "sg2": "beginnst",
+        "sg3": "beginnt",
+        "pl1": "beginnen",
+        "pl2": "beginnt",
+        "pl3": "beginnen"
+      }
+    }
   },
   "behind": {
     "text": "hinter"
@@ -452,7 +505,14 @@
   "boy": {
     "text": "Junge",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Jungen",
+      "plural": [
+        "Jungen",
+        "Jungs"
+      ]
+    }
   },
   "boyfriend": {
     "text": "Freund",
@@ -499,7 +559,11 @@
   "bridge": {
     "text": "Brücke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Brücke",
+      "plural": "Brücken"
+    }
   },
   "bright": {
     "text": "hell"
@@ -518,7 +582,11 @@
   "brother": {
     "text": "Bruder",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Bruders",
+      "plural": "Brüder"
+    }
   },
   "brown": {
     "text": "braun"
@@ -552,7 +620,11 @@
   "bus": {
     "text": "Bus",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Busses",
+      "plural": "Busse"
+    }
   },
   "but": {
     "text": "aber"
@@ -582,7 +654,17 @@
     "article": "der"
   },
   "to_call": {
-    "text": "anrufen"
+    "text": "anrufen",
+    "forms": {
+      "present": {
+        "sg1": "rufe an",
+        "sg2": "rufst an",
+        "sg3": "ruft an",
+        "pl1": "rufen an",
+        "pl2": "ruft an",
+        "pl3": "rufen an"
+      }
+    }
   },
   "to_call_back": {
     "text": "zurückrufen"
@@ -619,7 +701,11 @@
   "car": {
     "text": "Auto",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Autos",
+      "plural": "Autos"
+    }
   },
   "to_care": {
     "text": "sich kümmern"
@@ -676,7 +762,14 @@
   "chair": {
     "text": "Stuhl",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Stuhles",
+        "Stuhls"
+      ],
+      "plural": "Stühle"
+    }
   },
   "champion": {
     "text": "Champion",
@@ -708,7 +801,11 @@
   "cheese": {
     "text": "Käse",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Käses",
+      "plural": "Käse"
+    }
   },
   "chemical": {
     "text": "Chemikalie",
@@ -728,12 +825,23 @@
   "chicken_meat": {
     "text": "Hähnchen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Hähnchens",
+      "plural": "Hähnchen"
+    }
   },
   "child": {
     "text": "Kind",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Kindes",
+        "Kinds"
+      ],
+      "plural": "Kinder"
+    }
   },
   "chocolate": {
     "text": "Schokolade",
@@ -756,7 +864,11 @@
   "city": {
     "text": "Stadt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stadt",
+      "plural": "Städte"
+    }
   },
   "classroom": {
     "text": "Klassenzimmer",
@@ -790,7 +902,17 @@
     "article": "die"
   },
   "to_close": {
-    "text": "schließen"
+    "text": "schließen",
+    "forms": {
+      "present": {
+        "sg1": "schließe",
+        "sg2": "schließt",
+        "sg3": "schließt",
+        "pl1": "schließen",
+        "pl2": "schließt",
+        "pl3": "schließen"
+      }
+    }
   },
   "closed": {
     "text": "geschlossen",
@@ -946,7 +1068,17 @@
     "article": "die"
   },
   "to_count": {
-    "text": "zählen"
+    "text": "zählen",
+    "forms": {
+      "present": {
+        "sg1": "zähle",
+        "sg2": "zählst",
+        "sg3": "zählt",
+        "pl1": "zählen",
+        "pl2": "zählt",
+        "pl3": "zählen"
+      }
+    }
   },
   "country": {
     "text": "Land",
@@ -1005,7 +1137,11 @@
   "cup": {
     "text": "Tasse",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tasse",
+      "plural": "Tassen"
+    }
   },
   "currency": {
     "text": "Währung",
@@ -1059,7 +1195,14 @@
   "day": {
     "text": "Tag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Tages",
+        "Tags"
+      ],
+      "plural": "Tage"
+    }
   },
   "dead": {
     "text": "tot"
@@ -1208,7 +1351,11 @@
   "door": {
     "text": "Tür",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tür",
+      "plural": "Türen"
+    }
   },
   "dough": {
     "text": "Teig",
@@ -1325,7 +1472,14 @@
   "egg": {
     "text": "Ei",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Eies",
+        "Eis"
+      ],
+      "plural": "Eier"
+    }
   },
   "eight": {
     "text": "acht"
@@ -1405,7 +1559,11 @@
   "evening": {
     "text": "Abend",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Abends",
+      "plural": "Abende"
+    }
   },
   "everywhere": {
     "text": "überall"
@@ -1483,7 +1641,11 @@
   "family": {
     "text": "Familie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Familie",
+      "plural": "Familien"
+    }
   },
   "fantasy": {
     "text": "Fantasie",
@@ -1506,7 +1668,11 @@
   "father": {
     "text": "Vater",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Vaters",
+      "plural": "Väter"
+    }
   },
   "to_fear": {
     "text": "fürchten"
@@ -1573,7 +1739,17 @@
     "article": "der"
   },
   "to_finish": {
-    "text": "beenden"
+    "text": "beenden",
+    "forms": {
+      "present": {
+        "sg1": "beende",
+        "sg2": "beendest",
+        "sg3": "beendet",
+        "pl1": "beenden",
+        "pl2": "beendet",
+        "pl3": "beenden"
+      }
+    }
   },
   "fire": {
     "text": "Feuer",
@@ -1586,7 +1762,14 @@
   "fish": {
     "text": "Fisch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Fisches",
+        "Fischs"
+      ],
+      "plural": "Fische"
+    }
   },
   "fish_animal": {
     "text": "Fisch",
@@ -1604,7 +1787,11 @@
   "floor": {
     "text": "Boden",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Bodens",
+      "plural": "Böden"
+    }
   },
   "flour": {
     "text": "Mehl",
@@ -1653,7 +1840,11 @@
   "fork": {
     "text": "Gabel",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gabel",
+      "plural": "Gabeln"
+    }
   },
   "forward": {
     "text": "vorwärts"
@@ -1674,7 +1865,14 @@
   "friday": {
     "text": "Freitag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Freitages",
+        "Freitags"
+      ],
+      "plural": "Freitage"
+    }
   },
   "friend": {
     "text": "Freund",
@@ -1770,7 +1968,11 @@
   "girl": {
     "text": "Mädchen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Mädchens",
+      "plural": "Mädchen"
+    }
   },
   "girlfriend": {
     "text": "Freundin",
@@ -1797,7 +1999,11 @@
   "glass_cup": {
     "text": "Glas",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Glases",
+      "plural": "Gläser"
+    }
   },
   "glass_material": {
     "text": "Glas",
@@ -1987,7 +2193,17 @@
     "text": "gesund"
   },
   "to_hear": {
-    "text": "hören"
+    "text": "hören",
+    "forms": {
+      "present": {
+        "sg1": "höre",
+        "sg2": "hörst",
+        "sg3": "hört",
+        "pl1": "hören",
+        "pl2": "hört",
+        "pl3": "hören"
+      }
+    }
   },
   "heart_organ": {
     "text": "Herz",
@@ -2016,7 +2232,8 @@
     "note": "Mein Freund *hilft* mir."
   },
   "her": {
-    "text": "ihr"
+    "text": "ihr",
+    "forms": null
   },
   "here": {
     "text": "hier",
@@ -2036,15 +2253,33 @@
     "text": "einstellen"
   },
   "his": {
-    "text": "sein"
+    "text": "sein",
+    "forms": null
   },
   "to_hold": {
-    "text": "halten"
+    "text": "halten",
+    "forms": {
+      "present": {
+        "sg1": "halte",
+        "sg2": "hältst",
+        "sg3": "hält",
+        "pl1": "halten",
+        "pl2": "haltet",
+        "pl3": "halten"
+      }
+    }
   },
   "home": {
     "text": "Zuhause",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Zuhauses",
+        "Zuhause"
+      ],
+      "plural": null
+    }
   },
   "homework": {
     "text": "Hausaufgabe",
@@ -2124,7 +2359,11 @@
   "hour": {
     "text": "Stunde",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stunde",
+      "plural": "Stunden"
+    }
   },
   "how": {
     "text": "wie",
@@ -2153,7 +2392,14 @@
   "husband": {
     "text": "Ehemann",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Ehemannes",
+        "Ehemanns"
+      ],
+      "plural": "Ehemänner"
+    }
   },
   "hypothesis": {
     "text": "Hypothese",
@@ -2352,7 +2598,11 @@
   "key": {
     "text": "Schlüssel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schlüssels",
+      "plural": "Schlüssel"
+    }
   },
   "kidney": {
     "text": "Niere",
@@ -2368,7 +2618,11 @@
   "kitchen": {
     "text": "Küche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Küche",
+      "plural": "Küchen"
+    }
   },
   "knee": {
     "text": "Knie",
@@ -2378,7 +2632,11 @@
   "knife_utensil": {
     "text": "Messer",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Messers",
+      "plural": "Messer"
+    }
   },
   "to_know": {
     "text": "wissen",
@@ -2417,7 +2675,11 @@
   "lamp": {
     "text": "Lampe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Lampe",
+      "plural": "Lampen"
+    }
   },
   "land": {
     "text": "Land",
@@ -2463,7 +2725,17 @@
     "article": "die"
   },
   "to_learn": {
-    "text": "lernen"
+    "text": "lernen",
+    "forms": {
+      "present": {
+        "sg1": "lerne",
+        "sg2": "lernst",
+        "sg3": "lernt",
+        "pl1": "lernen",
+        "pl2": "lernt",
+        "pl3": "lernen"
+      }
+    }
   },
   "leather": {
     "text": "Leder",
@@ -2471,7 +2743,17 @@
     "article": "das"
   },
   "to_leave": {
-    "text": "verlassen"
+    "text": "verlassen",
+    "forms": {
+      "present": {
+        "sg1": "verlasse",
+        "sg2": "verlässt",
+        "sg3": "verlässt",
+        "pl1": "verlassen",
+        "pl2": "verlasst",
+        "pl3": "verlassen"
+      }
+    }
   },
   "lecture": {
     "text": "Vorlesung",
@@ -2552,13 +2834,33 @@
     "article": "der"
   },
   "to_listen": {
-    "text": "anhören"
+    "text": "anhören",
+    "forms": {
+      "present": {
+        "sg1": "höre an",
+        "sg2": "hörst an",
+        "sg3": "hört an",
+        "pl1": "hören an",
+        "pl2": "hört an",
+        "pl3": "hören an"
+      }
+    }
   },
   "little": {
     "text": "wenig"
   },
   "to_live": {
-    "text": "leben"
+    "text": "leben",
+    "forms": {
+      "present": {
+        "sg1": "lebe",
+        "sg2": "lebst",
+        "sg3": "lebt",
+        "pl1": "leben",
+        "pl2": "lebt",
+        "pl3": "leben"
+      }
+    }
   },
   "liver": {
     "text": "Leber",
@@ -2584,7 +2886,17 @@
     "text": "lang"
   },
   "to_look_at": {
-    "text": "anschauen"
+    "text": "anschauen",
+    "forms": {
+      "present": {
+        "sg1": "schaue an",
+        "sg2": "schaust an",
+        "sg3": "schaut an",
+        "pl1": "schauen an",
+        "pl2": "schaut an",
+        "pl3": "schauen an"
+      }
+    }
   },
   "to_look_for": {
     "text": "suchen"
@@ -2634,7 +2946,17 @@
     "article": "die"
   },
   "to_make": {
-    "text": "machen"
+    "text": "machen",
+    "forms": {
+      "present": {
+        "sg1": "mache",
+        "sg2": "machst",
+        "sg3": "macht",
+        "pl1": "machen",
+        "pl2": "macht",
+        "pl3": "machen"
+      }
+    }
   },
   "makeup": {
     "text": "Make-up",
@@ -2644,12 +2966,23 @@
   "man": {
     "text": "Mann",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Mannes",
+        "Manns"
+      ],
+      "plural": "Männer"
+    }
   },
   "map": {
     "text": "Karte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Karte",
+      "plural": "Karten"
+    }
   },
   "march": {
     "text": "März",
@@ -2662,7 +2995,14 @@
   "market": {
     "text": "Markt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Marktes",
+        "Markts"
+      ],
+      "plural": "Märkte"
+    }
   },
   "maroon": {
     "text": "kastanienbraun"
@@ -2715,7 +3055,17 @@
     "note": "Nimm deine *Medizin*."
   },
   "to_meet": {
-    "text": "treffen"
+    "text": "treffen",
+    "forms": {
+      "present": {
+        "sg1": "treffe",
+        "sg2": "triffst",
+        "sg3": "trifft",
+        "pl1": "treffen",
+        "pl2": "trefft",
+        "pl3": "treffen"
+      }
+    }
   },
   "to_meet_up": {
     "text": "sich treffen"
@@ -2748,12 +3098,20 @@
   "milk": {
     "text": "Milch",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Milch",
+      "plural": null
+    }
   },
   "minute": {
     "text": "Minute",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Minute",
+      "plural": "Minuten"
+    }
   },
   "mirror": {
     "text": "Spiegel",
@@ -2768,7 +3126,14 @@
   "monday": {
     "text": "Montag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Montages",
+        "Montags"
+      ],
+      "plural": "Montage"
+    }
   },
   "money": {
     "text": "Geld",
@@ -2809,7 +3174,11 @@
   "morning": {
     "text": "Morgen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Morgens",
+      "plural": "Morgen"
+    }
   },
   "mostly": {
     "text": "meistens"
@@ -2817,7 +3186,11 @@
   "mother": {
     "text": "Mutter",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mutter",
+      "plural": "Mütter"
+    }
   },
   "mountain": {
     "text": "Berg",
@@ -2950,7 +3323,11 @@
   "night": {
     "text": "Nacht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Nacht",
+      "plural": "Nächte"
+    }
   },
   "nightstand": {
     "text": "Nachttisch",
@@ -3019,7 +3396,11 @@
   "office": {
     "text": "Büro",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Büros",
+      "plural": "Büros"
+    }
   },
   "often": {
     "text": "oft"
@@ -3053,7 +3434,17 @@
     "text": "nur"
   },
   "to_open": {
-    "text": "öffnen"
+    "text": "öffnen",
+    "forms": {
+      "present": {
+        "sg1": "öffne",
+        "sg2": "öffnest",
+        "sg3": "öffnet",
+        "pl1": "öffnen",
+        "pl2": "öffnet",
+        "pl3": "öffnen"
+      }
+    }
   },
   "or": {
     "text": "oder",
@@ -3071,7 +3462,8 @@
     "text": "sonst"
   },
   "our": {
-    "text": "unser"
+    "text": "unser",
+    "forms": null
   },
   "oven": {
     "text": "Ofen",
@@ -3122,7 +3514,14 @@
   "parent": {
     "text": "Elternteil",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Elternteiles",
+        "Elternteils"
+      ],
+      "plural": "Elternteile"
+    }
   },
   "park": {
     "text": "Park",
@@ -3176,7 +3575,17 @@
     "article": "das"
   },
   "to_pay": {
-    "text": "bezahlen"
+    "text": "bezahlen",
+    "forms": {
+      "present": {
+        "sg1": "bezahle",
+        "sg2": "bezahlst",
+        "sg3": "bezahlt",
+        "pl1": "bezahlen",
+        "pl2": "bezahlt",
+        "pl3": "bezahlen"
+      }
+    }
   },
   "to_pay_for": {
     "text": "bezahlen"
@@ -3184,7 +3593,11 @@
   "payment": {
     "text": "Zahlung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Zahlung",
+      "plural": "Zahlungen"
+    }
   },
   "peace": {
     "text": "Frieden",
@@ -3224,7 +3637,11 @@
   "person": {
     "text": "Person",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Person",
+      "plural": "Personen"
+    }
   },
   "phone": {
     "text": "Telefon",
@@ -3272,7 +3689,14 @@
   "plane": {
     "text": "Flugzeug",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Flugzeuges",
+        "Flugzeugs"
+      ],
+      "plural": "Flugzeuge"
+    }
   },
   "plastic": {
     "text": "Kunststoff",
@@ -3282,7 +3706,11 @@
   "plate": {
     "text": "Teller",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Tellers",
+      "plural": "Teller"
+    }
   },
   "plateau": {
     "text": "Hochebene",
@@ -3290,7 +3718,17 @@
     "article": "die"
   },
   "to_play": {
-    "text": "spielen"
+    "text": "spielen",
+    "forms": {
+      "present": {
+        "sg1": "spiele",
+        "sg2": "spielst",
+        "sg3": "spielt",
+        "pl1": "spielen",
+        "pl2": "spielt",
+        "pl3": "spielen"
+      }
+    }
   },
   "to_play_instrument": {
     "text": "spielen"
@@ -3338,7 +3776,11 @@
   "potato": {
     "text": "Kartoffel",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kartoffel",
+      "plural": "Kartoffeln"
+    }
   },
   "power": {
     "text": "Kraft",
@@ -3369,7 +3811,11 @@
   "price": {
     "text": "Preis",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Preises",
+      "plural": "Preise"
+    }
   },
   "problem": {
     "text": "Problem",
@@ -3415,7 +3861,17 @@
     "text": "drücken"
   },
   "to_put": {
-    "text": "legen"
+    "text": "legen",
+    "forms": {
+      "present": {
+        "sg1": "lege",
+        "sg2": "legst",
+        "sg3": "legt",
+        "pl1": "legen",
+        "pl2": "legt",
+        "pl3": "legen"
+      }
+    }
   },
   "to_put_on": {
     "text": "anziehen"
@@ -3473,7 +3929,17 @@
     "article": "die"
   },
   "to_read": {
-    "text": "lesen"
+    "text": "lesen",
+    "forms": {
+      "present": {
+        "sg1": "lese",
+        "sg2": "liest",
+        "sg3": "liest",
+        "pl1": "lesen",
+        "pl2": "lest",
+        "pl3": "lesen"
+      }
+    }
   },
   "reality": {
     "text": "Realität",
@@ -3488,7 +3954,11 @@
   "receipt": {
     "text": "Quittung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Quittung",
+      "plural": "Quittungen"
+    }
   },
   "to_receive": {
     "text": "erhalten"
@@ -3547,7 +4017,11 @@
   "rice": {
     "text": "Reis",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Reises",
+      "plural": null
+    }
   },
   "rich": {
     "text": "reich"
@@ -3569,7 +4043,11 @@
   "road": {
     "text": "Straße",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Straße",
+      "plural": "Straßen"
+    }
   },
   "to_roast": {
     "text": "braten"
@@ -3582,7 +4060,11 @@
   "room": {
     "text": "Zimmer",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Zimmers",
+      "plural": "Zimmer"
+    }
   },
   "rope": {
     "text": "Seil",
@@ -3598,7 +4080,17 @@
     "article": "das"
   },
   "to_run": {
-    "text": "laufen"
+    "text": "laufen",
+    "forms": {
+      "present": {
+        "sg1": "laufe",
+        "sg2": "läufst",
+        "sg3": "läuft",
+        "pl1": "laufen",
+        "pl2": "lauft",
+        "pl3": "laufen"
+      }
+    }
   },
   "sad": {
     "text": "traurig"
@@ -3616,7 +4108,11 @@
   "salt": {
     "text": "Salz",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Salzes",
+      "plural": null
+    }
   },
   "salty": {
     "text": "salzig"
@@ -3627,7 +4123,14 @@
   "saturday": {
     "text": "Samstag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Samstages",
+        "Samstags"
+      ],
+      "plural": "Samstage"
+    }
   },
   "sauce": {
     "text": "Soße",
@@ -3648,7 +4151,17 @@
     "article": "die"
   },
   "to_say": {
-    "text": "sagen"
+    "text": "sagen",
+    "forms": {
+      "present": {
+        "sg1": "sage",
+        "sg2": "sagst",
+        "sg3": "sagt",
+        "pl1": "sagen",
+        "pl2": "sagt",
+        "pl3": "sagen"
+      }
+    }
   },
   "scarf": {
     "text": "Schal",
@@ -3726,13 +4239,33 @@
     "article": "die"
   },
   "to_see": {
-    "text": "sehen"
+    "text": "sehen",
+    "forms": {
+      "present": {
+        "sg1": "sehe",
+        "sg2": "siehst",
+        "sg3": "sieht",
+        "pl1": "sehen",
+        "pl2": "seht",
+        "pl3": "sehen"
+      }
+    }
   },
   "to_seem": {
     "text": "scheinen"
   },
   "to_sell": {
-    "text": "verkaufen"
+    "text": "verkaufen",
+    "forms": {
+      "present": {
+        "sg1": "verkaufe",
+        "sg2": "verkaufst",
+        "sg3": "verkauft",
+        "pl1": "verkaufen",
+        "pl2": "verkauft",
+        "pl3": "verkaufen"
+      }
+    }
   },
   "semester": {
     "text": "Semester",
@@ -3848,7 +4381,17 @@
     "text": "schreien"
   },
   "to_show": {
-    "text": "zeigen"
+    "text": "zeigen",
+    "forms": {
+      "present": {
+        "sg1": "zeige",
+        "sg2": "zeigst",
+        "sg3": "zeigt",
+        "pl1": "zeigen",
+        "pl2": "zeigt",
+        "pl3": "zeigen"
+      }
+    }
   },
   "show_n": {
     "text": "Show",
@@ -3888,10 +4431,24 @@
   "sister": {
     "text": "Schwester",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Schwester",
+      "plural": "Schwestern"
+    }
   },
   "to_sit": {
-    "text": "sitzen"
+    "text": "sitzen",
+    "forms": {
+      "present": {
+        "sg1": "sitze",
+        "sg2": "sitzt",
+        "sg3": "sitzt",
+        "pl1": "sitzen",
+        "pl2": "sitzt",
+        "pl3": "sitzen"
+      }
+    }
   },
   "to_sit_down": {
     "text": "sich hinsetzen"
@@ -3918,7 +4475,17 @@
     "article": "der"
   },
   "to_sleep": {
-    "text": "schlafen"
+    "text": "schlafen",
+    "forms": {
+      "present": {
+        "sg1": "schlafe",
+        "sg2": "schläfst",
+        "sg3": "schläft",
+        "pl1": "schlafen",
+        "pl2": "schlaft",
+        "pl3": "schlafen"
+      }
+    }
   },
   "slow": {
     "text": "langsam"
@@ -4045,7 +4612,11 @@
   "spoon": {
     "text": "Löffel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Löffels",
+      "plural": "Löffel"
+    }
   },
   "spring": {
     "text": "Frühling",
@@ -4058,7 +4629,17 @@
     "article": "die"
   },
   "to_stand": {
-    "text": "stehen"
+    "text": "stehen",
+    "forms": {
+      "present": {
+        "sg1": "stehe",
+        "sg2": "stehst",
+        "sg3": "steht",
+        "pl1": "stehen",
+        "pl2": "steht",
+        "pl3": "stehen"
+      }
+    }
   },
   "star": {
     "text": "Stern",
@@ -4068,7 +4649,14 @@
   "station": {
     "text": "Bahnhof",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bahnhofes",
+        "Bahnhofs"
+      ],
+      "plural": "Bahnhöfe"
+    }
   },
   "to_stay": {
     "text": "bleiben",
@@ -4103,12 +4691,29 @@
     "article": "der"
   },
   "to_stop": {
-    "text": "stoppen"
+    "text": "stoppen",
+    "forms": {
+      "present": {
+        "sg1": "stoppe",
+        "sg2": "stoppst",
+        "sg3": "stoppt",
+        "pl1": "stoppen",
+        "pl2": "stoppt",
+        "pl3": "stoppen"
+      }
+    }
   },
   "store": {
     "text": "Geschäft",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Geschäftes",
+        "Geschäfts"
+      ],
+      "plural": "Geschäfte"
+    }
   },
   "storm": {
     "text": "Sturm",
@@ -4132,7 +4737,11 @@
   "street": {
     "text": "Straße",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Straße",
+      "plural": "Straßen"
+    }
   },
   "stripe": {
     "text": "Streifen",
@@ -4148,7 +4757,17 @@
     "article": "der"
   },
   "to_study": {
-    "text": "studieren"
+    "text": "studieren",
+    "forms": {
+      "present": {
+        "sg1": "studiere",
+        "sg2": "studierst",
+        "sg3": "studiert",
+        "pl1": "studieren",
+        "pl2": "studiert",
+        "pl3": "studieren"
+      }
+    }
   },
   "to_succeed": {
     "text": "gelingen"
@@ -4167,7 +4786,11 @@
   "sugar": {
     "text": "Zucker",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Zuckers",
+      "plural": null
+    }
   },
   "to_suggest": {
     "text": "vorschlagen"
@@ -4185,7 +4808,14 @@
   "sunday": {
     "text": "Sonntag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sonntages",
+        "Sonntags"
+      ],
+      "plural": "Sonntage"
+    }
   },
   "sunscreen": {
     "text": "Sonnencreme",
@@ -4224,7 +4854,14 @@
   "table": {
     "text": "Tisch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Tisches",
+        "Tischs"
+      ],
+      "plural": "Tische"
+    }
   },
   "to_take": {
     "text": "nehmen",
@@ -4244,7 +4881,17 @@
     "text": "ausziehen"
   },
   "to_talk": {
-    "text": "sprechen"
+    "text": "sprechen",
+    "forms": {
+      "present": {
+        "sg1": "spreche",
+        "sg2": "sprichst",
+        "sg3": "spricht",
+        "pl1": "sprechen",
+        "pl2": "sprecht",
+        "pl3": "sprechen"
+      }
+    }
   },
   "tall": {
     "text": "groß"
@@ -4265,7 +4912,14 @@
   "taxi": {
     "text": "Taxi",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Taxis",
+      "plural": [
+        "Taxis",
+        "Taxen"
+      ]
+    }
   },
   "tea": {
     "text": "Tee",
@@ -4273,7 +4927,17 @@
     "article": "der"
   },
   "to_teach": {
-    "text": "unterrichten"
+    "text": "unterrichten",
+    "forms": {
+      "present": {
+        "sg1": "unterrichte",
+        "sg2": "unterrichtest",
+        "sg3": "unterrichtet",
+        "pl1": "unterrichten",
+        "pl2": "unterrichtet",
+        "pl3": "unterrichten"
+      }
+    }
   },
   "teacher": {
     "text": "Lehrer",
@@ -4320,7 +4984,8 @@
     "note": "Ist *das* frei?"
   },
   "that_o": {
-    "text": "dass"
+    "text": "dass",
+    "forms": null
   },
   "theater": {
     "text": "Theater",
@@ -4328,7 +4993,8 @@
     "article": "das"
   },
   "their": {
-    "text": "ihr"
+    "text": "ihr",
+    "forms": null
   },
   "then": {
     "text": "dann"
@@ -4395,7 +5061,14 @@
   "thursday": {
     "text": "Donnerstag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Donnerstages",
+        "Donnerstags"
+      ],
+      "plural": "Donnerstage"
+    }
   },
   "ticket": {
     "text": "Karte",
@@ -4410,7 +5083,11 @@
   "time": {
     "text": "Zeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Zeit",
+      "plural": "Zeiten"
+    }
   },
   "tire": {
     "text": "Reifen",
@@ -4501,7 +5178,14 @@
   "train_vehicle": {
     "text": "Zug",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Zuges",
+        "Zugs"
+      ],
+      "plural": "Züge"
+    }
   },
   "training_n": {
     "text": "Training",
@@ -4537,7 +5221,11 @@
   "trip": {
     "text": "Reise",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Reise",
+      "plural": "Reisen"
+    }
   },
   "trust_n": {
     "text": "Vertrauen",
@@ -4550,7 +5238,17 @@
     "article": "die"
   },
   "to_try": {
-    "text": "versuchen"
+    "text": "versuchen",
+    "forms": {
+      "present": {
+        "sg1": "versuche",
+        "sg2": "versuchst",
+        "sg3": "versucht",
+        "pl1": "versuchen",
+        "pl2": "versucht",
+        "pl3": "versuchen"
+      }
+    }
   },
   "to_try_on": {
     "text": "anprobieren"
@@ -4558,7 +5256,14 @@
   "tuesday": {
     "text": "Dienstag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Dienstages",
+        "Dienstags"
+      ],
+      "plural": "Dienstage"
+    }
   },
   "to_turn": {
     "text": "drehen"
@@ -4728,7 +5433,17 @@
     "article": "der"
   },
   "to_wait": {
-    "text": "warten"
+    "text": "warten",
+    "forms": {
+      "present": {
+        "sg1": "warte",
+        "sg2": "wartest",
+        "sg3": "wartet",
+        "pl1": "warten",
+        "pl2": "wartet",
+        "pl3": "warten"
+      }
+    }
   },
   "to_wait_for": {
     "text": "warten"
@@ -4742,12 +5457,26 @@
     "text": "aufwachen"
   },
   "to_walk": {
-    "text": "gehen"
+    "text": "gehen",
+    "forms": {
+      "present": {
+        "sg1": "gehe",
+        "sg2": "gehst",
+        "sg3": "geht",
+        "pl1": "gehen",
+        "pl2": "geht",
+        "pl3": "gehen"
+      }
+    }
   },
   "wall": {
     "text": "Wand",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wand",
+      "plural": "Wände"
+    }
   },
   "to_want": {
     "text": "wollen",
@@ -4788,7 +5517,17 @@
     "article": "die"
   },
   "to_watch": {
-    "text": "beobachten"
+    "text": "beobachten",
+    "forms": {
+      "present": {
+        "sg1": "beobachte",
+        "sg2": "beobachtest",
+        "sg3": "beobachtet",
+        "pl1": "beobachten",
+        "pl2": "beobachtet",
+        "pl3": "beobachten"
+      }
+    }
   },
   "to_watch_out": {
     "text": "aufpassen"
@@ -4850,12 +5589,23 @@
   "wednesday": {
     "text": "Mittwoch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Mittwoches",
+        "Mittwochs"
+      ],
+      "plural": "Mittwoche"
+    }
   },
   "week": {
     "text": "Woche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Woche",
+      "plural": "Wochen"
+    }
   },
   "wet": {
     "text": "nass"
@@ -4900,7 +5650,13 @@
     "text": "weiß"
   },
   "who": {
-    "text": "wer"
+    "text": "wer",
+    "forms": {
+      "cases": {
+        "acc": "wen",
+        "dat": "wem"
+      }
+    }
   },
   "why": {
     "text": "warum",
@@ -4913,7 +5669,11 @@
   "wife": {
     "text": "Ehefrau",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ehefrau",
+      "plural": "Ehefrauen"
+    }
   },
   "to_win": {
     "text": "gewinnen"
@@ -4926,7 +5686,11 @@
   "window": {
     "text": "Fenster",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Fensters",
+      "plural": "Fenster"
+    }
   },
   "wine": {
     "text": "Wein",
@@ -4964,7 +5728,11 @@
   "woman": {
     "text": "Frau",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Frau",
+      "plural": "Frauen"
+    }
   },
   "wood": {
     "text": "Holz",
@@ -4977,7 +5745,17 @@
     "article": "das"
   },
   "to_work": {
-    "text": "arbeiten"
+    "text": "arbeiten",
+    "forms": {
+      "present": {
+        "sg1": "arbeite",
+        "sg2": "arbeitest",
+        "sg3": "arbeitet",
+        "pl1": "arbeiten",
+        "pl2": "arbeitet",
+        "pl3": "arbeiten"
+      }
+    }
   },
   "work_n": {
     "text": "Arbeit",
@@ -5005,7 +5783,17 @@
     "article": "der"
   },
   "to_write": {
-    "text": "schreiben"
+    "text": "schreiben",
+    "forms": {
+      "present": {
+        "sg1": "schreibe",
+        "sg2": "schreibst",
+        "sg3": "schreibt",
+        "pl1": "schreiben",
+        "pl2": "schreibt",
+        "pl3": "schreiben"
+      }
+    }
   },
   "wrong": {
     "text": "falsch"
@@ -5055,7 +5843,13 @@
     "note": "Der Laden ist *offen*."
   },
   "all": {
-    "text": "alle"
+    "text": "alle",
+    "forms": {
+      "cases": {
+        "acc": "alle",
+        "dat": "allen"
+      }
+    }
   },
   "that_conj": {
     "text": "dass"
@@ -5092,85 +5886,162 @@
   "people": {
     "text": "Leute",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Leute",
+      "plural": null
+    }
   },
   "kid": {
     "text": "Knirps",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Knirpses",
+      "plural": "Knirpse"
+    }
   },
   "mom": {
     "text": "Mama",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mama",
+      "plural": "Mamas"
+    }
   },
   "dad": {
     "text": "Papa",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Papas",
+      "plural": "Papas"
+    }
   },
   "son": {
     "text": "Sohn",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sohnes",
+        "Sohns"
+      ],
+      "plural": "Söhne"
+    }
   },
   "daughter": {
     "text": "Tochter",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tochter",
+      "plural": "Töchter"
+    }
   },
   "grandmother": {
     "text": "Großmutter",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Großmutter",
+      "plural": "Großmütter"
+    }
   },
   "grandfather": {
     "text": "Großvater",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Großvaters",
+      "plural": "Großväter"
+    }
   },
   "uncle": {
     "text": "Onkel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Onkels",
+      "plural": "Onkel"
+    }
   },
   "aunt": {
     "text": "Tante",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tante",
+      "plural": "Tanten"
+    }
   },
   "cousin": {
     "text": "Cousin",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Cousins",
+      "plural": "Cousins"
+    }
   },
   "to_tell": {
-    "text": "erzählen"
+    "text": "erzählen",
+    "forms": {
+      "present": {
+        "sg1": "erzähle",
+        "sg2": "erzählst",
+        "sg3": "erzählt",
+        "pl1": "erzählen",
+        "pl2": "erzählt",
+        "pl3": "erzählen"
+      }
+    }
   },
   "noon": {
     "text": "Mittag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Mittags",
+      "plural": "Mittage"
+    }
   },
   "afternoon": {
     "text": "Nachmittag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Nachmittags",
+      "plural": "Nachmittage"
+    }
   },
   "midnight": {
     "text": "Mitternacht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mitternacht",
+      "plural": null
+    }
   },
   "weekend": {
     "text": "Wochenende",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Wochenendes",
+      "plural": "Wochenenden"
+    }
   },
   "color": {
     "text": "Farbe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Farbe",
+      "plural": "Farben"
+    }
   },
   "eleven": {
     "text": "elf"
@@ -5227,57 +6098,113 @@
     "text": "Milliarde"
   },
   "to_start": {
-    "text": "starten"
+    "text": "starten",
+    "forms": {
+      "present": {
+        "sg1": "starte",
+        "sg2": "startest",
+        "sg3": "startet",
+        "pl1": "starten",
+        "pl2": "startet",
+        "pl3": "starten"
+      }
+    }
   },
   "house": {
     "text": "Haus",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Hauses",
+      "plural": "Häuser"
+    }
   },
   "toilet": {
     "text": "Toilette",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Toilette",
+      "plural": "Toiletten"
+    }
   },
   "meal": {
     "text": "Mahlzeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mahlzeit",
+      "plural": "Mahlzeiten"
+    }
   },
   "breakfast": {
     "text": "Frühstück",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Frühstücks",
+      "plural": "Frühstücke"
+    }
   },
   "lunch": {
     "text": "Mittagessen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Mittagessens",
+      "plural": "Mittagessen"
+    }
   },
   "dinner": {
     "text": "Abendessen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Abendessens",
+      "plural": "Abendessen"
+    }
   },
   "drink": {
     "text": "Getränk",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Getränkes",
+        "Getränks"
+      ],
+      "plural": "Getränke"
+    }
   },
   "menu": {
     "text": "Speisekarte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Speisekarte",
+      "plural": "Speisekarten"
+    }
   },
   "bill": {
     "text": "Rechnung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rechnung",
+      "plural": "Rechnungen"
+    }
   },
   "tip": {
     "text": "Trinkgeld",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Trinkgeldes",
+        "Trinkgelds"
+      ],
+      "plural": "Trinkgelder"
+    }
   },
   "better": {
     "text": "besser"
@@ -5288,68 +6215,140 @@
   "date": {
     "text": "Datum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Datums",
+      "plural": "Daten"
+    }
   },
   "birthday": {
     "text": "Geburtstag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Geburtstages",
+        "Geburtstags"
+      ],
+      "plural": "Geburtstage"
+    }
   },
   "holiday": {
     "text": "Feiertag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Feiertages",
+        "Feiertags"
+      ],
+      "plural": "Feiertage"
+    }
   },
   "which": {
-    "text": "welcher"
+    "text": "welcher",
+    "forms": {
+      "cases": {
+        "acc": "welchen",
+        "dat": "welchem"
+      }
+    }
   },
   "whose": {
-    "text": "wessen"
+    "text": "wessen",
+    "forms": null
   },
   "its": {
-    "text": "sein"
+    "text": "sein",
+    "forms": null
   },
   "every": {
-    "text": "jeder"
+    "text": "jeder",
+    "forms": {
+      "cases": {
+        "acc": "jeden",
+        "dat": "jedem"
+      }
+    }
   },
   "some": {
-    "text": "einige"
+    "text": "einige",
+    "forms": {
+      "cases": {
+        "acc": "einige",
+        "dat": "einigen"
+      }
+    }
   },
   "any": {
-    "text": "irgendein"
+    "text": "irgendein",
+    "forms": null
   },
   "each": {
-    "text": "jeder einzelne"
+    "text": "jeder einzelne",
+    "forms": {
+      "cases": {
+        "acc": "jeden einzelnen",
+        "dat": "jedem einzelnen"
+      }
+    }
   },
   "both": {
-    "text": "beide"
+    "text": "beide",
+    "forms": {
+      "cases": {
+        "acc": "beide",
+        "dat": "beiden"
+      }
+    }
   },
   "few": {
-    "text": "wenige"
+    "text": "wenige",
+    "forms": {
+      "cases": {
+        "acc": "wenige",
+        "dat": "wenigen"
+      }
+    }
   },
   "several": {
-    "text": "mehrere"
+    "text": "mehrere",
+    "forms": {
+      "cases": {
+        "acc": "mehrere",
+        "dat": "mehreren"
+      }
+    }
   },
   "most": {
     "text": "am meisten"
   },
   "another": {
-    "text": "noch ein"
+    "text": "noch ein",
+    "forms": null
   },
   "other": {
     "text": "andere"
   },
   "none": {
-    "text": "keiner"
+    "text": "keiner",
+    "forms": {
+      "cases": {
+        "acc": "keinen",
+        "dat": "keinem"
+      }
+    }
   },
   "plenty": {
-    "text": "reichlich"
+    "text": "reichlich",
+    "forms": null
   },
   "certain": {
     "text": "gewiss"
   },
   "own": {
-    "text": "eigen"
+    "text": "eigen",
+    "forms": null
   },
   "about": {
     "text": "über"
@@ -5396,97 +6395,191 @@
   "town": {
     "text": "Kleinstadt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kleinstadt",
+      "plural": "Kleinstädte"
+    }
   },
   "corner": {
     "text": "Ecke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ecke",
+      "plural": "Ecken"
+    }
   },
   "square": {
     "text": "Platz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Platzes",
+      "plural": "Plätze"
+    }
   },
   "building": {
     "text": "Gebäude",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Gebäudes",
+      "plural": "Gebäude"
+    }
   },
   "shop": {
     "text": "Laden",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ladens",
+      "plural": "Läden"
+    }
   },
   "supermarket": {
     "text": "Supermarkt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Supermarktes",
+        "Supermarkts"
+      ],
+      "plural": "Supermärkte"
+    }
   },
   "bakery": {
     "text": "Bäckerei",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bäckerei",
+      "plural": "Bäckereien"
+    }
   },
   "pharmacy": {
     "text": "Apotheke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Apotheke",
+      "plural": "Apotheken"
+    }
   },
   "cafe": {
     "text": "Café",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Cafés",
+      "plural": "Cafés"
+    }
   },
   "subway": {
     "text": "U-Bahn",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "U-Bahn",
+      "plural": "U-Bahnen"
+    }
   },
   "flight": {
     "text": "Flug",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Fluges",
+        "Flugs"
+      ],
+      "plural": "Flüge"
+    }
   },
   "platform": {
     "text": "Bahnsteig",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bahnsteiges",
+        "Bahnsteigs"
+      ],
+      "plural": "Bahnsteige"
+    }
   },
   "seat": {
     "text": "Sitz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Sitzes",
+      "plural": "Sitze"
+    }
   },
   "coin": {
     "text": "Münze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Münze",
+      "plural": "Münzen"
+    }
   },
   "wallet": {
     "text": "Geldbörse",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Geldbörse",
+      "plural": "Geldbörsen"
+    }
   },
   "customer": {
     "text": "Kunde",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kunden",
+      "plural": "Kunden"
+    }
   },
   "discount": {
     "text": "Rabatt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rabattes",
+        "Rabatts"
+      ],
+      "plural": "Rabatte"
+    }
   },
   "exchange": {
     "text": "Austausch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Austausches",
+        "Austauschs"
+      ],
+      "plural": [
+        "Austausche",
+        "Austäusche"
+      ]
+    }
   },
   "fee": {
     "text": "Gebühr",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gebühr",
+      "plural": "Gebühren"
+    }
   },
   "body": {
     "text": "Körper",

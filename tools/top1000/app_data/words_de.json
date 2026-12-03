@@ -1,6 +1,12 @@
 {
   "all": {
-    "text": "alle"
+    "text": "alle",
+    "forms": {
+      "cases": {
+        "acc": "alle",
+        "dat": "allen"
+      }
+    }
   },
   "that_conj": {
     "text": "dass"
@@ -37,85 +43,162 @@
   "people": {
     "text": "Leute",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Leute",
+      "plural": null
+    }
   },
   "kid": {
     "text": "Knirps",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Knirpses",
+      "plural": "Knirpse"
+    }
   },
   "mom": {
     "text": "Mama",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mama",
+      "plural": "Mamas"
+    }
   },
   "dad": {
     "text": "Papa",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Papas",
+      "plural": "Papas"
+    }
   },
   "son": {
     "text": "Sohn",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sohnes",
+        "Sohns"
+      ],
+      "plural": "Söhne"
+    }
   },
   "daughter": {
     "text": "Tochter",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tochter",
+      "plural": "Töchter"
+    }
   },
   "grandmother": {
     "text": "Großmutter",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Großmutter",
+      "plural": "Großmütter"
+    }
   },
   "grandfather": {
     "text": "Großvater",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Großvaters",
+      "plural": "Großväter"
+    }
   },
   "uncle": {
     "text": "Onkel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Onkels",
+      "plural": "Onkel"
+    }
   },
   "aunt": {
     "text": "Tante",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tante",
+      "plural": "Tanten"
+    }
   },
   "cousin": {
     "text": "Cousin",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Cousins",
+      "plural": "Cousins"
+    }
   },
   "to_tell": {
-    "text": "erzählen"
+    "text": "erzählen",
+    "forms": {
+      "present": {
+        "sg1": "erzähle",
+        "sg2": "erzählst",
+        "sg3": "erzählt",
+        "pl1": "erzählen",
+        "pl2": "erzählt",
+        "pl3": "erzählen"
+      }
+    }
   },
   "noon": {
     "text": "Mittag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Mittags",
+      "plural": "Mittage"
+    }
   },
   "afternoon": {
     "text": "Nachmittag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Nachmittags",
+      "plural": "Nachmittage"
+    }
   },
   "midnight": {
     "text": "Mitternacht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mitternacht",
+      "plural": null
+    }
   },
   "weekend": {
     "text": "Wochenende",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Wochenendes",
+      "plural": "Wochenenden"
+    }
   },
   "color": {
     "text": "Farbe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Farbe",
+      "plural": "Farben"
+    }
   },
   "eleven": {
     "text": "elf"
@@ -172,57 +255,113 @@
     "text": "Milliarde"
   },
   "to_start": {
-    "text": "starten"
+    "text": "starten",
+    "forms": {
+      "present": {
+        "sg1": "starte",
+        "sg2": "startest",
+        "sg3": "startet",
+        "pl1": "starten",
+        "pl2": "startet",
+        "pl3": "starten"
+      }
+    }
   },
   "house": {
     "text": "Haus",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Hauses",
+      "plural": "Häuser"
+    }
   },
   "toilet": {
     "text": "Toilette",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Toilette",
+      "plural": "Toiletten"
+    }
   },
   "meal": {
     "text": "Mahlzeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mahlzeit",
+      "plural": "Mahlzeiten"
+    }
   },
   "breakfast": {
     "text": "Frühstück",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Frühstücks",
+      "plural": "Frühstücke"
+    }
   },
   "lunch": {
     "text": "Mittagessen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Mittagessens",
+      "plural": "Mittagessen"
+    }
   },
   "dinner": {
     "text": "Abendessen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Abendessens",
+      "plural": "Abendessen"
+    }
   },
   "drink": {
     "text": "Getränk",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Getränkes",
+        "Getränks"
+      ],
+      "plural": "Getränke"
+    }
   },
   "menu": {
     "text": "Speisekarte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Speisekarte",
+      "plural": "Speisekarten"
+    }
   },
   "bill": {
     "text": "Rechnung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rechnung",
+      "plural": "Rechnungen"
+    }
   },
   "tip": {
     "text": "Trinkgeld",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Trinkgeldes",
+        "Trinkgelds"
+      ],
+      "plural": "Trinkgelder"
+    }
   },
   "better": {
     "text": "besser"
@@ -233,68 +372,140 @@
   "date": {
     "text": "Datum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Datums",
+      "plural": "Daten"
+    }
   },
   "birthday": {
     "text": "Geburtstag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Geburtstages",
+        "Geburtstags"
+      ],
+      "plural": "Geburtstage"
+    }
   },
   "holiday": {
     "text": "Feiertag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Feiertages",
+        "Feiertags"
+      ],
+      "plural": "Feiertage"
+    }
   },
   "which": {
-    "text": "welcher"
+    "text": "welcher",
+    "forms": {
+      "cases": {
+        "acc": "welchen",
+        "dat": "welchem"
+      }
+    }
   },
   "whose": {
-    "text": "wessen"
+    "text": "wessen",
+    "forms": null
   },
   "its": {
-    "text": "sein"
+    "text": "sein",
+    "forms": null
   },
   "every": {
-    "text": "jeder"
+    "text": "jeder",
+    "forms": {
+      "cases": {
+        "acc": "jeden",
+        "dat": "jedem"
+      }
+    }
   },
   "some": {
-    "text": "einige"
+    "text": "einige",
+    "forms": {
+      "cases": {
+        "acc": "einige",
+        "dat": "einigen"
+      }
+    }
   },
   "any": {
-    "text": "irgendein"
+    "text": "irgendein",
+    "forms": null
   },
   "each": {
-    "text": "jeder einzelne"
+    "text": "jeder einzelne",
+    "forms": {
+      "cases": {
+        "acc": "jeden einzelnen",
+        "dat": "jedem einzelnen"
+      }
+    }
   },
   "both": {
-    "text": "beide"
+    "text": "beide",
+    "forms": {
+      "cases": {
+        "acc": "beide",
+        "dat": "beiden"
+      }
+    }
   },
   "few": {
-    "text": "wenige"
+    "text": "wenige",
+    "forms": {
+      "cases": {
+        "acc": "wenige",
+        "dat": "wenigen"
+      }
+    }
   },
   "several": {
-    "text": "mehrere"
+    "text": "mehrere",
+    "forms": {
+      "cases": {
+        "acc": "mehrere",
+        "dat": "mehreren"
+      }
+    }
   },
   "most": {
     "text": "am meisten"
   },
   "another": {
-    "text": "noch ein"
+    "text": "noch ein",
+    "forms": null
   },
   "other": {
     "text": "andere"
   },
   "none": {
-    "text": "keiner"
+    "text": "keiner",
+    "forms": {
+      "cases": {
+        "acc": "keinen",
+        "dat": "keinem"
+      }
+    }
   },
   "plenty": {
-    "text": "reichlich"
+    "text": "reichlich",
+    "forms": null
   },
   "certain": {
     "text": "gewiss"
   },
   "own": {
-    "text": "eigen"
+    "text": "eigen",
+    "forms": null
   },
   "about": {
     "text": "über"
@@ -341,97 +552,191 @@
   "town": {
     "text": "Kleinstadt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kleinstadt",
+      "plural": "Kleinstädte"
+    }
   },
   "corner": {
     "text": "Ecke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ecke",
+      "plural": "Ecken"
+    }
   },
   "square": {
     "text": "Platz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Platzes",
+      "plural": "Plätze"
+    }
   },
   "building": {
     "text": "Gebäude",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Gebäudes",
+      "plural": "Gebäude"
+    }
   },
   "shop": {
     "text": "Laden",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ladens",
+      "plural": "Läden"
+    }
   },
   "supermarket": {
     "text": "Supermarkt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Supermarktes",
+        "Supermarkts"
+      ],
+      "plural": "Supermärkte"
+    }
   },
   "bakery": {
     "text": "Bäckerei",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bäckerei",
+      "plural": "Bäckereien"
+    }
   },
   "pharmacy": {
     "text": "Apotheke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Apotheke",
+      "plural": "Apotheken"
+    }
   },
   "cafe": {
     "text": "Café",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Cafés",
+      "plural": "Cafés"
+    }
   },
   "subway": {
     "text": "U-Bahn",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "U-Bahn",
+      "plural": "U-Bahnen"
+    }
   },
   "flight": {
     "text": "Flug",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Fluges",
+        "Flugs"
+      ],
+      "plural": "Flüge"
+    }
   },
   "platform": {
     "text": "Bahnsteig",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bahnsteiges",
+        "Bahnsteigs"
+      ],
+      "plural": "Bahnsteige"
+    }
   },
   "seat": {
     "text": "Sitz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Sitzes",
+      "plural": "Sitze"
+    }
   },
   "coin": {
     "text": "Münze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Münze",
+      "plural": "Münzen"
+    }
   },
   "wallet": {
     "text": "Geldbörse",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Geldbörse",
+      "plural": "Geldbörsen"
+    }
   },
   "customer": {
     "text": "Kunde",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kunden",
+      "plural": "Kunden"
+    }
   },
   "discount": {
     "text": "Rabatt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rabattes",
+        "Rabatts"
+      ],
+      "plural": "Rabatte"
+    }
   },
   "exchange": {
     "text": "Austausch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Austausches",
+        "Austauschs"
+      ],
+      "plural": [
+        "Austausche",
+        "Austäusche"
+      ]
+    }
   },
   "fee": {
     "text": "Gebühr",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gebühr",
+      "plural": "Gebühren"
+    }
   },
   "body": {
     "text": "Körper",

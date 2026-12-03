@@ -139,7 +139,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageInfoTooltip => 'About this page';
 
   @override
-  String get termCard_showMoreForms => 'show more';
+  String get termCard_showMoreForms => 'more';
+
+  @override
+  String get termCard_viewFormsTable => 'table';
 
   @override
   String get forms_groupPlural => 'Plural';
@@ -581,34 +584,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get termCard_example => 'Example:';
 
   @override
-  String get termCard_typePhrase => 'Phrase';
+  String get termCard_typePhrase => 'phrase';
 
   @override
-  String get termCard_typeInterrogative => 'Question word';
+  String get termCard_typeInterrogative => 'question word';
 
   @override
-  String get termCard_typePronoun => 'Pronoun';
+  String get termCard_typePronoun => 'pronoun';
 
   @override
-  String get termCard_typePreposition => 'Preposition';
+  String get termCard_typePreposition => 'preposition';
 
   @override
-  String get termCard_typeConjunction => 'Conjunction';
+  String get termCard_typeConjunction => 'conjunction';
 
   @override
-  String get termCard_typeNumeral => 'Numeral';
+  String get termCard_typeNumeral => 'numeral';
 
   @override
-  String get termCard_typeVerb => 'Verb';
+  String get termCard_typeVerb => 'verb';
 
   @override
-  String get termCard_typeAdverb => 'Adverb';
+  String get termCard_typeAdverb => 'adverb';
 
   @override
-  String get termCard_typeAdjective => 'Adjective';
+  String get termCard_typeAdjective => 'adjective';
 
   @override
-  String get termCard_typeNoun => 'Noun';
+  String get termCard_typeNoun => 'noun';
 
   @override
   String get termCard_genderMasculine => 'masculine';

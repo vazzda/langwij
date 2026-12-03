@@ -6,62 +6,109 @@ import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/features/pronunciation/pronunciation.dart';
 import 'package:langwij/features/quiz/model/vocab_card.dart';
 
+import 'term_aspect_pair_lines.dart';
 import 'term_example.dart';
 import 'term_forms_line.dart';
 import 'term_info_section.dart';
 import 'term_title.dart';
 
-/// What the dictionary holds about the word of a card. Above, two columns:
-/// on the left the word, under it the forms of the word where it has any,
-/// and under them the info section; on the right the sound button. Below
-/// them, the example.
+/// What the dictionary holds about the word of a card, row under row. First
+/// a row of two columns: on the left the info section, standing in the room
+/// of the card's top padding, and under it the word; on the right the sound
+/// button, centred on the row's height. Then, each across the whole card: the two
+/// verbs of an aspect pair, the forms of the word where it has any, and the
+/// example.
 class TermDetailCard extends ConsumerWidget {
   const TermDetailCard({super.key, required this.card});
+
+  /// The distance of the content from the card's border, the one a card
+  /// gives by default. The word starts at this distance from the top.
+  static const FlesselSize _paddingAroundContent = FlesselSize.m;
+
+  /// The distance of the info section from the card's top border. The
+  /// section stands in the room between this padding and the word.
+  static const FlesselSize _paddingAboveInfo = FlesselSize.xxs;
+
+  /// How far the info section is drawn below its place in that room. It
+  /// comes that much closer to the word, and nothing else moves.
+  static const double _infoShiftDown = FlesselLayout.gapXs;
 
   final VocabCard card;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final card = this.card;
     final example = card.targetNote;
+    final contentPadding = FlesselLayout.cardPadding(_paddingAroundContent);
+    final paddingAboveInfo = FlesselLayout.cardPadding(_paddingAboveInfo);
 
+    // The card's own padding is taken off and given here, so that the info
+    // section can stand inside the top padding while the word keeps the
+    // place the default padding gives it.
     return FlesselCard(
       margin: FlesselSize.none,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _buildWordColumn()),
-              const FlesselGap.s(),
-              _buildSoundButton(context, ref, l10n),
+      padding: FlesselSize.none,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          contentPadding,
+          paddingAboveInfo,
+          contentPadding,
+          contentPadding,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: _buildInfoAboveWord(
+                    infoRoomHeight: contentPadding - paddingAboveInfo,
+                  ),
+                ),
+                const FlesselGap.s(),
+                _buildSoundButton(context, ref, l10n),
+              ],
+            ),
+            if (card is PairVocabCard) ...[
+              const FlesselGap.xxs(),
+              TermAspectPairLines(card: card),
             ],
-          ),
-          if (example != null) ...[
-            const FlesselGap.s(),
-            TermExample(example: example),
+            if (card.shownFormLines.isNotEmpty) ...[
+              const FlesselGap.xxs(),
+              TermFormsLine(card: card),
+            ],
+            if (example != null) ...[
+              const FlesselGap.s(),
+              TermExample(example: example),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
 
-  /// The word, under it the line of its forms where it has any, and under
-  /// that the info section.
-  Widget _buildWordColumn() {
+  /// The room of the info section, [infoRoomHeight] high, with the section
+  /// at its bottom and drawn a little lower still; directly under the room,
+  /// the word.
+  Widget _buildInfoAboveWord({required double infoRoomHeight}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        SizedBox(
+          height: infoRoomHeight,
+          child: Align(
+            alignment: AlignmentDirectional.bottomStart,
+            child: Transform.translate(
+              offset: const Offset(0.0, _infoShiftDown),
+              child: TermInfoSection(card: card),
+            ),
+          ),
+        ),
         TermTitle(text: card.targetText),
-        if (card.shownFormLines.isNotEmpty) ...[
-          const FlesselGap.xs(),
-          TermFormsLine(card: card),
-        ],
-        const FlesselGap.xs(),
-        TermInfoSection(card: card),
       ],
     );
   }

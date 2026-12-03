@@ -39,70 +39,129 @@
   },
   "people": {
     "text": "pessoas",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "kid": {
     "text": "garoto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "garotos"
+    }
   },
   "mom": {
     "text": "mamãe",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mamães"
+    }
   },
   "dad": {
     "text": "papai",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "papais"
+    }
   },
   "son": {
     "text": "filho",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "filhos"
+    }
   },
   "daughter": {
     "text": "filha",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "filhas"
+    }
   },
   "grandmother": {
     "text": "avó",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "avós"
+    }
   },
   "grandfather": {
     "text": "avô",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": [
+        "avôs",
+        "avós"
+      ]
+    }
   },
   "uncle": {
     "text": "tio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tios"
+    }
   },
   "aunt": {
     "text": "tia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tias"
+    }
   },
   "cousin": {
     "text": "primo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "primos"
+    }
   },
   "to_tell": {
-    "text": "contar"
+    "text": "contar",
+    "forms": {
+      "present": {
+        "sg1": "conto",
+        "sg2": "contas",
+        "sg3": "conta",
+        "pl1": "contamos",
+        "pl2": "contais",
+        "pl3": "contam"
+      }
+    }
   },
   "noon": {
     "text": "meio-dia",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "meios-dias"
+    }
   },
   "afternoon": {
     "text": "tarde",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tardes"
+    }
   },
   "midnight": {
     "text": "meia-noite",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "meias-noites"
+    }
   },
   "weekend": {
     "text": "fim de semana",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fins de semana"
+    }
   },
   "color": {
     "text": "cor",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cores"
+    }
   },
   "eleven": {
     "text": "onze"
@@ -159,47 +218,87 @@
     "text": "bilhão"
   },
   "to_start": {
-    "text": "iniciar"
+    "text": "iniciar",
+    "forms": {
+      "present": {
+        "sg1": "inicio",
+        "sg2": "inicias",
+        "sg3": "inicia",
+        "pl1": "iniciamos",
+        "pl2": "iniciais",
+        "pl3": "iniciam"
+      }
+    }
   },
   "house": {
     "text": "casa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "casas"
+    }
   },
   "toilet": {
     "text": "vaso sanitário",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vasos sanitários"
+    }
   },
   "meal": {
     "text": "refeição",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "refeições"
+    }
   },
   "breakfast": {
     "text": "café da manhã",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cafés da manhã"
+    }
   },
   "lunch": {
     "text": "almoço",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "almoços"
+    }
   },
   "dinner": {
     "text": "jantar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "jantares"
+    }
   },
   "drink": {
     "text": "bebida",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bebidas"
+    }
   },
   "menu": {
     "text": "cardápio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cardápios"
+    }
   },
   "bill": {
     "text": "conta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "contas"
+    }
   },
   "tip": {
     "text": "gorjeta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "gorjetas"
+    }
   },
   "better": {
     "m": "melhor",
@@ -211,35 +310,48 @@
   },
   "date": {
     "text": "data",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "datas"
+    }
   },
   "birthday": {
     "text": "aniversário",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "aniversários"
+    }
   },
   "holiday": {
     "text": "feriado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "feriados"
+    }
   },
   "which": {
-    "text": "qual"
+    "text": "qual",
+    "forms": null
   },
   "whose": {
-    "text": "de quem"
+    "text": "de quem",
+    "forms": null
   },
   "its": {
     "m": "seu",
     "f": "sua"
   },
   "every": {
-    "text": "cada"
+    "text": "cada",
+    "forms": null
   },
   "some": {
     "m": "alguns",
     "f": "algumas"
   },
   "any": {
-    "text": "qualquer"
+    "text": "qualquer",
+    "forms": null
   },
   "each": {
     "m": "cada um",
@@ -273,7 +385,8 @@
     "f": "nenhuma"
   },
   "plenty": {
-    "text": "um monte"
+    "text": "um monte",
+    "forms": null
   },
   "certain": {
     "m": "certo",
@@ -327,79 +440,136 @@
   },
   "town": {
     "text": "cidade pequena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cidades pequenas"
+    }
   },
   "corner": {
     "text": "esquina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "esquinas"
+    }
   },
   "square": {
     "text": "praça",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "praças"
+    }
   },
   "building": {
     "text": "prédio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "prédios"
+    }
   },
   "shop": {
     "text": "comércio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "comércios"
+    }
   },
   "supermarket": {
     "text": "supermercado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "supermercados"
+    }
   },
   "bakery": {
     "text": "padaria",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "padarias"
+    }
   },
   "pharmacy": {
     "text": "farmácia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "farmácias"
+    }
   },
   "cafe": {
     "text": "café",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cafés"
+    }
   },
   "subway": {
     "text": "metrô",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "metrôs"
+    }
   },
   "flight": {
     "text": "voo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "voos"
+    }
   },
   "platform": {
     "text": "plataforma",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "plataformas"
+    }
   },
   "seat": {
     "text": "assento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "assentos"
+    }
   },
   "coin": {
     "text": "moeda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "moedas"
+    }
   },
   "wallet": {
     "text": "carteira",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "carteiras"
+    }
   },
   "customer": {
     "text": "cliente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "clientes"
+    }
   },
   "discount": {
     "text": "desconto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "descontos"
+    }
   },
   "exchange": {
     "text": "troca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "trocas"
+    }
   },
   "fee": {
     "text": "taxa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "taxas"
+    }
   },
   "body": {
     "text": "corpo",

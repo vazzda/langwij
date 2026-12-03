@@ -1,15 +1,15 @@
 {
-  "about": "Which forms a word holds beside itself, by language and by type of word, and which of them the short line of the term card shows. Only the same word as it changes by case, number, gender or person is collected; a word made from it is another term. Each type lists its groups in the order they are shown. A group with slots holds one form for each slot; a group without slots holds one form. In an entry the forms stand under the field \"forms\", one key for each group. A form is a text, a list of texts when the word has two shapes for it, or null when the word lacks it; \"forms\": null says the word has no forms at all. \"slotOfWord\" names the slot that must repeat the word itself. A type that is not listed holds no forms in that language; words stored with their gender forms (m, f, n) show those and hold nothing here. Each verb of an aspect pair holds its own set, under \"imperfective\" and \"perfective\". The short line: the word itself, without the \"wordPrefixLeftOut\" where one is named, and after it the \"keyForms\", two at most; a key form is named by its group, or by group and slot with a dot between them.",
+  "about": "Which forms a word holds beside itself, by language and by type of word, and how they read as the line of the term card. Only the same word as it changes by case, number, gender or person is collected; a word made from it is another term. Each type lists its groups in the order they are shown. A group with slots holds one form for each slot; a group without slots holds one form. In an entry the forms stand under the field \"forms\", one key for each group. A form is a text, a list of texts when the word has two shapes for it, or null when the word lacks it; \"forms\": null says the word has no forms at all. \"slotOfWord\" names the slot that must repeat the word itself. A type that is not listed holds no forms in that language; words stored with their gender forms (m, f, n) show those and hold nothing here. Each verb of an aspect pair holds its own set, under \"imperfective\" and \"perfective\". The line: the forms in the order of the groups and their slots; \"leadsWithWord\" puts the word itself in front of them, without the \"wordPrefixLeftOut\" where one is named; a group that \"dropsRepeats\" leaves out a form the line shows already.",
   "languages": {
     "en": {
       "noun": {
-        "keyForms": ["plural"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "plural" }
         ]
       },
       "verb": {
-        "keyForms": ["past", "participle"],
+        "leadsWithWord": true,
         "wordPrefixLeftOut": "to ",
         "groups": [
           { "group": "past" },
@@ -17,48 +17,48 @@
         ]
       },
       "pronoun": {
-        "keyForms": ["object", "plural"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "object" },
-          { "group": "plural" }
+          { "group": "object", "dropsRepeats": true },
+          { "group": "plural", "dropsRepeats": true }
         ]
       },
       "interrogative": {
-        "keyForms": ["object"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "object" }
+          { "group": "object", "dropsRepeats": true }
         ]
       }
     },
     "sr": {
       "noun": {
-        "keyForms": ["cases.gen", "plural"],
+        "leadsWithWord": false,
         "groups": [
-          { "group": "cases", "slots": ["nom", "gen", "dat", "acc", "voc", "ins", "loc"], "slotOfWord": "nom" },
-          { "group": "plural" }
+          { "group": "cases", "slots": ["nom", "gen", "dat", "acc", "voc", "ins", "loc"], "slotOfWord": "nom", "dropsRepeats": true },
+          { "group": "plural", "dropsRepeats": true }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.pl3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["cases.gen", "short.gen"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "cases", "slots": ["gen", "dat", "acc", "ins"] },
-          { "group": "short", "slots": ["gen", "dat", "acc"] }
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins"], "dropsRepeats": true },
+          { "group": "short", "slots": ["gen", "dat", "acc"], "dropsRepeats": true }
         ]
       },
       "interrogative": {
-        "keyForms": ["cases.gen", "cases.dat"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "cases", "slots": ["gen", "dat", "acc", "ins"] }
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins"], "dropsRepeats": true }
         ]
       },
       "preposition": {
-        "keyForms": ["variant"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "variant" }
         ]
@@ -66,32 +66,32 @@
     },
     "ru": {
       "noun": {
-        "keyForms": ["cases.gen", "plural"],
+        "leadsWithWord": false,
         "groups": [
-          { "group": "cases", "slots": ["nom", "gen", "dat", "acc", "ins", "prep"], "slotOfWord": "nom" },
-          { "group": "plural" }
+          { "group": "cases", "slots": ["nom", "gen", "dat", "acc", "ins", "prep"], "slotOfWord": "nom", "dropsRepeats": true },
+          { "group": "plural", "dropsRepeats": true }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.pl3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["cases.gen", "cases.dat"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "cases", "slots": ["gen", "dat", "acc", "ins", "prep"] }
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins", "prep"], "dropsRepeats": true }
         ]
       },
       "interrogative": {
-        "keyForms": ["cases.gen", "cases.dat"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "cases", "slots": ["gen", "dat", "acc", "ins", "prep"] }
+          { "group": "cases", "slots": ["gen", "dat", "acc", "ins", "prep"], "dropsRepeats": true }
         ]
       },
       "preposition": {
-        "keyForms": ["variant"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "variant" }
         ]
@@ -99,112 +99,112 @@
     },
     "de": {
       "noun": {
-        "keyForms": ["genitive", "plural"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "genitive" },
           { "group": "plural" }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.sg3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["cases.acc", "cases.dat"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "cases", "slots": ["acc", "dat"] }
+          { "group": "cases", "slots": ["acc", "dat"], "dropsRepeats": true }
         ]
       },
       "interrogative": {
-        "keyForms": ["cases.acc", "cases.dat"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "cases", "slots": ["acc", "dat"] }
+          { "group": "cases", "slots": ["acc", "dat"], "dropsRepeats": true }
         ]
       }
     },
     "es": {
       "noun": {
-        "keyForms": ["plural"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "plural" }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.pl3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["object.acc", "stressed"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "object", "slots": ["acc", "dat"] },
-          { "group": "stressed" }
+          { "group": "object", "slots": ["acc", "dat"], "dropsRepeats": true },
+          { "group": "stressed", "dropsRepeats": true }
         ]
       }
     },
     "fr": {
       "noun": {
-        "keyForms": ["plural"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "plural" }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.pl3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["object.acc", "stressed"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "object", "slots": ["acc", "dat"] },
-          { "group": "stressed" }
+          { "group": "object", "slots": ["acc", "dat"], "dropsRepeats": true },
+          { "group": "stressed", "dropsRepeats": true }
         ]
       }
     },
     "it": {
       "noun": {
-        "keyForms": ["plural"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "plural" }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.pl3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["object.acc", "stressed"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "object", "slots": ["acc", "dat"] },
-          { "group": "stressed" }
+          { "group": "object", "slots": ["acc", "dat"], "dropsRepeats": true },
+          { "group": "stressed", "dropsRepeats": true }
         ]
       }
     },
     "pt": {
       "noun": {
-        "keyForms": ["plural"],
+        "leadsWithWord": true,
         "groups": [
           { "group": "plural" }
         ]
       },
       "verb": {
-        "keyForms": ["present.sg1", "present.pl3"],
+        "leadsWithWord": false,
         "groups": [
           { "group": "present", "slots": ["sg1", "sg2", "sg3", "pl1", "pl2", "pl3"] }
         ]
       },
       "pronoun": {
-        "keyForms": ["object.acc", "stressed"],
+        "leadsWithWord": true,
         "groups": [
-          { "group": "object", "slots": ["acc", "dat"] },
-          { "group": "stressed" }
+          { "group": "object", "slots": ["acc", "dat"], "dropsRepeats": true },
+          { "group": "stressed", "dropsRepeats": true }
         ]
       }
     }

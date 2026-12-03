@@ -147,7 +147,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String get pageInfoTooltip => 'O ovoj stranici';
 
   @override
-  String get termCard_showMoreForms => 'prikaži više';
+  String get termCard_showMoreForms => 'više';
+
+  @override
+  String get termCard_viewFormsTable => 'tabela';
 
   @override
   String get forms_groupPlural => 'Množina';
@@ -590,34 +593,34 @@ class AppLocalizationsSr extends AppLocalizations {
   String get termCard_example => 'Primer:';
 
   @override
-  String get termCard_typePhrase => 'Fraza';
+  String get termCard_typePhrase => 'fraza';
 
   @override
-  String get termCard_typeInterrogative => 'Upitna reč';
+  String get termCard_typeInterrogative => 'upitna reč';
 
   @override
-  String get termCard_typePronoun => 'Zamenica';
+  String get termCard_typePronoun => 'zamenica';
 
   @override
-  String get termCard_typePreposition => 'Predlog';
+  String get termCard_typePreposition => 'predlog';
 
   @override
-  String get termCard_typeConjunction => 'Veznik';
+  String get termCard_typeConjunction => 'veznik';
 
   @override
-  String get termCard_typeNumeral => 'Broj';
+  String get termCard_typeNumeral => 'broj';
 
   @override
-  String get termCard_typeVerb => 'Glagol';
+  String get termCard_typeVerb => 'glagol';
 
   @override
-  String get termCard_typeAdverb => 'Prilog';
+  String get termCard_typeAdverb => 'prilog';
 
   @override
-  String get termCard_typeAdjective => 'Pridev';
+  String get termCard_typeAdjective => 'pridev';
 
   @override
-  String get termCard_typeNoun => 'Imenica';
+  String get termCard_typeNoun => 'imenica';
 
   @override
   String get termCard_genderMasculine => 'muški';

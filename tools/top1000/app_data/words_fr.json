@@ -37,70 +37,130 @@
   },
   "people": {
     "text": "gens",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "kid": {
     "text": "gamin",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "gamins"
+    }
   },
   "mom": {
     "text": "maman",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mamans"
+    }
   },
   "dad": {
     "text": "papa",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "papas"
+    }
   },
   "son": {
     "text": "fils",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fils"
+    }
   },
   "daughter": {
     "text": "fille",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "filles"
+    }
   },
   "grandmother": {
     "text": "grand-mère",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": [
+        "grands-mères",
+        "grand-mères"
+      ]
+    }
   },
   "grandfather": {
     "text": "grand-père",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "grands-pères"
+    }
   },
   "uncle": {
     "text": "oncle",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "oncles"
+    }
   },
   "aunt": {
     "text": "tante",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tantes"
+    }
   },
   "cousin": {
     "text": "cousin",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cousins"
+    }
   },
   "to_tell": {
-    "text": "raconter"
+    "text": "raconter",
+    "forms": {
+      "present": {
+        "sg1": "raconte",
+        "sg2": "racontes",
+        "sg3": "raconte",
+        "pl1": "racontons",
+        "pl2": "racontez",
+        "pl3": "racontent"
+      }
+    }
   },
   "noon": {
     "text": "midi",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "midis"
+    }
   },
   "afternoon": {
     "text": "après-midi",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": [
+        "après-midi",
+        "après-midis"
+      ]
+    }
   },
   "midnight": {
     "text": "minuit",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "weekend": {
     "text": "week-end",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "week-ends"
+    }
   },
   "color": {
     "text": "couleur",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "couleurs"
+    }
   },
   "eleven": {
     "text": "onze"
@@ -157,47 +217,85 @@
     "text": "milliard"
   },
   "to_start": {
-    "text": "démarrer"
+    "text": "démarrer",
+    "forms": {
+      "present": {
+        "sg1": "démarre",
+        "sg2": "démarres",
+        "sg3": "démarre",
+        "pl1": "démarrons",
+        "pl2": "démarrez",
+        "pl3": "démarrent"
+      }
+    }
   },
   "house": {
     "text": "maison",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "maisons"
+    }
   },
   "toilet": {
     "text": "toilettes",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "meal": {
     "text": "repas",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "repas"
+    }
   },
   "breakfast": {
     "text": "petit-déjeuner",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "petits-déjeuners"
+    }
   },
   "lunch": {
     "text": "déjeuner",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "déjeuners"
+    }
   },
   "dinner": {
     "text": "dîner",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dîners"
+    }
   },
   "drink": {
     "text": "boisson",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "boissons"
+    }
   },
   "menu": {
     "text": "menu",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "menus"
+    }
   },
   "bill": {
     "text": "addition",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "additions"
+    }
   },
   "tip": {
     "text": "pourboire",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pourboires"
+    }
   },
   "better": {
     "m": "meilleur",
@@ -209,32 +307,44 @@
   },
   "date": {
     "text": "date",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "dates"
+    }
   },
   "birthday": {
     "text": "anniversaire",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "anniversaires"
+    }
   },
   "holiday": {
     "text": "jour férié",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "jours fériés"
+    }
   },
   "which": {
     "m": "lequel",
     "f": "laquelle"
   },
   "whose": {
-    "text": "à qui"
+    "text": "à qui",
+    "forms": null
   },
   "its": {
     "m": "son",
     "f": "sa"
   },
   "every": {
-    "text": "chaque"
+    "text": "chaque",
+    "forms": null
   },
   "some": {
-    "text": "quelques"
+    "text": "quelques",
+    "forms": null
   },
   "any": {
     "m": "n'importe quel",
@@ -245,13 +355,16 @@
     "f": "chacune"
   },
   "both": {
-    "text": "les deux"
+    "text": "les deux",
+    "forms": null
   },
   "few": {
-    "text": "peu de"
+    "text": "peu de",
+    "forms": null
   },
   "several": {
-    "text": "plusieurs"
+    "text": "plusieurs",
+    "forms": null
   },
   "most": {
     "text": "le plus"
@@ -269,14 +382,16 @@
     "f": "aucune"
   },
   "plenty": {
-    "text": "plein"
+    "text": "plein",
+    "forms": null
   },
   "certain": {
     "m": "certain",
     "f": "certaine"
   },
   "own": {
-    "text": "propre"
+    "text": "propre",
+    "forms": null
   },
   "about": {
     "text": "à propos de"
@@ -322,79 +437,134 @@
   },
   "town": {
     "text": "bourg",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bourgs"
+    }
   },
   "corner": {
     "text": "coin",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "coins"
+    }
   },
   "square": {
     "text": "place",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "places"
+    }
   },
   "building": {
     "text": "bâtiment",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bâtiments"
+    }
   },
   "shop": {
     "text": "boutique",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "boutiques"
+    }
   },
   "supermarket": {
     "text": "supermarché",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "supermarchés"
+    }
   },
   "bakery": {
     "text": "boulangerie",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "boulangeries"
+    }
   },
   "pharmacy": {
     "text": "pharmacie",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pharmacies"
+    }
   },
   "cafe": {
     "text": "café",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cafés"
+    }
   },
   "subway": {
     "text": "métro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "métros"
+    }
   },
   "flight": {
     "text": "vol",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vols"
+    }
   },
   "platform": {
     "text": "quai",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "quais"
+    }
   },
   "seat": {
     "text": "siège",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sièges"
+    }
   },
   "coin": {
     "text": "pièce",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pièces"
+    }
   },
   "wallet": {
     "text": "portefeuille",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "portefeuilles"
+    }
   },
   "customer": {
     "text": "client",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "clients"
+    }
   },
   "discount": {
     "text": "réduction",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "réductions"
+    }
   },
   "exchange": {
     "text": "échange",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "échanges"
+    }
   },
   "fee": {
     "text": "frais",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "body": {
     "text": "corps",

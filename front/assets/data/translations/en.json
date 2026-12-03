@@ -79,6 +79,10 @@
   },
   "to_answer": {
     "text": "to answer",
+    "forms": {
+      "past": "answered",
+      "participle": "answered"
+    },
     "note": "Please *answer* my question."
   },
   "answer_n": {
@@ -102,6 +106,9 @@
   },
   "apple": {
     "text": "apple",
+    "forms": {
+      "plural": "apples"
+    },
     "note": "This *apple* is sweet."
   },
   "april": {
@@ -121,6 +128,10 @@
   },
   "to_arrive": {
     "text": "to arrive",
+    "forms": {
+      "past": "arrived",
+      "participle": "arrived"
+    },
     "note": "reach destination"
   },
   "artery": {
@@ -163,6 +174,9 @@
   },
   "baby": {
     "text": "baby",
+    "forms": {
+      "plural": "babies"
+    },
     "note": "The *baby* is crying."
   },
   "back_body": {
@@ -189,7 +203,10 @@
     "text": "bandage"
   },
   "bank": {
-    "text": "bank"
+    "text": "bank",
+    "forms": {
+      "plural": "banks"
+    }
   },
   "basket": {
     "text": "basket"
@@ -235,10 +252,16 @@
     "note": "change state"
   },
   "bed": {
-    "text": "bed"
+    "text": "bed",
+    "forms": {
+      "plural": "beds"
+    }
   },
   "bedroom": {
-    "text": "bedroom"
+    "text": "bedroom",
+    "forms": {
+      "plural": "bedrooms"
+    }
   },
   "bee": {
     "text": "bee"
@@ -251,6 +274,10 @@
   },
   "to_begin": {
     "text": "to begin",
+    "forms": {
+      "past": "began",
+      "participle": "begun"
+    },
     "note": "start"
   },
   "behind": {
@@ -334,6 +361,9 @@
   },
   "boy": {
     "text": "boy",
+    "forms": {
+      "plural": "boys"
+    },
     "note": "The *boy* plays football."
   },
   "boyfriend": {
@@ -365,7 +395,10 @@
     "text": "breakup"
   },
   "bridge": {
-    "text": "bridge"
+    "text": "bridge",
+    "forms": {
+      "plural": "bridges"
+    }
   },
   "bright": {
     "text": "bright"
@@ -383,6 +416,9 @@
   },
   "brother": {
     "text": "brother",
+    "forms": {
+      "plural": "brothers"
+    },
     "note": "My *brother* lives in Berlin."
   },
   "brown": {
@@ -410,7 +446,10 @@
     "text": "to burn"
   },
   "bus": {
-    "text": "bus"
+    "text": "bus",
+    "forms": {
+      "plural": "buses"
+    }
   },
   "but": {
     "text": "but"
@@ -431,6 +470,10 @@
   },
   "to_call": {
     "text": "to call",
+    "forms": {
+      "past": "called",
+      "participle": "called"
+    },
     "note": "*Call* me tomorrow."
   },
   "to_call_back": {
@@ -455,7 +498,10 @@
     "text": "canyon"
   },
   "car": {
-    "text": "car"
+    "text": "car",
+    "forms": {
+      "plural": "cars"
+    }
   },
   "to_care": {
     "text": "to care",
@@ -492,7 +538,10 @@
     "text": "certificate"
   },
   "chair": {
-    "text": "chair"
+    "text": "chair",
+    "forms": {
+      "plural": "chairs"
+    }
   },
   "champion": {
     "text": "champion"
@@ -520,6 +569,9 @@
   },
   "cheese": {
     "text": "cheese",
+    "forms": {
+      "plural": "cheeses"
+    },
     "note": "I love *cheese*."
   },
   "chemical": {
@@ -534,10 +586,14 @@
   },
   "chicken_meat": {
     "text": "chicken",
+    "forms": null,
     "note": "The *chicken* is very tasty."
   },
   "child": {
     "text": "child",
+    "forms": {
+      "plural": "children"
+    },
     "note": "The *child* is sleeping."
   },
   "chocolate": {
@@ -554,7 +610,10 @@
     "text": "cinnamon"
   },
   "city": {
-    "text": "city"
+    "text": "city",
+    "forms": {
+      "plural": "cities"
+    }
   },
   "classroom": {
     "text": "classroom"
@@ -578,7 +637,11 @@
     "text": "clock"
   },
   "to_close": {
-    "text": "to close"
+    "text": "to close",
+    "forms": {
+      "past": "closed",
+      "participle": "closed"
+    }
   },
   "closed": {
     "text": "closed",
@@ -689,7 +752,11 @@
     "text": "cotton"
   },
   "to_count": {
-    "text": "to count"
+    "text": "to count",
+    "forms": {
+      "past": "counted",
+      "participle": "counted"
+    }
   },
   "country": {
     "text": "country"
@@ -729,7 +796,10 @@
     "text": "to cry"
   },
   "cup": {
-    "text": "cup"
+    "text": "cup",
+    "forms": {
+      "plural": "cups"
+    }
   },
   "currency": {
     "text": "currency"
@@ -769,6 +839,9 @@
   },
   "day": {
     "text": "day",
+    "forms": {
+      "plural": "days"
+    },
     "note": "Today is a beautiful *day*."
   },
   "dead": {
@@ -875,7 +948,10 @@
     "text": "dolphin"
   },
   "door": {
-    "text": "door"
+    "text": "door",
+    "forms": {
+      "plural": "doors"
+    }
   },
   "dough": {
     "text": "dough"
@@ -964,6 +1040,9 @@
   },
   "egg": {
     "text": "egg",
+    "forms": {
+      "plural": "eggs"
+    },
     "note": "I eat an *egg* for breakfast."
   },
   "eight": {
@@ -1020,6 +1099,9 @@
   },
   "evening": {
     "text": "evening",
+    "forms": {
+      "plural": "evenings"
+    },
     "note": "Good *evening*!"
   },
   "everywhere": {
@@ -1079,6 +1161,9 @@
   },
   "family": {
     "text": "family",
+    "forms": {
+      "plural": "families"
+    },
     "note": "My *family* lives in Serbia."
   },
   "fantasy": {
@@ -1095,6 +1180,9 @@
   },
   "father": {
     "text": "father",
+    "forms": {
+      "plural": "fathers"
+    },
     "note": "My *father* works a lot."
   },
   "to_fear": {
@@ -1148,6 +1236,10 @@
   },
   "to_finish": {
     "text": "to finish",
+    "forms": {
+      "past": "finished",
+      "participle": "finished"
+    },
     "note": "complete"
   },
   "fire": {
@@ -1158,6 +1250,12 @@
   },
   "fish": {
     "text": "fish",
+    "forms": {
+      "plural": [
+        "fish",
+        "fishes"
+      ]
+    },
     "note": "The *fish* is fresh."
   },
   "fish_animal": {
@@ -1172,7 +1270,10 @@
     "text": "flirt"
   },
   "floor": {
-    "text": "floor"
+    "text": "floor",
+    "forms": {
+      "plural": "floors"
+    }
   },
   "flour": {
     "text": "flour"
@@ -1207,7 +1308,10 @@
     "text": "to forget"
   },
   "fork": {
-    "text": "fork"
+    "text": "fork",
+    "forms": {
+      "plural": "forks"
+    }
   },
   "forward": {
     "text": "forward"
@@ -1223,7 +1327,10 @@
     "text": "freedom"
   },
   "friday": {
-    "text": "Friday"
+    "text": "Friday",
+    "forms": {
+      "plural": "Fridays"
+    }
   },
   "friend": {
     "text": "friend",
@@ -1290,6 +1397,9 @@
   },
   "girl": {
     "text": "girl",
+    "forms": {
+      "plural": "girls"
+    },
     "note": "The *girl* is singing."
   },
   "girlfriend": {
@@ -1309,6 +1419,9 @@
   },
   "glass_cup": {
     "text": "glass",
+    "forms": {
+      "plural": "glasses"
+    },
     "note": "drinking vessel"
   },
   "glass_material": {
@@ -1452,6 +1565,10 @@
   },
   "to_hear": {
     "text": "to hear",
+    "forms": {
+      "past": "heard",
+      "participle": "heard"
+    },
     "note": "I can't *hear* you."
   },
   "heart_organ": {
@@ -1474,7 +1591,8 @@
     "note": "My friend *helps* me."
   },
   "her": {
-    "text": "her"
+    "text": "her",
+    "forms": null
   },
   "here": {
     "text": "here",
@@ -1490,14 +1608,22 @@
     "text": "to hire"
   },
   "his": {
-    "text": "his"
+    "text": "his",
+    "forms": null
   },
   "to_hold": {
     "text": "to hold",
+    "forms": {
+      "past": "held",
+      "participle": "held"
+    },
     "note": "grip"
   },
   "home": {
-    "text": "home"
+    "text": "home",
+    "forms": {
+      "plural": "homes"
+    }
   },
   "homework": {
     "text": "homework"
@@ -1554,6 +1680,9 @@
   },
   "hour": {
     "text": "hour",
+    "forms": {
+      "plural": "hours"
+    },
     "note": "The trip takes one *hour*."
   },
   "how": {
@@ -1581,6 +1710,9 @@
   },
   "husband": {
     "text": "husband",
+    "forms": {
+      "plural": "husbands"
+    },
     "note": "This is my *husband*."
   },
   "hypothesis": {
@@ -1726,7 +1858,10 @@
     "note": "continue/retain"
   },
   "key": {
-    "text": "key"
+    "text": "key",
+    "forms": {
+      "plural": "keys"
+    }
   },
   "kidney": {
     "text": "kidney"
@@ -1739,13 +1874,19 @@
     "text": "to kiss"
   },
   "kitchen": {
-    "text": "kitchen"
+    "text": "kitchen",
+    "forms": {
+      "plural": "kitchens"
+    }
   },
   "knee": {
     "text": "knee"
   },
   "knife_utensil": {
     "text": "knife",
+    "forms": {
+      "plural": "knives"
+    },
     "note": "utensil"
   },
   "to_know": {
@@ -1769,7 +1910,10 @@
     "text": "lamb"
   },
   "lamp": {
-    "text": "lamp"
+    "text": "lamp",
+    "forms": {
+      "plural": "lamps"
+    }
   },
   "land": {
     "text": "land"
@@ -1806,6 +1950,16 @@
   },
   "to_learn": {
     "text": "to learn",
+    "forms": {
+      "past": [
+        "learned",
+        "learnt"
+      ],
+      "participle": [
+        "learned",
+        "learnt"
+      ]
+    },
     "note": "gain knowledge"
   },
   "leather": {
@@ -1813,6 +1967,10 @@
   },
   "to_leave": {
     "text": "to leave",
+    "forms": {
+      "past": "left",
+      "participle": "left"
+    },
     "note": "go away"
   },
   "lecture": {
@@ -1874,6 +2032,10 @@
   },
   "to_listen": {
     "text": "to listen",
+    "forms": {
+      "past": "listened",
+      "participle": "listened"
+    },
     "note": "I *listen* to music."
   },
   "little": {
@@ -1881,6 +2043,10 @@
   },
   "to_live": {
     "text": "to live",
+    "forms": {
+      "past": "lived",
+      "participle": "lived"
+    },
     "note": "I *live* in Belgrade."
   },
   "liver": {
@@ -1900,6 +2066,10 @@
   },
   "to_look_at": {
     "text": "to look at",
+    "forms": {
+      "past": "looked at",
+      "participle": "looked at"
+    },
     "note": "*Look at* this photo."
   },
   "to_look_for": {
@@ -1941,6 +2111,10 @@
   },
   "to_make": {
     "text": "to make",
+    "forms": {
+      "past": "made",
+      "participle": "made"
+    },
     "note": "I *make* coffee every morning."
   },
   "makeup": {
@@ -1948,10 +2122,16 @@
   },
   "man": {
     "text": "man",
+    "forms": {
+      "plural": "men"
+    },
     "note": "The *man* is waiting outside."
   },
   "map": {
-    "text": "map"
+    "text": "map",
+    "forms": {
+      "plural": "maps"
+    }
   },
   "march": {
     "text": "March"
@@ -1960,7 +2140,10 @@
     "text": "to marinate"
   },
   "market": {
-    "text": "market"
+    "text": "market",
+    "forms": {
+      "plural": "markets"
+    }
   },
   "maroon": {
     "text": "maroon"
@@ -1998,6 +2181,10 @@
   },
   "to_meet": {
     "text": "to meet",
+    "forms": {
+      "past": "met",
+      "participle": "met"
+    },
     "note": "encounter"
   },
   "to_meet_up": {
@@ -2021,10 +2208,14 @@
   },
   "milk": {
     "text": "milk",
+    "forms": null,
     "note": "The *milk* is cold."
   },
   "minute": {
     "text": "minute",
+    "forms": {
+      "plural": "minutes"
+    },
     "note": "Wait a *minute*, please."
   },
   "mirror": {
@@ -2034,7 +2225,10 @@
     "text": "molecule"
   },
   "monday": {
-    "text": "Monday"
+    "text": "Monday",
+    "forms": {
+      "plural": "Mondays"
+    }
   },
   "money": {
     "text": "money",
@@ -2058,6 +2252,9 @@
   },
   "morning": {
     "text": "morning",
+    "forms": {
+      "plural": "mornings"
+    },
     "note": "Good *morning*!"
   },
   "mostly": {
@@ -2065,6 +2262,9 @@
   },
   "mother": {
     "text": "mother",
+    "forms": {
+      "plural": "mothers"
+    },
     "note": "My *mother* is a teacher."
   },
   "mountain": {
@@ -2167,6 +2367,9 @@
   },
   "night": {
     "text": "night",
+    "forms": {
+      "plural": "nights"
+    },
     "note": "Good *night*!"
   },
   "nightstand": {
@@ -2216,7 +2419,10 @@
     "note": "propose"
   },
   "office": {
-    "text": "office"
+    "text": "office",
+    "forms": {
+      "plural": "offices"
+    }
   },
   "often": {
     "text": "often"
@@ -2245,6 +2451,10 @@
   },
   "to_open": {
     "text": "to open",
+    "forms": {
+      "past": "opened",
+      "participle": "opened"
+    },
     "note": "Please open the door."
   },
   "or": {
@@ -2262,7 +2472,8 @@
     "text": "otherwise"
   },
   "our": {
-    "text": "our"
+    "text": "our",
+    "forms": null
   },
   "oven": {
     "text": "oven"
@@ -2296,6 +2507,9 @@
   },
   "parent": {
     "text": "parent",
+    "forms": {
+      "plural": "parents"
+    },
     "note": "Every *parent* knows this."
   },
   "park": {
@@ -2334,6 +2548,10 @@
   },
   "to_pay": {
     "text": "to pay",
+    "forms": {
+      "past": "paid",
+      "participle": "paid"
+    },
     "note": "Can I *pay* by card?"
   },
   "to_pay_for": {
@@ -2341,7 +2559,10 @@
     "note": "purchase/suffer"
   },
   "payment": {
-    "text": "payment"
+    "text": "payment",
+    "forms": {
+      "plural": "payments"
+    }
   },
   "peace": {
     "text": "peace"
@@ -2366,6 +2587,12 @@
   },
   "person": {
     "text": "person",
+    "forms": {
+      "plural": [
+        "people",
+        "persons"
+      ]
+    },
     "note": "She is a kind *person*."
   },
   "phone": {
@@ -2397,19 +2624,29 @@
     "text": "place"
   },
   "plane": {
-    "text": "plane"
+    "text": "plane",
+    "forms": {
+      "plural": "planes"
+    }
   },
   "plastic": {
     "text": "plastic"
   },
   "plate": {
-    "text": "plate"
+    "text": "plate",
+    "forms": {
+      "plural": "plates"
+    }
   },
   "plateau": {
     "text": "plateau"
   },
   "to_play": {
     "text": "to play",
+    "forms": {
+      "past": "played",
+      "participle": "played"
+    },
     "note": "recreation"
   },
   "to_play_instrument": {
@@ -2444,6 +2681,9 @@
   },
   "potato": {
     "text": "potato",
+    "forms": {
+      "plural": "potatoes"
+    },
     "note": "I'd like fish with *potatoes*."
   },
   "power": {
@@ -2465,7 +2705,10 @@
     "text": "pressure"
   },
   "price": {
-    "text": "price"
+    "text": "price",
+    "forms": {
+      "plural": "prices"
+    }
   },
   "problem": {
     "text": "problem"
@@ -2505,6 +2748,10 @@
   },
   "to_put": {
     "text": "to put",
+    "forms": {
+      "past": "put",
+      "participle": "put"
+    },
     "note": "*Put* the bag here."
   },
   "to_put_on": {
@@ -2551,6 +2798,10 @@
   },
   "to_read": {
     "text": "to read",
+    "forms": {
+      "past": "read",
+      "participle": "read"
+    },
     "note": "I *read* before bed."
   },
   "reality": {
@@ -2560,7 +2811,10 @@
     "text": "reason"
   },
   "receipt": {
-    "text": "receipt"
+    "text": "receipt",
+    "forms": {
+      "plural": "receipts"
+    }
   },
   "to_receive": {
     "text": "to receive",
@@ -2612,6 +2866,7 @@
   },
   "rice": {
     "text": "rice",
+    "forms": null,
     "note": "Chicken with *rice*, please."
   },
   "rich": {
@@ -2628,7 +2883,10 @@
     "text": "river"
   },
   "road": {
-    "text": "road"
+    "text": "road",
+    "forms": {
+      "plural": "roads"
+    }
   },
   "to_roast": {
     "text": "to roast"
@@ -2637,7 +2895,10 @@
     "text": "roof"
   },
   "room": {
-    "text": "room"
+    "text": "room",
+    "forms": {
+      "plural": "rooms"
+    }
   },
   "rope": {
     "text": "rope"
@@ -2650,6 +2911,10 @@
   },
   "to_run": {
     "text": "to run",
+    "forms": {
+      "past": "ran",
+      "participle": "run"
+    },
     "note": "move fast"
   },
   "sad": {
@@ -2663,6 +2928,7 @@
   },
   "salt": {
     "text": "salt",
+    "forms": null,
     "note": "The soup needs more *salt*."
   },
   "salty": {
@@ -2672,7 +2938,10 @@
     "text": "same"
   },
   "saturday": {
-    "text": "Saturday"
+    "text": "Saturday",
+    "forms": {
+      "plural": "Saturdays"
+    }
   },
   "sauce": {
     "text": "sauce"
@@ -2688,6 +2957,10 @@
   },
   "to_say": {
     "text": "to say",
+    "forms": {
+      "past": "said",
+      "participle": "said"
+    },
     "note": "What did you *say*?"
   },
   "scarf": {
@@ -2737,6 +3010,10 @@
   },
   "to_see": {
     "text": "to see",
+    "forms": {
+      "past": "saw",
+      "participle": "seen"
+    },
     "note": "I *see* the mountains."
   },
   "to_seem": {
@@ -2745,6 +3022,10 @@
   },
   "to_sell": {
     "text": "to sell",
+    "forms": {
+      "past": "sold",
+      "participle": "sold"
+    },
     "note": "exchange for money"
   },
   "semester": {
@@ -2839,6 +3120,13 @@
   },
   "to_show": {
     "text": "to show",
+    "forms": {
+      "past": "showed",
+      "participle": [
+        "shown",
+        "showed"
+      ]
+    },
     "note": "*Show* me the room, please."
   },
   "show_n": {
@@ -2871,10 +3159,17 @@
   },
   "sister": {
     "text": "sister",
+    "forms": {
+      "plural": "sisters"
+    },
     "note": "My *sister* is older than me."
   },
   "to_sit": {
     "text": "to sit",
+    "forms": {
+      "past": "sat",
+      "participle": "sat"
+    },
     "note": "rest on seat"
   },
   "to_sit_down": {
@@ -2899,6 +3194,10 @@
   },
   "to_sleep": {
     "text": "to sleep",
+    "forms": {
+      "past": "slept",
+      "participle": "slept"
+    },
     "note": "I *sleep* eight hours."
   },
   "slow": {
@@ -2993,7 +3292,10 @@
     "text": "spine"
   },
   "spoon": {
-    "text": "spoon"
+    "text": "spoon",
+    "forms": {
+      "plural": "spoons"
+    }
   },
   "spring": {
     "text": "spring"
@@ -3003,13 +3305,20 @@
   },
   "to_stand": {
     "text": "to stand",
+    "forms": {
+      "past": "stood",
+      "participle": "stood"
+    },
     "note": "be upright"
   },
   "star": {
     "text": "star"
   },
   "station": {
-    "text": "station"
+    "text": "station",
+    "forms": {
+      "plural": "stations"
+    }
   },
   "to_stay": {
     "text": "to stay / to remain",
@@ -3039,10 +3348,17 @@
   },
   "to_stop": {
     "text": "to stop",
+    "forms": {
+      "past": "stopped",
+      "participle": "stopped"
+    },
     "note": "cease"
   },
   "store": {
-    "text": "store"
+    "text": "store",
+    "forms": {
+      "plural": "stores"
+    }
   },
   "storm": {
     "text": "storm"
@@ -3058,7 +3374,10 @@
     "text": "strategy"
   },
   "street": {
-    "text": "street"
+    "text": "street",
+    "forms": {
+      "plural": "streets"
+    }
   },
   "stripe": {
     "text": "stripe"
@@ -3070,7 +3389,11 @@
     "text": "student"
   },
   "to_study": {
-    "text": "to study"
+    "text": "to study",
+    "forms": {
+      "past": "studied",
+      "participle": "studied"
+    }
   },
   "to_succeed": {
     "text": "to succeed"
@@ -3086,6 +3409,7 @@
   },
   "sugar": {
     "text": "sugar",
+    "forms": null,
     "note": "Tea without *sugar*, please."
   },
   "to_suggest": {
@@ -3099,7 +3423,10 @@
     "text": "sun"
   },
   "sunday": {
-    "text": "Sunday"
+    "text": "Sunday",
+    "forms": {
+      "plural": "Sundays"
+    }
   },
   "sunscreen": {
     "text": "sunscreen"
@@ -3127,7 +3454,10 @@
     "text": "symptom"
   },
   "table": {
-    "text": "table"
+    "text": "table",
+    "forms": {
+      "plural": "tables"
+    }
   },
   "to_take": {
     "text": "to take",
@@ -3143,6 +3473,10 @@
   },
   "to_talk": {
     "text": "to talk",
+    "forms": {
+      "past": "talked",
+      "participle": "talked"
+    },
     "note": "We *talk* every day."
   },
   "tall": {
@@ -3158,13 +3492,20 @@
     "text": "tax"
   },
   "taxi": {
-    "text": "taxi"
+    "text": "taxi",
+    "forms": {
+      "plural": "taxis"
+    }
   },
   "tea": {
     "text": "tea"
   },
   "to_teach": {
-    "text": "to teach"
+    "text": "to teach",
+    "forms": {
+      "past": "taught",
+      "participle": "taught"
+    }
   },
   "teacher": {
     "text": "teacher"
@@ -3206,13 +3547,18 @@
   },
   "that_o": {
     "text": "that",
+    "forms": {
+      "object": null,
+      "plural": "those"
+    },
     "note": "over there/distant"
   },
   "theater": {
     "text": "theater"
   },
   "their": {
-    "text": "their"
+    "text": "their",
+    "forms": null
   },
   "then": {
     "text": "then",
@@ -3270,7 +3616,10 @@
     "text": "to throw"
   },
   "thursday": {
-    "text": "Thursday"
+    "text": "Thursday",
+    "forms": {
+      "plural": "Thursdays"
+    }
   },
   "ticket": {
     "text": "ticket",
@@ -3281,6 +3630,9 @@
   },
   "time": {
     "text": "time",
+    "forms": {
+      "plural": "times"
+    },
     "note": "I have no *time*."
   },
   "tire": {
@@ -3348,6 +3700,9 @@
   },
   "train_vehicle": {
     "text": "train",
+    "forms": {
+      "plural": "trains"
+    },
     "note": "vehicle"
   },
   "training_n": {
@@ -3373,7 +3728,10 @@
     "text": "trial"
   },
   "trip": {
-    "text": "trip"
+    "text": "trip",
+    "forms": {
+      "plural": "trips"
+    }
   },
   "trust_n": {
     "text": "trust",
@@ -3384,6 +3742,10 @@
   },
   "to_try": {
     "text": "to try",
+    "forms": {
+      "past": "tried",
+      "participle": "tried"
+    },
     "note": "*Try* again."
   },
   "to_try_on": {
@@ -3391,7 +3753,10 @@
     "note": "test clothes"
   },
   "tuesday": {
-    "text": "Tuesday"
+    "text": "Tuesday",
+    "forms": {
+      "plural": "Tuesdays"
+    }
   },
   "to_turn": {
     "text": "to turn",
@@ -3517,6 +3882,10 @@
   },
   "to_wait": {
     "text": "to wait",
+    "forms": {
+      "past": "waited",
+      "participle": "waited"
+    },
     "note": "*Wait* for me here."
   },
   "to_wait_for": {
@@ -3532,10 +3901,17 @@
   },
   "to_walk": {
     "text": "to walk",
+    "forms": {
+      "past": "walked",
+      "participle": "walked"
+    },
     "note": "step"
   },
   "wall": {
-    "text": "wall"
+    "text": "wall",
+    "forms": {
+      "plural": "walls"
+    }
   },
   "to_want": {
     "text": "to want",
@@ -3565,6 +3941,10 @@
   },
   "to_watch": {
     "text": "to watch",
+    "forms": {
+      "past": "watched",
+      "participle": "watched"
+    },
     "note": "I *watch* a film every evening."
   },
   "to_watch_out": {
@@ -3609,10 +3989,16 @@
     "text": "wedding"
   },
   "wednesday": {
-    "text": "Wednesday"
+    "text": "Wednesday",
+    "forms": {
+      "plural": "Wednesdays"
+    }
   },
   "week": {
     "text": "week",
+    "forms": {
+      "plural": "weeks"
+    },
     "note": "I stay here for a *week*."
   },
   "wet": {
@@ -3652,7 +4038,10 @@
     "note": "The snow is *white*."
   },
   "who": {
-    "text": "who"
+    "text": "who",
+    "forms": {
+      "object": "whom"
+    }
   },
   "why": {
     "text": "why",
@@ -3664,6 +4053,9 @@
   },
   "wife": {
     "text": "wife",
+    "forms": {
+      "plural": "wives"
+    },
     "note": "My *wife* is at work."
   },
   "to_win": {
@@ -3674,7 +4066,10 @@
     "text": "wind"
   },
   "window": {
-    "text": "window"
+    "text": "window",
+    "forms": {
+      "plural": "windows"
+    }
   },
   "wine": {
     "text": "wine"
@@ -3700,6 +4095,9 @@
   },
   "woman": {
     "text": "woman",
+    "forms": {
+      "plural": "women"
+    },
     "note": "The *woman* reads a book."
   },
   "wood": {
@@ -3710,6 +4108,10 @@
   },
   "to_work": {
     "text": "to work",
+    "forms": {
+      "past": "worked",
+      "participle": "worked"
+    },
     "note": "I *work* from home."
   },
   "work_n": {
@@ -3729,6 +4131,10 @@
   },
   "to_write": {
     "text": "to write",
+    "forms": {
+      "past": "wrote",
+      "participle": "written"
+    },
     "note": "I am *writing* a message."
   },
   "wrong": {
@@ -3781,7 +4187,8 @@
     "note": "The store is *open*."
   },
   "all": {
-    "text": "all"
+    "text": "all",
+    "forms": null
   },
   "that_conj": {
     "text": "that (conjunction)"
@@ -3817,70 +4224,116 @@
   },
   "people": {
     "text": "people",
+    "forms": null,
     "note": "The *people* here are kind."
   },
   "kid": {
     "text": "kid",
+    "forms": {
+      "plural": "kids"
+    },
     "note": "The *kid* wants ice cream."
   },
   "mom": {
     "text": "mom",
+    "forms": {
+      "plural": "moms"
+    },
     "note": "*Mom*, where are you?"
   },
   "dad": {
     "text": "dad",
+    "forms": {
+      "plural": "dads"
+    },
     "note": "*Dad* is at home."
   },
   "son": {
     "text": "son",
+    "forms": {
+      "plural": "sons"
+    },
     "note": "My *son* goes to school."
   },
   "daughter": {
     "text": "daughter",
+    "forms": {
+      "plural": "daughters"
+    },
     "note": "My *daughter* loves music."
   },
   "grandmother": {
     "text": "grandmother",
+    "forms": {
+      "plural": "grandmothers"
+    },
     "note": "My *grandmother* cooks very well."
   },
   "grandfather": {
     "text": "grandfather",
+    "forms": {
+      "plural": "grandfathers"
+    },
     "note": "My *grandfather* tells good stories."
   },
   "uncle": {
     "text": "uncle",
+    "forms": {
+      "plural": "uncles"
+    },
     "note": "My *uncle* has a farm."
   },
   "aunt": {
     "text": "aunt",
+    "forms": {
+      "plural": "aunts"
+    },
     "note": "My *aunt* lives nearby."
   },
   "cousin": {
     "text": "cousin",
+    "forms": {
+      "plural": "cousins"
+    },
     "note": "My *cousin* is visiting us."
   },
   "to_tell": {
     "text": "to tell",
+    "forms": {
+      "past": "told",
+      "participle": "told"
+    },
     "note": "*Tell* me a story."
   },
   "noon": {
     "text": "noon",
+    "forms": null,
     "note": "We meet at *noon*."
   },
   "afternoon": {
     "text": "afternoon",
+    "forms": {
+      "plural": "afternoons"
+    },
     "note": "I am free this *afternoon*."
   },
   "midnight": {
     "text": "midnight",
+    "forms": null,
     "note": "The bar closes at *midnight*."
   },
   "weekend": {
     "text": "weekend",
+    "forms": {
+      "plural": "weekends"
+    },
     "note": "Have a nice *weekend*!"
   },
   "color": {
     "text": "color",
+    "forms": {
+      "plural": "colors"
+    },
     "note": "What *color* is your car?"
   },
   "eleven": {
@@ -3940,42 +4393,76 @@
     "text": "billion"
   },
   "to_start": {
-    "text": "to start"
+    "text": "to start",
+    "forms": {
+      "past": "started",
+      "participle": "started"
+    }
   },
   "house": {
-    "text": "house"
+    "text": "house",
+    "forms": {
+      "plural": "houses"
+    }
   },
   "toilet": {
-    "text": "toilet"
+    "text": "toilet",
+    "forms": {
+      "plural": "toilets"
+    }
   },
   "meal": {
     "text": "meal",
+    "forms": {
+      "plural": "meals"
+    },
     "note": "Breakfast is my favourite *meal*."
   },
   "breakfast": {
     "text": "breakfast",
+    "forms": {
+      "plural": "breakfasts"
+    },
     "note": "*Breakfast* is included."
   },
   "lunch": {
     "text": "lunch",
+    "forms": {
+      "plural": "lunches"
+    },
     "note": "What is for *lunch*?"
   },
   "dinner": {
     "text": "dinner",
+    "forms": {
+      "plural": "dinners"
+    },
     "note": "*Dinner* is ready."
   },
   "drink": {
     "text": "drink",
+    "forms": {
+      "plural": "drinks"
+    },
     "note": "something to drink"
   },
   "menu": {
-    "text": "menu"
+    "text": "menu",
+    "forms": {
+      "plural": "menus"
+    }
   },
   "bill": {
-    "text": "bill"
+    "text": "bill",
+    "forms": {
+      "plural": "bills"
+    }
   },
   "tip": {
-    "text": "tip"
+    "text": "tip",
+    "forms": {
+      "plural": "tips"
+    }
   },
   "better": {
     "text": "better"
@@ -3985,64 +4472,87 @@
   },
   "date": {
     "text": "date",
+    "forms": {
+      "plural": "dates"
+    },
     "note": "day of the month"
   },
   "birthday": {
-    "text": "birthday"
+    "text": "birthday",
+    "forms": {
+      "plural": "birthdays"
+    }
   },
   "holiday": {
-    "text": "holiday"
+    "text": "holiday",
+    "forms": {
+      "plural": "holidays"
+    }
   },
   "which": {
-    "text": "which"
+    "text": "which",
+    "forms": null
   },
   "whose": {
-    "text": "whose"
+    "text": "whose",
+    "forms": null
   },
   "its": {
-    "text": "its"
+    "text": "its",
+    "forms": null
   },
   "every": {
-    "text": "every"
+    "text": "every",
+    "forms": null
   },
   "some": {
-    "text": "some"
+    "text": "some",
+    "forms": null
   },
   "any": {
-    "text": "any"
+    "text": "any",
+    "forms": null
   },
   "each": {
-    "text": "each"
+    "text": "each",
+    "forms": null
   },
   "both": {
-    "text": "both"
+    "text": "both",
+    "forms": null
   },
   "few": {
-    "text": "few"
+    "text": "few",
+    "forms": null
   },
   "several": {
-    "text": "several"
+    "text": "several",
+    "forms": null
   },
   "most": {
     "text": "most"
   },
   "another": {
-    "text": "another"
+    "text": "another",
+    "forms": null
   },
   "other": {
     "text": "other"
   },
   "none": {
-    "text": "none"
+    "text": "none",
+    "forms": null
   },
   "plenty": {
-    "text": "plenty"
+    "text": "plenty",
+    "forms": null
   },
   "certain": {
     "text": "certain"
   },
   "own": {
-    "text": "own"
+    "text": "own",
+    "forms": null
   },
   "about": {
     "text": "about"
@@ -4088,62 +4598,119 @@
     "note": "in return, to an earlier place"
   },
   "town": {
-    "text": "town"
+    "text": "town",
+    "forms": {
+      "plural": "towns"
+    }
   },
   "corner": {
-    "text": "corner"
+    "text": "corner",
+    "forms": {
+      "plural": "corners"
+    }
   },
   "square": {
-    "text": "square"
+    "text": "square",
+    "forms": {
+      "plural": "squares"
+    }
   },
   "building": {
-    "text": "building"
+    "text": "building",
+    "forms": {
+      "plural": "buildings"
+    }
   },
   "shop": {
-    "text": "shop"
+    "text": "shop",
+    "forms": {
+      "plural": "shops"
+    }
   },
   "supermarket": {
-    "text": "supermarket"
+    "text": "supermarket",
+    "forms": {
+      "plural": "supermarkets"
+    }
   },
   "bakery": {
-    "text": "bakery"
+    "text": "bakery",
+    "forms": {
+      "plural": "bakeries"
+    }
   },
   "pharmacy": {
-    "text": "pharmacy"
+    "text": "pharmacy",
+    "forms": {
+      "plural": "pharmacies"
+    }
   },
   "cafe": {
-    "text": "cafe"
+    "text": "cafe",
+    "forms": {
+      "plural": "cafes"
+    }
   },
   "subway": {
-    "text": "subway"
+    "text": "subway",
+    "forms": {
+      "plural": "subways"
+    }
   },
   "flight": {
-    "text": "flight"
+    "text": "flight",
+    "forms": {
+      "plural": "flights"
+    }
   },
   "platform": {
-    "text": "platform"
+    "text": "platform",
+    "forms": {
+      "plural": "platforms"
+    }
   },
   "seat": {
-    "text": "seat"
+    "text": "seat",
+    "forms": {
+      "plural": "seats"
+    }
   },
   "coin": {
-    "text": "coin"
+    "text": "coin",
+    "forms": {
+      "plural": "coins"
+    }
   },
   "wallet": {
-    "text": "wallet"
+    "text": "wallet",
+    "forms": {
+      "plural": "wallets"
+    }
   },
   "customer": {
-    "text": "customer"
+    "text": "customer",
+    "forms": {
+      "plural": "customers"
+    }
   },
   "discount": {
-    "text": "discount"
+    "text": "discount",
+    "forms": {
+      "plural": "discounts"
+    }
   },
   "exchange": {
     "text": "exchange",
+    "forms": {
+      "plural": "exchanges"
+    },
     "note": "changing one thing for another"
   },
   "fee": {
-    "text": "fee"
+    "text": "fee",
+    "forms": {
+      "plural": "fees"
+    }
   },
   "body": {
     "text": "body"

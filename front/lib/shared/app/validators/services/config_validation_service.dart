@@ -743,18 +743,15 @@ class ConfigValidationService {
   static const String _formSchemesFileName = 'form_schemes.json';
   static const String _formsKey = 'forms';
   static const String _schemeLanguagesKey = 'languages';
-  static const String _schemeKeyFormsKey = 'keyForms';
+  static const String _schemeLeadsWithWordKey = 'leadsWithWord';
   static const String _schemeWordPrefixLeftOutKey = 'wordPrefixLeftOut';
   static const String _schemeGroupsKey = 'groups';
   static const String _schemeGroupNameKey = 'group';
   static const String _schemeSlotsKey = 'slots';
   static const String _schemeSlotOfWordKey = 'slotOfWord';
-  static const String _schemeGroupSlotSeparator = '.';
+  static const String _schemeDropsRepeatsKey = 'dropsRepeats';
   static const List<String> _aspectPairKeys = ['imperfective', 'perfective'];
   static const int _minShapesOfOneForm = 2;
-
-  /// The short line is the word and its key forms, three texts at most.
-  static const int _maxKeyFormCount = 2;
 
   /// The names a group of forms may bear; the app's FormGroupName holds the
   /// same.
@@ -824,6 +821,11 @@ class ConfigValidationService {
     if (type is! Map<String, dynamic>) {
       throw ConfigValidationError('$place must be an object');
     }
+    if (type[_schemeLeadsWithWordKey] is! bool) {
+      throw ConfigValidationError(
+        '$place: "$_schemeLeadsWithWordKey" must be true or false',
+      );
+    }
     final wordPrefixLeftOut = type[_schemeWordPrefixLeftOutKey];
     if (wordPrefixLeftOut != null && wordPrefixLeftOut is! String) {
       throw ConfigValidationError(
@@ -835,7 +837,6 @@ class ConfigValidationService {
       throw ConfigValidationError('$place lists no groups');
     }
 
-    final slotsByGroupName = <String, List<dynamic>?>{};
     for (final group in groups) {
       if (group is! Map<String, dynamic>) {
         throw ConfigValidationError('$place: a group must be an object');
@@ -863,42 +864,10 @@ class ConfigValidationService {
           '$place $groupName: "$slotOfWord" is not one of its slots',
         );
       }
-      slotsByGroupName[groupName] = slots as List<dynamic>?;
-    }
-
-    _validateKeyForms(place, type[_schemeKeyFormsKey], slotsByGroupName);
-  }
-
-  /// The key forms of a type: a list of at most [_maxKeyFormCount] forms of
-  /// the type's own groups, each named by its group, or by group and slot
-  /// for a form of a row.
-  static void _validateKeyForms(
-    String place,
-    Object? keyForms,
-    Map<String, List<dynamic>?> slotsByGroupName,
-  ) {
-    if (keyForms is! List<dynamic> || keyForms.length > _maxKeyFormCount) {
-      throw ConfigValidationError(
-        '$place: "$_schemeKeyFormsKey" must be a list of '
-        'at most $_maxKeyFormCount forms',
-      );
-    }
-    for (final keyForm in keyForms) {
-      if (keyForm is! String) {
+      final dropsRepeats = group[_schemeDropsRepeatsKey];
+      if (dropsRepeats != null && dropsRepeats is! bool) {
         throw ConfigValidationError(
-          '$place: a key form must be a text',
-        );
-      }
-      final nameParts = keyForm.split(_schemeGroupSlotSeparator);
-      final groupName = nameParts.first;
-      final slotName = nameParts.length > 1 ? nameParts[1] : null;
-      final slots = slotsByGroupName[groupName];
-      final namesFormOfGroup = nameParts.length <= 2 &&
-          slotsByGroupName.containsKey(groupName) &&
-          (slots == null ? slotName == null : slots.contains(slotName));
-      if (!namesFormOfGroup) {
-        throw ConfigValidationError(
-          '$place: the key form "$keyForm" names no form of the type',
+          '$place $groupName: "$_schemeDropsRepeatsKey" must be true or false',
         );
       }
     }

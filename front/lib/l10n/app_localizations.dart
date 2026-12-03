@@ -341,8 +341,14 @@ abstract class AppLocalizations {
   /// No description provided for @termCard_showMoreForms.
   ///
   /// In en, this message translates to:
-  /// **'show more'**
+  /// **'more'**
   String get termCard_showMoreForms;
+
+  /// No description provided for @termCard_viewFormsTable.
+  ///
+  /// In en, this message translates to:
+  /// **'table'**
+  String get termCard_viewFormsTable;
 
   /// No description provided for @forms_groupPlural.
   ///
@@ -1139,61 +1145,61 @@ abstract class AppLocalizations {
   /// No description provided for @termCard_typePhrase.
   ///
   /// In en, this message translates to:
-  /// **'Phrase'**
+  /// **'phrase'**
   String get termCard_typePhrase;
 
   /// No description provided for @termCard_typeInterrogative.
   ///
   /// In en, this message translates to:
-  /// **'Question word'**
+  /// **'question word'**
   String get termCard_typeInterrogative;
 
   /// No description provided for @termCard_typePronoun.
   ///
   /// In en, this message translates to:
-  /// **'Pronoun'**
+  /// **'pronoun'**
   String get termCard_typePronoun;
 
   /// No description provided for @termCard_typePreposition.
   ///
   /// In en, this message translates to:
-  /// **'Preposition'**
+  /// **'preposition'**
   String get termCard_typePreposition;
 
   /// No description provided for @termCard_typeConjunction.
   ///
   /// In en, this message translates to:
-  /// **'Conjunction'**
+  /// **'conjunction'**
   String get termCard_typeConjunction;
 
   /// No description provided for @termCard_typeNumeral.
   ///
   /// In en, this message translates to:
-  /// **'Numeral'**
+  /// **'numeral'**
   String get termCard_typeNumeral;
 
   /// No description provided for @termCard_typeVerb.
   ///
   /// In en, this message translates to:
-  /// **'Verb'**
+  /// **'verb'**
   String get termCard_typeVerb;
 
   /// No description provided for @termCard_typeAdverb.
   ///
   /// In en, this message translates to:
-  /// **'Adverb'**
+  /// **'adverb'**
   String get termCard_typeAdverb;
 
   /// No description provided for @termCard_typeAdjective.
   ///
   /// In en, this message translates to:
-  /// **'Adjective'**
+  /// **'adjective'**
   String get termCard_typeAdjective;
 
   /// No description provided for @termCard_typeNoun.
   ///
   /// In en, this message translates to:
-  /// **'Noun'**
+  /// **'noun'**
   String get termCard_typeNoun;
 
   /// No description provided for @termCard_genderMasculine.

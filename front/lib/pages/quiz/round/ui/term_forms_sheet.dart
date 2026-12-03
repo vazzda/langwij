@@ -29,8 +29,8 @@ class _WordWithForms {
   final WordFormLine formLine;
 }
 
-/// The tables of the forms of a card's word. A pair of verbs has the tables
-/// of each verb under that verb.
+/// The tables of the forms of a card's word, each table in a card of its
+/// own. A pair of verbs has the tables of each verb under that verb.
 class _TermFormsTables extends StatelessWidget {
   const _TermFormsTables({required this.card});
 
@@ -93,34 +93,54 @@ class _TermFormsTables extends StatelessWidget {
       ],
       for (final (groupIndex, group) in word.formLine.groups.indexed) ...[
         if (groupIndex > 0) const FlesselGap.s(),
-        ..._buildTableOfGroup(context, group, l10n),
+        // Each table stands in a card of its own; the gaps between the
+        // cards are set here, so a card has no margin.
+        FlesselCard(
+          margin: FlesselSize.none,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _buildTableOfGroup(context, group, l10n),
+          ),
+        ),
       ],
     ];
   }
 
   /// A group of one form is one labelled line; a row of forms is the name
-  /// of the group and, under it, a line for each slot.
+  /// of the group and, under it, a line for each slot; gender forms are a
+  /// line for each gender.
   List<Widget> _buildTableOfGroup(
     BuildContext context,
     ShownFormGroup group,
     AppLocalizations l10n,
   ) {
     final t = FlesselThemes.of(context);
-    final groupLabel = _labelOfGroup(group.groupName, l10n);
 
     return switch (group) {
-      ShownSingleForm(:final text) => [
-          _buildLabelledForms(context, [(label: groupLabel, form: text)]),
+      ShownSingleForm(:final groupName, :final text) => [
+          _buildLabelledForms(context, [
+            (label: _labelOfGroup(groupName, l10n), form: text),
+          ]),
         ],
-      ShownFormRow(:final textsBySlot) => [
+      ShownFormRow(:final groupName, :final textsBySlot) => [
           Text(
-            groupLabel,
+            _labelOfGroup(groupName, l10n),
             style: FlesselFonts.contentSAccent.copyWith(color: t.fgSecondary),
           ),
           const FlesselGap.xxs(),
           _buildLabelledForms(context, [
             for (final slotEntry in textsBySlot.entries)
               (label: _labelOfSlot(slotEntry.key, l10n), form: slotEntry.value),
+          ]),
+        ],
+      ShownGenderForms(:final textsByGender) => [
+          _buildLabelledForms(context, [
+            for (final genderEntry in textsByGender.entries)
+              (
+                label: _labelOfGender(genderEntry.key, l10n),
+                form: genderEntry.value,
+              ),
           ]),
         ],
     };
@@ -175,6 +195,18 @@ class _TermFormsTables extends StatelessWidget {
       FormGroupName.genitive => l10n.forms_caseGenitive,
       FormGroupName.stressed => l10n.forms_groupStressed,
     };
+  }
+
+  /// The name of a gender, with a capital as the other labels have; the
+  /// language files hold it small, for use after a comma.
+  String _labelOfGender(GrammaticalGender gender, AppLocalizations l10n) {
+    return LangwijTextCase.capitalizeFirstLetter(
+      switch (gender) {
+        GrammaticalGender.masculine => l10n.termCard_genderMasculine,
+        GrammaticalGender.feminine => l10n.termCard_genderFeminine,
+        GrammaticalGender.neuter => l10n.termCard_genderNeuter,
+      },
+    );
   }
 
   String _labelOfSlot(FormSlotName slotName, AppLocalizations l10n) {

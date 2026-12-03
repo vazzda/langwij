@@ -1,6 +1,7 @@
 {
   "all": {
-    "text": "all"
+    "text": "all",
+    "forms": null
   },
   "that_conj": {
     "text": "that (conjunction)"
@@ -36,70 +37,116 @@
   },
   "people": {
     "text": "people",
+    "forms": null,
     "note": "The *people* here are kind."
   },
   "kid": {
     "text": "kid",
+    "forms": {
+      "plural": "kids"
+    },
     "note": "The *kid* wants ice cream."
   },
   "mom": {
     "text": "mom",
+    "forms": {
+      "plural": "moms"
+    },
     "note": "*Mom*, where are you?"
   },
   "dad": {
     "text": "dad",
+    "forms": {
+      "plural": "dads"
+    },
     "note": "*Dad* is at home."
   },
   "son": {
     "text": "son",
+    "forms": {
+      "plural": "sons"
+    },
     "note": "My *son* goes to school."
   },
   "daughter": {
     "text": "daughter",
+    "forms": {
+      "plural": "daughters"
+    },
     "note": "My *daughter* loves music."
   },
   "grandmother": {
     "text": "grandmother",
+    "forms": {
+      "plural": "grandmothers"
+    },
     "note": "My *grandmother* cooks very well."
   },
   "grandfather": {
     "text": "grandfather",
+    "forms": {
+      "plural": "grandfathers"
+    },
     "note": "My *grandfather* tells good stories."
   },
   "uncle": {
     "text": "uncle",
+    "forms": {
+      "plural": "uncles"
+    },
     "note": "My *uncle* has a farm."
   },
   "aunt": {
     "text": "aunt",
+    "forms": {
+      "plural": "aunts"
+    },
     "note": "My *aunt* lives nearby."
   },
   "cousin": {
     "text": "cousin",
+    "forms": {
+      "plural": "cousins"
+    },
     "note": "My *cousin* is visiting us."
   },
   "to_tell": {
     "text": "to tell",
+    "forms": {
+      "past": "told",
+      "participle": "told"
+    },
     "note": "*Tell* me a story."
   },
   "noon": {
     "text": "noon",
+    "forms": null,
     "note": "We meet at *noon*."
   },
   "afternoon": {
     "text": "afternoon",
+    "forms": {
+      "plural": "afternoons"
+    },
     "note": "I am free this *afternoon*."
   },
   "midnight": {
     "text": "midnight",
+    "forms": null,
     "note": "The bar closes at *midnight*."
   },
   "weekend": {
     "text": "weekend",
+    "forms": {
+      "plural": "weekends"
+    },
     "note": "Have a nice *weekend*!"
   },
   "color": {
     "text": "color",
+    "forms": {
+      "plural": "colors"
+    },
     "note": "What *color* is your car?"
   },
   "eleven": {
@@ -159,42 +206,76 @@
     "text": "billion"
   },
   "to_start": {
-    "text": "to start"
+    "text": "to start",
+    "forms": {
+      "past": "started",
+      "participle": "started"
+    }
   },
   "house": {
-    "text": "house"
+    "text": "house",
+    "forms": {
+      "plural": "houses"
+    }
   },
   "toilet": {
-    "text": "toilet"
+    "text": "toilet",
+    "forms": {
+      "plural": "toilets"
+    }
   },
   "meal": {
     "text": "meal",
+    "forms": {
+      "plural": "meals"
+    },
     "note": "Breakfast is my favourite *meal*."
   },
   "breakfast": {
     "text": "breakfast",
+    "forms": {
+      "plural": "breakfasts"
+    },
     "note": "*Breakfast* is included."
   },
   "lunch": {
     "text": "lunch",
+    "forms": {
+      "plural": "lunches"
+    },
     "note": "What is for *lunch*?"
   },
   "dinner": {
     "text": "dinner",
+    "forms": {
+      "plural": "dinners"
+    },
     "note": "*Dinner* is ready."
   },
   "drink": {
     "text": "drink",
+    "forms": {
+      "plural": "drinks"
+    },
     "note": "something to drink"
   },
   "menu": {
-    "text": "menu"
+    "text": "menu",
+    "forms": {
+      "plural": "menus"
+    }
   },
   "bill": {
-    "text": "bill"
+    "text": "bill",
+    "forms": {
+      "plural": "bills"
+    }
   },
   "tip": {
-    "text": "tip"
+    "text": "tip",
+    "forms": {
+      "plural": "tips"
+    }
   },
   "better": {
     "text": "better"
@@ -204,64 +285,87 @@
   },
   "date": {
     "text": "date",
+    "forms": {
+      "plural": "dates"
+    },
     "note": "day of the month"
   },
   "birthday": {
-    "text": "birthday"
+    "text": "birthday",
+    "forms": {
+      "plural": "birthdays"
+    }
   },
   "holiday": {
-    "text": "holiday"
+    "text": "holiday",
+    "forms": {
+      "plural": "holidays"
+    }
   },
   "which": {
-    "text": "which"
+    "text": "which",
+    "forms": null
   },
   "whose": {
-    "text": "whose"
+    "text": "whose",
+    "forms": null
   },
   "its": {
-    "text": "its"
+    "text": "its",
+    "forms": null
   },
   "every": {
-    "text": "every"
+    "text": "every",
+    "forms": null
   },
   "some": {
-    "text": "some"
+    "text": "some",
+    "forms": null
   },
   "any": {
-    "text": "any"
+    "text": "any",
+    "forms": null
   },
   "each": {
-    "text": "each"
+    "text": "each",
+    "forms": null
   },
   "both": {
-    "text": "both"
+    "text": "both",
+    "forms": null
   },
   "few": {
-    "text": "few"
+    "text": "few",
+    "forms": null
   },
   "several": {
-    "text": "several"
+    "text": "several",
+    "forms": null
   },
   "most": {
     "text": "most"
   },
   "another": {
-    "text": "another"
+    "text": "another",
+    "forms": null
   },
   "other": {
     "text": "other"
   },
   "none": {
-    "text": "none"
+    "text": "none",
+    "forms": null
   },
   "plenty": {
-    "text": "plenty"
+    "text": "plenty",
+    "forms": null
   },
   "certain": {
     "text": "certain"
   },
   "own": {
-    "text": "own"
+    "text": "own",
+    "forms": null
   },
   "about": {
     "text": "about"
@@ -307,62 +411,119 @@
     "note": "in return, to an earlier place"
   },
   "town": {
-    "text": "town"
+    "text": "town",
+    "forms": {
+      "plural": "towns"
+    }
   },
   "corner": {
-    "text": "corner"
+    "text": "corner",
+    "forms": {
+      "plural": "corners"
+    }
   },
   "square": {
-    "text": "square"
+    "text": "square",
+    "forms": {
+      "plural": "squares"
+    }
   },
   "building": {
-    "text": "building"
+    "text": "building",
+    "forms": {
+      "plural": "buildings"
+    }
   },
   "shop": {
-    "text": "shop"
+    "text": "shop",
+    "forms": {
+      "plural": "shops"
+    }
   },
   "supermarket": {
-    "text": "supermarket"
+    "text": "supermarket",
+    "forms": {
+      "plural": "supermarkets"
+    }
   },
   "bakery": {
-    "text": "bakery"
+    "text": "bakery",
+    "forms": {
+      "plural": "bakeries"
+    }
   },
   "pharmacy": {
-    "text": "pharmacy"
+    "text": "pharmacy",
+    "forms": {
+      "plural": "pharmacies"
+    }
   },
   "cafe": {
-    "text": "cafe"
+    "text": "cafe",
+    "forms": {
+      "plural": "cafes"
+    }
   },
   "subway": {
-    "text": "subway"
+    "text": "subway",
+    "forms": {
+      "plural": "subways"
+    }
   },
   "flight": {
-    "text": "flight"
+    "text": "flight",
+    "forms": {
+      "plural": "flights"
+    }
   },
   "platform": {
-    "text": "platform"
+    "text": "platform",
+    "forms": {
+      "plural": "platforms"
+    }
   },
   "seat": {
-    "text": "seat"
+    "text": "seat",
+    "forms": {
+      "plural": "seats"
+    }
   },
   "coin": {
-    "text": "coin"
+    "text": "coin",
+    "forms": {
+      "plural": "coins"
+    }
   },
   "wallet": {
-    "text": "wallet"
+    "text": "wallet",
+    "forms": {
+      "plural": "wallets"
+    }
   },
   "customer": {
-    "text": "customer"
+    "text": "customer",
+    "forms": {
+      "plural": "customers"
+    }
   },
   "discount": {
-    "text": "discount"
+    "text": "discount",
+    "forms": {
+      "plural": "discounts"
+    }
   },
   "exchange": {
     "text": "exchange",
+    "forms": {
+      "plural": "exchanges"
+    },
     "note": "changing one thing for another"
   },
   "fee": {
-    "text": "fee"
+    "text": "fee",
+    "forms": {
+      "plural": "fees"
+    }
   },
   "body": {
     "text": "body"
