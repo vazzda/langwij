@@ -7,11 +7,17 @@
   },
   "accident_car": {
     "text": "incidente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "incidenti"
+    }
   },
   "account": {
-    "text": "account",
-    "gender": "m"
+    "text": "conto",
+    "gender": "m",
+    "forms": {
+      "plural": "conti"
+    }
   },
   "across": {
     "text": "attraverso"
@@ -21,7 +27,17 @@
     "gender": "m"
   },
   "to_add": {
-    "text": "aggiungere"
+    "text": "aggiungere",
+    "forms": {
+      "present": {
+        "sg1": "aggiungo",
+        "sg2": "aggiungi",
+        "sg3": "aggiunge",
+        "pl1": "aggiungiamo",
+        "pl2": "aggiungete",
+        "pl3": "aggiungono"
+      }
+    }
   },
   "affair": {
     "text": "relazione",
@@ -31,7 +47,17 @@
     "text": "dopo"
   },
   "to_agree": {
-    "text": "concordare"
+    "text": "concordare",
+    "forms": {
+      "present": {
+        "sg1": "concordo",
+        "sg2": "concordi",
+        "sg3": "concorda",
+        "pl1": "concordiamo",
+        "pl2": "concordate",
+        "pl3": "concordano"
+      }
+    }
   },
   "airport": {
     "text": "aeroporto",
@@ -99,7 +125,10 @@
   },
   "answer_n": {
     "text": "risposta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "risposte"
+    }
   },
   "ant": {
     "text": "formica",
@@ -107,7 +136,10 @@
   },
   "apartment": {
     "text": "appartamento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "appartamenti"
+    }
   },
   "apology": {
     "text": "scusa",
@@ -129,7 +161,8 @@
   },
   "april": {
     "text": "aprile",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "argument": {
     "text": "discussione",
@@ -137,7 +170,10 @@
   },
   "arm": {
     "text": "braccio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "braccia"
+    }
   },
   "arousal": {
     "text": "eccitazione",
@@ -166,7 +202,10 @@
   },
   "artist": {
     "text": "artista",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "artisti"
+    }
   },
   "to_ask": {
     "text": "chiedere",
@@ -207,11 +246,15 @@
   },
   "august": {
     "text": "agosto",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "autumn": {
     "text": "autunno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "autunni"
+    }
   },
   "baby": {
     "text": "bambino",
@@ -222,7 +265,10 @@
   },
   "back_body": {
     "text": "schiena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "schiene"
+    }
   },
   "backward": {
     "text": "indietro"
@@ -234,10 +280,23 @@
   },
   "bag": {
     "text": "borsa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "borse"
+    }
   },
   "to_bake": {
-    "text": "cuocere al forno"
+    "text": "cuocere al forno",
+    "forms": {
+      "present": {
+        "sg1": "cuocio al forno",
+        "sg2": "cuoci al forno",
+        "sg3": "cuoce al forno",
+        "pl1": "cuociamo al forno",
+        "pl2": "cuocete al forno",
+        "pl3": "cuociono al forno"
+      }
+    }
   },
   "ball": {
     "text": "palla",
@@ -285,7 +344,17 @@
     "note": "*Ero* studente."
   },
   "to_be_allowed_to": {
-    "text": "potere"
+    "text": "potere",
+    "forms": {
+      "present": {
+        "sg1": "posso",
+        "sg2": "puoi",
+        "sg3": "può",
+        "pl1": "possiamo",
+        "pl2": "potete",
+        "pl3": "possono"
+      }
+    }
   },
   "to_be_happy": {
     "text": "essere felice"
@@ -324,7 +393,10 @@
   },
   "beer": {
     "text": "birra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "birre"
+    }
   },
   "before": {
     "text": "prima"
@@ -350,7 +422,17 @@
     "f": "beige"
   },
   "to_believe": {
-    "text": "credere"
+    "text": "credere",
+    "forms": {
+      "present": {
+        "sg1": "credo",
+        "sg2": "credi",
+        "sg3": "crede",
+        "pl1": "crediamo",
+        "pl2": "credete",
+        "pl3": "credono"
+      }
+    }
   },
   "beside": {
     "text": "accanto"
@@ -360,7 +442,10 @@
   },
   "bicycle": {
     "text": "bicicletta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "biciclette"
+    }
   },
   "big": {
     "m": "grande",
@@ -385,7 +470,10 @@
   },
   "blanket": {
     "text": "coperta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "coperte"
+    }
   },
   "blind": {
     "m": "cieco",
@@ -405,7 +493,10 @@
   },
   "boat": {
     "text": "barca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "barche"
+    }
   },
   "bone": {
     "text": "osso",
@@ -413,7 +504,10 @@
   },
   "book": {
     "text": "libro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "libri"
+    }
   },
   "boot": {
     "text": "stivale",
@@ -425,19 +519,31 @@
   },
   "boss": {
     "text": "capo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "capi"
+    }
   },
   "bottle": {
     "text": "bottiglia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bottiglie"
+    }
   },
   "bowl": {
     "text": "ciotola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ciotole"
+    }
   },
   "box": {
     "text": "scatola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "scatole"
+    }
   },
   "boy": {
     "text": "ragazzo",
@@ -492,7 +598,17 @@
     "f": "luminosa"
   },
   "to_bring": {
-    "text": "portare"
+    "text": "portare",
+    "forms": {
+      "present": {
+        "sg1": "porto",
+        "sg2": "porti",
+        "sg3": "porta",
+        "pl1": "portiamo",
+        "pl2": "portate",
+        "pl3": "portano"
+      }
+    }
   },
   "to_bring_up": {
     "text": "educare"
@@ -546,7 +662,8 @@
   },
   "butter": {
     "text": "burro",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_buy": {
     "text": "comprare",
@@ -580,7 +697,17 @@
     }
   },
   "to_call_back": {
-    "text": "richiamare"
+    "text": "richiamare",
+    "forms": {
+      "present": {
+        "sg1": "richiamo",
+        "sg2": "richiami",
+        "sg3": "richiama",
+        "pl1": "richiamiamo",
+        "pl2": "richiamate",
+        "pl3": "richiamano"
+      }
+    }
   },
   "camera": {
     "text": "macchina fotografica",
@@ -616,10 +743,30 @@
     }
   },
   "to_care": {
-    "text": "prendersi cura"
+    "text": "prendersi cura",
+    "forms": {
+      "present": {
+        "sg1": "mi prendo cura",
+        "sg2": "ti prendi cura",
+        "sg3": "si prende cura",
+        "pl1": "ci prendiamo cura",
+        "pl2": "vi prendete cura",
+        "pl3": "si prendono cura"
+      }
+    }
   },
   "to_carry": {
-    "text": "portare"
+    "text": "portare",
+    "forms": {
+      "present": {
+        "sg1": "porto",
+        "sg2": "porti",
+        "sg3": "porta",
+        "pl1": "portiamo",
+        "pl2": "portate",
+        "pl3": "portano"
+      }
+    }
   },
   "cash": {
     "text": "contanti",
@@ -667,10 +814,23 @@
   },
   "chance": {
     "text": "opportunità",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "opportunità"
+    }
   },
   "to_change": {
-    "text": "cambiare"
+    "text": "cambiare",
+    "forms": {
+      "present": {
+        "sg1": "cambio",
+        "sg2": "cambi",
+        "sg3": "cambia",
+        "pl1": "cambiamo",
+        "pl2": "cambiate",
+        "pl3": "cambiano"
+      }
+    }
   },
   "channel": {
     "text": "canale",
@@ -684,7 +844,18 @@
     "text": "controllare"
   },
   "to_check_out": {
-    "text": "fare il check-out"
+    "text": "fare il check-out",
+    "forms": {
+      "present": {
+        "sg1": "faccio il check-out",
+        "sg2": "fai il check-out",
+        "sg3": "fa il check-out",
+        "pl1": "facciamo il check-out",
+        "pl2": "fate il check-out",
+        "pl3": "fanno il check-out"
+      }
+    },
+    "note": "Domani *facciamo il check-out*."
   },
   "cheese": {
     "text": "formaggio",
@@ -721,14 +892,28 @@
   },
   "chocolate": {
     "text": "cioccolato",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_choose": {
-    "text": "scegliere"
+    "text": "scegliere",
+    "forms": {
+      "present": {
+        "sg1": "scelgo",
+        "sg2": "scegli",
+        "sg3": "sceglie",
+        "pl1": "scegliamo",
+        "pl2": "scegliete",
+        "pl3": "scelgono"
+      }
+    }
   },
   "church": {
     "text": "chiesa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "chiese"
+    }
   },
   "cinnamon": {
     "text": "cannella",
@@ -750,7 +935,17 @@
     "gender": "f"
   },
   "to_clean": {
-    "text": "pulire"
+    "text": "pulire",
+    "forms": {
+      "present": {
+        "sg1": "pulisco",
+        "sg2": "pulisci",
+        "sg3": "pulisce",
+        "pl1": "puliamo",
+        "pl2": "pulite",
+        "pl3": "puliscono"
+      }
+    }
   },
   "clean_a": {
     "m": "pulito",
@@ -766,7 +961,10 @@
   },
   "clock": {
     "text": "orologio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "orologi"
+    }
   },
   "to_close": {
     "text": "chiudere",
@@ -792,11 +990,15 @@
   },
   "clothing": {
     "text": "abbigliamento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "cloud": {
     "text": "nuvola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "nuvole"
+    }
   },
   "cloud_computing": {
     "text": "cloud computing",
@@ -812,7 +1014,10 @@
   },
   "coat": {
     "text": "cappotto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cappotti"
+    }
   },
   "code": {
     "text": "codice",
@@ -866,7 +1071,10 @@
   },
   "computer": {
     "text": "computer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "computer"
+    }
   },
   "concert": {
     "text": "concerto",
@@ -903,7 +1111,17 @@
     "gender": "m"
   },
   "to_cook": {
-    "text": "cucinare"
+    "text": "cucinare",
+    "forms": {
+      "present": {
+        "sg1": "cucino",
+        "sg2": "cucini",
+        "sg3": "cucina",
+        "pl1": "cuciniamo",
+        "pl2": "cucinate",
+        "pl3": "cucinano"
+      }
+    }
   },
   "coral": {
     "m": "corallo",
@@ -932,7 +1150,10 @@
   },
   "country": {
     "text": "paese",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "paesi"
+    }
   },
   "couple": {
     "text": "coppia",
@@ -959,7 +1180,10 @@
   },
   "credit_card": {
     "text": "carta di credito",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "carte di credito"
+    }
   },
   "crime": {
     "text": "crimine",
@@ -974,7 +1198,17 @@
     "gender": "m"
   },
   "to_cry": {
-    "text": "piangere"
+    "text": "piangere",
+    "forms": {
+      "present": {
+        "sg1": "piango",
+        "sg2": "piangi",
+        "sg3": "piange",
+        "pl1": "piangiamo",
+        "pl2": "piangete",
+        "pl3": "piangono"
+      }
+    }
   },
   "cup": {
     "text": "tazza",
@@ -985,21 +1219,40 @@
   },
   "currency": {
     "text": "valuta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "valute"
+    }
   },
   "currency_exchange": {
     "text": "cambio valuta",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cambi valuta"
+    }
   },
   "customs": {
     "text": "dogana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "dogane"
+    }
   },
   "to_cut": {
     "text": "tagliare"
   },
   "to_dance": {
-    "text": "ballare"
+    "text": "ballare",
+    "forms": {
+      "present": {
+        "sg1": "ballo",
+        "sg2": "balli",
+        "sg3": "balla",
+        "pl1": "balliamo",
+        "pl2": "ballate",
+        "pl3": "ballano"
+      }
+    }
   },
   "danger": {
     "text": "pericolo",
@@ -1050,10 +1303,21 @@
   },
   "december": {
     "text": "dicembre",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_decide": {
-    "text": "decidere"
+    "text": "decidere",
+    "forms": {
+      "present": {
+        "sg1": "decido",
+        "sg2": "decidi",
+        "sg3": "decide",
+        "pl1": "decidiamo",
+        "pl2": "decidete",
+        "pl3": "decidono"
+      }
+    }
   },
   "deep": {
     "m": "profondo",
@@ -1093,7 +1357,10 @@
   },
   "destination": {
     "text": "destinazione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "destinazioni"
+    }
   },
   "destiny": {
     "text": "destino",
@@ -1189,7 +1456,17 @@
     "gender": "m"
   },
   "to_dream": {
-    "text": "sognare"
+    "text": "sognare",
+    "forms": {
+      "present": {
+        "sg1": "sogno",
+        "sg2": "sogni",
+        "sg3": "sogna",
+        "pl1": "sogniamo",
+        "pl2": "sognate",
+        "pl3": "sognano"
+      }
+    }
   },
   "dream_n": {
     "text": "sogno",
@@ -1197,7 +1474,10 @@
   },
   "dress": {
     "text": "vestito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vestiti"
+    }
   },
   "dresser": {
     "text": "cassettiera",
@@ -1222,11 +1502,24 @@
     "note": "Devo *bere* acqua."
   },
   "to_drive": {
-    "text": "guidare"
+    "text": "guidare",
+    "forms": {
+      "present": {
+        "sg1": "guido",
+        "sg2": "guidi",
+        "sg3": "guida",
+        "pl1": "guidiamo",
+        "pl2": "guidate",
+        "pl3": "guidano"
+      }
+    }
   },
   "driver": {
     "text": "autista",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "autisti"
+    }
   },
   "dry": {
     "m": "secco",
@@ -1238,7 +1531,13 @@
   },
   "ear": {
     "text": "orecchio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": [
+        "orecchi",
+        "orecchie"
+      ]
+    }
   },
   "earlier": {
     "text": "prima"
@@ -1266,13 +1565,43 @@
     "note": "*Mangiamo* qualcosa."
   },
   "to_eat_breakfast": {
-    "text": "fare colazione"
+    "text": "fare colazione",
+    "forms": {
+      "present": {
+        "sg1": "faccio colazione",
+        "sg2": "fai colazione",
+        "sg3": "fa colazione",
+        "pl1": "facciamo colazione",
+        "pl2": "fate colazione",
+        "pl3": "fanno colazione"
+      }
+    }
   },
   "to_eat_dinner": {
-    "text": "cenare"
+    "text": "cenare",
+    "forms": {
+      "present": {
+        "sg1": "ceno",
+        "sg2": "ceni",
+        "sg3": "cena",
+        "pl1": "ceniamo",
+        "pl2": "cenate",
+        "pl3": "cenano"
+      }
+    }
   },
   "to_eat_lunch": {
-    "text": "pranzare"
+    "text": "pranzare",
+    "forms": {
+      "present": {
+        "sg1": "pranzo",
+        "sg2": "pranzi",
+        "sg3": "pranza",
+        "pl1": "pranziamo",
+        "pl2": "pranzate",
+        "pl3": "pranzano"
+      }
+    }
   },
   "egg": {
     "text": "uovo",
@@ -1293,7 +1622,10 @@
   },
   "embassy": {
     "text": "ambasciata",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ambasciate"
+    }
   },
   "employee": {
     "text": "dipendente",
@@ -1321,7 +1653,10 @@
   },
   "engineer": {
     "text": "ingegnere",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ingegneri"
+    }
   },
   "enlightenment": {
     "text": "illuminismo",
@@ -1373,7 +1708,10 @@
   },
   "exchange_rate": {
     "text": "tasso di cambio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tassi di cambio"
+    }
   },
   "exercise": {
     "text": "esercizio",
@@ -1392,22 +1730,41 @@
   },
   "experience": {
     "text": "esperienza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "esperienze"
+    }
   },
   "experiment": {
     "text": "esperimento",
     "gender": "m"
   },
   "to_explain": {
-    "text": "spiegare"
+    "text": "spiegare",
+    "forms": {
+      "present": {
+        "sg1": "spiego",
+        "sg2": "spieghi",
+        "sg3": "spiega",
+        "pl1": "spieghiamo",
+        "pl2": "spiegate",
+        "pl3": "spiegano"
+      }
+    }
   },
   "eye": {
     "text": "occhio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "occhi"
+    }
   },
   "fact": {
     "text": "fatto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fatti"
+    }
   },
   "failure": {
     "text": "fallimento",
@@ -1429,7 +1786,10 @@
   },
   "farmer": {
     "text": "agricoltore",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "agricoltori"
+    }
   },
   "fast": {
     "m": "veloce",
@@ -1447,7 +1807,17 @@
     }
   },
   "to_fear": {
-    "text": "temere"
+    "text": "temere",
+    "forms": {
+      "present": {
+        "sg1": "temo",
+        "sg2": "temi",
+        "sg3": "teme",
+        "pl1": "temiamo",
+        "pl2": "temete",
+        "pl3": "temono"
+      }
+    }
   },
   "fear_n": {
     "text": "paura",
@@ -1455,17 +1825,31 @@
   },
   "february": {
     "text": "febbraio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_feed": {
     "text": "nutrire"
   },
   "to_feel": {
-    "text": "sentire"
+    "text": "sentire",
+    "forms": {
+      "present": {
+        "sg1": "sento",
+        "sg2": "senti",
+        "sg3": "sente",
+        "pl1": "sentiamo",
+        "pl2": "sentite",
+        "pl3": "sentono"
+      }
+    }
   },
   "fever": {
     "text": "febbre",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "febbri"
+    }
   },
   "field": {
     "text": "campo",
@@ -1493,7 +1877,17 @@
     "note": "Non *trovo* la mia chiave."
   },
   "to_find_out": {
-    "text": "scoprire"
+    "text": "scoprire",
+    "forms": {
+      "present": {
+        "sg1": "scopro",
+        "sg2": "scopri",
+        "sg3": "scopre",
+        "pl1": "scopriamo",
+        "pl2": "scoprite",
+        "pl3": "scoprono"
+      }
+    }
   },
   "fine_n": {
     "text": "multa",
@@ -1501,7 +1895,10 @@
   },
   "finger": {
     "text": "dito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dita"
+    }
   },
   "to_finish": {
     "text": "finire",
@@ -1558,10 +1955,30 @@
     "gender": "m"
   },
   "to_fly": {
-    "text": "volare"
+    "text": "volare",
+    "forms": {
+      "present": {
+        "sg1": "volo",
+        "sg2": "voli",
+        "sg3": "vola",
+        "pl1": "voliamo",
+        "pl2": "volate",
+        "pl3": "volano"
+      }
+    }
   },
   "to_follow": {
-    "text": "seguire"
+    "text": "seguire",
+    "forms": {
+      "present": {
+        "sg1": "seguo",
+        "sg2": "segui",
+        "sg3": "segue",
+        "pl1": "seguiamo",
+        "pl2": "seguite",
+        "pl3": "seguono"
+      }
+    }
   },
   "food": {
     "text": "cibo",
@@ -1573,7 +1990,10 @@
   },
   "foot": {
     "text": "piede",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "piedi"
+    }
   },
   "foreplay": {
     "text": "preliminari",
@@ -1584,7 +2004,17 @@
     "gender": "f"
   },
   "to_forget": {
-    "text": "dimenticare"
+    "text": "dimenticare",
+    "forms": {
+      "present": {
+        "sg1": "dimentico",
+        "sg2": "dimentichi",
+        "sg3": "dimentica",
+        "pl1": "dimentichiamo",
+        "pl2": "dimenticate",
+        "pl3": "dimenticano"
+      }
+    }
   },
   "fork": {
     "text": "forchetta",
@@ -1605,7 +2035,10 @@
   },
   "freedom": {
     "text": "libertà",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "libertà"
+    }
   },
   "friday": {
     "text": "venerdì",
@@ -1681,7 +2114,17 @@
     "note": "Dove posso *ottenere* un biglietto?"
   },
   "to_get_up": {
-    "text": "alzarsi"
+    "text": "alzarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi alzo",
+        "sg2": "ti alzi",
+        "sg3": "si alza",
+        "pl1": "ci alziamo",
+        "pl2": "vi alzate",
+        "pl3": "si alzano"
+      }
+    }
   },
   "gift": {
     "text": "regalo",
@@ -1808,7 +2251,10 @@
   },
   "guide": {
     "text": "guida",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "guide"
+    }
   },
   "guilty": {
     "m": "colpevole",
@@ -1816,11 +2262,15 @@
   },
   "gym": {
     "text": "palestra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "palestre"
+    }
   },
   "hair": {
     "text": "capelli",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "half": {
     "text": "metà"
@@ -1831,7 +2281,10 @@
   },
   "hand": {
     "text": "mano",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mani"
+    }
   },
   "to_happen": {
     "text": "accadere"
@@ -1853,10 +2306,23 @@
   },
   "hat": {
     "text": "cappello",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cappelli"
+    }
   },
   "to_hate": {
-    "text": "odiare"
+    "text": "odiare",
+    "forms": {
+      "present": {
+        "sg1": "odio",
+        "sg2": "odi",
+        "sg3": "odia",
+        "pl1": "odiamo",
+        "pl2": "odiate",
+        "pl3": "odiano"
+      }
+    }
   },
   "to_have": {
     "text": "avere",
@@ -1905,7 +2371,10 @@
   },
   "head": {
     "text": "testa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "teste"
+    }
   },
   "healthy": {
     "m": "sano",
@@ -2014,7 +2483,17 @@
     "gender": "f"
   },
   "to_hope": {
-    "text": "sperare"
+    "text": "sperare",
+    "forms": {
+      "present": {
+        "sg1": "spero",
+        "sg2": "speri",
+        "sg3": "spera",
+        "pl1": "speriamo",
+        "pl2": "sperate",
+        "pl3": "sperano"
+      }
+    }
   },
   "hope_n": {
     "text": "speranza",
@@ -2042,7 +2521,10 @@
   },
   "hostel": {
     "text": "ostello",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ostelli"
+    }
   },
   "hot": {
     "m": "caldo",
@@ -2110,11 +2592,15 @@
   },
   "ice": {
     "text": "ghiaccio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "idea": {
     "text": "idea",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "idee"
+    }
   },
   "if": {
     "text": "se",
@@ -2173,7 +2659,10 @@
   },
   "insurance": {
     "text": "assicurazione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "assicurazioni"
+    }
   },
   "interface": {
     "text": "interfaccia",
@@ -2188,7 +2677,17 @@
     "gender": "m"
   },
   "to_invite": {
-    "text": "invitare"
+    "text": "invitare",
+    "forms": {
+      "present": {
+        "sg1": "invito",
+        "sg2": "inviti",
+        "sg3": "invita",
+        "pl1": "invitiamo",
+        "pl2": "invitate",
+        "pl3": "invitano"
+      }
+    }
   },
   "invoice": {
     "text": "fattura",
@@ -2213,11 +2712,15 @@
   },
   "jacket": {
     "text": "giacca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "giacche"
+    }
   },
   "january": {
     "text": "gennaio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "jellyfish": {
     "text": "medusa",
@@ -2225,7 +2728,10 @@
   },
   "job": {
     "text": "lavoro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lavori"
+    }
   },
   "to_join": {
     "text": "aderire"
@@ -2236,18 +2742,33 @@
   },
   "juice": {
     "text": "succo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "succhi"
+    }
   },
   "july": {
     "text": "luglio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_jump": {
-    "text": "saltare"
+    "text": "saltare",
+    "forms": {
+      "present": {
+        "sg1": "salto",
+        "sg2": "salti",
+        "sg3": "salta",
+        "pl1": "saltiamo",
+        "pl2": "saltate",
+        "pl3": "saltano"
+      }
+    }
   },
   "june": {
     "text": "giugno",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "jungle": {
     "text": "giungla",
@@ -2258,7 +2779,17 @@
     "gender": "f"
   },
   "to_keep": {
-    "text": "mantenere"
+    "text": "mantenere",
+    "forms": {
+      "present": {
+        "sg1": "mantengo",
+        "sg2": "mantieni",
+        "sg3": "mantiene",
+        "pl1": "manteniamo",
+        "pl2": "mantenete",
+        "pl3": "mantengono"
+      }
+    }
   },
   "key": {
     "text": "chiave",
@@ -2338,7 +2869,10 @@
   },
   "language": {
     "text": "lingua",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "lingue"
+    }
   },
   "last": {
     "m": "ultimo",
@@ -2349,7 +2883,17 @@
     "note": "Parliamo *più tardi*."
   },
   "to_laugh": {
-    "text": "ridere"
+    "text": "ridere",
+    "forms": {
+      "present": {
+        "sg1": "rido",
+        "sg2": "ridi",
+        "sg3": "ride",
+        "pl1": "ridiamo",
+        "pl2": "ridete",
+        "pl3": "ridono"
+      }
+    }
   },
   "law": {
     "text": "legge",
@@ -2361,7 +2905,10 @@
   },
   "lawyer": {
     "text": "avvocato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "avvocati"
+    }
   },
   "to_lead": {
     "text": "condurre"
@@ -2410,17 +2957,33 @@
   },
   "leg": {
     "text": "gamba",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "gambe"
+    }
   },
   "less": {
     "text": "meno"
   },
   "to_let": {
-    "text": "lasciare"
+    "text": "lasciare",
+    "forms": {
+      "present": {
+        "sg1": "lascio",
+        "sg2": "lasci",
+        "sg3": "lascia",
+        "pl1": "lasciamo",
+        "pl2": "lasciate",
+        "pl3": "lasciano"
+      }
+    }
   },
   "letter": {
     "text": "lettera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "lettere"
+    }
   },
   "libido": {
     "text": "libido",
@@ -2438,11 +3001,24 @@
     "text": "mentire"
   },
   "to_lie_down": {
-    "text": "sdraiarsi"
+    "text": "sdraiarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi sdraio",
+        "sg2": "ti sdrai",
+        "sg3": "si sdraia",
+        "pl1": "ci sdraiamo",
+        "pl2": "vi sdraiate",
+        "pl3": "si sdraiano"
+      }
+    }
   },
   "lie_n": {
     "text": "bugia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bugie"
+    }
   },
   "life": {
     "text": "vita",
@@ -2505,7 +3081,10 @@
   },
   "loan": {
     "text": "prestito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "prestiti"
+    }
   },
   "lock_n": {
     "text": "serratura",
@@ -2533,7 +3112,17 @@
     }
   },
   "to_look_for": {
-    "text": "cercare"
+    "text": "cercare",
+    "forms": {
+      "present": {
+        "sg1": "cerco",
+        "sg2": "cerchi",
+        "sg3": "cerca",
+        "pl1": "cerchiamo",
+        "pl2": "cercate",
+        "pl3": "cercano"
+      }
+    }
   },
   "to_lose": {
     "text": "perdere"
@@ -2551,7 +3140,17 @@
     "f": "rumorosa"
   },
   "to_love": {
-    "text": "amare"
+    "text": "amare",
+    "forms": {
+      "present": {
+        "sg1": "amo",
+        "sg2": "ami",
+        "sg3": "ama",
+        "pl1": "amiamo",
+        "pl2": "amate",
+        "pl3": "amano"
+      }
+    }
   },
   "love_n": {
     "text": "amore",
@@ -2567,7 +3166,10 @@
   },
   "luggage": {
     "text": "bagaglio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bagagli"
+    }
   },
   "lung": {
     "text": "polmone",
@@ -2606,7 +3208,8 @@
   },
   "march": {
     "text": "marzo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_marinate": {
     "text": "marinare"
@@ -2635,7 +3238,8 @@
   },
   "may": {
     "text": "maggio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "to_mean": {
     "text": "significare"
@@ -2686,7 +3290,10 @@
   },
   "message": {
     "text": "messaggio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "messaggi"
+    }
   },
   "metal": {
     "text": "metallo",
@@ -2710,7 +3317,10 @@
   },
   "mirror": {
     "text": "specchio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "specchi"
+    }
   },
   "molecule": {
     "text": "molecola",
@@ -2735,7 +3345,10 @@
   },
   "month": {
     "text": "mese",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mesi"
+    }
   },
   "moon": {
     "text": "luna",
@@ -2775,10 +3388,23 @@
   },
   "mouth": {
     "text": "bocca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bocche"
+    }
   },
   "to_move": {
-    "text": "muoversi"
+    "text": "muoversi",
+    "forms": {
+      "present": {
+        "sg1": "mi muovo",
+        "sg2": "ti muovi",
+        "sg3": "si muove",
+        "pl1": "ci muoviamo",
+        "pl2": "vi muovete",
+        "pl3": "si muovono"
+      }
+    }
   },
   "to_move_in": {
     "text": "trasferirsi"
@@ -2828,7 +3454,10 @@
   },
   "name": {
     "text": "nome",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "nomi"
+    }
   },
   "navy": {
     "m": "blu navy",
@@ -2864,7 +3493,10 @@
   },
   "neighbor": {
     "text": "vicino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vicini"
+    }
   },
   "neither": {
     "text": "né"
@@ -2882,7 +3514,10 @@
   },
   "news": {
     "text": "notizia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "notizie"
+    }
   },
   "night": {
     "text": "notte",
@@ -2908,11 +3543,15 @@
   },
   "nose": {
     "text": "naso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "nasi"
+    }
   },
   "november": {
     "text": "novembre",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "now": {
     "text": "ora",
@@ -2920,11 +3559,17 @@
   },
   "number": {
     "text": "numero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "numeri"
+    }
   },
   "nurse": {
     "text": "infermiere",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "infermieri"
+    }
   },
   "ocean": {
     "text": "oceano",
@@ -2932,7 +3577,8 @@
   },
   "october": {
     "text": "ottobre",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "octopus": {
     "text": "polpo",
@@ -2943,7 +3589,17 @@
     "gender": "m"
   },
   "to_offer": {
-    "text": "offrire"
+    "text": "offrire",
+    "forms": {
+      "present": {
+        "sg1": "offro",
+        "sg2": "offri",
+        "sg3": "offre",
+        "pl1": "offriamo",
+        "pl2": "offrite",
+        "pl3": "offrono"
+      }
+    }
   },
   "office": {
     "text": "ufficio",
@@ -2957,7 +3613,8 @@
   },
   "oil": {
     "text": "olio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "old": {
     "m": "vecchio",
@@ -2977,7 +3634,10 @@
   },
   "onion": {
     "text": "cipolla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cipolle"
+    }
   },
   "only": {
     "text": "solo"
@@ -3027,7 +3687,10 @@
   },
   "pain": {
     "text": "dolore",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dolori"
+    }
   },
   "pale": {
     "m": "pallido",
@@ -3035,7 +3698,10 @@
   },
   "pan": {
     "text": "padella",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "padelle"
+    }
   },
   "pancreas": {
     "text": "pancreas",
@@ -3043,7 +3709,8 @@
   },
   "pants": {
     "text": "pantaloni",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "paper": {
     "text": "carta",
@@ -3074,7 +3741,10 @@
   },
   "part": {
     "text": "parte",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "parti"
+    }
   },
   "partially": {
     "text": "parzialmente"
@@ -3084,7 +3754,17 @@
     "gender": "m"
   },
   "to_pass": {
-    "text": "passare"
+    "text": "passare",
+    "forms": {
+      "present": {
+        "sg1": "passo",
+        "sg2": "passi",
+        "sg3": "passa",
+        "pl1": "passiamo",
+        "pl2": "passate",
+        "pl3": "passano"
+      }
+    }
   },
   "passion": {
     "text": "passione",
@@ -3092,7 +3772,10 @@
   },
   "passport": {
     "text": "passaporto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "passaporti"
+    }
   },
   "password": {
     "text": "password",
@@ -3116,7 +3799,17 @@
     }
   },
   "to_pay_for": {
-    "text": "pagare"
+    "text": "pagare",
+    "forms": {
+      "present": {
+        "sg1": "pago",
+        "sg2": "paghi",
+        "sg3": "paga",
+        "pl1": "paghiamo",
+        "pl2": "pagate",
+        "pl3": "pagano"
+      }
+    }
   },
   "payment": {
     "text": "pagamento",
@@ -3131,7 +3824,10 @@
   },
   "pen": {
     "text": "penna",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "penne"
+    }
   },
   "penguin": {
     "text": "pinguino",
@@ -3143,7 +3839,8 @@
   },
   "pepper": {
     "text": "pepe",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "perception": {
     "text": "percezione",
@@ -3182,7 +3879,10 @@
   },
   "pillow": {
     "text": "cuscino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cuscini"
+    }
   },
   "pink": {
     "m": "rosa",
@@ -3194,7 +3894,10 @@
   },
   "place": {
     "text": "luogo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "luoghi"
+    }
   },
   "plane": {
     "text": "aereo",
@@ -3232,7 +3935,17 @@
     }
   },
   "to_play_instrument": {
-    "text": "suonare"
+    "text": "suonare",
+    "forms": {
+      "present": {
+        "sg1": "suono",
+        "sg2": "suoni",
+        "sg3": "suona",
+        "pl1": "suoniamo",
+        "pl2": "suonate",
+        "pl3": "suonano"
+      }
+    }
   },
   "player": {
     "text": "giocatore",
@@ -3266,7 +3979,10 @@
   },
   "pot": {
     "text": "pentola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pentole"
+    }
   },
   "potato": {
     "text": "patata",
@@ -3277,7 +3993,10 @@
   },
   "power": {
     "text": "potenza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "potenze"
+    }
   },
   "to_pray": {
     "text": "pregare"
@@ -3307,7 +4026,10 @@
   },
   "problem": {
     "text": "problema",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "problemi"
+    }
   },
   "professor": {
     "text": "professore",
@@ -3322,7 +4044,17 @@
     "gender": "m"
   },
   "to_promise": {
-    "text": "promettere"
+    "text": "promettere",
+    "forms": {
+      "present": {
+        "sg1": "prometto",
+        "sg2": "prometti",
+        "sg3": "promette",
+        "pl1": "promettiamo",
+        "pl2": "promettete",
+        "pl3": "promettono"
+      }
+    }
   },
   "to_promote": {
     "text": "promuovere"
@@ -3358,11 +4090,24 @@
     }
   },
   "to_put_on": {
-    "text": "mettersi"
+    "text": "mettersi",
+    "forms": {
+      "present": {
+        "sg1": "mi metto",
+        "sg2": "ti metti",
+        "sg3": "si mette",
+        "pl1": "ci mettiamo",
+        "pl2": "vi mettete",
+        "pl3": "si mettono"
+      }
+    }
   },
   "question": {
     "text": "domanda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "domande"
+    }
   },
   "quiet": {
     "m": "tranquillo",
@@ -3386,7 +4131,10 @@
   },
   "rain": {
     "text": "pioggia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "piogge"
+    }
   },
   "to_raise": {
     "text": "sollevare"
@@ -3424,7 +4172,10 @@
   },
   "reason": {
     "text": "ragione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ragioni"
+    }
   },
   "receipt": {
     "text": "ricevuta",
@@ -3434,7 +4185,17 @@
     }
   },
   "to_receive": {
-    "text": "ricevere"
+    "text": "ricevere",
+    "forms": {
+      "present": {
+        "sg1": "ricevo",
+        "sg2": "ricevi",
+        "sg3": "riceve",
+        "pl1": "riceviamo",
+        "pl2": "ricevete",
+        "pl3": "ricevono"
+      }
+    }
   },
   "recently": {
     "text": "recentemente"
@@ -3452,10 +4213,30 @@
     "gender": "f"
   },
   "to_remember": {
-    "text": "ricordare"
+    "text": "ricordare",
+    "forms": {
+      "present": {
+        "sg1": "ricordo",
+        "sg2": "ricordi",
+        "sg3": "ricorda",
+        "pl1": "ricordiamo",
+        "pl2": "ricordate",
+        "pl3": "ricordano"
+      }
+    }
   },
   "to_report": {
-    "text": "segnalare"
+    "text": "segnalare",
+    "forms": {
+      "present": {
+        "sg1": "segnalo",
+        "sg2": "segnali",
+        "sg3": "segnala",
+        "pl1": "segnaliamo",
+        "pl2": "segnalate",
+        "pl3": "segnalano"
+      }
+    }
   },
   "to_require": {
     "text": "richiedere"
@@ -3466,7 +4247,10 @@
   },
   "reservation": {
     "text": "prenotazione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "prenotazioni"
+    }
   },
   "to_resign": {
     "text": "dimettersi"
@@ -3515,7 +4299,10 @@
   },
   "roof": {
     "text": "tetto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tetti"
+    }
   },
   "room": {
     "text": "stanza",
@@ -3555,11 +4342,17 @@
   },
   "salad": {
     "text": "insalata",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "insalate"
+    }
   },
   "salary": {
     "text": "stipendio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "stipendi"
+    }
   },
   "salt": {
     "text": "sale",
@@ -3619,11 +4412,15 @@
   },
   "school": {
     "text": "scuola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "scuole"
+    }
   },
   "scissors": {
     "text": "forbici",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "score": {
     "text": "punteggio",
@@ -3659,7 +4456,10 @@
   },
   "secret": {
     "text": "segreto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "segreti"
+    }
   },
   "seduce": {
     "text": "seduzione",
@@ -3703,7 +4503,17 @@
     "gender": "m"
   },
   "to_send": {
-    "text": "inviare"
+    "text": "inviare",
+    "forms": {
+      "present": {
+        "sg1": "invio",
+        "sg2": "invii",
+        "sg3": "invia",
+        "pl1": "inviamo",
+        "pl2": "inviate",
+        "pl3": "inviano"
+      }
+    }
   },
   "sensual": {
     "m": "sensuale",
@@ -3715,7 +4525,8 @@
   },
   "september": {
     "text": "settembre",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "series": {
     "text": "serie",
@@ -3781,11 +4592,17 @@
   },
   "shirt": {
     "text": "camicia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "camicie"
+    }
   },
   "shoe": {
     "text": "scarpa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "scarpe"
+    }
   },
   "to_shoot": {
     "text": "sparare"
@@ -3838,7 +4655,17 @@
     "gender": "m"
   },
   "to_sing": {
-    "text": "cantare"
+    "text": "cantare",
+    "forms": {
+      "present": {
+        "sg1": "canto",
+        "sg2": "canti",
+        "sg3": "canta",
+        "pl1": "cantiamo",
+        "pl2": "cantate",
+        "pl3": "cantano"
+      }
+    }
   },
   "single": {
     "m": "singolo",
@@ -3875,7 +4702,17 @@
     }
   },
   "to_sit_down": {
-    "text": "sedersi"
+    "text": "sedersi",
+    "forms": {
+      "present": {
+        "sg1": "mi siedo",
+        "sg2": "ti siedi",
+        "sg3": "si siede",
+        "pl1": "ci sediamo",
+        "pl2": "vi sedete",
+        "pl3": "si siedono"
+      }
+    }
   },
   "six": {
     "text": "sei"
@@ -3889,11 +4726,17 @@
   },
   "skirt": {
     "text": "gonna",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "gonne"
+    }
   },
   "sky": {
     "text": "cielo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cieli"
+    }
   },
   "to_sleep": {
     "text": "dormire",
@@ -3922,10 +4765,30 @@
     "f": "intelligente"
   },
   "to_smell": {
-    "text": "odorare"
+    "text": "odorare",
+    "forms": {
+      "present": {
+        "sg1": "odoro",
+        "sg2": "odori",
+        "sg3": "odora",
+        "pl1": "odoriamo",
+        "pl2": "odorate",
+        "pl3": "odorano"
+      }
+    }
   },
   "to_smile": {
-    "text": "sorridere"
+    "text": "sorridere",
+    "forms": {
+      "present": {
+        "sg1": "sorrido",
+        "sg2": "sorridi",
+        "sg3": "sorride",
+        "pl1": "sorridiamo",
+        "pl2": "sorridete",
+        "pl3": "sorridono"
+      }
+    }
   },
   "snake": {
     "text": "serpente",
@@ -3933,15 +4796,22 @@
   },
   "snow": {
     "text": "neve",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "soap": {
     "text": "sapone",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "saponi"
+    }
   },
   "sock": {
     "text": "calzino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "calzini"
+    }
   },
   "soft": {
     "m": "morbido",
@@ -3953,7 +4823,10 @@
   },
   "soldier": {
     "text": "soldato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "soldati"
+    }
   },
   "sometimes": {
     "text": "a volte"
@@ -3975,7 +4848,10 @@
   },
   "soup": {
     "text": "minestra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "minestre"
+    }
   },
   "sour": {
     "m": "acido",
@@ -4001,14 +4877,27 @@
   },
   "speech": {
     "text": "discorso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "discorsi"
+    }
   },
   "speed": {
     "text": "velocità",
     "gender": "f"
   },
   "to_spend": {
-    "text": "spendere"
+    "text": "spendere",
+    "forms": {
+      "present": {
+        "sg1": "spendo",
+        "sg2": "spendi",
+        "sg3": "spende",
+        "pl1": "spendiamo",
+        "pl2": "spendete",
+        "pl3": "spendono"
+      }
+    }
   },
   "spicy": {
     "m": "piccante",
@@ -4031,11 +4920,15 @@
   },
   "spring": {
     "text": "primavera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "primavere"
+    }
   },
   "stairs": {
     "text": "scale",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "to_stand": {
     "text": "stare",
@@ -4084,7 +4977,13 @@
   },
   "stomach": {
     "text": "stomaco",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": [
+        "stomaci",
+        "stomachi"
+      ]
+    }
   },
   "stone": {
     "text": "pietra",
@@ -4112,11 +5011,17 @@
   },
   "storm": {
     "text": "tempesta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tempeste"
+    }
   },
   "story": {
     "text": "storia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "storie"
+    }
   },
   "straight": {
     "text": "dritto",
@@ -4143,7 +5048,10 @@
   },
   "student": {
     "text": "studente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "studenti"
+    }
   },
   "to_study": {
     "text": "studiare",
@@ -4177,15 +5085,31 @@
     "forms": null
   },
   "to_suggest": {
-    "text": "suggerire"
+    "text": "suggerire",
+    "forms": {
+      "present": {
+        "sg1": "suggerisco",
+        "sg2": "suggerisci",
+        "sg3": "suggerisce",
+        "pl1": "suggeriamo",
+        "pl2": "suggerite",
+        "pl3": "suggeriscono"
+      }
+    }
   },
   "summer": {
     "text": "estate",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "estati"
+    }
   },
   "sun": {
     "text": "sole",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "soli"
+    }
   },
   "sunday": {
     "text": "domenica",
@@ -4210,7 +5134,17 @@
     "f": "dolce"
   },
   "to_swim": {
-    "text": "nuotare"
+    "text": "nuotare",
+    "forms": {
+      "present": {
+        "sg1": "nuoto",
+        "sg2": "nuoti",
+        "sg3": "nuota",
+        "pl1": "nuotiamo",
+        "pl2": "nuotate",
+        "pl3": "nuotano"
+      }
+    }
   },
   "swimming_pool": {
     "text": "piscina",
@@ -4246,7 +5180,18 @@
     "note": "*Prendo* questo."
   },
   "to_take_off": {
-    "text": "togliersi"
+    "text": "togliersi",
+    "forms": {
+      "present": {
+        "sg1": "mi tolgo",
+        "sg2": "ti togli",
+        "sg3": "si toglie",
+        "pl1": "ci togliamo",
+        "pl2": "vi togliete",
+        "pl3": "si tolgono"
+      }
+    },
+    "note": "*Togliti* la giacca, per favore."
   },
   "to_talk": {
     "text": "parlare",
@@ -4270,11 +5215,24 @@
     "gender": "m"
   },
   "to_taste": {
-    "text": "assaggiare"
+    "text": "assaggiare",
+    "forms": {
+      "present": {
+        "sg1": "assaggio",
+        "sg2": "assaggi",
+        "sg3": "assaggia",
+        "pl1": "assaggiamo",
+        "pl2": "assaggiate",
+        "pl3": "assaggiano"
+      }
+    }
   },
   "tax": {
     "text": "tassa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tasse"
+    }
   },
   "taxi": {
     "text": "taxi",
@@ -4285,7 +5243,10 @@
   },
   "tea": {
     "text": "tè",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tè"
+    }
   },
   "to_teach": {
     "text": "insegnare",
@@ -4302,7 +5263,10 @@
   },
   "teacher": {
     "text": "insegnante",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "insegnanti"
+    }
   },
   "teal": {
     "m": "verde acqua",
@@ -4314,7 +5278,10 @@
   },
   "temperature": {
     "text": "temperatura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "temperature"
+    }
   },
   "ten": {
     "text": "dieci",
@@ -4329,7 +5296,17 @@
     "gender": "f"
   },
   "to_thank": {
-    "text": "ringraziare"
+    "text": "ringraziare",
+    "forms": {
+      "present": {
+        "sg1": "ringrazio",
+        "sg2": "ringrazi",
+        "sg3": "ringrazia",
+        "pl1": "ringraziamo",
+        "pl2": "ringraziate",
+        "pl3": "ringraziano"
+      }
+    }
   },
   "thank_you": {
     "text": "grazie",
@@ -4385,7 +5362,10 @@
   },
   "thing": {
     "text": "cosa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cose"
+    }
   },
   "to_think": {
     "text": "pensare",
@@ -4464,7 +5444,10 @@
   },
   "tomato": {
     "text": "pomodoro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pomodori"
+    }
   },
   "tomorrow": {
     "text": "domani",
@@ -4500,7 +5483,17 @@
     "text": "totalmente"
   },
   "to_touch": {
-    "text": "toccare"
+    "text": "toccare",
+    "forms": {
+      "present": {
+        "sg1": "tocco",
+        "sg2": "tocchi",
+        "sg3": "tocca",
+        "pl1": "tocchiamo",
+        "pl2": "toccate",
+        "pl3": "toccano"
+      }
+    }
   },
   "tournament": {
     "text": "torneo",
@@ -4508,14 +5501,27 @@
   },
   "towel": {
     "text": "asciugamano",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "asciugamani"
+    }
   },
   "traffic": {
     "text": "traffico",
     "gender": "m"
   },
   "to_train": {
-    "text": "allenarsi"
+    "text": "allenarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi alleno",
+        "sg2": "ti alleni",
+        "sg3": "si allena",
+        "pl1": "ci alleniamo",
+        "pl2": "vi allenate",
+        "pl3": "si allenano"
+      }
+    }
   },
   "train_vehicle": {
     "text": "treno",
@@ -4530,14 +5536,27 @@
   },
   "transfer": {
     "text": "trasferimento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "trasferimenti"
+    }
   },
   "transparent": {
     "m": "trasparente",
     "f": "trasparente"
   },
   "to_travel": {
-    "text": "viaggiare"
+    "text": "viaggiare",
+    "forms": {
+      "present": {
+        "sg1": "viaggio",
+        "sg2": "viaggi",
+        "sg3": "viaggia",
+        "pl1": "viaggiamo",
+        "pl2": "viaggiate",
+        "pl3": "viaggiano"
+      }
+    }
   },
   "tray": {
     "text": "vassoio",
@@ -4564,7 +5583,10 @@
   },
   "truth": {
     "text": "verità",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "verità"
+    }
   },
   "to_try": {
     "text": "provare",
@@ -4580,7 +5602,17 @@
     }
   },
   "to_try_on": {
-    "text": "provarsi"
+    "text": "provarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi provo",
+        "sg2": "ti provi",
+        "sg3": "si prova",
+        "pl1": "ci proviamo",
+        "pl2": "vi provate",
+        "pl3": "si provano"
+      }
+    }
   },
   "tuesday": {
     "text": "martedì",
@@ -4590,13 +5622,43 @@
     }
   },
   "to_turn": {
-    "text": "girare"
+    "text": "girare",
+    "forms": {
+      "present": {
+        "sg1": "giro",
+        "sg2": "giri",
+        "sg3": "gira",
+        "pl1": "giriamo",
+        "pl2": "girate",
+        "pl3": "girano"
+      }
+    }
   },
   "to_turn_off": {
-    "text": "spegnere"
+    "text": "spegnere",
+    "forms": {
+      "present": {
+        "sg1": "spengo",
+        "sg2": "spegni",
+        "sg3": "spegne",
+        "pl1": "spegniamo",
+        "pl2": "spegnete",
+        "pl3": "spengono"
+      }
+    }
   },
   "to_turn_on": {
-    "text": "accendere"
+    "text": "accendere",
+    "forms": {
+      "present": {
+        "sg1": "accendo",
+        "sg2": "accendi",
+        "sg3": "accende",
+        "pl1": "accendiamo",
+        "pl2": "accendete",
+        "pl3": "accendono"
+      }
+    }
   },
   "turquoise": {
     "m": "turchese",
@@ -4730,11 +5792,17 @@
   },
   "visa": {
     "text": "visto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "visti"
+    }
   },
   "voice": {
     "text": "voce",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "voci"
+    }
   },
   "volcano": {
     "text": "vulcano",
@@ -4754,14 +5822,37 @@
     }
   },
   "to_wait_for": {
-    "text": "aspettare"
+    "text": "aspettare",
+    "forms": {
+      "present": {
+        "sg1": "aspetto",
+        "sg2": "aspetti",
+        "sg3": "aspetta",
+        "pl1": "aspettiamo",
+        "pl2": "aspettate",
+        "pl3": "aspettano"
+      }
+    }
   },
   "waiter": {
     "text": "cameriere",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "camerieri"
+    }
   },
   "to_wake_up": {
-    "text": "svegliarsi"
+    "text": "svegliarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi sveglio",
+        "sg2": "ti svegli",
+        "sg3": "si sveglia",
+        "pl1": "ci svegliamo",
+        "pl2": "vi svegliate",
+        "pl3": "si svegliano"
+      }
+    }
   },
   "to_walk": {
     "text": "camminare",
@@ -4810,10 +5901,30 @@
     "f": "calda"
   },
   "to_warn": {
-    "text": "avvertire"
+    "text": "avvertire",
+    "forms": {
+      "present": {
+        "sg1": "avverto",
+        "sg2": "avverti",
+        "sg3": "avverte",
+        "pl1": "avvertiamo",
+        "pl2": "avvertite",
+        "pl3": "avvertono"
+      }
+    }
   },
   "to_wash": {
-    "text": "lavare"
+    "text": "lavare",
+    "forms": {
+      "present": {
+        "sg1": "lavo",
+        "sg2": "lavi",
+        "sg3": "lava",
+        "pl1": "laviamo",
+        "pl2": "lavate",
+        "pl3": "lavano"
+      }
+    }
   },
   "washing_machine": {
     "text": "lavatrice",
@@ -4846,11 +5957,24 @@
     "gender": "f"
   },
   "to_wave": {
-    "text": "agitare"
+    "text": "agitare",
+    "forms": {
+      "present": {
+        "sg1": "agito",
+        "sg2": "agiti",
+        "sg3": "agita",
+        "pl1": "agitiamo",
+        "pl2": "agitate",
+        "pl3": "agitano"
+      }
+    }
   },
   "way": {
     "text": "strada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "strade"
+    }
   },
   "we": {
     "text": "noi",
@@ -4868,11 +5992,22 @@
     "f": "debole"
   },
   "to_wear": {
-    "text": "indossare"
+    "text": "indossare",
+    "forms": {
+      "present": {
+        "sg1": "indosso",
+        "sg2": "indossi",
+        "sg3": "indossa",
+        "pl1": "indossiamo",
+        "pl2": "indossate",
+        "pl3": "indossano"
+      }
+    }
   },
   "weather": {
     "text": "tempo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "website": {
     "text": "sito web",
@@ -4953,7 +6088,10 @@
   },
   "wind": {
     "text": "vento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "venti"
+    }
   },
   "window": {
     "text": "finestra",
@@ -4964,11 +6102,17 @@
   },
   "wine": {
     "text": "vino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vini"
+    }
   },
   "winter": {
     "text": "inverno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "inverni"
+    }
   },
   "wire": {
     "text": "filo",
@@ -4979,7 +6123,17 @@
     "gender": "f"
   },
   "to_wish": {
-    "text": "desiderare"
+    "text": "desiderare",
+    "forms": {
+      "present": {
+        "sg1": "desidero",
+        "sg2": "desideri",
+        "sg3": "desidera",
+        "pl1": "desideriamo",
+        "pl2": "desiderate",
+        "pl3": "desiderano"
+      }
+    }
   },
   "witness": {
     "text": "testimone",
@@ -5002,7 +6156,10 @@
   },
   "word": {
     "text": "parola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "parole"
+    }
   },
   "to_work": {
     "text": "lavorare",
@@ -5019,15 +6176,24 @@
   },
   "work_n": {
     "text": "lavoro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lavori"
+    }
   },
   "worker": {
     "text": "lavoratore",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lavoratori"
+    }
   },
   "world": {
     "text": "mondo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mondi"
+    }
   },
   "wound": {
     "text": "ferita",
@@ -5056,7 +6222,10 @@
   },
   "year": {
     "text": "anno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "anni"
+    }
   },
   "yellow": {
     "m": "giallo",
@@ -5098,7 +6267,10 @@
   },
   "atm": {
     "text": "bancomat",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bancomat"
+    }
   },
   "open": {
     "m": "aperto",
@@ -5677,23 +6849,36 @@
   },
   "body": {
     "text": "corpo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "corpi"
+    }
   },
   "face": {
     "text": "viso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "visi"
+    }
   },
   "t_shirt": {
     "text": "maglietta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "magliette"
+    }
   },
   "jeans": {
     "text": "jeans",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "sweater": {
     "text": "maglione",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "maglioni"
+    }
   },
   "ever": {
     "text": "mai"
@@ -5763,7 +6948,17 @@
     "text": "decisamente"
   },
   "should": {
-    "text": "dovrebbe"
+    "text": "dovrebbe",
+    "forms": {
+      "present": {
+        "sg1": "dovrei",
+        "sg2": "dovresti",
+        "sg3": "dovrebbe",
+        "pl1": "dovremmo",
+        "pl2": "dovreste",
+        "pl3": "dovrebbero"
+      }
+    }
   },
   "second": {
     "m": "secondo",
@@ -5788,33 +6983,40 @@
     "text": "appena"
   },
   "something": {
-    "text": "qualcosa"
+    "text": "qualcosa",
+    "forms": null
   },
   "anything": {
-    "text": "qualsiasi cosa"
+    "text": "qualsiasi cosa",
+    "forms": null
   },
   "nothing": {
-    "text": "niente"
+    "text": "niente",
+    "forms": null
   },
   "everything": {
-    "text": "ogni cosa"
+    "text": "ogni cosa",
+    "forms": null
   },
   "someone": {
     "m": "qualcuno",
     "f": "qualcuna"
   },
   "anyone": {
-    "text": "chiunque"
+    "text": "chiunque",
+    "forms": null
   },
   "everyone": {
     "m": "tutti",
     "f": "tutte"
   },
   "nobody": {
-    "text": "nessuna persona"
+    "text": "nessuna persona",
+    "forms": null
   },
   "whatever": {
-    "text": "qualunque cosa"
+    "text": "qualunque cosa",
+    "forms": null
   },
   "else": {
     "text": "altro"
@@ -5833,39 +7035,62 @@
   },
   "manager": {
     "text": "manager",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "manager"
+    }
   },
   "colleague": {
     "text": "collega",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "colleghi"
+    }
   },
   "interview": {
     "text": "colloquio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "colloqui"
+    }
   },
   "lesson": {
     "text": "lezione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "lezioni"
+    }
   },
   "example": {
     "text": "esempio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "esempi"
+    }
   },
   "mistake": {
     "text": "errore",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "errori"
+    }
   },
   "laptop": {
     "text": "portatile",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "portatili"
+    }
   },
   "internet": {
     "text": "internet",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "wifi": {
     "text": "wi-fi",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "online": {
     "m": "online",
@@ -5873,104 +7098,321 @@
   },
   "email": {
     "text": "email",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "email"
+    }
   },
   "cable": {
     "text": "cavo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cavi"
+    }
   },
   "charger": {
     "text": "caricabatterie",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "caricabatterie"
+    }
   },
   "to_charge": {
-    "text": "caricare"
+    "text": "caricare",
+    "forms": {
+      "present": {
+        "sg1": "carico",
+        "sg2": "carichi",
+        "sg3": "carica",
+        "pl1": "carichiamo",
+        "pl2": "caricate",
+        "pl3": "caricano"
+      }
+    }
   },
   "to_search": {
-    "text": "ricercare"
+    "text": "ricercare",
+    "forms": {
+      "present": {
+        "sg1": "ricerco",
+        "sg2": "ricerchi",
+        "sg3": "ricerca",
+        "pl1": "ricerchiamo",
+        "pl2": "ricercate",
+        "pl3": "ricercano"
+      }
+    }
   },
   "beef": {
     "text": "manzo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "pork": {
     "text": "maiale",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "pasta": {
     "text": "pasta",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "pizza": {
     "text": "pizza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pizze"
+    }
   },
   "sandwich": {
     "text": "panino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "panini"
+    }
   },
   "carrot": {
     "text": "carota",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "carote"
+    }
   },
   "lemon": {
     "text": "limone",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "limoni"
+    }
   },
   "banana": {
     "text": "banana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "banane"
+    }
   },
   "to_provide": {
-    "text": "fornire"
+    "text": "fornire",
+    "forms": {
+      "present": {
+        "sg1": "fornisco",
+        "sg2": "fornisci",
+        "sg3": "fornisce",
+        "pl1": "forniamo",
+        "pl2": "fornite",
+        "pl3": "forniscono"
+      }
+    }
   },
   "to_allow": {
-    "text": "permettere"
+    "text": "permettere",
+    "forms": {
+      "present": {
+        "sg1": "permetto",
+        "sg2": "permetti",
+        "sg3": "permette",
+        "pl1": "permettiamo",
+        "pl2": "permettete",
+        "pl3": "permettono"
+      }
+    }
   },
   "to_share": {
-    "text": "condividere"
+    "text": "condividere",
+    "forms": {
+      "present": {
+        "sg1": "condivido",
+        "sg2": "condividi",
+        "sg3": "condivide",
+        "pl1": "condividiamo",
+        "pl2": "condividete",
+        "pl3": "condividono"
+      }
+    }
   },
   "to_return": {
-    "text": "tornare"
+    "text": "tornare",
+    "forms": {
+      "present": {
+        "sg1": "torno",
+        "sg2": "torni",
+        "sg3": "torna",
+        "pl1": "torniamo",
+        "pl2": "tornate",
+        "pl3": "tornano"
+      }
+    }
   },
   "to_pick": {
-    "text": "cogliere"
+    "text": "cogliere",
+    "forms": {
+      "present": {
+        "sg1": "colgo",
+        "sg2": "cogli",
+        "sg3": "coglie",
+        "pl1": "cogliamo",
+        "pl2": "cogliete",
+        "pl3": "colgono"
+      }
+    }
   },
   "to_hit": {
-    "text": "colpire"
+    "text": "colpire",
+    "forms": {
+      "present": {
+        "sg1": "colpisco",
+        "sg2": "colpisci",
+        "sg3": "colpisce",
+        "pl1": "colpiamo",
+        "pl2": "colpite",
+        "pl3": "colpiscono"
+      }
+    }
   },
   "to_miss": {
-    "text": "mancare"
+    "text": "mancare",
+    "forms": {
+      "present": {
+        "sg1": "manco",
+        "sg2": "manchi",
+        "sg3": "manca",
+        "pl1": "manchiamo",
+        "pl2": "mancate",
+        "pl3": "mancano"
+      }
+    }
   },
   "to_cover": {
-    "text": "coprire"
+    "text": "coprire",
+    "forms": {
+      "present": {
+        "sg1": "copro",
+        "sg2": "copri",
+        "sg3": "copre",
+        "pl1": "copriamo",
+        "pl2": "coprite",
+        "pl3": "coprono"
+      }
+    }
   },
   "to_end": {
-    "text": "terminare"
+    "text": "terminare",
+    "forms": {
+      "present": {
+        "sg1": "termino",
+        "sg2": "termini",
+        "sg3": "termina",
+        "pl1": "terminiamo",
+        "pl2": "terminate",
+        "pl3": "terminano"
+      }
+    }
   },
   "to_cause": {
-    "text": "causare"
+    "text": "causare",
+    "forms": {
+      "present": {
+        "sg1": "causo",
+        "sg2": "causi",
+        "sg3": "causa",
+        "pl1": "causiamo",
+        "pl2": "causate",
+        "pl3": "causano"
+      }
+    }
   },
   "to_drop": {
-    "text": "far cadere"
+    "text": "far cadere",
+    "forms": {
+      "present": {
+        "sg1": "faccio cadere",
+        "sg2": "fai cadere",
+        "sg3": "fa cadere",
+        "pl1": "facciamo cadere",
+        "pl2": "fate cadere",
+        "pl3": "fanno cadere"
+      }
+    }
   },
   "to_place": {
-    "text": "collocare"
+    "text": "collocare",
+    "forms": {
+      "present": {
+        "sg1": "colloco",
+        "sg2": "collochi",
+        "sg3": "colloca",
+        "pl1": "collochiamo",
+        "pl2": "collocate",
+        "pl3": "collocano"
+      }
+    }
   },
   "to_hang": {
-    "text": "appendere"
+    "text": "appendere",
+    "forms": {
+      "present": {
+        "sg1": "appendo",
+        "sg2": "appendi",
+        "sg3": "appende",
+        "pl1": "appendiamo",
+        "pl2": "appendete",
+        "pl3": "appendono"
+      }
+    }
   },
   "to_lay": {
-    "text": "posare"
+    "text": "posare",
+    "forms": {
+      "present": {
+        "sg1": "poso",
+        "sg2": "posi",
+        "sg3": "posa",
+        "pl1": "posiamo",
+        "pl2": "posate",
+        "pl3": "posano"
+      }
+    }
   },
   "to_remove": {
-    "text": "rimuovere"
+    "text": "rimuovere",
+    "forms": {
+      "present": {
+        "sg1": "rimuovo",
+        "sg2": "rimuovi",
+        "sg3": "rimuove",
+        "pl1": "rimuoviamo",
+        "pl2": "rimuovete",
+        "pl3": "rimuovono"
+      }
+    }
   },
   "to_avoid": {
-    "text": "evitare"
+    "text": "evitare",
+    "forms": {
+      "present": {
+        "sg1": "evito",
+        "sg2": "eviti",
+        "sg3": "evita",
+        "pl1": "evitiamo",
+        "pl2": "evitate",
+        "pl3": "evitano"
+      }
+    }
   },
   "to_prepare": {
-    "text": "preparare"
+    "text": "preparare",
+    "forms": {
+      "present": {
+        "sg1": "preparo",
+        "sg2": "prepari",
+        "sg3": "prepara",
+        "pl1": "prepariamo",
+        "pl2": "preparate",
+        "pl3": "preparano"
+      }
+    }
   },
   "outside": {
     "text": "fuori da"
@@ -5994,145 +7436,326 @@
     "text": "ovunque"
   },
   "to_ride": {
-    "text": "cavalcare"
+    "text": "cavalcare",
+    "forms": {
+      "present": {
+        "sg1": "cavalco",
+        "sg2": "cavalchi",
+        "sg3": "cavalca",
+        "pl1": "cavalchiamo",
+        "pl2": "cavalcate",
+        "pl3": "cavalcano"
+      }
+    }
   },
   "to_park": {
-    "text": "parcheggiare"
+    "text": "parcheggiare",
+    "forms": {
+      "present": {
+        "sg1": "parcheggio",
+        "sg2": "parcheggi",
+        "sg3": "parcheggia",
+        "pl1": "parcheggiamo",
+        "pl2": "parcheggiate",
+        "pl3": "parcheggiano"
+      }
+    }
   },
   "to_cross": {
-    "text": "attraversare"
+    "text": "attraversare",
+    "forms": {
+      "present": {
+        "sg1": "attraverso",
+        "sg2": "attraversi",
+        "sg3": "attraversa",
+        "pl1": "attraversiamo",
+        "pl2": "attraversate",
+        "pl3": "attraversano"
+      }
+    }
   },
   "to_pack": {
-    "text": "fare le valigie"
+    "text": "fare le valigie",
+    "forms": {
+      "present": {
+        "sg1": "faccio le valigie",
+        "sg2": "fai le valigie",
+        "sg3": "fa le valigie",
+        "pl1": "facciamo le valigie",
+        "pl2": "fate le valigie",
+        "pl3": "fanno le valigie"
+      }
+    }
   },
   "to_reserve": {
-    "text": "prenotare"
+    "text": "prenotare",
+    "forms": {
+      "present": {
+        "sg1": "prenoto",
+        "sg2": "prenoti",
+        "sg3": "prenota",
+        "pl1": "prenotiamo",
+        "pl2": "prenotate",
+        "pl3": "prenotano"
+      }
+    }
   },
   "to_cancel": {
-    "text": "annullare"
+    "text": "annullare",
+    "forms": {
+      "present": {
+        "sg1": "annullo",
+        "sg2": "annulli",
+        "sg3": "annulla",
+        "pl1": "annulliamo",
+        "pl2": "annullate",
+        "pl3": "annullano"
+      }
+    }
   },
   "to_confirm": {
-    "text": "confermare"
+    "text": "confermare",
+    "forms": {
+      "present": {
+        "sg1": "confermo",
+        "sg2": "confermi",
+        "sg3": "conferma",
+        "pl1": "confermiamo",
+        "pl2": "confermate",
+        "pl3": "confermano"
+      }
+    }
   },
   "to_visit": {
-    "text": "visitare"
+    "text": "visitare",
+    "forms": {
+      "present": {
+        "sg1": "visito",
+        "sg2": "visiti",
+        "sg3": "visita",
+        "pl1": "visitiamo",
+        "pl2": "visitate",
+        "pl3": "visitano"
+      }
+    }
   },
   "to_enter": {
-    "text": "entrare"
+    "text": "entrare",
+    "forms": {
+      "present": {
+        "sg1": "entro",
+        "sg2": "entri",
+        "sg3": "entra",
+        "pl1": "entriamo",
+        "pl2": "entrate",
+        "pl3": "entrano"
+      }
+    }
   },
   "to_hurry": {
-    "text": "sbrigarsi"
+    "text": "sbrigarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi sbrigo",
+        "sg2": "ti sbrighi",
+        "sg3": "si sbriga",
+        "pl1": "ci sbrighiamo",
+        "pl2": "vi sbrigate",
+        "pl3": "si sbrigano"
+      }
+    }
   },
   "document": {
     "text": "documento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "documenti"
+    }
   },
   "signature": {
     "text": "firma",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "firme"
+    }
   },
   "address": {
     "text": "indirizzo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "indirizzi"
+    }
   },
   "deposit": {
     "text": "caparra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "caparre"
+    }
   },
   "mail": {
     "text": "posta",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "envelope": {
     "text": "busta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "buste"
+    }
   },
   "postcard": {
     "text": "cartolina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cartoline"
+    }
   },
   "landlord": {
     "text": "padrone di casa",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "padroni di casa"
+    }
   },
   "to_rent": {
-    "text": "affittare"
+    "text": "affittare",
+    "forms": {
+      "present": {
+        "sg1": "affitto",
+        "sg2": "affitti",
+        "sg3": "affitta",
+        "pl1": "affittiamo",
+        "pl2": "affittate",
+        "pl3": "affittano"
+      }
+    }
   },
   "elevator": {
     "text": "ascensore",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ascensori"
+    }
   },
   "entrance": {
     "text": "ingresso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ingressi"
+    }
   },
   "exit": {
     "text": "uscita",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "uscite"
+    }
   },
   "balcony": {
     "text": "balcone",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "balconi"
+    }
   },
   "garden": {
     "text": "giardino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "giardini"
+    }
   },
   "furniture": {
     "text": "mobili",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "couch": {
     "text": "divano",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "divani"
+    }
   },
   "electricity": {
     "text": "elettricità",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "garbage": {
     "text": "spazzatura",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "health": {
     "text": "salute",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "cough": {
     "text": "tosse",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tossi"
+    }
   },
   "flu": {
     "text": "influenza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "influenze"
+    }
   },
   "headache": {
     "text": "mal di testa",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "mal di testa"
+    }
   },
   "pill": {
     "text": "pillola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pillole"
+    }
   },
   "appointment": {
     "text": "appuntamento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "appuntamenti"
+    }
   },
   "dentist": {
     "text": "dentista",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dentisti"
+    }
   },
   "emergency": {
     "text": "emergenza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "emergenze"
+    }
   },
   "ambulance": {
     "text": "ambulanza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ambulanze"
+    }
   },
   "injury": {
     "text": "infortunio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "infortuni"
+    }
   },
   "fresh": {
     "m": "fresco",
@@ -6140,15 +7763,24 @@
   },
   "cake": {
     "text": "torta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "torte"
+    }
   },
   "dessert": {
     "text": "dolce",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dolci"
+    }
   },
   "snack": {
     "text": "spuntino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "spuntini"
+    }
   },
   "comfortable": {
     "m": "comodo",
@@ -6188,77 +7820,239 @@
   },
   "umbrella": {
     "text": "ombrello",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ombrelli"
+    }
   },
   "climate": {
     "text": "clima",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "climi"
+    }
   },
   "heat": {
     "text": "calore",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "point": {
     "text": "punto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "punti"
+    }
   },
   "group": {
     "text": "gruppo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "gruppi"
+    }
   },
   "line": {
     "text": "linea",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "linee"
+    }
   },
   "level": {
     "text": "livello",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "livelli"
+    }
   },
   "kind": {
     "text": "genere",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "generi"
+    }
   },
   "to_earn": {
-    "text": "guadagnare"
+    "text": "guadagnare",
+    "forms": {
+      "present": {
+        "sg1": "guadagno",
+        "sg2": "guadagni",
+        "sg3": "guadagna",
+        "pl1": "guadagniamo",
+        "pl2": "guadagnate",
+        "pl3": "guadagnano"
+      }
+    }
   },
   "to_borrow": {
-    "text": "prendere in prestito"
+    "text": "prendere in prestito",
+    "forms": {
+      "present": {
+        "sg1": "prendo in prestito",
+        "sg2": "prendi in prestito",
+        "sg3": "prende in prestito",
+        "pl1": "prendiamo in prestito",
+        "pl2": "prendete in prestito",
+        "pl3": "prendono in prestito"
+      }
+    }
   },
   "to_lend": {
-    "text": "prestare"
+    "text": "prestare",
+    "forms": {
+      "present": {
+        "sg1": "presto",
+        "sg2": "presti",
+        "sg3": "presta",
+        "pl1": "prestiamo",
+        "pl2": "prestate",
+        "pl3": "prestano"
+      }
+    }
   },
   "to_sign": {
-    "text": "firmare"
+    "text": "firmare",
+    "forms": {
+      "present": {
+        "sg1": "firmo",
+        "sg2": "firmi",
+        "sg3": "firma",
+        "pl1": "firmiamo",
+        "pl2": "firmate",
+        "pl3": "firmano"
+      }
+    }
   },
   "to_order": {
-    "text": "ordinare"
+    "text": "ordinare",
+    "forms": {
+      "present": {
+        "sg1": "ordino",
+        "sg2": "ordini",
+        "sg3": "ordina",
+        "pl1": "ordiniamo",
+        "pl2": "ordinate",
+        "pl3": "ordinano"
+      }
+    }
   },
   "to_deliver": {
-    "text": "consegnare"
+    "text": "consegnare",
+    "forms": {
+      "present": {
+        "sg1": "consegno",
+        "sg2": "consegni",
+        "sg3": "consegna",
+        "pl1": "consegniamo",
+        "pl2": "consegnate",
+        "pl3": "consegnano"
+      }
+    }
   },
   "to_weigh": {
-    "text": "pesare"
+    "text": "pesare",
+    "forms": {
+      "present": {
+        "sg1": "peso",
+        "sg2": "pesi",
+        "sg3": "pesa",
+        "pl1": "pesiamo",
+        "pl2": "pesate",
+        "pl3": "pesano"
+      }
+    }
   },
   "to_fill": {
-    "text": "riempire"
+    "text": "riempire",
+    "forms": {
+      "present": {
+        "sg1": "riempio",
+        "sg2": "riempi",
+        "sg3": "riempie",
+        "pl1": "riempiamo",
+        "pl2": "riempite",
+        "pl3": "riempiono"
+      }
+    }
   },
   "to_repeat": {
-    "text": "ripetere"
+    "text": "ripetere",
+    "forms": {
+      "present": {
+        "sg1": "ripeto",
+        "sg2": "ripeti",
+        "sg3": "ripete",
+        "pl1": "ripetiamo",
+        "pl2": "ripetete",
+        "pl3": "ripetono"
+      }
+    }
   },
   "to_translate": {
-    "text": "tradurre"
+    "text": "tradurre",
+    "forms": {
+      "present": {
+        "sg1": "traduco",
+        "sg2": "traduci",
+        "sg3": "traduce",
+        "pl1": "traduciamo",
+        "pl2": "traducete",
+        "pl3": "traducono"
+      }
+    }
   },
   "to_spell": {
-    "text": "fare lo spelling"
+    "text": "fare lo spelling",
+    "forms": {
+      "present": {
+        "sg1": "faccio lo spelling",
+        "sg2": "fai lo spelling",
+        "sg3": "fa lo spelling",
+        "pl1": "facciamo lo spelling",
+        "pl2": "fate lo spelling",
+        "pl3": "fanno lo spelling"
+      }
+    }
   },
   "to_complain": {
-    "text": "lamentarsi"
+    "text": "lamentarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi lamento",
+        "sg2": "ti lamenti",
+        "sg3": "si lamenta",
+        "pl1": "ci lamentiamo",
+        "pl2": "vi lamentate",
+        "pl3": "si lamentano"
+      }
+    }
   },
   "to_introduce": {
-    "text": "presentare"
+    "text": "presentare",
+    "forms": {
+      "present": {
+        "sg1": "presento",
+        "sg2": "presenti",
+        "sg3": "presenta",
+        "pl1": "presentiamo",
+        "pl2": "presentate",
+        "pl3": "presentano"
+      }
+    }
   },
   "to_welcome": {
-    "text": "accogliere"
+    "text": "accogliere",
+    "forms": {
+      "present": {
+        "sg1": "accolgo",
+        "sg2": "accogli",
+        "sg3": "accoglie",
+        "pl1": "accogliamo",
+        "pl2": "accogliete",
+        "pl3": "accolgono"
+      }
+    }
   },
   "great": {
     "m": "fantastico",
@@ -6329,97 +8123,314 @@
     "f": "a posto"
   },
   "to_prefer": {
-    "text": "preferire"
+    "text": "preferire",
+    "forms": {
+      "present": {
+        "sg1": "preferisco",
+        "sg2": "preferisci",
+        "sg3": "preferisce",
+        "pl1": "preferiamo",
+        "pl2": "preferite",
+        "pl3": "preferiscono"
+      }
+    }
   },
   "to_enjoy": {
-    "text": "godersi"
+    "text": "godersi",
+    "forms": {
+      "present": {
+        "sg1": "mi godo",
+        "sg2": "ti godi",
+        "sg3": "si gode",
+        "pl1": "ci godiamo",
+        "pl2": "vi godete",
+        "pl3": "si godono"
+      }
+    }
   },
   "to_realize": {
-    "text": "rendersi conto"
+    "text": "rendersi conto",
+    "forms": {
+      "present": {
+        "sg1": "mi rendo conto",
+        "sg2": "ti rendi conto",
+        "sg3": "si rende conto",
+        "pl1": "ci rendiamo conto",
+        "pl2": "vi rendete conto",
+        "pl3": "si rendono conto"
+      }
+    }
   },
   "to_guess": {
-    "text": "indovinare"
+    "text": "indovinare",
+    "forms": {
+      "present": {
+        "sg1": "indovino",
+        "sg2": "indovini",
+        "sg3": "indovina",
+        "pl1": "indoviniamo",
+        "pl2": "indovinate",
+        "pl3": "indovinano"
+      }
+    }
   },
   "to_wonder": {
-    "text": "chiedersi"
+    "text": "chiedersi",
+    "forms": {
+      "present": {
+        "sg1": "mi chiedo",
+        "sg2": "ti chiedi",
+        "sg3": "si chiede",
+        "pl1": "ci chiediamo",
+        "pl2": "vi chiedete",
+        "pl3": "si chiedono"
+      }
+    }
   },
   "to_imagine": {
-    "text": "immaginare"
+    "text": "immaginare",
+    "forms": {
+      "present": {
+        "sg1": "immagino",
+        "sg2": "immagini",
+        "sg3": "immagina",
+        "pl1": "immaginiamo",
+        "pl2": "immaginate",
+        "pl3": "immaginano"
+      }
+    }
   },
   "to_notice": {
-    "text": "notare"
+    "text": "notare",
+    "forms": {
+      "present": {
+        "sg1": "noto",
+        "sg2": "noti",
+        "sg3": "nota",
+        "pl1": "notiamo",
+        "pl2": "notate",
+        "pl3": "notano"
+      }
+    }
   },
   "to_recognize": {
-    "text": "riconoscere"
+    "text": "riconoscere",
+    "forms": {
+      "present": {
+        "sg1": "riconosco",
+        "sg2": "riconosci",
+        "sg3": "riconosce",
+        "pl1": "riconosciamo",
+        "pl2": "riconoscete",
+        "pl3": "riconoscono"
+      }
+    }
   },
   "to_worry": {
-    "text": "preoccuparsi"
+    "text": "preoccuparsi",
+    "forms": {
+      "present": {
+        "sg1": "mi preoccupo",
+        "sg2": "ti preoccupi",
+        "sg3": "si preoccupa",
+        "pl1": "ci preoccupiamo",
+        "pl2": "vi preoccupate",
+        "pl3": "si preoccupano"
+      }
+    }
   },
   "to_assume": {
-    "text": "presumere"
+    "text": "presumere",
+    "forms": {
+      "present": {
+        "sg1": "presumo",
+        "sg2": "presumi",
+        "sg3": "presume",
+        "pl1": "presumiamo",
+        "pl2": "presumete",
+        "pl3": "presumono"
+      }
+    }
   },
   "to_suppose": {
-    "text": "supporre"
+    "text": "supporre",
+    "forms": {
+      "present": {
+        "sg1": "suppongo",
+        "sg2": "supponi",
+        "sg3": "suppone",
+        "pl1": "supponiamo",
+        "pl2": "supponete",
+        "pl3": "suppongono"
+      }
+    }
   },
   "to_intend": {
-    "text": "avere intenzione"
+    "text": "avere intenzione",
+    "forms": {
+      "present": {
+        "sg1": "ho intenzione",
+        "sg2": "hai intenzione",
+        "sg3": "ha intenzione",
+        "pl1": "abbiamo intenzione",
+        "pl2": "avete intenzione",
+        "pl3": "hanno intenzione"
+      }
+    }
   },
   "to_remind": {
-    "text": "ricordare a"
+    "text": "ricordare a",
+    "forms": {
+      "present": {
+        "sg1": "ricordo a",
+        "sg2": "ricordi a",
+        "sg3": "ricorda a",
+        "pl1": "ricordiamo a",
+        "pl2": "ricordate a",
+        "pl3": "ricordano a"
+      }
+    }
   },
   "to_recall": {
-    "text": "rammentare"
+    "text": "rammentare",
+    "forms": {
+      "present": {
+        "sg1": "rammento",
+        "sg2": "rammenti",
+        "sg3": "rammenta",
+        "pl1": "rammentiamo",
+        "pl2": "rammentate",
+        "pl3": "rammentano"
+      }
+    }
   },
   "to_trust": {
-    "text": "fidarsi"
+    "text": "fidarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi fido",
+        "sg2": "ti fidi",
+        "sg3": "si fida",
+        "pl1": "ci fidiamo",
+        "pl2": "vi fidate",
+        "pl3": "si fidano"
+      }
+    }
   },
   "to_mind": {
-    "text": "dispiacersi"
+    "text": "dispiacersi",
+    "forms": {
+      "present": {
+        "sg1": "mi dispiaccio",
+        "sg2": "ti dispiaci",
+        "sg3": "si dispiace",
+        "pl1": "ci dispiacciamo",
+        "pl2": "vi dispiacete",
+        "pl3": "si dispiacciono"
+      }
+    }
   },
   "to_appreciate": {
-    "text": "apprezzare"
+    "text": "apprezzare",
+    "forms": {
+      "present": {
+        "sg1": "apprezzo",
+        "sg2": "apprezzi",
+        "sg3": "apprezza",
+        "pl1": "apprezziamo",
+        "pl2": "apprezzate",
+        "pl3": "apprezzano"
+      }
+    }
   },
   "to_deserve": {
-    "text": "meritare"
+    "text": "meritare",
+    "forms": {
+      "present": {
+        "sg1": "merito",
+        "sg2": "meriti",
+        "sg3": "merita",
+        "pl1": "meritiamo",
+        "pl2": "meritate",
+        "pl3": "meritano"
+      }
+    }
   },
   "to_bother": {
-    "text": "disturbare"
+    "text": "disturbare",
+    "forms": {
+      "present": {
+        "sg1": "disturbo",
+        "sg2": "disturbi",
+        "sg3": "disturba",
+        "pl1": "disturbiamo",
+        "pl2": "disturbate",
+        "pl3": "disturbano"
+      }
+    }
   },
   "moment": {
     "text": "momento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "momenti"
+    }
   },
   "period": {
     "text": "periodo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "periodi"
+    }
   },
   "age": {
     "text": "età",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "età"
+    }
   },
   "season": {
     "text": "stagione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "stagioni"
+    }
   },
   "history": {
     "text": "storia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "storie"
+    }
   },
   "century": {
     "text": "secolo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "secoli"
+    }
   },
   "decade": {
     "text": "decennio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "decenni"
+    }
   },
   "era": {
     "text": "era",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ere"
+    }
   },
   "future": {
     "text": "futuro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "futuri"
+    }
   },
   "past": {
     "m": "passato",
@@ -6427,57 +8438,113 @@
   },
   "beginning": {
     "text": "inizio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "inizi"
+    }
   },
   "end": {
     "text": "fine",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fini"
+    }
   },
   "start": {
     "text": "avvio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "avvii"
+    }
   },
   "break": {
     "text": "pausa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pause"
+    }
   },
   "turn": {
     "text": "turno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "turni"
+    }
   },
   "step": {
     "text": "passo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "passi"
+    }
   },
   "session": {
     "text": "sessione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sessioni"
+    }
   },
   "term": {
     "text": "termine",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "termini"
+    }
   },
   "second_n": {
     "text": "secondo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "secondi"
+    }
   },
   "wage": {
     "text": "paga",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "paghe"
+    }
   },
   "refund": {
     "text": "rimborso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "rimborsi"
+    }
   },
   "charge": {
     "text": "addebito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "addebiti"
+    }
   },
   "to_withdraw": {
-    "text": "prelevare"
+    "text": "prelevare",
+    "forms": {
+      "present": {
+        "sg1": "prelevo",
+        "sg2": "prelevi",
+        "sg3": "preleva",
+        "pl1": "preleviamo",
+        "pl2": "prelevate",
+        "pl3": "prelevano"
+      }
+    }
   },
   "to_owe": {
-    "text": "essere in debito"
+    "text": "essere in debito",
+    "forms": {
+      "present": {
+        "sg1": "sono in debito",
+        "sg2": "sei in debito",
+        "sg3": "è in debito",
+        "pl1": "siamo in debito",
+        "pl2": "siete in debito",
+        "pl3": "sono in debito"
+      }
+    }
   },
   "clear": {
     "m": "chiaro",
@@ -6653,7 +8720,8 @@
     "f": "attuale"
   },
   "former": {
-    "text": "ex"
+    "text": "ex",
+    "forms": null
   },
   "previous": {
     "m": "precedente",
@@ -6705,149 +8773,269 @@
   },
   "museum": {
     "text": "museo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "musei"
+    }
   },
   "cinema": {
     "text": "cinema",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cinema"
+    }
   },
   "pool": {
     "text": "piscina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "piscine"
+    }
   },
   "mall": {
     "text": "centro commerciale",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "centri commerciali"
+    }
   },
   "neighborhood": {
     "text": "quartiere",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "quartieri"
+    }
   },
   "village": {
     "text": "villaggio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "villaggi"
+    }
   },
   "picture": {
     "text": "figura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "figure"
+    }
   },
   "to_rest": {
-    "text": "riposare"
+    "text": "riposare",
+    "forms": {
+      "present": {
+        "sg1": "riposo",
+        "sg2": "riposi",
+        "sg3": "riposa",
+        "pl1": "riposiamo",
+        "pl2": "riposate",
+        "pl3": "riposano"
+      }
+    }
   },
   "to_relax": {
-    "text": "rilassarsi"
+    "text": "rilassarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi rilasso",
+        "sg2": "ti rilassi",
+        "sg3": "si rilassa",
+        "pl1": "ci rilassiamo",
+        "pl2": "vi rilassate",
+        "pl3": "si rilassano"
+      }
+    }
   },
   "motorcycle": {
     "text": "motocicletta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "motociclette"
+    }
   },
   "truck": {
     "text": "camion",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "camion"
+    }
   },
   "ship": {
     "text": "nave",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "navi"
+    }
   },
   "tourist": {
     "text": "turista",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "turisti"
+    }
   },
   "schedule": {
     "text": "orario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "orari"
+    }
   },
   "delay": {
     "text": "ritardo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ritardi"
+    }
   },
   "vacation": {
     "text": "vacanza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "vacanze"
+    }
   },
   "passenger": {
     "text": "passeggero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "passeggeri"
+    }
   },
   "departure": {
     "text": "partenza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "partenze"
+    }
   },
   "arrival": {
     "text": "arrivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "arrivi"
+    }
   },
   "journey": {
     "text": "viaggio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "viaggi"
+    }
   },
   "route": {
     "text": "percorso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "percorsi"
+    }
   },
   "airline": {
     "text": "compagnia aerea",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "compagnie aeree"
+    }
   },
   "suitcase": {
     "text": "valigia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": [
+        "valigie",
+        "valige"
+      ]
+    }
   },
   "ferry": {
     "text": "traghetto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "traghetti"
+    }
   },
   "tram": {
     "text": "tram",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tram"
+    }
   },
   "souvenir": {
     "text": "souvenir",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "souvenir"
+    }
   },
   "tent": {
     "text": "tenda da campeggio",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tende da campeggio"
+    }
   },
   "adult": {
     "text": "adulto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "adulti"
+    }
   },
   "guest": {
     "text": "ospite",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ospiti"
+    }
   },
   "stranger": {
     "text": "sconosciuto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sconosciuti"
+    }
   },
   "shower": {
     "text": "doccia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "docce"
+    }
   },
   "fridge": {
     "text": "frigorifero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "frigoriferi"
+    }
   },
   "stove": {
     "text": "fornello",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fornelli"
+    }
   },
   "north": {
     "text": "nord",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "south": {
     "text": "sud",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "east": {
     "text": "est",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "west": {
     "text": "ovest",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "northern": {
     "m": "settentrionale",
@@ -6891,11 +9079,17 @@
   },
   "region": {
     "text": "regione",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "regioni"
+    }
   },
   "area": {
     "text": "area",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "aree"
+    }
   },
   "though": {
     "text": "però"
@@ -6916,85 +9110,355 @@
     "text": "tranne"
   },
   "to_describe": {
-    "text": "descrivere"
+    "text": "descrivere",
+    "forms": {
+      "present": {
+        "sg1": "descrivo",
+        "sg2": "descrivi",
+        "sg3": "descrive",
+        "pl1": "descriviamo",
+        "pl2": "descrivete",
+        "pl3": "descrivono"
+      }
+    }
   },
   "to_mention": {
-    "text": "menzionare"
+    "text": "menzionare",
+    "forms": {
+      "present": {
+        "sg1": "menziono",
+        "sg2": "menzioni",
+        "sg3": "menziona",
+        "pl1": "menzioniamo",
+        "pl2": "menzionate",
+        "pl3": "menzionano"
+      }
+    }
   },
   "to_discuss": {
-    "text": "discutere"
+    "text": "discutere",
+    "forms": {
+      "present": {
+        "sg1": "discuto",
+        "sg2": "discuti",
+        "sg3": "discute",
+        "pl1": "discutiamo",
+        "pl2": "discutete",
+        "pl3": "discutono"
+      }
+    }
   },
   "to_argue": {
-    "text": "litigare"
+    "text": "litigare",
+    "forms": {
+      "present": {
+        "sg1": "litigo",
+        "sg2": "litighi",
+        "sg3": "litiga",
+        "pl1": "litighiamo",
+        "pl2": "litigate",
+        "pl3": "litigano"
+      }
+    }
   },
   "to_claim": {
-    "text": "sostenere"
+    "text": "sostenere",
+    "forms": {
+      "present": {
+        "sg1": "sostengo",
+        "sg2": "sostieni",
+        "sg3": "sostiene",
+        "pl1": "sosteniamo",
+        "pl2": "sostenete",
+        "pl3": "sostengono"
+      }
+    }
   },
   "to_state": {
-    "text": "affermare"
+    "text": "affermare",
+    "forms": {
+      "present": {
+        "sg1": "affermo",
+        "sg2": "affermi",
+        "sg3": "afferma",
+        "pl1": "affermiamo",
+        "pl2": "affermate",
+        "pl3": "affermano"
+      }
+    }
   },
   "to_note": {
-    "text": "annotare"
+    "text": "annotare",
+    "forms": {
+      "present": {
+        "sg1": "annoto",
+        "sg2": "annoti",
+        "sg3": "annota",
+        "pl1": "annotiamo",
+        "pl2": "annotate",
+        "pl3": "annotano"
+      }
+    }
   },
   "to_respond": {
-    "text": "replicare"
+    "text": "replicare",
+    "forms": {
+      "present": {
+        "sg1": "replico",
+        "sg2": "replichi",
+        "sg3": "replica",
+        "pl1": "replichiamo",
+        "pl2": "replicate",
+        "pl3": "replicano"
+      }
+    }
   },
   "to_announce": {
-    "text": "annunciare"
+    "text": "annunciare",
+    "forms": {
+      "present": {
+        "sg1": "annuncio",
+        "sg2": "annunci",
+        "sg3": "annuncia",
+        "pl1": "annunciamo",
+        "pl2": "annunciate",
+        "pl3": "annunciano"
+      }
+    }
   },
   "to_admit": {
-    "text": "ammettere"
+    "text": "ammettere",
+    "forms": {
+      "present": {
+        "sg1": "ammetto",
+        "sg2": "ammetti",
+        "sg3": "ammette",
+        "pl1": "ammettiamo",
+        "pl2": "ammettete",
+        "pl3": "ammettono"
+      }
+    }
   },
   "to_deny": {
-    "text": "negare"
+    "text": "negare",
+    "forms": {
+      "present": {
+        "sg1": "nego",
+        "sg2": "neghi",
+        "sg3": "nega",
+        "pl1": "neghiamo",
+        "pl2": "negate",
+        "pl3": "negano"
+      }
+    }
   },
   "to_refuse": {
-    "text": "rifiutare"
+    "text": "rifiutare",
+    "forms": {
+      "present": {
+        "sg1": "rifiuto",
+        "sg2": "rifiuti",
+        "sg3": "rifiuta",
+        "pl1": "rifiutiamo",
+        "pl2": "rifiutate",
+        "pl3": "rifiutano"
+      }
+    }
   },
   "to_plan": {
-    "text": "pianificare"
+    "text": "pianificare",
+    "forms": {
+      "present": {
+        "sg1": "pianifico",
+        "sg2": "pianifichi",
+        "sg3": "pianifica",
+        "pl1": "pianifichiamo",
+        "pl2": "pianificate",
+        "pl3": "pianificano"
+      }
+    }
   },
   "to_manage": {
-    "text": "gestire"
+    "text": "gestire",
+    "forms": {
+      "present": {
+        "sg1": "gestisco",
+        "sg2": "gestisci",
+        "sg3": "gestisce",
+        "pl1": "gestiamo",
+        "pl2": "gestite",
+        "pl3": "gestiscono"
+      }
+    }
   },
   "to_control": {
-    "text": "controllare"
+    "text": "controllare",
+    "forms": {
+      "present": {
+        "sg1": "controllo",
+        "sg2": "controlli",
+        "sg3": "controlla",
+        "pl1": "controlliamo",
+        "pl2": "controllate",
+        "pl3": "controllano"
+      }
+    }
   },
   "to_design": {
-    "text": "progettare"
+    "text": "progettare",
+    "forms": {
+      "present": {
+        "sg1": "progetto",
+        "sg2": "progetti",
+        "sg3": "progetta",
+        "pl1": "progettiamo",
+        "pl2": "progettate",
+        "pl3": "progettano"
+      }
+    }
   },
   "to_apply": {
-    "text": "fare domanda"
+    "text": "fare domanda",
+    "forms": {
+      "present": {
+        "sg1": "faccio domanda",
+        "sg2": "fai domanda",
+        "sg3": "fa domanda",
+        "pl1": "facciamo domanda",
+        "pl2": "fate domanda",
+        "pl3": "fanno domanda"
+      }
+    }
   },
   "to_present": {
-    "text": "illustrare"
+    "text": "illustrare",
+    "forms": {
+      "present": {
+        "sg1": "illustro",
+        "sg2": "illustri",
+        "sg3": "illustra",
+        "pl1": "illustriamo",
+        "pl2": "illustrate",
+        "pl3": "illustrano"
+      }
+    }
   },
   "to_represent": {
-    "text": "rappresentare"
+    "text": "rappresentare",
+    "forms": {
+      "present": {
+        "sg1": "rappresento",
+        "sg2": "rappresenti",
+        "sg3": "rappresenta",
+        "pl1": "rappresentiamo",
+        "pl2": "rappresentate",
+        "pl3": "rappresentano"
+      }
+    }
   },
   "to_focus": {
-    "text": "concentrarsi"
+    "text": "concentrarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi concentro",
+        "sg2": "ti concentri",
+        "sg3": "si concentra",
+        "pl1": "ci concentriamo",
+        "pl2": "vi concentrate",
+        "pl3": "si concentrano"
+      }
+    }
   },
   "to_deal": {
-    "text": "occuparsi"
+    "text": "occuparsi",
+    "forms": {
+      "present": {
+        "sg1": "mi occupo",
+        "sg2": "ti occupi",
+        "sg3": "si occupa",
+        "pl1": "ci occupiamo",
+        "pl2": "vi occupate",
+        "pl3": "si occupano"
+      }
+    }
   },
   "to_act": {
-    "text": "agire"
+    "text": "agire",
+    "forms": {
+      "present": {
+        "sg1": "agisco",
+        "sg2": "agisci",
+        "sg3": "agisce",
+        "pl1": "agiamo",
+        "pl2": "agite",
+        "pl3": "agiscono"
+      }
+    }
   },
   "to_handle": {
-    "text": "maneggiare"
+    "text": "maneggiare",
+    "forms": {
+      "present": {
+        "sg1": "maneggio",
+        "sg2": "maneggi",
+        "sg3": "maneggia",
+        "pl1": "maneggiamo",
+        "pl2": "maneggiate",
+        "pl3": "maneggiano"
+      }
+    }
   },
   "to_conduct": {
-    "text": "condurre"
+    "text": "condurre",
+    "forms": {
+      "present": {
+        "sg1": "conduco",
+        "sg2": "conduci",
+        "sg3": "conduce",
+        "pl1": "conduciamo",
+        "pl2": "conducete",
+        "pl3": "conducono"
+      }
+    }
   },
   "to_climb": {
-    "text": "arrampicarsi"
+    "text": "arrampicarsi",
+    "forms": {
+      "present": {
+        "sg1": "mi arrampico",
+        "sg2": "ti arrampichi",
+        "sg3": "si arrampica",
+        "pl1": "ci arrampichiamo",
+        "pl2": "vi arrampicate",
+        "pl3": "si arrampicano"
+      }
+    }
   },
   "to_breathe": {
-    "text": "respirare"
+    "text": "respirare",
+    "forms": {
+      "present": {
+        "sg1": "respiro",
+        "sg2": "respiri",
+        "sg3": "respira",
+        "pl1": "respiriamo",
+        "pl2": "respirate",
+        "pl3": "respirano"
+      }
+    }
   },
   "to_smoke": {
-    "text": "fumare"
+    "text": "fumare",
+    "forms": {
+      "present": {
+        "sg1": "fumo",
+        "sg2": "fumi",
+        "sg3": "fuma",
+        "pl1": "fumiamo",
+        "pl2": "fumate",
+        "pl3": "fumano"
+      }
+    }
   },
   "to_yell": {
     "text": "strillare"

@@ -267,7 +267,29 @@
   },
   "to_lie_down": {
     "imperfective": "ležati",
-    "perfective": "leći"
+    "perfective": "leći",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "ležim",
+          "sg2": "ležiš",
+          "sg3": "leži",
+          "pl1": "ležimo",
+          "pl2": "ležite",
+          "pl3": "leže"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "legnem",
+          "sg2": "legneš",
+          "sg3": "legne",
+          "pl1": "legnemo",
+          "pl2": "legnete",
+          "pl3": "legnu"
+        }
+      }
+    }
   },
   "to_arrive": {
     "imperfective": "dolaziti",
@@ -377,7 +399,29 @@
   },
   "to_smile": {
     "imperfective": "smešiti se",
-    "perfective": "nasmejati se"
+    "perfective": "nasmejati se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "smešim se",
+          "sg2": "smešiš se",
+          "sg3": "smeši se",
+          "pl1": "smešimo se",
+          "pl2": "smešite se",
+          "pl3": "smeše se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "nasmejem se",
+          "sg2": "nasmeješ se",
+          "sg3": "nasmeje se",
+          "pl1": "nasmejemo se",
+          "pl2": "nasmejete se",
+          "pl3": "nasmeju se"
+        }
+      }
+    }
   },
   "to_count": {
     "text": "brojati",
@@ -473,10 +517,30 @@
     "note": "*Gledam* film svako veče."
   },
   "to_love": {
-    "text": "voleti"
+    "text": "voleti",
+    "forms": {
+      "present": {
+        "sg1": "volim",
+        "sg2": "voliš",
+        "sg3": "voli",
+        "pl1": "volimo",
+        "pl2": "volite",
+        "pl3": "vole"
+      }
+    }
   },
   "to_wish": {
-    "text": "želeti"
+    "text": "želeti",
+    "forms": {
+      "present": {
+        "sg1": "želim",
+        "sg2": "želiš",
+        "sg3": "želi",
+        "pl1": "želimo",
+        "pl2": "želite",
+        "pl3": "žele"
+      }
+    }
   },
   "to_live": {
     "text": "živeti",
@@ -619,14 +683,44 @@
     "note": "*Pravim* kafu svako jutro."
   },
   "to_drive": {
-    "text": "voziti"
+    "text": "voziti",
+    "forms": {
+      "present": {
+        "sg1": "vozim",
+        "sg2": "voziš",
+        "sg3": "vozi",
+        "pl1": "vozimo",
+        "pl2": "vozite",
+        "pl3": "voze"
+      }
+    }
   },
   "to_forget": {
     "text": "zaboraviti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "zaboravim",
+        "sg2": "zaboraviš",
+        "sg3": "zaboravi",
+        "pl1": "zaboravimo",
+        "pl2": "zaboravite",
+        "pl3": "zaborave"
+      }
+    }
   },
   "to_hate": {
-    "text": "mrzeti"
+    "text": "mrzeti",
+    "forms": {
+      "present": {
+        "sg1": "mrzim",
+        "sg2": "mrziš",
+        "sg3": "mrzi",
+        "pl1": "mrzimo",
+        "pl2": "mrzite",
+        "pl3": "mrze"
+      }
+    }
   },
   "to_wait": {
     "text": "čekati",
@@ -684,7 +778,17 @@
     "note": "Dobro je *imati* prijatelje."
   },
   "to_cook": {
-    "text": "kuvati"
+    "text": "kuvati",
+    "forms": {
+      "present": {
+        "sg1": "kuvam",
+        "sg2": "kuvaš",
+        "sg3": "kuva",
+        "pl1": "kuvamo",
+        "pl2": "kuvate",
+        "pl3": "kuvaju"
+      }
+    }
   },
   "to_have_to": {
     "text": "morati",
@@ -701,13 +805,43 @@
     "note": "*Moram* da idem."
   },
   "to_sing": {
-    "text": "pevati"
+    "text": "pevati",
+    "forms": {
+      "present": {
+        "sg1": "pevam",
+        "sg2": "pevaš",
+        "sg3": "peva",
+        "pl1": "pevamo",
+        "pl2": "pevate",
+        "pl3": "pevaju"
+      }
+    }
   },
   "to_swim": {
-    "text": "plivati"
+    "text": "plivati",
+    "forms": {
+      "present": {
+        "sg1": "plivam",
+        "sg2": "plivaš",
+        "sg3": "pliva",
+        "pl1": "plivamo",
+        "pl2": "plivate",
+        "pl3": "plivaju"
+      }
+    }
   },
   "to_dream": {
-    "text": "sanjati"
+    "text": "sanjati",
+    "forms": {
+      "present": {
+        "sg1": "sanjam",
+        "sg2": "sanjaš",
+        "sg3": "sanja",
+        "pl1": "sanjamo",
+        "pl2": "sanjate",
+        "pl3": "sanjaju"
+      }
+    }
   },
   "to_sleep": {
     "text": "spavati",
@@ -738,7 +872,17 @@
     "note": "*Mogu* da ti pomognem."
   },
   "to_wear": {
-    "text": "nositi"
+    "text": "nositi",
+    "forms": {
+      "present": {
+        "sg1": "nosim",
+        "sg2": "nosiš",
+        "sg3": "nosi",
+        "pl1": "nosimo",
+        "pl2": "nosite",
+        "pl3": "nose"
+      }
+    }
   },
   "to_study": {
     "text": "studirati",
@@ -768,16 +912,56 @@
     "note": "*Sviđa* mi *se* ovaj grad."
   },
   "to_train": {
-    "text": "trenirati"
+    "text": "trenirati",
+    "forms": {
+      "present": {
+        "sg1": "treniram",
+        "sg2": "treniraš",
+        "sg3": "trenira",
+        "pl1": "treniramo",
+        "pl2": "trenirate",
+        "pl3": "treniraju"
+      }
+    }
   },
   "to_eat_lunch": {
-    "text": "ručati"
+    "text": "ručati",
+    "forms": {
+      "present": {
+        "sg1": "ručam",
+        "sg2": "ručaš",
+        "sg3": "ruča",
+        "pl1": "ručamo",
+        "pl2": "ručate",
+        "pl3": "ručaju"
+      }
+    }
   },
   "to_eat_dinner": {
-    "text": "večerati"
+    "text": "večerati",
+    "forms": {
+      "present": {
+        "sg1": "večeram",
+        "sg2": "večeraš",
+        "sg3": "večera",
+        "pl1": "večeramo",
+        "pl2": "večerate",
+        "pl3": "večeraju"
+      }
+    }
   },
   "to_eat_breakfast": {
-    "text": "doručkovati"
+    "text": "doručkovati",
+    "forms": {
+      "present": {
+        "sg1": "doručkujem",
+        "sg2": "doručkuješ",
+        "sg3": "doručkuje",
+        "pl1": "doručkujemo",
+        "pl2": "doručkujete",
+        "pl3": "doručkuju"
+      }
+    }
   },
   "to_know": {
     "text": "znati",
@@ -826,7 +1010,17 @@
     "note": "*Pokaži* mi sobu, molim."
   },
   "to_wave": {
-    "text": "mahati"
+    "text": "mahati",
+    "forms": {
+      "present": {
+        "sg1": "mašem",
+        "sg2": "mašeš",
+        "sg3": "maše",
+        "pl1": "mašemo",
+        "pl2": "mašete",
+        "pl3": "mašu"
+      }
+    }
   },
   "to_write": {
     "text": "pisati",
@@ -843,13 +1037,43 @@
     "note": "*Pišem* poruku."
   },
   "to_dance": {
-    "text": "plesati"
+    "text": "plesati",
+    "forms": {
+      "present": {
+        "sg1": "plešem",
+        "sg2": "plešeš",
+        "sg3": "pleše",
+        "pl1": "plešemo",
+        "pl2": "plešete",
+        "pl3": "plešu"
+      }
+    }
   },
   "to_cry": {
-    "text": "plakati"
+    "text": "plakati",
+    "forms": {
+      "present": {
+        "sg1": "plačem",
+        "sg2": "plačeš",
+        "sg3": "plače",
+        "pl1": "plačemo",
+        "pl2": "plačete",
+        "pl3": "plaču"
+      }
+    }
   },
   "to_jump": {
-    "text": "skakati"
+    "text": "skakati",
+    "forms": {
+      "present": {
+        "sg1": "skačem",
+        "sg2": "skačeš",
+        "sg3": "skače",
+        "pl1": "skačemo",
+        "pl2": "skačete",
+        "pl3": "skaču"
+      }
+    }
   },
   "to_shout": {
     "text": "vikati"
@@ -874,10 +1098,30 @@
     "text": "poštovati"
   },
   "to_clean": {
-    "text": "čistiti"
+    "text": "čistiti",
+    "forms": {
+      "present": {
+        "sg1": "čistim",
+        "sg2": "čistiš",
+        "sg3": "čisti",
+        "pl1": "čistimo",
+        "pl2": "čistite",
+        "pl3": "čiste"
+      }
+    }
   },
   "to_travel": {
-    "text": "putovati"
+    "text": "putovati",
+    "forms": {
+      "present": {
+        "sg1": "putujem",
+        "sg2": "putuješ",
+        "sg3": "putuje",
+        "pl1": "putujemo",
+        "pl2": "putujete",
+        "pl3": "putuju"
+      }
+    }
   },
   "to_be_happy": {
     "text": "radovati se"
@@ -912,7 +1156,17 @@
     "note": "*Idemo* sada."
   },
   "to_bake": {
-    "text": "peći"
+    "text": "peći",
+    "forms": {
+      "present": {
+        "sg1": "pečem",
+        "sg2": "pečeš",
+        "sg3": "peče",
+        "pl1": "pečemo",
+        "pl2": "pečete",
+        "pl3": "peku"
+      }
+    }
   },
   "to_understand": {
     "text": "razumeti",
@@ -929,7 +1183,17 @@
     "note": "Ne *razumem*."
   },
   "to_be_allowed_to": {
-    "text": "smeti"
+    "text": "smeti",
+    "forms": {
+      "present": {
+        "sg1": "smem",
+        "sg2": "smeš",
+        "sg3": "sme",
+        "pl1": "smemo",
+        "pl2": "smete",
+        "pl3": "smeju"
+      }
+    }
   },
   "to_succeed": {
     "text": "uspeti",
@@ -1020,7 +1284,17 @@
   },
   "to_suggest": {
     "text": "predložiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "predložim",
+        "sg2": "predložiš",
+        "sg3": "predloži",
+        "pl1": "predložimo",
+        "pl2": "predložite",
+        "pl3": "predlože"
+      }
+    }
   },
   "to_walk": {
     "text": "hodati",
@@ -1036,7 +1310,17 @@
     }
   },
   "to_fly": {
-    "text": "leteti"
+    "text": "leteti",
+    "forms": {
+      "present": {
+        "sg1": "letim",
+        "sg2": "letiš",
+        "sg3": "leti",
+        "pl1": "letimo",
+        "pl2": "letite",
+        "pl3": "lete"
+      }
+    }
   },
   "to_stop": {
     "text": "stati",
@@ -1053,7 +1337,17 @@
     }
   },
   "to_follow": {
-    "text": "pratiti"
+    "text": "pratiti",
+    "forms": {
+      "present": {
+        "sg1": "pratim",
+        "sg2": "pratiš",
+        "sg3": "prati",
+        "pl1": "pratimo",
+        "pl2": "pratite",
+        "pl3": "prate"
+      }
+    }
   },
   "to_say": {
     "text": "reći",
@@ -1125,7 +1419,17 @@
     "aspect": "perfective"
   },
   "to_laugh": {
-    "text": "smejati se"
+    "text": "smejati se",
+    "forms": {
+      "present": {
+        "sg1": "smejem se",
+        "sg2": "smeješ se",
+        "sg3": "smeje se",
+        "pl1": "smejemo se",
+        "pl2": "smejete se",
+        "pl3": "smeju se"
+      }
+    }
   },
   "to_hear": {
     "text": "čuti",
@@ -1143,11 +1447,31 @@
   },
   "to_taste": {
     "text": "okusiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "okusim",
+        "sg2": "okusiš",
+        "sg3": "okusi",
+        "pl1": "okusimo",
+        "pl2": "okusite",
+        "pl3": "okuse"
+      }
+    }
   },
   "to_touch": {
     "text": "dodirnuti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "dodirnem",
+        "sg2": "dodirneš",
+        "sg3": "dodirne",
+        "pl1": "dodirnemo",
+        "pl2": "dodirnete",
+        "pl3": "dodirnu"
+      }
+    }
   },
   "to_kiss": {
     "text": "poljubiti",
@@ -1158,7 +1482,17 @@
   },
   "to_pass": {
     "text": "proći",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "prođem",
+        "sg2": "prođeš",
+        "sg3": "prođe",
+        "pl1": "prođemo",
+        "pl2": "prođete",
+        "pl3": "prođu"
+      }
+    }
   },
   "to_cut": {
     "text": "seći"
@@ -1167,7 +1501,17 @@
     "text": "boriti se"
   },
   "to_wake_up": {
-    "text": "buditi se"
+    "text": "buditi se",
+    "forms": {
+      "present": {
+        "sg1": "budim se",
+        "sg2": "budiš se",
+        "sg3": "budi se",
+        "pl1": "budimo se",
+        "pl2": "budite se",
+        "pl3": "bude se"
+      }
+    }
   },
   "to_marry": {
     "text": "venčati se"
@@ -1184,7 +1528,17 @@
     "aspect": "perfective"
   },
   "to_wash": {
-    "text": "prati"
+    "text": "prati",
+    "forms": {
+      "present": {
+        "sg1": "perem",
+        "sg2": "pereš",
+        "sg3": "pere",
+        "pl1": "peremo",
+        "pl2": "perete",
+        "pl3": "peru"
+      }
+    }
   },
   "to_open": {
     "text": "otvoriti",
@@ -1230,7 +1584,17 @@
   },
   "to_turn": {
     "text": "okrenuti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "okrenem",
+        "sg2": "okreneš",
+        "sg3": "okrene",
+        "pl1": "okrenemo",
+        "pl2": "okrenete",
+        "pl3": "okrenu"
+      }
+    }
   },
   "to_build": {
     "text": "graditi"
@@ -1278,7 +1642,17 @@
     "text": "vući"
   },
   "to_carry": {
-    "text": "nositi"
+    "text": "nositi",
+    "forms": {
+      "present": {
+        "sg1": "nosim",
+        "sg2": "nosiš",
+        "sg3": "nosi",
+        "pl1": "nosimo",
+        "pl2": "nosite",
+        "pl3": "nose"
+      }
+    }
   },
   "to_break": {
     "text": "slomiti",
@@ -1288,32 +1662,95 @@
     "text": "tresti"
   },
   "to_play_instrument": {
-    "text": "svirati"
+    "text": "svirati",
+    "forms": {
+      "present": {
+        "sg1": "sviram",
+        "sg2": "sviraš",
+        "sg3": "svira",
+        "pl1": "sviramo",
+        "pl2": "svirate",
+        "pl3": "sviraju"
+      }
+    }
   },
   "to_smell": {
-    "text": "mirisati"
+    "text": "mirisati",
+    "forms": {
+      "present": {
+        "sg1": "mirišem",
+        "sg2": "mirišeš",
+        "sg3": "miriše",
+        "pl1": "mirišemo",
+        "pl2": "mirišete",
+        "pl3": "mirišu"
+      }
+    }
   },
   "to_shoot": {
     "text": "pucati"
   },
   "to_choose": {
     "text": "izabrati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "izaberem",
+        "sg2": "izabereš",
+        "sg3": "izabere",
+        "pl1": "izaberemo",
+        "pl2": "izaberete",
+        "pl3": "izaberu"
+      }
+    }
   },
   "to_check": {
     "text": "proveriti",
     "aspect": "perfective"
   },
   "to_check_out": {
-    "text": "ispitati",
-    "aspect": "perfective"
+    "imperfective": "odjavljivati se",
+    "perfective": "odjaviti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "odjavljujem se",
+          "sg2": "odjavljuješ se",
+          "sg3": "odjavljuje se",
+          "pl1": "odjavljujemo se",
+          "pl2": "odjavljujete se",
+          "pl3": "odjavljuju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "odjavim se",
+          "sg2": "odjaviš se",
+          "sg3": "odjavi se",
+          "pl1": "odjavimo se",
+          "pl2": "odjavite se",
+          "pl3": "odjave se"
+        }
+      }
+    },
+    "note": "Sutra *se odjavljujemo* iz hotela."
   },
   "to_support": {
     "text": "podržati",
     "aspect": "perfective"
   },
   "to_care": {
-    "text": "brinuti se"
+    "text": "brinuti se",
+    "forms": {
+      "present": {
+        "sg1": "brinem se",
+        "sg2": "brineš se",
+        "sg3": "brine se",
+        "pl1": "brinemo se",
+        "pl2": "brinete se",
+        "pl3": "brinu se"
+      }
+    }
   },
   "to_do": {
     "text": "uraditi",
@@ -1345,7 +1782,17 @@
     "note": "Gde se *dobija* karta?"
   },
   "to_look_for": {
-    "text": "tražiti"
+    "text": "tražiti",
+    "forms": {
+      "present": {
+        "sg1": "tražim",
+        "sg2": "tražiš",
+        "sg3": "traži",
+        "pl1": "tražimo",
+        "pl2": "tražite",
+        "pl3": "traže"
+      }
+    }
   },
   "to_look_at": {
     "text": "pogledati",
@@ -1364,7 +1811,17 @@
   },
   "to_get_up": {
     "text": "ustati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "ustanem",
+        "sg2": "ustaneš",
+        "sg3": "ustane",
+        "pl1": "ustanemo",
+        "pl2": "ustanete",
+        "pl3": "ustanu"
+      }
+    }
   },
   "to_take": {
     "text": "uzeti",
@@ -1383,7 +1840,17 @@
   },
   "to_find_out": {
     "text": "saznati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "saznam",
+        "sg2": "saznaš",
+        "sg3": "sazna",
+        "pl1": "saznamo",
+        "pl2": "saznate",
+        "pl3": "saznaju"
+      }
+    }
   },
   "to_give_up": {
     "text": "odustati",
@@ -1391,7 +1858,17 @@
   },
   "to_call_back": {
     "text": "nazvati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "nazovem",
+        "sg2": "nazoveš",
+        "sg3": "nazove",
+        "pl1": "nazovemo",
+        "pl2": "nazovete",
+        "pl3": "nazovu"
+      }
+    }
   },
   "to_try": {
     "text": "pokušati",
@@ -1410,7 +1887,17 @@
   },
   "to_try_on": {
     "text": "probati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "probam",
+        "sg2": "probaš",
+        "sg3": "proba",
+        "pl1": "probamo",
+        "pl2": "probate",
+        "pl3": "probaju"
+      }
+    }
   },
   "to_ask": {
     "text": "pitati",
@@ -1441,7 +1928,17 @@
     "note": "*Treba* mi pomoć."
   },
   "to_feel": {
-    "text": "osećati"
+    "text": "osećati",
+    "forms": {
+      "present": {
+        "sg1": "osećam",
+        "sg2": "osećaš",
+        "sg3": "oseća",
+        "pl1": "osećamo",
+        "pl2": "osećate",
+        "pl3": "osećaju"
+      }
+    }
   },
   "to_become": {
     "text": "postati",
@@ -1496,22 +1993,63 @@
   },
   "to_put_on": {
     "text": "obući",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "obučem",
+        "sg2": "obučeš",
+        "sg3": "obuče",
+        "pl1": "obučemo",
+        "pl2": "obučete",
+        "pl3": "obuku"
+      }
+    }
   },
   "to_take_off": {
     "text": "skinuti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "skinem",
+        "sg2": "skineš",
+        "sg3": "skine",
+        "pl1": "skinemo",
+        "pl2": "skinete",
+        "pl3": "skinu"
+      }
+    },
+    "note": "Molim te, *skini* jaknu."
   },
   "to_mean": {
     "text": "značiti"
   },
   "to_keep": {
     "text": "zadržati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "zadržim",
+        "sg2": "zadržiš",
+        "sg3": "zadrži",
+        "pl1": "zadržimo",
+        "pl2": "zadržite",
+        "pl3": "zadrže"
+      }
+    }
   },
   "to_let": {
     "text": "dopustiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "dopustim",
+        "sg2": "dopustiš",
+        "sg3": "dopusti",
+        "pl1": "dopustimo",
+        "pl2": "dopustite",
+        "pl3": "dopuste"
+      }
+    }
   },
   "to_begin": {
     "text": "početi",
@@ -1532,14 +2070,44 @@
   },
   "to_turn_on": {
     "text": "uključiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "uključim",
+        "sg2": "uključiš",
+        "sg3": "uključi",
+        "pl1": "uključimo",
+        "pl2": "uključite",
+        "pl3": "uključe"
+      }
+    }
   },
   "to_turn_off": {
     "text": "isključiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "isključim",
+        "sg2": "isključiš",
+        "sg3": "isključi",
+        "pl1": "isključimo",
+        "pl2": "isključite",
+        "pl3": "isključe"
+      }
+    }
   },
   "to_move": {
-    "text": "kretati se"
+    "text": "kretati se",
+    "forms": {
+      "present": {
+        "sg1": "krećem se",
+        "sg2": "krećeš se",
+        "sg3": "kreće se",
+        "pl1": "krećemo se",
+        "pl2": "krećete se",
+        "pl3": "kreću se"
+      }
+    }
   },
   "to_move_in": {
     "text": "useliti se",
@@ -1550,11 +2118,31 @@
     "aspect": "perfective"
   },
   "to_believe": {
-    "text": "verovati"
+    "text": "verovati",
+    "forms": {
+      "present": {
+        "sg1": "verujem",
+        "sg2": "veruješ",
+        "sg3": "veruje",
+        "pl1": "verujemo",
+        "pl2": "verujete",
+        "pl3": "veruju"
+      }
+    }
   },
   "to_bring": {
     "text": "doneti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "donesem",
+        "sg2": "doneseš",
+        "sg3": "donese",
+        "pl1": "donesemo",
+        "pl2": "donesete",
+        "pl3": "donesu"
+      }
+    }
   },
   "to_bring_up": {
     "text": "pomenuti",
@@ -1566,11 +2154,31 @@
   },
   "to_sit_down": {
     "text": "sesti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "sednem",
+        "sg2": "sedneš",
+        "sg3": "sedne",
+        "pl1": "sednemo",
+        "pl2": "sednete",
+        "pl3": "sednu"
+      }
+    }
   },
   "to_pay_for": {
     "text": "platiti za",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "platim za",
+        "sg2": "platiš za",
+        "sg3": "plati za",
+        "pl1": "platimo za",
+        "pl2": "platite za",
+        "pl3": "plate za"
+      }
+    }
   },
   "to_meet": {
     "text": "sresti",
@@ -1607,7 +2215,17 @@
   },
   "to_change": {
     "text": "promeniti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "promenim",
+        "sg2": "promeniš",
+        "sg3": "promeni",
+        "pl1": "promenimo",
+        "pl2": "promenite",
+        "pl3": "promene"
+      }
+    }
   },
   "to_lead": {
     "text": "voditi"
@@ -1621,21 +2239,61 @@
   },
   "to_add": {
     "text": "dodati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "dodam",
+        "sg2": "dodaš",
+        "sg3": "doda",
+        "pl1": "dodamo",
+        "pl2": "dodate",
+        "pl3": "dodaju"
+      }
+    }
   },
   "to_spend": {
-    "text": "trošiti"
+    "text": "trošiti",
+    "forms": {
+      "present": {
+        "sg1": "trošim",
+        "sg2": "trošiš",
+        "sg3": "troši",
+        "pl1": "trošimo",
+        "pl2": "trošite",
+        "pl3": "troše"
+      }
+    }
   },
   "to_grow_up": {
     "text": "odrastati"
   },
   "to_offer": {
     "text": "ponuditi",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "ponudim",
+        "sg2": "ponudiš",
+        "sg3": "ponudi",
+        "pl1": "ponudimo",
+        "pl2": "ponudite",
+        "pl3": "ponude"
+      }
+    }
   },
   "to_remember": {
     "text": "setiti se",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "setim se",
+        "sg2": "setiš se",
+        "sg3": "seti se",
+        "pl1": "setimo se",
+        "pl2": "setite se",
+        "pl3": "sete se"
+      }
+    }
   },
   "to_consider": {
     "text": "razmotriti",
@@ -1646,14 +2304,34 @@
     "aspect": "perfective"
   },
   "to_wait_for": {
-    "text": "čekati na"
+    "text": "čekati na",
+    "forms": {
+      "present": {
+        "sg1": "čekam na",
+        "sg2": "čekaš na",
+        "sg3": "čeka na",
+        "pl1": "čekamo na",
+        "pl2": "čekate na",
+        "pl3": "čekaju na"
+      }
+    }
   },
   "to_serve": {
     "text": "služiti"
   },
   "to_send": {
     "text": "poslati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "pošaljem",
+        "sg2": "pošalješ",
+        "sg3": "pošalje",
+        "pl1": "pošaljemo",
+        "pl2": "pošaljete",
+        "pl3": "pošalju"
+      }
+    }
   },
   "to_stay": {
     "text": "ostati",
@@ -1679,11 +2357,31 @@
   },
   "to_report": {
     "text": "prijaviti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "prijavim",
+        "sg2": "prijaviš",
+        "sg3": "prijavi",
+        "pl1": "prijavimo",
+        "pl2": "prijavite",
+        "pl3": "prijave"
+      }
+    }
   },
   "to_decide": {
     "text": "odlučiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "odlučim",
+        "sg2": "odlučiš",
+        "sg3": "odluči",
+        "pl1": "odlučimo",
+        "pl2": "odlučite",
+        "pl3": "odluče"
+      }
+    }
   },
   "to_break_down": {
     "text": "slomiti se",
@@ -1691,29 +2389,89 @@
   },
   "to_agree": {
     "text": "složiti se",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "složim se",
+        "sg2": "složiš se",
+        "sg3": "složi se",
+        "pl1": "složimo se",
+        "pl2": "složite se",
+        "pl3": "slože se"
+      }
+    }
   },
   "to_explain": {
     "text": "objasniti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "objasnim",
+        "sg2": "objasniš",
+        "sg3": "objasni",
+        "pl1": "objasnimo",
+        "pl2": "objasnite",
+        "pl3": "objasne"
+      }
+    }
   },
   "to_hope": {
-    "text": "nadati se"
+    "text": "nadati se",
+    "forms": {
+      "present": {
+        "sg1": "nadam se",
+        "sg2": "nadaš se",
+        "sg3": "nada se",
+        "pl1": "nadamo se",
+        "pl2": "nadate se",
+        "pl3": "nadaju se"
+      }
+    }
   },
   "to_develop": {
     "text": "razviti",
     "aspect": "perfective"
   },
   "to_fear": {
-    "text": "plašiti se"
+    "text": "plašiti se",
+    "forms": {
+      "present": {
+        "sg1": "plašim se",
+        "sg2": "plašiš se",
+        "sg3": "plaši se",
+        "pl1": "plašimo se",
+        "pl2": "plašite se",
+        "pl3": "plaše se"
+      }
+    }
   },
   "to_thank": {
     "text": "zahvaliti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "zahvalim",
+        "sg2": "zahvališ",
+        "sg3": "zahvali",
+        "pl1": "zahvalimo",
+        "pl2": "zahvalite",
+        "pl3": "zahvale"
+      }
+    }
   },
   "to_receive": {
     "text": "primiti",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "primim",
+        "sg2": "primiš",
+        "sg3": "primi",
+        "pl1": "primimo",
+        "pl2": "primite",
+        "pl3": "prime"
+      }
+    }
   },
   "to_join": {
     "text": "pridružiti se",
@@ -1782,28 +2540,36 @@
     "text": "odmah"
   },
   "before": {
-    "text": "pre"
+    "text": "pre",
+    "forms": null
   },
   "after": {
-    "text": "posle"
+    "text": "posle",
+    "forms": null
   },
   "under": {
-    "text": "ispod"
+    "text": "ispod",
+    "forms": null
   },
   "over": {
-    "text": "iznad"
+    "text": "iznad",
+    "forms": null
   },
   "behind": {
-    "text": "iza"
+    "text": "iza",
+    "forms": null
   },
   "in_front_of": {
-    "text": "ispred"
+    "text": "ispred",
+    "forms": null
   },
   "between": {
-    "text": "između"
+    "text": "između",
+    "forms": null
   },
   "beside": {
-    "text": "pored"
+    "text": "pored",
+    "forms": null
   },
   "in": {
     "text": "u",
@@ -1811,7 +2577,8 @@
     "note": "Ja sam *u* hotelu."
   },
   "inside": {
-    "text": "unutra"
+    "text": "unutra",
+    "forms": null
   },
   "on": {
     "text": "na",
@@ -1868,7 +2635,8 @@
     "note": "Idi *dole* niz stepenice."
   },
   "across": {
-    "text": "preko"
+    "text": "preko",
+    "forms": null
   },
   "sideways": {
     "text": "sa strane"
@@ -2255,7 +3023,19 @@
   },
   "school": {
     "text": "škola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "škola",
+        "gen": "škole",
+        "dat": "školi",
+        "acc": "školu",
+        "voc": "školo",
+        "ins": "školom",
+        "loc": "školi"
+      },
+      "plural": "škole"
+    }
   },
   "store": {
     "text": "prodavnica",
@@ -2299,7 +3079,19 @@
   },
   "country": {
     "text": "zemlja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "zemlja",
+        "gen": "zemlje",
+        "dat": "zemlji",
+        "acc": "zemlju",
+        "voc": "zemljo",
+        "ins": "zemljom",
+        "loc": "zemlji"
+      },
+      "plural": "zemlje"
+    }
   },
   "land": {
     "text": "zemljište",
@@ -2307,7 +3099,19 @@
   },
   "world": {
     "text": "svet",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "svet",
+        "gen": "sveta",
+        "dat": "svetu",
+        "acc": "svet",
+        "voc": "svete",
+        "ins": "svetom",
+        "loc": "svetu"
+      },
+      "plural": "svetovi"
+    }
   },
   "office": {
     "text": "kancelarija",
@@ -2376,7 +3180,22 @@
   },
   "thing": {
     "text": "stvar",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "stvar",
+        "gen": "stvari",
+        "dat": "stvari",
+        "acc": "stvar",
+        "voc": "stvari",
+        "ins": [
+          "stvarju",
+          "stvari"
+        ],
+        "loc": "stvari"
+      },
+      "plural": "stvari"
+    }
   },
   "car": {
     "text": "auto",
@@ -2415,7 +3234,19 @@
   },
   "book": {
     "text": "knjiga",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "knjiga",
+        "gen": "knjige",
+        "dat": "knjizi",
+        "acc": "knjigu",
+        "voc": "knjigo",
+        "ins": "knjigom",
+        "loc": "knjizi"
+      },
+      "plural": "knjige"
+    }
   },
   "money": {
     "text": "novac",
@@ -2521,7 +3352,25 @@
   },
   "computer": {
     "text": "računar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "računar",
+        "gen": "računara",
+        "dat": "računaru",
+        "acc": "računar",
+        "voc": [
+          "računaru",
+          "računare"
+        ],
+        "ins": [
+          "računarom",
+          "računarem"
+        ],
+        "loc": "računaru"
+      },
+      "plural": "računari"
+    }
   },
   "bed": {
     "text": "krevet",
@@ -2605,11 +3454,35 @@
   },
   "bag": {
     "text": "torba",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "torba",
+        "gen": "torbe",
+        "dat": "torbi",
+        "acc": "torbu",
+        "voc": "torbo",
+        "ins": "torbom",
+        "loc": "torbi"
+      },
+      "plural": "torbe"
+    }
   },
   "clothing": {
     "text": "odeća",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "odeća",
+        "gen": "odeće",
+        "dat": "odeći",
+        "acc": "odeću",
+        "voc": "odećo",
+        "ins": "odećom",
+        "loc": "odeći"
+      },
+      "plural": null
+    }
   },
   "time": {
     "text": "vreme",
@@ -2630,11 +3503,35 @@
   },
   "year": {
     "text": "godina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "godina",
+        "gen": "godine",
+        "dat": "godini",
+        "acc": "godinu",
+        "voc": "godino",
+        "ins": "godinom",
+        "loc": "godini"
+      },
+      "plural": "godine"
+    }
   },
   "month": {
     "text": "mesec",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "mesec",
+        "gen": "meseca",
+        "dat": "mesecu",
+        "acc": "mesec",
+        "voc": "meseče",
+        "ins": "mesecom",
+        "loc": "mesecu"
+      },
+      "plural": "meseci"
+    }
   },
   "week": {
     "text": "nedelja",
@@ -2726,7 +3623,19 @@
   },
   "sun": {
     "text": "sunce",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "sunce",
+        "gen": "sunca",
+        "dat": "suncu",
+        "acc": "sunce",
+        "voc": "sunce",
+        "ins": "suncem",
+        "loc": "suncu"
+      },
+      "plural": "sunca"
+    }
   },
   "moon": {
     "text": "mesec",
@@ -2734,11 +3643,35 @@
   },
   "sky": {
     "text": "nebo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "nebo",
+        "gen": "neba",
+        "dat": "nebu",
+        "acc": "nebo",
+        "voc": "nebo",
+        "ins": "nebom",
+        "loc": "nebu"
+      },
+      "plural": "nebesa"
+    }
   },
   "rain": {
     "text": "kiša",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "kiša",
+        "gen": "kiše",
+        "dat": "kiši",
+        "acc": "kišu",
+        "voc": "kišo",
+        "ins": "kišom",
+        "loc": "kiši"
+      },
+      "plural": "kiše"
+    }
   },
   "tree": {
     "text": "drvo",
@@ -2770,47 +3703,182 @@
   },
   "work_n": {
     "text": "posao",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "posao",
+        "gen": "posla",
+        "dat": "poslu",
+        "acc": "posao",
+        "voc": "posle",
+        "ins": "poslom",
+        "loc": "poslu"
+      },
+      "plural": "poslovi"
+    }
   },
   "job": {
     "text": "rad",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "rad",
+        "gen": "rada",
+        "dat": "radu",
+        "acc": "rad",
+        "voc": "rade",
+        "ins": "radom",
+        "loc": "radu"
+      },
+      "plural": "radovi"
+    }
   },
   "problem": {
     "text": "problem",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "problem",
+        "gen": "problema",
+        "dat": "problemu",
+        "acc": "problem",
+        "voc": "probleme",
+        "ins": "problemom",
+        "loc": "problemu"
+      },
+      "plural": "problemi"
+    }
   },
   "idea": {
     "text": "ideja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ideja",
+        "gen": "ideje",
+        "dat": "ideji",
+        "acc": "ideju",
+        "voc": "idejo",
+        "ins": "idejom",
+        "loc": "ideji"
+      },
+      "plural": "ideje"
+    }
   },
   "word": {
     "text": "reč",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "reč",
+        "gen": "reči",
+        "dat": "reči",
+        "acc": "reč",
+        "voc": "reči",
+        "ins": [
+          "rečju",
+          "reči"
+        ],
+        "loc": "reči"
+      },
+      "plural": "reči"
+    }
   },
   "number": {
     "text": "broj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "broj",
+        "gen": "broja",
+        "dat": "broju",
+        "acc": "broj",
+        "voc": "broju",
+        "ins": "brojem",
+        "loc": "broju"
+      },
+      "plural": "brojevi"
+    }
   },
   "name": {
     "text": "ime",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "ime",
+        "gen": "imena",
+        "dat": "imenu",
+        "acc": "ime",
+        "voc": "ime",
+        "ins": "imenom",
+        "loc": "imenu"
+      },
+      "plural": "imena"
+    }
   },
   "part": {
     "text": "deo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "deo",
+        "gen": "dela",
+        "dat": "delu",
+        "acc": "deo",
+        "voc": "dele",
+        "ins": "delom",
+        "loc": "delu"
+      },
+      "plural": "delovi"
+    }
   },
   "question": {
     "text": "pitanje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "pitanje",
+        "gen": "pitanja",
+        "dat": "pitanju",
+        "acc": "pitanje",
+        "voc": "pitanje",
+        "ins": "pitanjem",
+        "loc": "pitanju"
+      },
+      "plural": "pitanja"
+    }
   },
   "answer_n": {
     "text": "odgovor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "odgovor",
+        "gen": "odgovora",
+        "dat": "odgovoru",
+        "acc": "odgovor",
+        "voc": "odgovore",
+        "ins": "odgovorom",
+        "loc": "odgovoru"
+      },
+      "plural": "odgovori"
+    }
   },
   "reason": {
     "text": "razlog",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "razlog",
+        "gen": "razloga",
+        "dat": "razlogu",
+        "acc": "razlog",
+        "voc": "razlože",
+        "ins": "razlogom",
+        "loc": "razlogu"
+      },
+      "plural": "razlozi"
+    }
   },
   "good": {
     "m": "dobar",
@@ -3187,15 +4255,81 @@
   },
   "to_promise": {
     "imperfective": "obećavati",
-    "perfective": "obećati"
+    "perfective": "obećati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "obećavam",
+          "sg2": "obećavaš",
+          "sg3": "obećava",
+          "pl1": "obećavamo",
+          "pl2": "obećavate",
+          "pl3": "obećavaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "obećam",
+          "sg2": "obećaš",
+          "sg3": "obeća",
+          "pl1": "obećamo",
+          "pl2": "obećate",
+          "pl3": "obećaju"
+        }
+      }
+    }
   },
   "to_warn": {
     "imperfective": "upozoravati",
-    "perfective": "upozoriti"
+    "perfective": "upozoriti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "upozoravam",
+          "sg2": "upozoravaš",
+          "sg3": "upozorava",
+          "pl1": "upozoravamo",
+          "pl2": "upozoravate",
+          "pl3": "upozoravaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "upozorim",
+          "sg2": "upozoriš",
+          "sg3": "upozori",
+          "pl1": "upozorimo",
+          "pl2": "upozorite",
+          "pl3": "upozore"
+        }
+      }
+    }
   },
   "to_invite": {
     "imperfective": "pozivati",
-    "perfective": "pozvati"
+    "perfective": "pozvati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pozivam",
+          "sg2": "pozivaš",
+          "sg3": "poziva",
+          "pl1": "pozivamo",
+          "pl2": "pozivate",
+          "pl3": "pozivaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pozovem",
+          "sg2": "pozoveš",
+          "sg3": "pozove",
+          "pl1": "pozovemo",
+          "pl2": "pozovete",
+          "pl3": "pozovu"
+        }
+      }
+    }
   },
   "to_negotiate": {
     "text": "pregovarati"
@@ -3244,48 +4378,180 @@
   },
   "head": {
     "text": "glava",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "glava",
+        "gen": "glave",
+        "dat": "glavi",
+        "acc": "glavu",
+        "voc": "glavo",
+        "ins": "glavom",
+        "loc": "glavi"
+      },
+      "plural": "glave"
+    }
   },
   "hand": {
     "text": "ruka",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ruka",
+        "gen": "ruke",
+        "dat": "ruci",
+        "acc": "ruku",
+        "voc": "ruko",
+        "ins": "rukom",
+        "loc": "ruci"
+      },
+      "plural": "ruke"
+    }
   },
   "eye": {
     "text": "oko",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "oko",
+        "gen": "oka",
+        "dat": "oku",
+        "acc": "oko",
+        "voc": "oko",
+        "ins": "okom",
+        "loc": "oku"
+      },
+      "plural": "oči"
+    }
   },
   "mouth": {
     "text": "usta",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "usta",
+        "gen": "usta",
+        "dat": "ustima",
+        "acc": "usta",
+        "voc": "usta",
+        "ins": "ustima",
+        "loc": "ustima"
+      },
+      "plural": null
+    }
   },
   "leg": {
     "text": "noga",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "noga",
+        "gen": "noge",
+        "dat": "nozi",
+        "acc": "nogu",
+        "voc": "nogo",
+        "ins": "nogom",
+        "loc": "nozi"
+      },
+      "plural": "noge"
+    }
   },
   "arm": {
     "text": "ruka",
     "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ruka",
+        "gen": "ruke",
+        "dat": "ruci",
+        "acc": "ruku",
+        "voc": "ruko",
+        "ins": "rukom",
+        "loc": "ruci"
+      },
+      "plural": "ruke"
+    },
     "note": "also means hand"
   },
   "ear": {
     "text": "uvo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "uvo",
+        "gen": "uva",
+        "dat": "uvu",
+        "acc": "uvo",
+        "voc": "uvo",
+        "ins": "uvom",
+        "loc": "uvu"
+      },
+      "plural": "uši"
+    }
   },
   "nose": {
     "text": "nos",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "nos",
+        "gen": "nosa",
+        "dat": "nosu",
+        "acc": "nos",
+        "voc": "nose",
+        "ins": "nosom",
+        "loc": "nosu"
+      },
+      "plural": "nosevi"
+    }
   },
   "finger": {
     "text": "prst",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "prst",
+        "gen": "prsta",
+        "dat": "prstu",
+        "acc": "prst",
+        "voc": "prste",
+        "ins": "prstom",
+        "loc": "prstu"
+      },
+      "plural": "prsti"
+    }
   },
   "foot": {
     "text": "stopalo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "stopalo",
+        "gen": "stopala",
+        "dat": "stopalu",
+        "acc": "stopalo",
+        "voc": "stopalo",
+        "ins": "stopalom",
+        "loc": "stopalu"
+      },
+      "plural": "stopala"
+    }
   },
   "stomach": {
     "text": "stomak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "stomak",
+        "gen": "stomaka",
+        "dat": "stomaku",
+        "acc": "stomak",
+        "voc": "stomače",
+        "ins": "stomakom",
+        "loc": "stomaku"
+      },
+      "plural": "stomaci"
+    }
   },
   "shoulder": {
     "text": "rame",
@@ -3297,7 +4563,19 @@
   },
   "back_body": {
     "text": "leđa",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "leđa",
+        "gen": "leđa",
+        "dat": "leđima",
+        "acc": "leđa",
+        "voc": "leđa",
+        "ins": "leđima",
+        "loc": "leđima"
+      },
+      "plural": null
+    }
   },
   "neck": {
     "text": "vrat",
@@ -3313,7 +4591,19 @@
   },
   "hair": {
     "text": "kosa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "kosa",
+        "gen": "kose",
+        "dat": "kosi",
+        "acc": "kosu",
+        "voc": "koso",
+        "ins": "kosom",
+        "loc": "kosi"
+      },
+      "plural": "kose"
+    }
   },
   "tooth": {
     "text": "zub",
@@ -3345,35 +4635,131 @@
   },
   "shirt": {
     "text": "košulja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "košulja",
+        "gen": "košulje",
+        "dat": "košulji",
+        "acc": "košulju",
+        "voc": "košuljo",
+        "ins": "košuljom",
+        "loc": "košulji"
+      },
+      "plural": "košulje"
+    }
   },
   "pants": {
     "text": "pantalone",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "pantalone",
+        "gen": "pantalona",
+        "dat": "pantalonama",
+        "acc": "pantalone",
+        "voc": "pantalone",
+        "ins": "pantalonama",
+        "loc": "pantalonama"
+      },
+      "plural": null
+    }
   },
   "shoe": {
     "text": "cipela",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "cipela",
+        "gen": "cipele",
+        "dat": "cipeli",
+        "acc": "cipelu",
+        "voc": "cipelo",
+        "ins": "cipelom",
+        "loc": "cipeli"
+      },
+      "plural": "cipele"
+    }
   },
   "coat": {
     "text": "kaput",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kaput",
+        "gen": "kaputa",
+        "dat": "kaputu",
+        "acc": "kaput",
+        "voc": "kapute",
+        "ins": "kaputom",
+        "loc": "kaputu"
+      },
+      "plural": "kaputi"
+    }
   },
   "hat": {
     "text": "šešir",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "šešir",
+        "gen": "šešira",
+        "dat": "šeširu",
+        "acc": "šešir",
+        "voc": "šeširu",
+        "ins": "šeširom",
+        "loc": "šeširu"
+      },
+      "plural": "šeširi"
+    }
   },
   "dress": {
     "text": "haljina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "haljina",
+        "gen": "haljine",
+        "dat": "haljini",
+        "acc": "haljinu",
+        "voc": "haljino",
+        "ins": "haljinom",
+        "loc": "haljini"
+      },
+      "plural": "haljine"
+    }
   },
   "jacket": {
     "text": "jakna",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "jakna",
+        "gen": "jakne",
+        "dat": "jakni",
+        "acc": "jaknu",
+        "voc": "jakno",
+        "ins": "jaknom",
+        "loc": "jakni"
+      },
+      "plural": "jakne"
+    }
   },
   "sock": {
     "text": "čarapa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "čarapa",
+        "gen": "čarape",
+        "dat": "čarapi",
+        "acc": "čarapu",
+        "voc": "čarapo",
+        "ins": "čarapom",
+        "loc": "čarapi"
+      },
+      "plural": "čarape"
+    }
   },
   "boot": {
     "text": "čizma",
@@ -3393,7 +4779,19 @@
   },
   "skirt": {
     "text": "suknja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "suknja",
+        "gen": "suknje",
+        "dat": "suknji",
+        "acc": "suknju",
+        "voc": "suknjo",
+        "ins": "suknjom",
+        "loc": "suknji"
+      },
+      "plural": "suknje"
+    }
   },
   "milk": {
     "text": "mleko",
@@ -3550,11 +4948,35 @@
   },
   "tea": {
     "text": "čaj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "čaj",
+        "gen": "čaja",
+        "dat": "čaju",
+        "acc": "čaj",
+        "voc": "čaju",
+        "ins": "čajem",
+        "loc": "čaju"
+      },
+      "plural": "čajevi"
+    }
   },
   "juice": {
     "text": "sok",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sok",
+        "gen": "soka",
+        "dat": "soku",
+        "acc": "sok",
+        "voc": "soče",
+        "ins": "sokom",
+        "loc": "soku"
+      },
+      "plural": "sokovi"
+    }
   },
   "sugar": {
     "text": "šećer",
@@ -3595,43 +5017,163 @@
   },
   "butter": {
     "text": "puter",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "puter",
+        "gen": "putera",
+        "dat": "puteru",
+        "acc": "puter",
+        "voc": "putere",
+        "ins": "puterom",
+        "loc": "puteru"
+      },
+      "plural": null
+    }
   },
   "onion": {
     "text": "luk",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "luk",
+        "gen": "luka",
+        "dat": "luku",
+        "acc": "luk",
+        "voc": "luče",
+        "ins": "lukom",
+        "loc": "luku"
+      },
+      "plural": "lukovi"
+    }
   },
   "tomato": {
     "text": "paradajz",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "paradajz",
+        "gen": "paradajza",
+        "dat": "paradajzu",
+        "acc": "paradajz",
+        "voc": "paradajze",
+        "ins": "paradajzom",
+        "loc": "paradajzu"
+      },
+      "plural": "paradajzi"
+    }
   },
   "pepper": {
     "text": "paprika",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "paprika",
+        "gen": "paprike",
+        "dat": "paprici",
+        "acc": "papriku",
+        "voc": "papriko",
+        "ins": "paprikom",
+        "loc": "paprici"
+      },
+      "plural": "paprike"
+    }
   },
   "soup": {
     "text": "supa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "supa",
+        "gen": "supe",
+        "dat": "supi",
+        "acc": "supu",
+        "voc": "supo",
+        "ins": "supom",
+        "loc": "supi"
+      },
+      "plural": "supe"
+    }
   },
   "salad": {
     "text": "salata",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "salata",
+        "gen": "salate",
+        "dat": "salati",
+        "acc": "salatu",
+        "voc": "salato",
+        "ins": "salatom",
+        "loc": "salati"
+      },
+      "plural": "salate"
+    }
   },
   "oil": {
     "text": "ulje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "ulje",
+        "gen": "ulja",
+        "dat": "ulju",
+        "acc": "ulje",
+        "voc": "ulje",
+        "ins": "uljem",
+        "loc": "ulju"
+      },
+      "plural": null
+    }
   },
   "chocolate": {
     "text": "čokolada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "čokolada",
+        "gen": "čokolade",
+        "dat": "čokoladi",
+        "acc": "čokoladu",
+        "voc": "čokolado",
+        "ins": "čokoladom",
+        "loc": "čokoladi"
+      },
+      "plural": "čokolade"
+    }
   },
   "beer": {
     "text": "pivo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "pivo",
+        "gen": "piva",
+        "dat": "pivu",
+        "acc": "pivo",
+        "voc": "pivo",
+        "ins": "pivom",
+        "loc": "pivu"
+      },
+      "plural": "piva"
+    }
   },
   "wine": {
     "text": "vino",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "vino",
+        "gen": "vina",
+        "dat": "vinu",
+        "acc": "vino",
+        "voc": "vino",
+        "ins": "vinom",
+        "loc": "vinu"
+      },
+      "plural": "vina"
+    }
   },
   "cup": {
     "text": "šolja",
@@ -3686,7 +5228,19 @@
   },
   "bottle": {
     "text": "flaša",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "flaša",
+        "gen": "flaše",
+        "dat": "flaši",
+        "acc": "flašu",
+        "voc": "flašo",
+        "ins": "flašom",
+        "loc": "flaši"
+      },
+      "plural": "flaše"
+    }
   },
   "fork": {
     "text": "viljuška",
@@ -3722,7 +5276,19 @@
   },
   "bowl": {
     "text": "činija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "činija",
+        "gen": "činije",
+        "dat": "činiji",
+        "acc": "činiju",
+        "voc": "činijo",
+        "ins": "činijom",
+        "loc": "činiji"
+      },
+      "plural": "činije"
+    }
   },
   "glass_cup": {
     "text": "čaša",
@@ -3742,19 +5308,67 @@
   },
   "pot": {
     "text": "lonac",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "lonac",
+        "gen": "lonca",
+        "dat": "loncu",
+        "acc": "lonac",
+        "voc": "lonče",
+        "ins": "loncem",
+        "loc": "loncu"
+      },
+      "plural": "lonci"
+    }
   },
   "pan": {
     "text": "tiganj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "tiganj",
+        "gen": "tiganja",
+        "dat": "tiganju",
+        "acc": "tiganj",
+        "voc": "tiganju",
+        "ins": "tiganjem",
+        "loc": "tiganju"
+      },
+      "plural": "tiganji"
+    }
   },
   "box": {
     "text": "kutija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "kutija",
+        "gen": "kutije",
+        "dat": "kutiji",
+        "acc": "kutiju",
+        "voc": "kutijo",
+        "ins": "kutijom",
+        "loc": "kutiji"
+      },
+      "plural": "kutije"
+    }
   },
   "scissors": {
     "text": "makaze",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "makaze",
+        "gen": "makaza",
+        "dat": "makazama",
+        "acc": "makaze",
+        "voc": "makaze",
+        "ins": "makazama",
+        "loc": "makazama"
+      },
+      "plural": null
+    }
   },
   "kitchen": {
     "text": "kuhinja",
@@ -3806,15 +5420,51 @@
   },
   "apartment": {
     "text": "stan",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "stan",
+        "gen": "stana",
+        "dat": "stanu",
+        "acc": "stan",
+        "voc": "stane",
+        "ins": "stanom",
+        "loc": "stanu"
+      },
+      "plural": "stanovi"
+    }
   },
   "roof": {
     "text": "krov",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "krov",
+        "gen": "krova",
+        "dat": "krovu",
+        "acc": "krov",
+        "voc": "krove",
+        "ins": "krovom",
+        "loc": "krovu"
+      },
+      "plural": "krovovi"
+    }
   },
   "stairs": {
     "text": "stepenice",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "stepenice",
+        "gen": "stepenica",
+        "dat": "stepenicama",
+        "acc": "stepenice",
+        "voc": "stepenice",
+        "ins": "stepenicama",
+        "loc": "stepenicama"
+      },
+      "plural": null
+    }
   },
   "bedroom": {
     "text": "spavaća soba",
@@ -3850,11 +5500,35 @@
   },
   "clock": {
     "text": "sat",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sat",
+        "gen": "sata",
+        "dat": "satu",
+        "acc": "sat",
+        "voc": "sate",
+        "ins": "satom",
+        "loc": "satu"
+      },
+      "plural": "satovi"
+    }
   },
   "mirror": {
     "text": "ogledalo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "ogledalo",
+        "gen": "ogledala",
+        "dat": "ogledalu",
+        "acc": "ogledalo",
+        "voc": "ogledalo",
+        "ins": "ogledalom",
+        "loc": "ogledalu"
+      },
+      "plural": "ogledala"
+    }
   },
   "key": {
     "text": "ključ",
@@ -3874,23 +5548,86 @@
   },
   "soap": {
     "text": "sapun",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sapun",
+        "gen": "sapuna",
+        "dat": "sapunu",
+        "acc": "sapun",
+        "voc": "sapune",
+        "ins": "sapunom",
+        "loc": "sapunu"
+      },
+      "plural": "sapuni"
+    }
   },
   "towel": {
     "text": "peškir",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "peškir",
+        "gen": "peškira",
+        "dat": "peškiru",
+        "acc": "peškir",
+        "voc": "peškiru",
+        "ins": "peškirom",
+        "loc": "peškiru"
+      },
+      "plural": "peškiri"
+    }
   },
   "blanket": {
     "text": "ćebe",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "ćebe",
+        "gen": "ćebeta",
+        "dat": "ćebetu",
+        "acc": "ćebe",
+        "voc": "ćebe",
+        "ins": "ćebetom",
+        "loc": "ćebetu"
+      },
+      "plural": [
+        "ćebad",
+        "ćebeta"
+      ]
+    }
   },
   "pillow": {
     "text": "jastuk",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "jastuk",
+        "gen": "jastuka",
+        "dat": "jastuku",
+        "acc": "jastuk",
+        "voc": "jastuče",
+        "ins": "jastukom",
+        "loc": "jastuku"
+      },
+      "plural": "jastuci"
+    }
   },
   "pen": {
     "text": "olovka",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "olovka",
+        "gen": "olovke",
+        "dat": "olovci",
+        "acc": "olovku",
+        "voc": "olovko",
+        "ins": "olovkom",
+        "loc": "olovci"
+      },
+      "plural": "olovke"
+    }
   },
   "he": {
     "text": "on",
@@ -4099,19 +5836,70 @@
   },
   "spring": {
     "text": "proleće",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "proleće",
+        "gen": "proleća",
+        "dat": "proleću",
+        "acc": "proleće",
+        "voc": "proleće",
+        "ins": "prolećem",
+        "loc": "proleću"
+      },
+      "plural": "proleća"
+    }
   },
   "summer": {
     "text": "leto",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "leto",
+        "gen": "leta",
+        "dat": "letu",
+        "acc": "leto",
+        "voc": "leto",
+        "ins": "letom",
+        "loc": "letu"
+      },
+      "plural": "leta"
+    }
   },
   "autumn": {
     "text": "jesen",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "jesen",
+        "gen": "jeseni",
+        "dat": "jeseni",
+        "acc": "jesen",
+        "voc": "jeseni",
+        "ins": [
+          "jesenju",
+          "jeseni"
+        ],
+        "loc": "jeseni"
+      },
+      "plural": "jeseni"
+    }
   },
   "winter": {
     "text": "zima",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "zima",
+        "gen": "zime",
+        "dat": "zimi",
+        "acc": "zimu",
+        "voc": "zimo",
+        "ins": "zimom",
+        "loc": "zimi"
+      },
+      "plural": "zime"
+    }
   },
   "monday": {
     "text": "ponedeljak",
@@ -4227,51 +6015,195 @@
   },
   "january": {
     "text": "januar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "januar",
+        "gen": "januara",
+        "dat": "januaru",
+        "acc": "januar",
+        "voc": "januare",
+        "ins": "januarom",
+        "loc": "januaru"
+      },
+      "plural": "januari"
+    }
   },
   "february": {
     "text": "februar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "februar",
+        "gen": "februara",
+        "dat": "februaru",
+        "acc": "februar",
+        "voc": "februare",
+        "ins": "februarom",
+        "loc": "februaru"
+      },
+      "plural": "februari"
+    }
   },
   "march": {
     "text": "mart",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "mart",
+        "gen": "marta",
+        "dat": "martu",
+        "acc": "mart",
+        "voc": "marte",
+        "ins": "martom",
+        "loc": "martu"
+      },
+      "plural": null
+    }
   },
   "april": {
     "text": "april",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "april",
+        "gen": "aprila",
+        "dat": "aprilu",
+        "acc": "april",
+        "voc": "aprile",
+        "ins": "aprilom",
+        "loc": "aprilu"
+      },
+      "plural": "aprili"
+    }
   },
   "may": {
     "text": "maj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "maj",
+        "gen": "maja",
+        "dat": "maju",
+        "acc": "maj",
+        "voc": "maju",
+        "ins": "majem",
+        "loc": "maju"
+      },
+      "plural": "majevi"
+    }
   },
   "june": {
     "text": "jun",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "jun",
+        "gen": "juna",
+        "dat": "junu",
+        "acc": "jun",
+        "voc": "junu",
+        "ins": "junom",
+        "loc": "junu"
+      },
+      "plural": "juni"
+    }
   },
   "july": {
     "text": "jul",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "jul",
+        "gen": "jula",
+        "dat": "julu",
+        "acc": "jul",
+        "voc": "jule",
+        "ins": "julom",
+        "loc": "julu"
+      },
+      "plural": "juli"
+    }
   },
   "august": {
     "text": "avgust",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "avgust",
+        "gen": "avgusta",
+        "dat": "avgustu",
+        "acc": "avgust",
+        "voc": "avguste",
+        "ins": "avgustom",
+        "loc": "avgustu"
+      },
+      "plural": "avgusti"
+    }
   },
   "september": {
     "text": "septembar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "septembar",
+        "gen": "septembra",
+        "dat": "septembru",
+        "acc": "septembar",
+        "voc": "septembre",
+        "ins": "septembrom",
+        "loc": "septembru"
+      },
+      "plural": "septembri"
+    }
   },
   "october": {
     "text": "oktobar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "oktobar",
+        "gen": "oktobra",
+        "dat": "oktobru",
+        "acc": "oktobar",
+        "voc": "oktobre",
+        "ins": "oktobrom",
+        "loc": "oktobru"
+      },
+      "plural": "oktobri"
+    }
   },
   "november": {
     "text": "novembar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "novembar",
+        "gen": "novembra",
+        "dat": "novembru",
+        "acc": "novembar",
+        "voc": "novembre",
+        "ins": "novembrom",
+        "loc": "novembru"
+      },
+      "plural": "novembri"
+    }
   },
   "december": {
     "text": "decembar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "decembar",
+        "gen": "decembra",
+        "dat": "decembru",
+        "acc": "decembar",
+        "voc": "decembre",
+        "ins": "decembrom",
+        "loc": "decembru"
+      },
+      "plural": "decembri"
+    }
   },
   "bird": {
     "text": "ptica",
@@ -4347,15 +6279,51 @@
   },
   "cloud": {
     "text": "oblak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "oblak",
+        "gen": "oblaka",
+        "dat": "oblaku",
+        "acc": "oblak",
+        "voc": "oblače",
+        "ins": "oblakom",
+        "loc": "oblaku"
+      },
+      "plural": "oblaci"
+    }
   },
   "snow": {
     "text": "sneg",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sneg",
+        "gen": "snega",
+        "dat": "snegu",
+        "acc": "sneg",
+        "voc": "sneže",
+        "ins": "snegom",
+        "loc": "snegu"
+      },
+      "plural": null
+    }
   },
   "wind": {
     "text": "vetar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vetar",
+        "gen": "vetra",
+        "dat": "vetru",
+        "acc": "vetar",
+        "voc": "vetre",
+        "ins": "vetrom",
+        "loc": "vetru"
+      },
+      "plural": "vetrovi"
+    }
   },
   "star": {
     "text": "zvezda",
@@ -4367,7 +6335,19 @@
   },
   "ice": {
     "text": "led",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "led",
+        "gen": "leda",
+        "dat": "ledu",
+        "acc": "led",
+        "voc": "ledu",
+        "ins": "ledom",
+        "loc": "ledu"
+      },
+      "plural": null
+    }
   },
   "forest": {
     "text": "šuma",
@@ -4379,11 +6359,35 @@
   },
   "storm": {
     "text": "oluja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "oluja",
+        "gen": "oluje",
+        "dat": "oluji",
+        "acc": "oluju",
+        "voc": "olujo",
+        "ins": "olujom",
+        "loc": "oluji"
+      },
+      "plural": "oluje"
+    }
   },
   "weather": {
     "text": "vreme",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "vreme",
+        "gen": "vremena",
+        "dat": "vremenu",
+        "acc": "vreme",
+        "voc": "vreme",
+        "ins": "vremenom",
+        "loc": "vremenu"
+      },
+      "plural": null
+    }
   },
   "grass": {
     "text": "trava",
@@ -4395,23 +6399,83 @@
   },
   "teacher": {
     "text": "učitelj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "učitelj",
+        "gen": "učitelja",
+        "dat": "učitelju",
+        "acc": "učitelja",
+        "voc": "učitelju",
+        "ins": "učiteljem",
+        "loc": "učitelju"
+      },
+      "plural": "učitelji"
+    }
   },
   "student": {
     "text": "student",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "student",
+        "gen": "studenta",
+        "dat": "studentu",
+        "acc": "studenta",
+        "voc": "studente",
+        "ins": "studentom",
+        "loc": "studentu"
+      },
+      "plural": "studenti"
+    }
   },
   "nurse": {
     "text": "medicinska sestra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "medicinska sestra",
+        "gen": "medicinske sestre",
+        "dat": "medicinskoj sestri",
+        "acc": "medicinsku sestru",
+        "voc": "medicinska sestro",
+        "ins": "medicinskom sestrom",
+        "loc": "medicinskoj sestri"
+      },
+      "plural": "medicinske sestre"
+    }
   },
   "driver": {
     "text": "vozač",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vozač",
+        "gen": "vozača",
+        "dat": "vozaču",
+        "acc": "vozača",
+        "voc": "vozaču",
+        "ins": "vozačem",
+        "loc": "vozaču"
+      },
+      "plural": "vozači"
+    }
   },
   "worker": {
     "text": "radnik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "radnik",
+        "gen": "radnika",
+        "dat": "radniku",
+        "acc": "radnika",
+        "voc": "radniče",
+        "ins": "radnikom",
+        "loc": "radniku"
+      },
+      "plural": "radnici"
+    }
   },
   "bank": {
     "text": "banka",
@@ -4464,7 +6528,19 @@
   },
   "neighbor": {
     "text": "komšija",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "komšija",
+        "gen": "komšije",
+        "dat": "komšiji",
+        "acc": "komšiju",
+        "voc": "komšijo",
+        "ins": "komšijom",
+        "loc": "komšiji"
+      },
+      "plural": "komšije"
+    }
   },
   "parent": {
     "text": "roditelj",
@@ -4485,35 +6561,131 @@
   },
   "farmer": {
     "text": "farmer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "farmer",
+        "gen": "farmera",
+        "dat": "farmeru",
+        "acc": "farmera",
+        "voc": "farmeru",
+        "ins": "farmerom",
+        "loc": "farmeru"
+      },
+      "plural": "farmeri"
+    }
   },
   "engineer": {
     "text": "inženjer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "inženjer",
+        "gen": "inženjera",
+        "dat": "inženjeru",
+        "acc": "inženjera",
+        "voc": "inženjeru",
+        "ins": "inženjerom",
+        "loc": "inženjeru"
+      },
+      "plural": "inženjeri"
+    }
   },
   "lawyer": {
     "text": "advokat",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "advokat",
+        "gen": "advokata",
+        "dat": "advokatu",
+        "acc": "advokata",
+        "voc": "advokate",
+        "ins": "advokatom",
+        "loc": "advokatu"
+      },
+      "plural": "advokati"
+    }
   },
   "soldier": {
     "text": "vojnik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vojnik",
+        "gen": "vojnika",
+        "dat": "vojniku",
+        "acc": "vojnika",
+        "voc": "vojniče",
+        "ins": "vojnikom",
+        "loc": "vojniku"
+      },
+      "plural": "vojnici"
+    }
   },
   "waiter": {
     "text": "konobar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "konobar",
+        "gen": "konobara",
+        "dat": "konobaru",
+        "acc": "konobara",
+        "voc": "konobaru",
+        "ins": "konobarom",
+        "loc": "konobaru"
+      },
+      "plural": "konobari"
+    }
   },
   "artist": {
     "text": "umetnik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "umetnik",
+        "gen": "umetnika",
+        "dat": "umetniku",
+        "acc": "umetnika",
+        "voc": "umetniče",
+        "ins": "umetnikom",
+        "loc": "umetniku"
+      },
+      "plural": "umetnici"
+    }
   },
   "boss": {
     "text": "šef",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "šef",
+        "gen": "šefa",
+        "dat": "šefu",
+        "acc": "šefa",
+        "voc": "šefe",
+        "ins": "šefom",
+        "loc": "šefu"
+      },
+      "plural": "šefovi"
+    }
   },
   "church": {
     "text": "crkva",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "crkva",
+        "gen": "crkve",
+        "dat": "crkvi",
+        "acc": "crkvu",
+        "voc": "crkvo",
+        "ins": "crkvom",
+        "loc": "crkvi"
+      },
+      "plural": "crkve"
+    }
   },
   "market": {
     "text": "pijaca",
@@ -4565,7 +6737,19 @@
   },
   "bicycle": {
     "text": "bicikl",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "bicikl",
+        "gen": "bicikla",
+        "dat": "biciklu",
+        "acc": "bicikl",
+        "voc": "bicikle",
+        "ins": "biciklom",
+        "loc": "biciklu"
+      },
+      "plural": "bicikli"
+    }
   },
   "taxi": {
     "text": "taksi",
@@ -4607,23 +6791,86 @@
   },
   "passport": {
     "text": "pasoš",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "pasoš",
+        "gen": "pasoša",
+        "dat": "pasošu",
+        "acc": "pasoš",
+        "voc": "pasošu",
+        "ins": "pasošem",
+        "loc": "pasošu"
+      },
+      "plural": "pasoši"
+    }
   },
   "luggage": {
     "text": "prtljag",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "prtljag",
+        "gen": "prtljaga",
+        "dat": "prtljagu",
+        "acc": "prtljag",
+        "voc": "prtljaže",
+        "ins": "prtljagom",
+        "loc": "prtljagu"
+      },
+      "plural": null
+    }
   },
   "reservation": {
     "text": "rezervacija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "rezervacija",
+        "gen": "rezervacije",
+        "dat": "rezervaciji",
+        "acc": "rezervaciju",
+        "voc": "rezervacijo",
+        "ins": "rezervacijom",
+        "loc": "rezervaciji"
+      },
+      "plural": "rezervacije"
+    }
   },
   "visa": {
     "text": "viza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "viza",
+        "gen": "vize",
+        "dat": "vizi",
+        "acc": "vizu",
+        "voc": "vizo",
+        "ins": "vizom",
+        "loc": "vizi"
+      },
+      "plural": "vize"
+    }
   },
   "currency_exchange": {
     "text": "menjačnica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "menjačnica",
+        "gen": "menjačnice",
+        "dat": "menjačnici",
+        "acc": "menjačnicu",
+        "voc": [
+          "menjačnice",
+          "menjačnico"
+        ],
+        "ins": "menjačnicom",
+        "loc": "menjačnici"
+      },
+      "plural": "menjačnice"
+    }
   },
   "map": {
     "text": "mapa",
@@ -4659,7 +6906,22 @@
   },
   "boat": {
     "text": "čamac",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "čamac",
+        "gen": "čamca",
+        "dat": "čamcu",
+        "acc": "čamac",
+        "voc": [
+          "čamče",
+          "čamcu"
+        ],
+        "ins": "čamcem",
+        "loc": "čamcu"
+      },
+      "plural": "čamci"
+    }
   },
   "bridge": {
     "text": "most",
@@ -4695,31 +6957,115 @@
   },
   "customs": {
     "text": "carina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "carina",
+        "gen": "carine",
+        "dat": "carini",
+        "acc": "carinu",
+        "voc": "carino",
+        "ins": "carinom",
+        "loc": "carini"
+      },
+      "plural": "carine"
+    }
   },
   "embassy": {
     "text": "ambasada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ambasada",
+        "gen": "ambasade",
+        "dat": "ambasadi",
+        "acc": "ambasadu",
+        "voc": "ambasado",
+        "ins": "ambasadom",
+        "loc": "ambasadi"
+      },
+      "plural": "ambasade"
+    }
   },
   "hostel": {
     "text": "hostel",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "hostel",
+        "gen": "hostela",
+        "dat": "hostelu",
+        "acc": "hostel",
+        "voc": "hostele",
+        "ins": "hostelom",
+        "loc": "hostelu"
+      },
+      "plural": "hosteli"
+    }
   },
   "guide": {
     "text": "vodič",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vodič",
+        "gen": "vodiča",
+        "dat": "vodiču",
+        "acc": "vodiča",
+        "voc": "vodiču",
+        "ins": "vodičem",
+        "loc": "vodiču"
+      },
+      "plural": "vodiči"
+    }
   },
   "destination": {
     "text": "odredište",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "odredište",
+        "gen": "odredišta",
+        "dat": "odredištu",
+        "acc": "odredište",
+        "voc": "odredište",
+        "ins": "odredištem",
+        "loc": "odredištu"
+      },
+      "plural": "odredišta"
+    }
   },
   "account": {
     "text": "račun",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "račun",
+        "gen": "računa",
+        "dat": "računu",
+        "acc": "račun",
+        "voc": "račune",
+        "ins": "računom",
+        "loc": "računu"
+      },
+      "plural": "računi"
+    }
   },
   "transfer": {
     "text": "transfer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "transfer",
+        "gen": "transfera",
+        "dat": "transferu",
+        "acc": "transfer",
+        "voc": "transferu",
+        "ins": "transferom",
+        "loc": "transferu"
+      },
+      "plural": "transferi"
+    }
   },
   "receipt": {
     "text": "račun",
@@ -4740,7 +7086,19 @@
   },
   "tax": {
     "text": "porez",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "porez",
+        "gen": "poreza",
+        "dat": "porezu",
+        "acc": "porez",
+        "voc": "porezu",
+        "ins": "porezom",
+        "loc": "porezu"
+      },
+      "plural": "porezi"
+    }
   },
   "and": {
     "text": "i",
@@ -4970,7 +7328,19 @@
   },
   "accident_car": {
     "text": "udes",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "udes",
+        "gen": "udesa",
+        "dat": "udesu",
+        "acc": "udes",
+        "voc": "udese",
+        "ins": "udesom",
+        "loc": "udesu"
+      },
+      "plural": "udesi"
+    }
   },
   "actor": {
     "text": "glumac",
@@ -5163,7 +7533,19 @@
   },
   "chance": {
     "text": "šansa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "šansa",
+        "gen": "šanse",
+        "dat": "šansi",
+        "acc": "šansu",
+        "voc": "šanso",
+        "ins": "šansom",
+        "loc": "šansi"
+      },
+      "plural": "šanse"
+    }
   },
   "channel": {
     "text": "kanal",
@@ -5280,7 +7662,22 @@
   },
   "credit_card": {
     "text": "kreditna kartica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "kreditna kartica",
+        "gen": "kreditne kartice",
+        "dat": "kreditnoj kartici",
+        "acc": "kreditnu karticu",
+        "voc": [
+          "kreditna kartice",
+          "kreditna kartico"
+        ],
+        "ins": "kreditnom karticom",
+        "loc": "kreditnoj kartici"
+      },
+      "plural": "kreditne kartice"
+    }
   },
   "crime": {
     "text": "zločin",
@@ -5297,7 +7694,19 @@
   },
   "currency": {
     "text": "valuta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "valuta",
+        "gen": "valute",
+        "dat": "valuti",
+        "acc": "valutu",
+        "voc": "valuto",
+        "ins": "valutom",
+        "loc": "valuti"
+      },
+      "plural": "valute"
+    }
   },
   "data": {
     "text": "podaci",
@@ -5445,7 +7854,19 @@
   },
   "exchange_rate": {
     "text": "kurs",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kurs",
+        "gen": "kursa",
+        "dat": "kursu",
+        "acc": "kurs",
+        "voc": "kursu",
+        "ins": "kursom",
+        "loc": "kursu"
+      },
+      "plural": "kursevi"
+    }
   },
   "exercise": {
     "text": "vežba",
@@ -5457,7 +7878,19 @@
   },
   "experience": {
     "text": "iskustvo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "iskustvo",
+        "gen": "iskustva",
+        "dat": "iskustvu",
+        "acc": "iskustvo",
+        "voc": "iskustvo",
+        "ins": "iskustvom",
+        "loc": "iskustvu"
+      },
+      "plural": "iskustva"
+    }
   },
   "experiment": {
     "text": "eksperiment",
@@ -5465,7 +7898,22 @@
   },
   "fact": {
     "text": "činjenica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "činjenica",
+        "gen": "činjenice",
+        "dat": "činjenici",
+        "acc": "činjenicu",
+        "voc": [
+          "činjenice",
+          "činjenico"
+        ],
+        "ins": "činjenicom",
+        "loc": "činjenici"
+      },
+      "plural": "činjenice"
+    }
   },
   "failure": {
     "text": "neuspeh",
@@ -5485,7 +7933,19 @@
   },
   "fever": {
     "text": "groznica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "groznica",
+        "gen": "groznice",
+        "dat": "groznici",
+        "acc": "groznicu",
+        "voc": "groznice",
+        "ins": "groznicom",
+        "loc": "groznici"
+      },
+      "plural": "groznice"
+    }
   },
   "field": {
     "text": "polje",
@@ -5517,7 +7977,19 @@
   },
   "freedom": {
     "text": "sloboda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "sloboda",
+        "gen": "slobode",
+        "dat": "slobodi",
+        "acc": "slobodu",
+        "voc": "slobodo",
+        "ins": "slobodom",
+        "loc": "slobodi"
+      },
+      "plural": "slobode"
+    }
   },
   "frog": {
     "text": "žaba",
@@ -5585,7 +8057,19 @@
   },
   "gym": {
     "text": "teretana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "teretana",
+        "gen": "teretane",
+        "dat": "teretani",
+        "acc": "teretanu",
+        "voc": "teretano",
+        "ins": "teretanom",
+        "loc": "teretani"
+      },
+      "plural": "teretane"
+    }
   },
   "hammer": {
     "text": "čekić",
@@ -5661,7 +8145,19 @@
   },
   "insurance": {
     "text": "osiguranje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "osiguranje",
+        "gen": "osiguranja",
+        "dat": "osiguranju",
+        "acc": "osiguranje",
+        "voc": "osiguranje",
+        "ins": "osiguranjem",
+        "loc": "osiguranju"
+      },
+      "plural": "osiguranja"
+    }
   },
   "interface": {
     "text": "interfejs",
@@ -5730,7 +8226,19 @@
   },
   "language": {
     "text": "jezik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "jezik",
+        "gen": "jezika",
+        "dat": "jeziku",
+        "acc": "jezik",
+        "voc": "jeziče",
+        "ins": "jezikom",
+        "loc": "jeziku"
+      },
+      "plural": "jezici"
+    }
   },
   "law": {
     "text": "zakon",
@@ -5754,7 +8262,19 @@
   },
   "letter": {
     "text": "pismo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "pismo",
+        "gen": "pisma",
+        "dat": "pismu",
+        "acc": "pismo",
+        "voc": "pismo",
+        "ins": "pismom",
+        "loc": "pismu"
+      },
+      "plural": "pisma"
+    }
   },
   "libido": {
     "text": "libido",
@@ -5770,7 +8290,22 @@
   },
   "lie_n": {
     "text": "laž",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "laž",
+        "gen": "laži",
+        "dat": "laži",
+        "acc": "laž",
+        "voc": "laži",
+        "ins": [
+          "lažju",
+          "laži"
+        ],
+        "loc": "laži"
+      },
+      "plural": "laži"
+    }
   },
   "liver": {
     "text": "jetra",
@@ -5778,7 +8313,19 @@
   },
   "loan": {
     "text": "zajam",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "zajam",
+        "gen": "zajma",
+        "dat": "zajmu",
+        "acc": "zajam",
+        "voc": "zajme",
+        "ins": "zajmom",
+        "loc": "zajmu"
+      },
+      "plural": "zajmovi"
+    }
   },
   "lock_n": {
     "text": "brava",
@@ -5835,7 +8382,19 @@
   },
   "message": {
     "text": "poruka",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "poruka",
+        "gen": "poruke",
+        "dat": "poruci",
+        "acc": "poruku",
+        "voc": "poruko",
+        "ins": "porukom",
+        "loc": "poruci"
+      },
+      "plural": "poruke"
+    }
   },
   "metal": {
     "text": "metal",
@@ -5888,7 +8447,19 @@
   },
   "news": {
     "text": "vesti",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "vesti",
+        "gen": "vesti",
+        "dat": "vestima",
+        "acc": "vesti",
+        "voc": "vesti",
+        "ins": "vestima",
+        "loc": "vestima"
+      },
+      "plural": null
+    }
   },
   "nightstand": {
     "text": "noćni stočić",
@@ -5924,7 +8495,22 @@
   },
   "pain": {
     "text": "bol",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "bol",
+        "gen": "boli",
+        "dat": "boli",
+        "acc": "bol",
+        "voc": "boli",
+        "ins": [
+          "bolju",
+          "boli"
+        ],
+        "loc": "boli"
+      },
+      "plural": "boli"
+    }
   },
   "pancreas": {
     "text": "gušterača",
@@ -5996,7 +8582,19 @@
   },
   "place": {
     "text": "mesto",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "mesto",
+        "gen": "mesta",
+        "dat": "mestu",
+        "acc": "mesto",
+        "voc": "mesto",
+        "ins": "mestom",
+        "loc": "mestu"
+      },
+      "plural": "mesta"
+    }
   },
   "plastic": {
     "text": "plastika",
@@ -6020,7 +8618,22 @@
   },
   "power": {
     "text": "moć",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "moć",
+        "gen": "moći",
+        "dat": "moći",
+        "acc": "moć",
+        "voc": "moći",
+        "ins": [
+          "moću",
+          "moći"
+        ],
+        "loc": "moći"
+      },
+      "plural": "moći"
+    }
   },
   "prescription": {
     "text": "recept",
@@ -6100,7 +8713,19 @@
   },
   "salary": {
     "text": "plata",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "plata",
+        "gen": "plate",
+        "dat": "plati",
+        "acc": "platu",
+        "voc": "plato",
+        "ins": "platom",
+        "loc": "plati"
+      },
+      "plural": "plate"
+    }
   },
   "sauce": {
     "text": "sos",
@@ -6148,7 +8773,22 @@
   },
   "secret": {
     "text": "tajnost",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "tajnost",
+        "gen": "tajnosti",
+        "dat": "tajnosti",
+        "acc": "tajnost",
+        "voc": "tajnosti",
+        "ins": [
+          "tajnošću",
+          "tajnosti"
+        ],
+        "loc": "tajnosti"
+      },
+      "plural": "tajnosti"
+    }
   },
   "seduce": {
     "text": "zavođenje",
@@ -6228,7 +8868,19 @@
   },
   "speech": {
     "text": "govor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "govor",
+        "gen": "govora",
+        "dat": "govoru",
+        "acc": "govor",
+        "voc": "govore",
+        "ins": "govorom",
+        "loc": "govoru"
+      },
+      "plural": "govori"
+    }
   },
   "speed": {
     "text": "brzina",
@@ -6252,7 +8904,19 @@
   },
   "story": {
     "text": "priča",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "priča",
+        "gen": "priče",
+        "dat": "priči",
+        "acc": "priču",
+        "voc": "pričo",
+        "ins": "pričom",
+        "loc": "priči"
+      },
+      "plural": "priče"
+    }
   },
   "strategy": {
     "text": "strategija",
@@ -6301,7 +8965,19 @@
   },
   "temperature": {
     "text": "temperatura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "temperatura",
+        "gen": "temperature",
+        "dat": "temperaturi",
+        "acc": "temperaturu",
+        "voc": "temperaturo",
+        "ins": "temperaturom",
+        "loc": "temperaturi"
+      },
+      "plural": "temperature"
+    }
   },
   "textbook": {
     "text": "udžbenik",
@@ -6365,7 +9041,19 @@
   },
   "truth": {
     "text": "istina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "istina",
+        "gen": "istine",
+        "dat": "istini",
+        "acc": "istinu",
+        "voc": "istino",
+        "ins": "istinom",
+        "loc": "istini"
+      },
+      "plural": "istine"
+    }
   },
   "turquoise": {
     "m": "tirkizni",
@@ -6430,7 +9118,19 @@
   },
   "voice": {
     "text": "glas",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "glas",
+        "gen": "glasa",
+        "dat": "glasu",
+        "acc": "glas",
+        "voc": "glase",
+        "ins": "glasom",
+        "loc": "glasu"
+      },
+      "plural": "glasovi"
+    }
   },
   "volcano": {
     "text": "vulkan",
@@ -6454,7 +9154,25 @@
   },
   "way": {
     "text": "put",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "put",
+        "gen": "puta",
+        "dat": "putu",
+        "acc": "put",
+        "voc": "pute",
+        "ins": [
+          "putem",
+          "putom"
+        ],
+        "loc": "putu"
+      },
+      "plural": [
+        "putevi",
+        "putovi"
+      ]
+    }
   },
   "website": {
     "text": "veb sajt",
@@ -6502,7 +9220,19 @@
   },
   "atm": {
     "text": "bankomat",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "bankomat",
+        "gen": "bankomata",
+        "dat": "bankomatu",
+        "acc": "bankomat",
+        "voc": "bankomate",
+        "ins": "bankomatom",
+        "loc": "bankomatu"
+      },
+      "plural": "bankomati"
+    }
   },
   "open": {
     "m": "otvoren",
@@ -7623,23 +10353,92 @@
   },
   "body": {
     "text": "telo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "telo",
+        "gen": "tela",
+        "dat": "telu",
+        "acc": "telo",
+        "voc": "telo",
+        "ins": "telom",
+        "loc": "telu"
+      },
+      "plural": [
+        "tela",
+        "telesa"
+      ]
+    }
   },
   "face": {
     "text": "lice",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "lice",
+        "gen": "lica",
+        "dat": "licu",
+        "acc": "lice",
+        "voc": "lice",
+        "ins": "licem",
+        "loc": "licu"
+      },
+      "plural": "lica"
+    }
   },
   "t_shirt": {
     "text": "majica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "majica",
+        "gen": "majice",
+        "dat": "majici",
+        "acc": "majicu",
+        "voc": [
+          "majice",
+          "majico"
+        ],
+        "ins": "majicom",
+        "loc": "majici"
+      },
+      "plural": "majice"
+    }
   },
   "jeans": {
     "text": "farmerke",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "farmerke",
+        "gen": "farmerki",
+        "dat": "farmerkama",
+        "acc": "farmerke",
+        "voc": "farmerke",
+        "ins": "farmerkama",
+        "loc": "farmerkama"
+      },
+      "plural": null
+    }
   },
   "sweater": {
     "text": "džemper",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "džemper",
+        "gen": "džempera",
+        "dat": "džemperu",
+        "acc": "džemper",
+        "voc": [
+          "džemperu",
+          "džempere"
+        ],
+        "ins": "džemperom",
+        "loc": "džemperu"
+      },
+      "plural": "džemperi"
+    }
   },
   "ever": {
     "text": "ikada"
@@ -7654,7 +10453,8 @@
     "text": "opet"
   },
   "during": {
-    "text": "tokom"
+    "text": "tokom",
+    "forms": null
   },
   "since": {
     "text": "otkad"
@@ -7710,7 +10510,17 @@
     "text": "definitivno"
   },
   "should": {
-    "text": "trebalo bi"
+    "text": "trebalo bi",
+    "forms": {
+      "present": {
+        "sg1": null,
+        "sg2": null,
+        "sg3": "trebalo bi",
+        "pl1": null,
+        "pl2": null,
+        "pl3": null
+      }
+    }
   },
   "second": {
     "m": "drugi",
@@ -7739,31 +10549,161 @@
     "text": "upravo"
   },
   "something": {
-    "text": "nešto"
+    "text": "nešto",
+    "forms": {
+      "cases": {
+        "gen": "nečega",
+        "dat": "nečemu",
+        "acc": "nešto",
+        "ins": "nečim"
+      },
+      "short": null
+    }
   },
   "anything": {
-    "text": "bilo šta"
+    "text": "bilo šta",
+    "forms": {
+      "cases": {
+        "gen": "bilo čega",
+        "dat": "bilo čemu",
+        "acc": "bilo šta",
+        "ins": [
+          "bilo čim",
+          "bilo čime"
+        ]
+      },
+      "short": null
+    }
   },
   "nothing": {
-    "text": "ništa"
+    "text": "ništa",
+    "forms": {
+      "cases": {
+        "gen": "ničega",
+        "dat": "ničemu",
+        "acc": "ništa",
+        "ins": "ničim"
+      },
+      "short": null
+    }
   },
   "everything": {
-    "text": "sve stvari"
+    "text": "sve stvari",
+    "forms": {
+      "cases": {
+        "gen": "svih stvari",
+        "dat": "svim stvarima",
+        "acc": "sve stvari",
+        "ins": "svim stvarima"
+      },
+      "short": null
+    }
   },
   "someone": {
-    "text": "neko"
+    "text": "neko",
+    "forms": {
+      "cases": {
+        "gen": [
+          "nekoga",
+          "nekog"
+        ],
+        "dat": [
+          "nekome",
+          "nekomu",
+          "nekom"
+        ],
+        "acc": [
+          "nekoga",
+          "nekog"
+        ],
+        "ins": "nekim"
+      },
+      "short": null
+    }
   },
   "anyone": {
-    "text": "bilo ko"
+    "text": "bilo ko",
+    "forms": {
+      "cases": {
+        "gen": [
+          "bilo koga",
+          "bilo kog"
+        ],
+        "dat": [
+          "bilo kome",
+          "bilo komu",
+          "bilo kom"
+        ],
+        "acc": [
+          "bilo koga",
+          "bilo kog"
+        ],
+        "ins": [
+          "bilo kim",
+          "bilo kime"
+        ]
+      },
+      "short": null
+    }
   },
   "everyone": {
-    "text": "svako"
+    "text": "svako",
+    "forms": {
+      "cases": {
+        "gen": [
+          "svakoga",
+          "svakog"
+        ],
+        "dat": [
+          "svakome",
+          "svakomu",
+          "svakom"
+        ],
+        "acc": [
+          "svakoga",
+          "svakog"
+        ],
+        "ins": "svakim"
+      },
+      "short": null
+    }
   },
   "nobody": {
-    "text": "niko"
+    "text": "niko",
+    "forms": {
+      "cases": {
+        "gen": [
+          "nikoga",
+          "nikog"
+        ],
+        "dat": [
+          "nikome",
+          "nikomu",
+          "nikom"
+        ],
+        "acc": [
+          "nikoga",
+          "nikog"
+        ],
+        "ins": "nikim"
+      },
+      "short": null
+    }
   },
   "whatever": {
-    "text": "šta god"
+    "text": "šta god",
+    "forms": {
+      "cases": {
+        "gen": "čega god",
+        "dat": "čemu god",
+        "acc": "šta god",
+        "ins": [
+          "čim god",
+          "čime god"
+        ]
+      },
+      "short": null
+    }
   },
   "else": {
     "text": "drugo"
@@ -7779,43 +10719,164 @@
     "n": "tvoje"
   },
   "oneself": {
-    "text": "sebe"
+    "text": "sebe",
+    "forms": {
+      "cases": {
+        "gen": "sebe",
+        "dat": "sebi",
+        "acc": "sebe",
+        "ins": "sobom"
+      },
+      "short": {
+        "gen": null,
+        "dat": null,
+        "acc": "se"
+      }
+    }
   },
   "manager": {
     "text": "menadžer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "menadžer",
+        "gen": "menadžera",
+        "dat": "menadžeru",
+        "acc": "menadžera",
+        "voc": "menadžeru",
+        "ins": "menadžerom",
+        "loc": "menadžeru"
+      },
+      "plural": "menadžeri"
+    }
   },
   "colleague": {
     "text": "kolega",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kolega",
+        "gen": "kolege",
+        "dat": "kolegi",
+        "acc": "kolegu",
+        "voc": "kolego",
+        "ins": "kolegom",
+        "loc": "kolegi"
+      },
+      "plural": "kolege"
+    }
   },
   "interview": {
     "text": "intervju",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "intervju",
+        "gen": "intervjua",
+        "dat": "intervjuu",
+        "acc": "intervju",
+        "voc": "intervjuu",
+        "ins": "intervjuom",
+        "loc": "intervjuu"
+      },
+      "plural": "intervjui"
+    }
   },
   "lesson": {
     "text": "lekcija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "lekcija",
+        "gen": "lekcije",
+        "dat": "lekciji",
+        "acc": "lekciju",
+        "voc": "lekcijo",
+        "ins": "lekcijom",
+        "loc": "lekciji"
+      },
+      "plural": "lekcije"
+    }
   },
   "example": {
     "text": "primer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "primer",
+        "gen": "primera",
+        "dat": "primeru",
+        "acc": "primer",
+        "voc": "primeru",
+        "ins": "primerom",
+        "loc": "primeru"
+      },
+      "plural": "primeri"
+    }
   },
   "mistake": {
     "text": "greška",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "greška",
+        "gen": "greške",
+        "dat": "grešci",
+        "acc": "grešku",
+        "voc": "greško",
+        "ins": "greškom",
+        "loc": "grešci"
+      },
+      "plural": "greške"
+    }
   },
   "laptop": {
     "text": "laptop",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "laptop",
+        "gen": "laptopa",
+        "dat": "laptopu",
+        "acc": "laptop",
+        "voc": "laptope",
+        "ins": "laptopom",
+        "loc": "laptopu"
+      },
+      "plural": "laptopovi"
+    }
   },
   "internet": {
     "text": "internet",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "internet",
+        "gen": "interneta",
+        "dat": "internetu",
+        "acc": "internet",
+        "voc": "internete",
+        "ins": "internetom",
+        "loc": "internetu"
+      },
+      "plural": null
+    }
   },
   "wifi": {
     "text": "vaj-faj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vaj-faj",
+        "gen": "vaj-faja",
+        "dat": "vaj-faju",
+        "acc": "vaj-faj",
+        "voc": "vaj-faju",
+        "ins": "vaj-fajem",
+        "loc": "vaj-faju"
+      },
+      "plural": null
+    }
   },
   "online": {
     "m": "onlajn",
@@ -7824,129 +10885,657 @@
   },
   "email": {
     "text": "imejl",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "imejl",
+        "gen": "imejla",
+        "dat": "imejlu",
+        "acc": "imejl",
+        "voc": "imejle",
+        "ins": "imejlom",
+        "loc": "imejlu"
+      },
+      "plural": "imejlovi"
+    }
   },
   "cable": {
     "text": "kabl",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kabl",
+        "gen": "kabla",
+        "dat": "kablu",
+        "acc": "kabl",
+        "voc": "kable",
+        "ins": "kablom",
+        "loc": "kablu"
+      },
+      "plural": "kablovi"
+    }
   },
   "charger": {
     "text": "punjač",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "punjač",
+        "gen": "punjača",
+        "dat": "punjaču",
+        "acc": "punjač",
+        "voc": "punjaču",
+        "ins": "punjačem",
+        "loc": "punjaču"
+      },
+      "plural": "punjači"
+    }
   },
   "to_charge": {
     "imperfective": "puniti",
-    "perfective": "napuniti"
+    "perfective": "napuniti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "punim",
+          "sg2": "puniš",
+          "sg3": "puni",
+          "pl1": "punimo",
+          "pl2": "punite",
+          "pl3": "pune"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "napunim",
+          "sg2": "napuniš",
+          "sg3": "napuni",
+          "pl1": "napunimo",
+          "pl2": "napunite",
+          "pl3": "napune"
+        }
+      }
+    }
   },
   "to_search": {
     "imperfective": "pretraživati",
-    "perfective": "pretražiti"
+    "perfective": "pretražiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pretražujem",
+          "sg2": "pretražuješ",
+          "sg3": "pretražuje",
+          "pl1": "pretražujemo",
+          "pl2": "pretražujete",
+          "pl3": "pretražuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pretražim",
+          "sg2": "pretražiš",
+          "sg3": "pretraži",
+          "pl1": "pretražimo",
+          "pl2": "pretražite",
+          "pl3": "pretraže"
+        }
+      }
+    }
   },
   "beef": {
     "text": "govedina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "govedina",
+        "gen": "govedine",
+        "dat": "govedini",
+        "acc": "govedinu",
+        "voc": "govedino",
+        "ins": "govedinom",
+        "loc": "govedini"
+      },
+      "plural": null
+    }
   },
   "pork": {
     "text": "svinjetina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "svinjetina",
+        "gen": "svinjetine",
+        "dat": "svinjetini",
+        "acc": "svinjetinu",
+        "voc": "svinjetino",
+        "ins": "svinjetinom",
+        "loc": "svinjetini"
+      },
+      "plural": null
+    }
   },
   "pasta": {
     "text": "testenina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "testenina",
+        "gen": "testenine",
+        "dat": "testenini",
+        "acc": "testeninu",
+        "voc": "testenino",
+        "ins": "testeninom",
+        "loc": "testenini"
+      },
+      "plural": "testenine"
+    }
   },
   "pizza": {
     "text": "pica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "pica",
+        "gen": "pice",
+        "dat": "pici",
+        "acc": "picu",
+        "voc": "pico",
+        "ins": "picom",
+        "loc": "pici"
+      },
+      "plural": "pice"
+    }
   },
   "sandwich": {
     "text": "sendvič",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sendvič",
+        "gen": "sendviča",
+        "dat": "sendviču",
+        "acc": "sendvič",
+        "voc": "sendviču",
+        "ins": "sendvičem",
+        "loc": "sendviču"
+      },
+      "plural": "sendviči"
+    }
   },
   "carrot": {
     "text": "šargarepa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "šargarepa",
+        "gen": "šargarepe",
+        "dat": "šargarepi",
+        "acc": "šargarepu",
+        "voc": "šargarepo",
+        "ins": "šargarepom",
+        "loc": "šargarepi"
+      },
+      "plural": "šargarepe"
+    }
   },
   "lemon": {
     "text": "limun",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "limun",
+        "gen": "limuna",
+        "dat": "limunu",
+        "acc": "limun",
+        "voc": "limune",
+        "ins": "limunom",
+        "loc": "limunu"
+      },
+      "plural": "limuni"
+    }
   },
   "banana": {
     "text": "banana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "banana",
+        "gen": "banane",
+        "dat": "banani",
+        "acc": "bananu",
+        "voc": "banano",
+        "ins": "bananom",
+        "loc": "banani"
+      },
+      "plural": "banane"
+    }
   },
   "to_provide": {
     "imperfective": "obezbeđivati",
-    "perfective": "obezbediti"
+    "perfective": "obezbediti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "obezbeđujem",
+          "sg2": "obezbeđuješ",
+          "sg3": "obezbeđuje",
+          "pl1": "obezbeđujemo",
+          "pl2": "obezbeđujete",
+          "pl3": "obezbeđuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "obezbedim",
+          "sg2": "obezbediš",
+          "sg3": "obezbedi",
+          "pl1": "obezbedimo",
+          "pl2": "obezbedite",
+          "pl3": "obezbede"
+        }
+      }
+    }
   },
   "to_allow": {
     "imperfective": "dozvoljavati",
-    "perfective": "dozvoliti"
+    "perfective": "dozvoliti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "dozvoljavam",
+          "sg2": "dozvoljavaš",
+          "sg3": "dozvoljava",
+          "pl1": "dozvoljavamo",
+          "pl2": "dozvoljavate",
+          "pl3": "dozvoljavaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "dozvolim",
+          "sg2": "dozvoliš",
+          "sg3": "dozvoli",
+          "pl1": "dozvolimo",
+          "pl2": "dozvolite",
+          "pl3": "dozvole"
+        }
+      }
+    }
   },
   "to_share": {
     "imperfective": "deliti",
-    "perfective": "podeliti"
+    "perfective": "podeliti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "delim",
+          "sg2": "deliš",
+          "sg3": "deli",
+          "pl1": "delimo",
+          "pl2": "delite",
+          "pl3": "dele"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "podelim",
+          "sg2": "podeliš",
+          "sg3": "podeli",
+          "pl1": "podelimo",
+          "pl2": "podelite",
+          "pl3": "podele"
+        }
+      }
+    }
   },
   "to_return": {
     "imperfective": "vraćati se",
-    "perfective": "vratiti se"
+    "perfective": "vratiti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "vraćam se",
+          "sg2": "vraćaš se",
+          "sg3": "vraća se",
+          "pl1": "vraćamo se",
+          "pl2": "vraćate se",
+          "pl3": "vraćaju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "vratim se",
+          "sg2": "vratiš se",
+          "sg3": "vrati se",
+          "pl1": "vratimo se",
+          "pl2": "vratite se",
+          "pl3": "vrate se"
+        }
+      }
+    }
   },
   "to_pick": {
     "imperfective": "brati",
-    "perfective": "ubrati"
+    "perfective": "ubrati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "berem",
+          "sg2": "bereš",
+          "sg3": "bere",
+          "pl1": "beremo",
+          "pl2": "berete",
+          "pl3": "beru"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "uberem",
+          "sg2": "ubereš",
+          "sg3": "ubere",
+          "pl1": "uberemo",
+          "pl2": "uberete",
+          "pl3": "uberu"
+        }
+      }
+    }
   },
   "to_hit": {
     "imperfective": "udarati",
-    "perfective": "udariti"
+    "perfective": "udariti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "udaram",
+          "sg2": "udaraš",
+          "sg3": "udara",
+          "pl1": "udaramo",
+          "pl2": "udarate",
+          "pl3": "udaraju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "udarim",
+          "sg2": "udariš",
+          "sg3": "udari",
+          "pl1": "udarimo",
+          "pl2": "udarite",
+          "pl3": "udare"
+        }
+      }
+    }
   },
   "to_miss": {
     "text": "nedostajati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "nedostajem",
+        "sg2": "nedostaješ",
+        "sg3": "nedostaje",
+        "pl1": "nedostajemo",
+        "pl2": "nedostajete",
+        "pl3": "nedostaju"
+      }
+    }
   },
   "to_cover": {
     "imperfective": "pokrivati",
-    "perfective": "pokriti"
+    "perfective": "pokriti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pokrivam",
+          "sg2": "pokrivaš",
+          "sg3": "pokriva",
+          "pl1": "pokrivamo",
+          "pl2": "pokrivate",
+          "pl3": "pokrivaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pokrijem",
+          "sg2": "pokriješ",
+          "sg3": "pokrije",
+          "pl1": "pokrijemo",
+          "pl2": "pokrijete",
+          "pl3": "pokriju"
+        }
+      }
+    }
   },
   "to_end": {
     "imperfective": "okončavati",
-    "perfective": "okončati"
+    "perfective": "okončati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "okončavam",
+          "sg2": "okončavaš",
+          "sg3": "okončava",
+          "pl1": "okončavamo",
+          "pl2": "okončavate",
+          "pl3": "okončavaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "okončam",
+          "sg2": "okončaš",
+          "sg3": "okonča",
+          "pl1": "okončamo",
+          "pl2": "okončate",
+          "pl3": "okončaju"
+        }
+      }
+    }
   },
   "to_cause": {
     "text": "uzrokovati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "uzrokujem",
+        "sg2": "uzrokuješ",
+        "sg3": "uzrokuje",
+        "pl1": "uzrokujemo",
+        "pl2": "uzrokujete",
+        "pl3": "uzrokuju"
+      }
+    }
   },
   "to_drop": {
     "imperfective": "ispuštati",
-    "perfective": "ispustiti"
+    "perfective": "ispustiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "ispuštam",
+          "sg2": "ispuštaš",
+          "sg3": "ispušta",
+          "pl1": "ispuštamo",
+          "pl2": "ispuštate",
+          "pl3": "ispuštaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "ispustim",
+          "sg2": "ispustiš",
+          "sg3": "ispusti",
+          "pl1": "ispustimo",
+          "pl2": "ispustite",
+          "pl3": "ispuste"
+        }
+      }
+    }
   },
   "to_place": {
     "imperfective": "postavljati",
-    "perfective": "postaviti"
+    "perfective": "postaviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "postavljam",
+          "sg2": "postavljaš",
+          "sg3": "postavlja",
+          "pl1": "postavljamo",
+          "pl2": "postavljate",
+          "pl3": "postavljaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "postavim",
+          "sg2": "postaviš",
+          "sg3": "postavi",
+          "pl1": "postavimo",
+          "pl2": "postavite",
+          "pl3": "postave"
+        }
+      }
+    }
   },
   "to_hang": {
     "imperfective": "kačiti",
-    "perfective": "okačiti"
+    "perfective": "okačiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "kačim",
+          "sg2": "kačiš",
+          "sg3": "kači",
+          "pl1": "kačimo",
+          "pl2": "kačite",
+          "pl3": "kače"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "okačim",
+          "sg2": "okačiš",
+          "sg3": "okači",
+          "pl1": "okačimo",
+          "pl2": "okačite",
+          "pl3": "okače"
+        }
+      }
+    }
   },
   "to_lay": {
     "imperfective": "polagati",
-    "perfective": "položiti"
+    "perfective": "položiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "polažem",
+          "sg2": "polažeš",
+          "sg3": "polaže",
+          "pl1": "polažemo",
+          "pl2": "polažete",
+          "pl3": "polažu"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "položim",
+          "sg2": "položiš",
+          "sg3": "položi",
+          "pl1": "položimo",
+          "pl2": "položite",
+          "pl3": "polože"
+        }
+      }
+    }
   },
   "to_remove": {
     "imperfective": "uklanjati",
-    "perfective": "ukloniti"
+    "perfective": "ukloniti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "uklanjam",
+          "sg2": "uklanjaš",
+          "sg3": "uklanja",
+          "pl1": "uklanjamo",
+          "pl2": "uklanjate",
+          "pl3": "uklanjaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "uklonim",
+          "sg2": "ukloniš",
+          "sg3": "ukloni",
+          "pl1": "uklonimo",
+          "pl2": "uklonite",
+          "pl3": "uklone"
+        }
+      }
+    }
   },
   "to_avoid": {
     "imperfective": "izbegavati",
-    "perfective": "izbeći"
+    "perfective": "izbeći",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "izbegavam",
+          "sg2": "izbegavaš",
+          "sg3": "izbegava",
+          "pl1": "izbegavamo",
+          "pl2": "izbegavate",
+          "pl3": "izbegavaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "izbegnem",
+          "sg2": "izbegneš",
+          "sg3": "izbegne",
+          "pl1": "izbegnemo",
+          "pl2": "izbegnete",
+          "pl3": "izbegnu"
+        }
+      }
+    }
   },
   "to_prepare": {
     "imperfective": "pripremati",
-    "perfective": "pripremiti"
+    "perfective": "pripremiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pripremam",
+          "sg2": "pripremaš",
+          "sg3": "priprema",
+          "pl1": "pripremamo",
+          "pl2": "pripremate",
+          "pl3": "pripremaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pripremim",
+          "sg2": "pripremiš",
+          "sg3": "pripremi",
+          "pl1": "pripremimo",
+          "pl2": "pripremite",
+          "pl3": "pripreme"
+        }
+      }
+    }
   },
   "outside": {
-    "text": "izvan"
+    "text": "izvan",
+    "forms": null
   },
   "beyond": {
-    "text": "preko"
+    "text": "preko",
+    "forms": null
   },
   "ahead": {
     "text": "napred"
@@ -7965,155 +11554,694 @@
   },
   "to_ride": {
     "text": "voziti se",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "vozim se",
+        "sg2": "voziš se",
+        "sg3": "vozi se",
+        "pl1": "vozimo se",
+        "pl2": "vozite se",
+        "pl3": "voze se"
+      }
+    }
   },
   "to_park": {
     "imperfective": "parkirati",
-    "perfective": "uparkirati"
+    "perfective": "uparkirati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "parkiram",
+          "sg2": "parkiraš",
+          "sg3": "parkira",
+          "pl1": "parkiramo",
+          "pl2": "parkirate",
+          "pl3": "parkiraju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "uparkiram",
+          "sg2": "uparkiraš",
+          "sg3": "uparkira",
+          "pl1": "uparkiramo",
+          "pl2": "uparkirate",
+          "pl3": "uparkiraju"
+        }
+      }
+    }
   },
   "to_cross": {
     "imperfective": "prelaziti",
-    "perfective": "preći"
+    "perfective": "preći",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "prelazim",
+          "sg2": "prelaziš",
+          "sg3": "prelazi",
+          "pl1": "prelazimo",
+          "pl2": "prelazite",
+          "pl3": "prelaze"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pređem",
+          "sg2": "pređeš",
+          "sg3": "pređe",
+          "pl1": "pređemo",
+          "pl2": "pređete",
+          "pl3": "pređu"
+        }
+      }
+    }
   },
   "to_pack": {
     "imperfective": "pakovati",
-    "perfective": "spakovati"
+    "perfective": "spakovati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pakujem",
+          "sg2": "pakuješ",
+          "sg3": "pakuje",
+          "pl1": "pakujemo",
+          "pl2": "pakujete",
+          "pl3": "pakuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "spakujem",
+          "sg2": "spakuješ",
+          "sg3": "spakuje",
+          "pl1": "spakujemo",
+          "pl2": "spakujete",
+          "pl3": "spakuju"
+        }
+      }
+    }
   },
   "to_reserve": {
     "text": "rezervisati",
-    "aspect": "perfective"
+    "aspect": "perfective",
+    "forms": {
+      "present": {
+        "sg1": "rezervišem",
+        "sg2": "rezervišeš",
+        "sg3": "rezerviše",
+        "pl1": "rezervišemo",
+        "pl2": "rezervišete",
+        "pl3": "rezervišu"
+      }
+    }
   },
   "to_cancel": {
     "imperfective": "otkazivati",
-    "perfective": "otkazati"
+    "perfective": "otkazati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "otkazujem",
+          "sg2": "otkazuješ",
+          "sg3": "otkazuje",
+          "pl1": "otkazujemo",
+          "pl2": "otkazujete",
+          "pl3": "otkazuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "otkažem",
+          "sg2": "otkažeš",
+          "sg3": "otkaže",
+          "pl1": "otkažemo",
+          "pl2": "otkažete",
+          "pl3": "otkažu"
+        }
+      }
+    }
   },
   "to_confirm": {
     "imperfective": "potvrđivati",
-    "perfective": "potvrditi"
+    "perfective": "potvrditi",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "potvrđujem",
+          "sg2": "potvrđuješ",
+          "sg3": "potvrđuje",
+          "pl1": "potvrđujemo",
+          "pl2": "potvrđujete",
+          "pl3": "potvrđuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "potvrdim",
+          "sg2": "potvrdiš",
+          "sg3": "potvrdi",
+          "pl1": "potvrdimo",
+          "pl2": "potvrdite",
+          "pl3": "potvrde"
+        }
+      }
+    }
   },
   "to_visit": {
     "imperfective": "posećivati",
-    "perfective": "posetiti"
+    "perfective": "posetiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "posećujem",
+          "sg2": "posećuješ",
+          "sg3": "posećuje",
+          "pl1": "posećujemo",
+          "pl2": "posećujete",
+          "pl3": "posećuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "posetim",
+          "sg2": "posetiš",
+          "sg3": "poseti",
+          "pl1": "posetimo",
+          "pl2": "posetite",
+          "pl3": "posete"
+        }
+      }
+    }
   },
   "to_enter": {
     "imperfective": "ulaziti",
-    "perfective": "ući"
+    "perfective": "ući",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "ulazim",
+          "sg2": "ulaziš",
+          "sg3": "ulazi",
+          "pl1": "ulazimo",
+          "pl2": "ulazite",
+          "pl3": "ulaze"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "uđem",
+          "sg2": "uđeš",
+          "sg3": "uđe",
+          "pl1": "uđemo",
+          "pl2": "uđete",
+          "pl3": "uđu"
+        }
+      }
+    }
   },
   "to_hurry": {
     "text": "žuriti",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "žurim",
+        "sg2": "žuriš",
+        "sg3": "žuri",
+        "pl1": "žurimo",
+        "pl2": "žurite",
+        "pl3": "žure"
+      }
+    }
   },
   "document": {
     "text": "dokument",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "dokument",
+        "gen": "dokumenta",
+        "dat": "dokumentu",
+        "acc": "dokument",
+        "voc": "dokumente",
+        "ins": "dokumentom",
+        "loc": "dokumentu"
+      },
+      "plural": "dokumenti"
+    }
   },
   "signature": {
     "text": "potpis",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "potpis",
+        "gen": "potpisa",
+        "dat": "potpisu",
+        "acc": "potpis",
+        "voc": "potpise",
+        "ins": "potpisom",
+        "loc": "potpisu"
+      },
+      "plural": "potpisi"
+    }
   },
   "address": {
     "text": "adresa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "adresa",
+        "gen": "adrese",
+        "dat": "adresi",
+        "acc": "adresu",
+        "voc": "adreso",
+        "ins": "adresom",
+        "loc": "adresi"
+      },
+      "plural": "adrese"
+    }
   },
   "deposit": {
     "text": "depozit",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "depozit",
+        "gen": "depozita",
+        "dat": "depozitu",
+        "acc": "depozit",
+        "voc": [
+          "depozitu",
+          "depozite"
+        ],
+        "ins": "depozitom",
+        "loc": "depozitu"
+      },
+      "plural": "depoziti"
+    }
   },
   "mail": {
     "text": "pošta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "pošta",
+        "gen": "pošte",
+        "dat": "pošti",
+        "acc": "poštu",
+        "voc": "pošto",
+        "ins": "poštom",
+        "loc": "pošti"
+      },
+      "plural": null
+    }
   },
   "envelope": {
     "text": "koverta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "koverta",
+        "gen": "koverte",
+        "dat": "koverti",
+        "acc": "kovertu",
+        "voc": "koverto",
+        "ins": "kovertom",
+        "loc": "koverti"
+      },
+      "plural": "koverte"
+    }
   },
   "postcard": {
     "text": "razglednica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "razglednica",
+        "gen": "razglednice",
+        "dat": "razglednici",
+        "acc": "razglednicu",
+        "voc": [
+          "razglednice",
+          "razglednico"
+        ],
+        "ins": "razglednicom",
+        "loc": "razglednici"
+      },
+      "plural": "razglednice"
+    }
   },
   "landlord": {
     "text": "stanodavac",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "stanodavac",
+        "gen": "stanodavca",
+        "dat": "stanodavcu",
+        "acc": "stanodavca",
+        "voc": "stanodavče",
+        "ins": "stanodavcem",
+        "loc": "stanodavcu"
+      },
+      "plural": "stanodavci"
+    }
   },
   "to_rent": {
     "imperfective": "iznajmljivati",
-    "perfective": "iznajmiti"
+    "perfective": "iznajmiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "iznajmljujem",
+          "sg2": "iznajmljuješ",
+          "sg3": "iznajmljuje",
+          "pl1": "iznajmljujemo",
+          "pl2": "iznajmljujete",
+          "pl3": "iznajmljuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "iznajmim",
+          "sg2": "iznajmiš",
+          "sg3": "iznajmi",
+          "pl1": "iznajmimo",
+          "pl2": "iznajmite",
+          "pl3": "iznajme"
+        }
+      }
+    }
   },
   "elevator": {
     "text": "lift",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "lift",
+        "gen": "lifta",
+        "dat": "liftu",
+        "acc": "lift",
+        "voc": "lifte",
+        "ins": "liftom",
+        "loc": "liftu"
+      },
+      "plural": "liftovi"
+    }
   },
   "entrance": {
     "text": "ulaz",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "ulaz",
+        "gen": "ulaza",
+        "dat": "ulazu",
+        "acc": "ulaz",
+        "voc": "ulaze",
+        "ins": "ulazom",
+        "loc": "ulazu"
+      },
+      "plural": "ulazi"
+    }
   },
   "exit": {
     "text": "izlaz",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "izlaz",
+        "gen": "izlaza",
+        "dat": "izlazu",
+        "acc": "izlaz",
+        "voc": "izlaze",
+        "ins": "izlazom",
+        "loc": "izlazu"
+      },
+      "plural": "izlazi"
+    }
   },
   "balcony": {
     "text": "balkon",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "balkon",
+        "gen": "balkona",
+        "dat": "balkonu",
+        "acc": "balkon",
+        "voc": "balkone",
+        "ins": "balkonom",
+        "loc": "balkonu"
+      },
+      "plural": "balkoni"
+    }
   },
   "garden": {
     "text": "bašta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "bašta",
+        "gen": "bašte",
+        "dat": "bašti",
+        "acc": "baštu",
+        "voc": "bašto",
+        "ins": "baštom",
+        "loc": "bašti"
+      },
+      "plural": "bašte"
+    }
   },
   "furniture": {
     "text": "nameštaj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "nameštaj",
+        "gen": "nameštaja",
+        "dat": "nameštaju",
+        "acc": "nameštaj",
+        "voc": "nameštaju",
+        "ins": "nameštajem",
+        "loc": "nameštaju"
+      },
+      "plural": null
+    }
   },
   "couch": {
     "text": "kauč",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kauč",
+        "gen": "kauča",
+        "dat": "kauču",
+        "acc": "kauč",
+        "voc": "kauču",
+        "ins": "kaučem",
+        "loc": "kauču"
+      },
+      "plural": "kauči"
+    }
   },
   "electricity": {
     "text": "struja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "struja",
+        "gen": "struje",
+        "dat": "struji",
+        "acc": "struju",
+        "voc": "strujo",
+        "ins": "strujom",
+        "loc": "struji"
+      },
+      "plural": null
+    }
   },
   "garbage": {
     "text": "đubre",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "đubre",
+        "gen": "đubreta",
+        "dat": "đubretu",
+        "acc": "đubre",
+        "voc": "đubre",
+        "ins": "đubretom",
+        "loc": "đubretu"
+      },
+      "plural": null
+    }
   },
   "health": {
     "text": "zdravlje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "zdravlje",
+        "gen": "zdravlja",
+        "dat": "zdravlju",
+        "acc": "zdravlje",
+        "voc": "zdravlje",
+        "ins": "zdravljem",
+        "loc": "zdravlju"
+      },
+      "plural": null
+    }
   },
   "cough": {
     "text": "kašalj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kašalj",
+        "gen": "kašlja",
+        "dat": "kašlju",
+        "acc": "kašalj",
+        "voc": "kašlju",
+        "ins": "kašljem",
+        "loc": "kašlju"
+      },
+      "plural": null
+    }
   },
   "flu": {
     "text": "grip",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "grip",
+        "gen": "gripa",
+        "dat": "gripu",
+        "acc": "grip",
+        "voc": "gripe",
+        "ins": "gripom",
+        "loc": "gripu"
+      },
+      "plural": null
+    }
   },
   "headache": {
     "text": "glavobolja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "glavobolja",
+        "gen": "glavobolje",
+        "dat": "glavobolji",
+        "acc": "glavobolju",
+        "voc": "glavoboljo",
+        "ins": "glavoboljom",
+        "loc": "glavobolji"
+      },
+      "plural": "glavobolje"
+    }
   },
   "pill": {
     "text": "pilula",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "pilula",
+        "gen": "pilule",
+        "dat": "piluli",
+        "acc": "pilulu",
+        "voc": "pilulo",
+        "ins": "pilulom",
+        "loc": "piluli"
+      },
+      "plural": "pilule"
+    }
   },
   "appointment": {
     "text": "termin",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "termin",
+        "gen": "termina",
+        "dat": "terminu",
+        "acc": "termin",
+        "voc": "termine",
+        "ins": "terminom",
+        "loc": "terminu"
+      },
+      "plural": "termini"
+    }
   },
   "dentist": {
     "text": "zubar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "zubar",
+        "gen": "zubara",
+        "dat": "zubaru",
+        "acc": "zubara",
+        "voc": "zubaru",
+        "ins": "zubarom",
+        "loc": "zubaru"
+      },
+      "plural": "zubari"
+    }
   },
   "emergency": {
     "text": "hitan slučaj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "hitan slučaj",
+        "gen": "hitnog slučaja",
+        "dat": "hitnom slučaju",
+        "acc": "hitan slučaj",
+        "voc": "hitni slučaju",
+        "ins": "hitnim slučajem",
+        "loc": "hitnom slučaju"
+      },
+      "plural": "hitni slučajevi"
+    }
   },
   "ambulance": {
     "text": "hitna pomoć",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "hitna pomoć",
+        "gen": "hitne pomoći",
+        "dat": "hitnoj pomoći",
+        "acc": "hitnu pomoć",
+        "voc": "hitna pomoći",
+        "ins": [
+          "hitnom pomoći",
+          "hitnom pomoću"
+        ],
+        "loc": "hitnoj pomoći"
+      },
+      "plural": null
+    }
   },
   "injury": {
     "text": "povreda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "povreda",
+        "gen": "povrede",
+        "dat": "povredi",
+        "acc": "povredu",
+        "voc": "povredo",
+        "ins": "povredom",
+        "loc": "povredi"
+      },
+      "plural": "povrede"
+    }
   },
   "fresh": {
     "m": "svež",
@@ -8122,15 +12250,51 @@
   },
   "cake": {
     "text": "torta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "torta",
+        "gen": "torte",
+        "dat": "torti",
+        "acc": "tortu",
+        "voc": "torto",
+        "ins": "tortom",
+        "loc": "torti"
+      },
+      "plural": "torte"
+    }
   },
   "dessert": {
     "text": "desert",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "desert",
+        "gen": "deserta",
+        "dat": "desertu",
+        "acc": "desert",
+        "voc": "deserte",
+        "ins": "desertom",
+        "loc": "desertu"
+      },
+      "plural": "deserti"
+    }
   },
   "snack": {
     "text": "užina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "užina",
+        "gen": "užine",
+        "dat": "užini",
+        "acc": "užinu",
+        "voc": "užino",
+        "ins": "užinom",
+        "loc": "užini"
+      },
+      "plural": "užine"
+    }
   },
   "comfortable": {
     "m": "udoban",
@@ -8179,91 +12343,483 @@
   },
   "umbrella": {
     "text": "kišobran",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kišobran",
+        "gen": "kišobrana",
+        "dat": "kišobranu",
+        "acc": "kišobran",
+        "voc": "kišobrane",
+        "ins": "kišobranom",
+        "loc": "kišobranu"
+      },
+      "plural": "kišobrani"
+    }
   },
   "climate": {
     "text": "klima",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "klima",
+        "gen": "klime",
+        "dat": "klimi",
+        "acc": "klimu",
+        "voc": "klimo",
+        "ins": "klimom",
+        "loc": "klimi"
+      },
+      "plural": "klime"
+    }
   },
   "heat": {
     "text": "vrućina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "vrućina",
+        "gen": "vrućine",
+        "dat": "vrućini",
+        "acc": "vrućinu",
+        "voc": "vrućino",
+        "ins": "vrućinom",
+        "loc": "vrućini"
+      },
+      "plural": "vrućine"
+    }
   },
   "point": {
     "text": "tačka",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "tačka",
+        "gen": "tačke",
+        "dat": "tački",
+        "acc": "tačku",
+        "voc": "tačko",
+        "ins": "tačkom",
+        "loc": "tački"
+      },
+      "plural": "tačke"
+    }
   },
   "group": {
     "text": "grupa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "grupa",
+        "gen": "grupe",
+        "dat": "grupi",
+        "acc": "grupu",
+        "voc": "grupo",
+        "ins": "grupom",
+        "loc": "grupi"
+      },
+      "plural": "grupe"
+    }
   },
   "line": {
     "text": "linija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "linija",
+        "gen": "linije",
+        "dat": "liniji",
+        "acc": "liniju",
+        "voc": "linijo",
+        "ins": "linijom",
+        "loc": "liniji"
+      },
+      "plural": "linije"
+    }
   },
   "level": {
     "text": "nivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "nivo",
+        "gen": "nivoa",
+        "dat": "nivou",
+        "acc": "nivo",
+        "voc": "nivou",
+        "ins": "nivoom",
+        "loc": "nivou"
+      },
+      "plural": "nivoi"
+    }
   },
   "kind": {
     "text": "vrsta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "vrsta",
+        "gen": "vrste",
+        "dat": "vrsti",
+        "acc": "vrstu",
+        "voc": "vrsto",
+        "ins": "vrstom",
+        "loc": "vrsti"
+      },
+      "plural": "vrste"
+    }
   },
   "to_earn": {
     "imperfective": "zarađivati",
-    "perfective": "zaraditi"
+    "perfective": "zaraditi",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "zarađujem",
+          "sg2": "zarađuješ",
+          "sg3": "zarađuje",
+          "pl1": "zarađujemo",
+          "pl2": "zarađujete",
+          "pl3": "zarađuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "zaradim",
+          "sg2": "zaradiš",
+          "sg3": "zaradi",
+          "pl1": "zaradimo",
+          "pl2": "zaradite",
+          "pl3": "zarade"
+        }
+      }
+    }
   },
   "to_borrow": {
     "imperfective": "pozajmljivati",
-    "perfective": "pozajmiti"
+    "perfective": "pozajmiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pozajmljujem",
+          "sg2": "pozajmljuješ",
+          "sg3": "pozajmljuje",
+          "pl1": "pozajmljujemo",
+          "pl2": "pozajmljujete",
+          "pl3": "pozajmljuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pozajmim",
+          "sg2": "pozajmiš",
+          "sg3": "pozajmi",
+          "pl1": "pozajmimo",
+          "pl2": "pozajmite",
+          "pl3": "pozajme"
+        }
+      }
+    }
   },
   "to_lend": {
     "imperfective": "davati na zajam",
-    "perfective": "dati na zajam"
+    "perfective": "dati na zajam",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "dajem na zajam",
+          "sg2": "daješ na zajam",
+          "sg3": "daje na zajam",
+          "pl1": "dajemo na zajam",
+          "pl2": "dajete na zajam",
+          "pl3": "daju na zajam"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "dam na zajam",
+          "sg2": "daš na zajam",
+          "sg3": "da na zajam",
+          "pl1": "damo na zajam",
+          "pl2": "date na zajam",
+          "pl3": "daju na zajam"
+        }
+      }
+    }
   },
   "to_sign": {
     "imperfective": "potpisivati",
-    "perfective": "potpisati"
+    "perfective": "potpisati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "potpisujem",
+          "sg2": "potpisuješ",
+          "sg3": "potpisuje",
+          "pl1": "potpisujemo",
+          "pl2": "potpisujete",
+          "pl3": "potpisuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "potpišem",
+          "sg2": "potpišeš",
+          "sg3": "potpiše",
+          "pl1": "potpišemo",
+          "pl2": "potpišete",
+          "pl3": "potpišu"
+        }
+      }
+    }
   },
   "to_order": {
     "imperfective": "naručivati",
-    "perfective": "naručiti"
+    "perfective": "naručiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "naručujem",
+          "sg2": "naručuješ",
+          "sg3": "naručuje",
+          "pl1": "naručujemo",
+          "pl2": "naručujete",
+          "pl3": "naručuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "naručim",
+          "sg2": "naručiš",
+          "sg3": "naruči",
+          "pl1": "naručimo",
+          "pl2": "naručite",
+          "pl3": "naruče"
+        }
+      }
+    }
   },
   "to_deliver": {
     "imperfective": "dostavljati",
-    "perfective": "dostaviti"
+    "perfective": "dostaviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "dostavljam",
+          "sg2": "dostavljaš",
+          "sg3": "dostavlja",
+          "pl1": "dostavljamo",
+          "pl2": "dostavljate",
+          "pl3": "dostavljaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "dostavim",
+          "sg2": "dostaviš",
+          "sg3": "dostavi",
+          "pl1": "dostavimo",
+          "pl2": "dostavite",
+          "pl3": "dostave"
+        }
+      }
+    }
   },
   "to_weigh": {
     "imperfective": "meriti",
-    "perfective": "izmeriti"
+    "perfective": "izmeriti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "merim",
+          "sg2": "meriš",
+          "sg3": "meri",
+          "pl1": "merimo",
+          "pl2": "merite",
+          "pl3": "mere"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "izmerim",
+          "sg2": "izmeriš",
+          "sg3": "izmeri",
+          "pl1": "izmerimo",
+          "pl2": "izmerite",
+          "pl3": "izmere"
+        }
+      }
+    }
   },
   "to_fill": {
     "imperfective": "popunjavati",
-    "perfective": "popuniti"
+    "perfective": "popuniti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "popunjavam",
+          "sg2": "popunjavaš",
+          "sg3": "popunjava",
+          "pl1": "popunjavamo",
+          "pl2": "popunjavate",
+          "pl3": "popunjavaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "popunim",
+          "sg2": "popuniš",
+          "sg3": "popuni",
+          "pl1": "popunimo",
+          "pl2": "popunite",
+          "pl3": "popune"
+        }
+      }
+    }
   },
   "to_repeat": {
     "imperfective": "ponavljati",
-    "perfective": "ponoviti"
+    "perfective": "ponoviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "ponavljam",
+          "sg2": "ponavljaš",
+          "sg3": "ponavlja",
+          "pl1": "ponavljamo",
+          "pl2": "ponavljate",
+          "pl3": "ponavljaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "ponovim",
+          "sg2": "ponoviš",
+          "sg3": "ponovi",
+          "pl1": "ponovimo",
+          "pl2": "ponovite",
+          "pl3": "ponove"
+        }
+      }
+    }
   },
   "to_translate": {
     "imperfective": "prevoditi",
-    "perfective": "prevesti"
+    "perfective": "prevesti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "prevodim",
+          "sg2": "prevodiš",
+          "sg3": "prevodi",
+          "pl1": "prevodimo",
+          "pl2": "prevodite",
+          "pl3": "prevode"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "prevedem",
+          "sg2": "prevedeš",
+          "sg3": "prevede",
+          "pl1": "prevedemo",
+          "pl2": "prevedete",
+          "pl3": "prevedu"
+        }
+      }
+    }
   },
   "to_spell": {
     "text": "sricati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "sričem",
+        "sg2": "sričeš",
+        "sg3": "sriče",
+        "pl1": "sričemo",
+        "pl2": "sričete",
+        "pl3": "sriču"
+      }
+    }
   },
   "to_complain": {
     "imperfective": "žaliti se",
-    "perfective": "požaliti se"
+    "perfective": "požaliti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "žalim se",
+          "sg2": "žališ se",
+          "sg3": "žali se",
+          "pl1": "žalimo se",
+          "pl2": "žalite se",
+          "pl3": "žale se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "požalim se",
+          "sg2": "požališ se",
+          "sg3": "požali se",
+          "pl1": "požalimo se",
+          "pl2": "požalite se",
+          "pl3": "požale se"
+        }
+      }
+    }
   },
   "to_introduce": {
     "imperfective": "predstavljati",
-    "perfective": "predstaviti"
+    "perfective": "predstaviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "predstavljam",
+          "sg2": "predstavljaš",
+          "sg3": "predstavlja",
+          "pl1": "predstavljamo",
+          "pl2": "predstavljate",
+          "pl3": "predstavljaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "predstavim",
+          "sg2": "predstaviš",
+          "sg3": "predstavi",
+          "pl1": "predstavimo",
+          "pl2": "predstavite",
+          "pl3": "predstave"
+        }
+      }
+    }
   },
   "to_welcome": {
     "imperfective": "dočekivati",
-    "perfective": "dočekati"
+    "perfective": "dočekati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "dočekujem",
+          "sg2": "dočekuješ",
+          "sg3": "dočekuje",
+          "pl1": "dočekujemo",
+          "pl2": "dočekujete",
+          "pl3": "dočekuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "dočekam",
+          "sg2": "dočekaš",
+          "sg3": "dočeka",
+          "pl1": "dočekamo",
+          "pl2": "dočekate",
+          "pl3": "dočekaju"
+        }
+      }
+    }
   },
   "great": {
     "m": "sjajan",
@@ -8352,115 +12908,527 @@
   },
   "to_prefer": {
     "text": "više voleti",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "više volim",
+        "sg2": "više voliš",
+        "sg3": "više voli",
+        "pl1": "više volimo",
+        "pl2": "više volite",
+        "pl3": "više vole"
+      }
+    }
   },
   "to_enjoy": {
     "text": "uživati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "uživam",
+        "sg2": "uživaš",
+        "sg3": "uživa",
+        "pl1": "uživamo",
+        "pl2": "uživate",
+        "pl3": "uživaju"
+      }
+    }
   },
   "to_realize": {
     "imperfective": "shvatati",
-    "perfective": "shvatiti"
+    "perfective": "shvatiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "shvatam",
+          "sg2": "shvataš",
+          "sg3": "shvata",
+          "pl1": "shvatamo",
+          "pl2": "shvatate",
+          "pl3": "shvataju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "shvatim",
+          "sg2": "shvatiš",
+          "sg3": "shvati",
+          "pl1": "shvatimo",
+          "pl2": "shvatite",
+          "pl3": "shvate"
+        }
+      }
+    }
   },
   "to_guess": {
     "imperfective": "pogađati",
-    "perfective": "pogoditi"
+    "perfective": "pogoditi",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pogađam",
+          "sg2": "pogađaš",
+          "sg3": "pogađa",
+          "pl1": "pogađamo",
+          "pl2": "pogađate",
+          "pl3": "pogađaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pogodim",
+          "sg2": "pogodiš",
+          "sg3": "pogodi",
+          "pl1": "pogodimo",
+          "pl2": "pogodite",
+          "pl3": "pogode"
+        }
+      }
+    }
   },
   "to_wonder": {
     "text": "pitati se",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "pitam se",
+        "sg2": "pitaš se",
+        "sg3": "pita se",
+        "pl1": "pitamo se",
+        "pl2": "pitate se",
+        "pl3": "pitaju se"
+      }
+    }
   },
   "to_imagine": {
     "imperfective": "zamišljati",
-    "perfective": "zamisliti"
+    "perfective": "zamisliti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "zamišljam",
+          "sg2": "zamišljaš",
+          "sg3": "zamišlja",
+          "pl1": "zamišljamo",
+          "pl2": "zamišljate",
+          "pl3": "zamišljaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "zamislim",
+          "sg2": "zamisliš",
+          "sg3": "zamisli",
+          "pl1": "zamislimo",
+          "pl2": "zamislite",
+          "pl3": "zamisle"
+        }
+      }
+    }
   },
   "to_notice": {
     "imperfective": "primećivati",
-    "perfective": "primetiti"
+    "perfective": "primetiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "primećujem",
+          "sg2": "primećuješ",
+          "sg3": "primećuje",
+          "pl1": "primećujemo",
+          "pl2": "primećujete",
+          "pl3": "primećuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "primetim",
+          "sg2": "primetiš",
+          "sg3": "primeti",
+          "pl1": "primetimo",
+          "pl2": "primetite",
+          "pl3": "primete"
+        }
+      }
+    }
   },
   "to_recognize": {
     "imperfective": "prepoznavati",
-    "perfective": "prepoznati"
+    "perfective": "prepoznati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "prepoznajem",
+          "sg2": "prepoznaješ",
+          "sg3": "prepoznaje",
+          "pl1": "prepoznajemo",
+          "pl2": "prepoznajete",
+          "pl3": "prepoznaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "prepoznam",
+          "sg2": "prepoznaš",
+          "sg3": "prepozna",
+          "pl1": "prepoznamo",
+          "pl2": "prepoznate",
+          "pl3": "prepoznaju"
+        }
+      }
+    }
   },
   "to_worry": {
     "text": "brinuti",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "brinem",
+        "sg2": "brineš",
+        "sg3": "brine",
+        "pl1": "brinemo",
+        "pl2": "brinete",
+        "pl3": "brinu"
+      }
+    }
   },
   "to_assume": {
     "imperfective": "pretpostavljati",
-    "perfective": "pretpostaviti"
+    "perfective": "pretpostaviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pretpostavljam",
+          "sg2": "pretpostavljaš",
+          "sg3": "pretpostavlja",
+          "pl1": "pretpostavljamo",
+          "pl2": "pretpostavljate",
+          "pl3": "pretpostavljaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pretpostavim",
+          "sg2": "pretpostaviš",
+          "sg3": "pretpostavi",
+          "pl1": "pretpostavimo",
+          "pl2": "pretpostavite",
+          "pl3": "pretpostave"
+        }
+      }
+    }
   },
   "to_suppose": {
     "text": "smatrati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "smatram",
+        "sg2": "smatraš",
+        "sg3": "smatra",
+        "pl1": "smatramo",
+        "pl2": "smatrate",
+        "pl3": "smatraju"
+      }
+    }
   },
   "to_intend": {
     "text": "nameravati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "nameravam",
+        "sg2": "nameravaš",
+        "sg3": "namerava",
+        "pl1": "nameravamo",
+        "pl2": "nameravate",
+        "pl3": "nameravaju"
+      }
+    }
   },
   "to_remind": {
     "imperfective": "podsećati",
-    "perfective": "podsetiti"
+    "perfective": "podsetiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "podsećam",
+          "sg2": "podsećaš",
+          "sg3": "podseća",
+          "pl1": "podsećamo",
+          "pl2": "podsećate",
+          "pl3": "podsećaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "podsetim",
+          "sg2": "podsetiš",
+          "sg3": "podseti",
+          "pl1": "podsetimo",
+          "pl2": "podsetite",
+          "pl3": "podsete"
+        }
+      }
+    }
   },
   "to_recall": {
     "imperfective": "prisećati se",
-    "perfective": "prisetiti se"
+    "perfective": "prisetiti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "prisećam se",
+          "sg2": "prisećaš se",
+          "sg3": "priseća se",
+          "pl1": "prisećamo se",
+          "pl2": "prisećate se",
+          "pl3": "prisećaju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "prisetim se",
+          "sg2": "prisetiš se",
+          "sg3": "priseti se",
+          "pl1": "prisetimo se",
+          "pl2": "prisetite se",
+          "pl3": "prisete se"
+        }
+      }
+    }
   },
   "to_trust": {
     "text": "imati poverenja",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "imam poverenja",
+        "sg2": "imaš poverenja",
+        "sg3": "ima poverenja",
+        "pl1": "imamo poverenja",
+        "pl2": "imate poverenja",
+        "pl3": "imaju poverenja"
+      }
+    }
   },
   "to_mind": {
     "text": "imati nešto protiv",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "imam nešto protiv",
+        "sg2": "imaš nešto protiv",
+        "sg3": "ima nešto protiv",
+        "pl1": "imamo nešto protiv",
+        "pl2": "imate nešto protiv",
+        "pl3": "imaju nešto protiv"
+      }
+    }
   },
   "to_appreciate": {
     "text": "ceniti",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "cenim",
+        "sg2": "ceniš",
+        "sg3": "ceni",
+        "pl1": "cenimo",
+        "pl2": "cenite",
+        "pl3": "cene"
+      }
+    }
   },
   "to_deserve": {
     "imperfective": "zasluživati",
-    "perfective": "zaslužiti"
+    "perfective": "zaslužiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "zaslužujem",
+          "sg2": "zaslužuješ",
+          "sg3": "zaslužuje",
+          "pl1": "zaslužujemo",
+          "pl2": "zaslužujete",
+          "pl3": "zaslužuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "zaslužim",
+          "sg2": "zaslužiš",
+          "sg3": "zasluži",
+          "pl1": "zaslužimo",
+          "pl2": "zaslužite",
+          "pl3": "zasluže"
+        }
+      }
+    }
   },
   "to_bother": {
     "text": "smetati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "smetam",
+        "sg2": "smetaš",
+        "sg3": "smeta",
+        "pl1": "smetamo",
+        "pl2": "smetate",
+        "pl3": "smetaju"
+      }
+    }
   },
   "moment": {
     "text": "trenutak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "trenutak",
+        "gen": "trenutka",
+        "dat": "trenutku",
+        "acc": "trenutak",
+        "voc": "trenuče",
+        "ins": "trenutkom",
+        "loc": "trenutku"
+      },
+      "plural": "trenuci"
+    }
   },
   "period": {
     "text": "period",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "period",
+        "gen": "perioda",
+        "dat": "periodu",
+        "acc": "period",
+        "voc": "periode",
+        "ins": "periodom",
+        "loc": "periodu"
+      },
+      "plural": "periodi"
+    }
   },
   "age": {
     "text": "starost",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "starost",
+        "gen": "starosti",
+        "dat": "starosti",
+        "acc": "starost",
+        "voc": "starosti",
+        "ins": [
+          "starošću",
+          "starosti"
+        ],
+        "loc": "starosti"
+      },
+      "plural": null
+    }
   },
   "season": {
     "text": "sezona",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "sezona",
+        "gen": "sezone",
+        "dat": "sezoni",
+        "acc": "sezonu",
+        "voc": "sezono",
+        "ins": "sezonom",
+        "loc": "sezoni"
+      },
+      "plural": "sezone"
+    }
   },
   "history": {
     "text": "istorija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "istorija",
+        "gen": "istorije",
+        "dat": "istoriji",
+        "acc": "istoriju",
+        "voc": "istorijo",
+        "ins": "istorijom",
+        "loc": "istoriji"
+      },
+      "plural": "istorije"
+    }
   },
   "century": {
     "text": "vek",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "vek",
+        "gen": "veka",
+        "dat": "veku",
+        "acc": "vek",
+        "voc": "veče",
+        "ins": "vekom",
+        "loc": "veku"
+      },
+      "plural": "vekovi"
+    }
   },
   "decade": {
     "text": "decenija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "decenija",
+        "gen": "decenije",
+        "dat": "deceniji",
+        "acc": "deceniju",
+        "voc": "decenijo",
+        "ins": "decenijom",
+        "loc": "deceniji"
+      },
+      "plural": "decenije"
+    }
   },
   "era": {
     "text": "era",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "era",
+        "gen": "ere",
+        "dat": "eri",
+        "acc": "eru",
+        "voc": "ero",
+        "ins": "erom",
+        "loc": "eri"
+      },
+      "plural": "ere"
+    }
   },
   "future": {
     "text": "budućnost",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "budućnost",
+        "gen": "budućnosti",
+        "dat": "budućnosti",
+        "acc": "budućnost",
+        "voc": "budućnosti",
+        "ins": [
+          "budućnošću",
+          "budućnosti"
+        ],
+        "loc": "budućnosti"
+      },
+      "plural": null
+    }
   },
   "past": {
     "m": "prošli",
@@ -8469,59 +13437,238 @@
   },
   "beginning": {
     "text": "početak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "početak",
+        "gen": "početka",
+        "dat": "početku",
+        "acc": "početak",
+        "voc": "početku",
+        "ins": "početkom",
+        "loc": "početku"
+      },
+      "plural": "počeci"
+    }
   },
   "end": {
     "text": "kraj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kraj",
+        "gen": "kraja",
+        "dat": "kraju",
+        "acc": "kraj",
+        "voc": "kraju",
+        "ins": "krajem",
+        "loc": "kraju"
+      },
+      "plural": "krajevi"
+    }
   },
   "start": {
     "text": "start",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "start",
+        "gen": "starta",
+        "dat": "startu",
+        "acc": "start",
+        "voc": "starte",
+        "ins": "startom",
+        "loc": "startu"
+      },
+      "plural": "startovi"
+    }
   },
   "break": {
     "text": "pauza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "pauza",
+        "gen": "pauze",
+        "dat": "pauzi",
+        "acc": "pauzu",
+        "voc": "pauzo",
+        "ins": "pauzom",
+        "loc": "pauzi"
+      },
+      "plural": "pauze"
+    }
   },
   "turn": {
     "text": "red",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "red",
+        "gen": "reda",
+        "dat": "redu",
+        "acc": "red",
+        "voc": "rede",
+        "ins": "redom",
+        "loc": "redu"
+      },
+      "plural": "redovi"
+    }
   },
   "step": {
     "text": "korak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "korak",
+        "gen": "koraka",
+        "dat": "koraku",
+        "acc": "korak",
+        "voc": "korače",
+        "ins": "korakom",
+        "loc": "koraku"
+      },
+      "plural": "koraci"
+    }
   },
   "session": {
     "text": "sesija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "sesija",
+        "gen": "sesije",
+        "dat": "sesiji",
+        "acc": "sesiju",
+        "voc": "sesijo",
+        "ins": "sesijom",
+        "loc": "sesiji"
+      },
+      "plural": "sesije"
+    }
   },
   "term": {
     "text": "rok",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "rok",
+        "gen": "roka",
+        "dat": "roku",
+        "acc": "rok",
+        "voc": "roče",
+        "ins": "rokom",
+        "loc": "roku"
+      },
+      "plural": "rokovi"
+    }
   },
   "second_n": {
     "text": "sekunda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "sekunda",
+        "gen": "sekunde",
+        "dat": "sekundi",
+        "acc": "sekundu",
+        "voc": "sekundo",
+        "ins": "sekundom",
+        "loc": "sekundi"
+      },
+      "plural": "sekunde"
+    }
   },
   "wage": {
     "text": "nadnica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "nadnica",
+        "gen": "nadnice",
+        "dat": "nadnici",
+        "acc": "nadnicu",
+        "voc": [
+          "nadnice",
+          "nadnico"
+        ],
+        "ins": "nadnicom",
+        "loc": "nadnici"
+      },
+      "plural": "nadnice"
+    }
   },
   "refund": {
     "text": "povraćaj novca",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "povraćaj novca",
+        "gen": "povraćaja novca",
+        "dat": "povraćaju novca",
+        "acc": "povraćaj novca",
+        "voc": "povraćaju novca",
+        "ins": "povraćajem novca",
+        "loc": "povraćaju novca"
+      },
+      "plural": "povraćaji novca"
+    }
   },
   "charge": {
     "text": "naplata",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "naplata",
+        "gen": "naplate",
+        "dat": "naplati",
+        "acc": "naplatu",
+        "voc": "naplato",
+        "ins": "naplatom",
+        "loc": "naplati"
+      },
+      "plural": "naplate"
+    }
   },
   "to_withdraw": {
     "imperfective": "podizati",
-    "perfective": "podići"
+    "perfective": "podići",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "podižem",
+          "sg2": "podižeš",
+          "sg3": "podiže",
+          "pl1": "podižemo",
+          "pl2": "podižete",
+          "pl3": "podižu"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "podignem",
+          "sg2": "podigneš",
+          "sg3": "podigne",
+          "pl1": "podignemo",
+          "pl2": "podignete",
+          "pl3": "podignu"
+        }
+      }
+    }
   },
   "to_owe": {
     "text": "dugovati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "dugujem",
+        "sg2": "duguješ",
+        "sg3": "duguje",
+        "pl1": "dugujemo",
+        "pl2": "dugujete",
+        "pl3": "duguju"
+      }
+    }
   },
   "clear": {
     "m": "jasan",
@@ -8789,151 +13936,618 @@
   },
   "museum": {
     "text": "muzej",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "muzej",
+        "gen": "muzeja",
+        "dat": "muzeju",
+        "acc": "muzej",
+        "voc": "muzeju",
+        "ins": [
+          "muzejem",
+          "muzejom"
+        ],
+        "loc": "muzeju"
+      },
+      "plural": "muzeji"
+    }
   },
   "cinema": {
     "text": "bioskop",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "bioskop",
+        "gen": "bioskopa",
+        "dat": "bioskopu",
+        "acc": "bioskop",
+        "voc": "bioskope",
+        "ins": "bioskopom",
+        "loc": "bioskopu"
+      },
+      "plural": "bioskopi"
+    }
   },
   "pool": {
     "text": "bazen",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "bazen",
+        "gen": "bazena",
+        "dat": "bazenu",
+        "acc": "bazen",
+        "voc": "bazene",
+        "ins": "bazenom",
+        "loc": "bazenu"
+      },
+      "plural": "bazeni"
+    }
   },
   "mall": {
     "text": "tržni centar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "tržni centar",
+        "gen": "tržnog centra",
+        "dat": "tržnom centru",
+        "acc": "tržni centar",
+        "voc": "tržni centre",
+        "ins": "tržnim centrom",
+        "loc": "tržnom centru"
+      },
+      "plural": "tržni centri"
+    }
   },
   "neighborhood": {
     "text": "komšiluk",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "komšiluk",
+        "gen": "komšiluka",
+        "dat": "komšiluku",
+        "acc": "komšiluk",
+        "voc": "komšiluku",
+        "ins": "komšilukom",
+        "loc": "komšiluku"
+      },
+      "plural": "komšiluci"
+    }
   },
   "village": {
     "text": "selo",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "selo",
+        "gen": "sela",
+        "dat": "selu",
+        "acc": "selo",
+        "voc": "selo",
+        "ins": "selom",
+        "loc": "selu"
+      },
+      "plural": "sela"
+    }
   },
   "picture": {
     "text": "slika",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "slika",
+        "gen": "slike",
+        "dat": "slici",
+        "acc": "sliku",
+        "voc": "sliko",
+        "ins": "slikom",
+        "loc": "slici"
+      },
+      "plural": "slike"
+    }
   },
   "to_rest": {
     "imperfective": "odmarati se",
-    "perfective": "odmoriti se"
+    "perfective": "odmoriti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "odmaram se",
+          "sg2": "odmaraš se",
+          "sg3": "odmara se",
+          "pl1": "odmaramo se",
+          "pl2": "odmarate se",
+          "pl3": "odmaraju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "odmorim se",
+          "sg2": "odmoriš se",
+          "sg3": "odmori se",
+          "pl1": "odmorimo se",
+          "pl2": "odmorite se",
+          "pl3": "odmore se"
+        }
+      }
+    }
   },
   "to_relax": {
     "imperfective": "opuštati se",
-    "perfective": "opustiti se"
+    "perfective": "opustiti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "opuštam se",
+          "sg2": "opuštaš se",
+          "sg3": "opušta se",
+          "pl1": "opuštamo se",
+          "pl2": "opuštate se",
+          "pl3": "opuštaju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "opustim se",
+          "sg2": "opustiš se",
+          "sg3": "opusti se",
+          "pl1": "opustimo se",
+          "pl2": "opustite se",
+          "pl3": "opuste se"
+        }
+      }
+    }
   },
   "motorcycle": {
     "text": "motocikl",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "motocikl",
+        "gen": "motocikla",
+        "dat": "motociklu",
+        "acc": "motocikl",
+        "voc": "motocikle",
+        "ins": "motociklom",
+        "loc": "motociklu"
+      },
+      "plural": "motocikli"
+    }
   },
   "truck": {
     "text": "kamion",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kamion",
+        "gen": "kamiona",
+        "dat": "kamionu",
+        "acc": "kamion",
+        "voc": "kamione",
+        "ins": "kamionom",
+        "loc": "kamionu"
+      },
+      "plural": "kamioni"
+    }
   },
   "ship": {
     "text": "brod",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "brod",
+        "gen": "broda",
+        "dat": "brodu",
+        "acc": "brod",
+        "voc": "brode",
+        "ins": "brodom",
+        "loc": "brodu"
+      },
+      "plural": "brodovi"
+    }
   },
   "tourist": {
     "text": "turista",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "turista",
+        "gen": "turiste",
+        "dat": "turisti",
+        "acc": "turistu",
+        "voc": "turisto",
+        "ins": "turistom",
+        "loc": "turisti"
+      },
+      "plural": "turisti"
+    }
   },
   "schedule": {
     "text": "raspored",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "raspored",
+        "gen": "rasporeda",
+        "dat": "rasporedu",
+        "acc": "raspored",
+        "voc": "rasporede",
+        "ins": "rasporedom",
+        "loc": "rasporedu"
+      },
+      "plural": "rasporedi"
+    }
   },
   "delay": {
     "text": "kašnjenje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "kašnjenje",
+        "gen": "kašnjenja",
+        "dat": "kašnjenju",
+        "acc": "kašnjenje",
+        "voc": "kašnjenje",
+        "ins": "kašnjenjem",
+        "loc": "kašnjenju"
+      },
+      "plural": "kašnjenja"
+    }
   },
   "vacation": {
     "text": "odmor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "odmor",
+        "gen": "odmora",
+        "dat": "odmoru",
+        "acc": "odmor",
+        "voc": "odmore",
+        "ins": "odmorom",
+        "loc": "odmoru"
+      },
+      "plural": "odmori"
+    }
   },
   "passenger": {
     "text": "putnik",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "putnik",
+        "gen": "putnika",
+        "dat": "putniku",
+        "acc": "putnika",
+        "voc": "putniče",
+        "ins": "putnikom",
+        "loc": "putniku"
+      },
+      "plural": "putnici"
+    }
   },
   "departure": {
     "text": "polazak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "polazak",
+        "gen": "polaska",
+        "dat": "polasku",
+        "acc": "polazak",
+        "voc": "polasku",
+        "ins": "polaskom",
+        "loc": "polasku"
+      },
+      "plural": "polasci"
+    }
   },
   "arrival": {
     "text": "dolazak",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "dolazak",
+        "gen": "dolaska",
+        "dat": "dolasku",
+        "acc": "dolazak",
+        "voc": "dolasku",
+        "ins": "dolaskom",
+        "loc": "dolasku"
+      },
+      "plural": "dolasci"
+    }
   },
   "journey": {
     "text": "putovanje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "putovanje",
+        "gen": "putovanja",
+        "dat": "putovanju",
+        "acc": "putovanje",
+        "voc": "putovanje",
+        "ins": "putovanjem",
+        "loc": "putovanju"
+      },
+      "plural": "putovanja"
+    }
   },
   "route": {
     "text": "ruta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "ruta",
+        "gen": "rute",
+        "dat": "ruti",
+        "acc": "rutu",
+        "voc": "ruto",
+        "ins": "rutom",
+        "loc": "ruti"
+      },
+      "plural": "rute"
+    }
   },
   "airline": {
     "text": "avio-kompanija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "avio-kompanija",
+        "gen": "avio-kompanije",
+        "dat": "avio-kompaniji",
+        "acc": "avio-kompaniju",
+        "voc": "avio-kompanijo",
+        "ins": "avio-kompanijom",
+        "loc": "avio-kompaniji"
+      },
+      "plural": "avio-kompanije"
+    }
   },
   "suitcase": {
     "text": "kofer",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "kofer",
+        "gen": "kofera",
+        "dat": "koferu",
+        "acc": "kofer",
+        "voc": "koferu",
+        "ins": "koferom",
+        "loc": "koferu"
+      },
+      "plural": "koferi"
+    }
   },
   "ferry": {
     "text": "trajekt",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "trajekt",
+        "gen": "trajekta",
+        "dat": "trajektu",
+        "acc": "trajekt",
+        "voc": "trajekte",
+        "ins": "trajektom",
+        "loc": "trajektu"
+      },
+      "plural": "trajekti"
+    }
   },
   "tram": {
     "text": "tramvaj",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "tramvaj",
+        "gen": "tramvaja",
+        "dat": "tramvaju",
+        "acc": "tramvaj",
+        "voc": "tramvaju",
+        "ins": "tramvajem",
+        "loc": "tramvaju"
+      },
+      "plural": "tramvaji"
+    }
   },
   "souvenir": {
     "text": "suvenir",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "suvenir",
+        "gen": "suvenira",
+        "dat": "suveniru",
+        "acc": "suvenir",
+        "voc": "suvenire",
+        "ins": "suvenirom",
+        "loc": "suveniru"
+      },
+      "plural": "suveniri"
+    }
   },
   "tent": {
     "text": "šator",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "šator",
+        "gen": "šatora",
+        "dat": "šatoru",
+        "acc": "šator",
+        "voc": "šatore",
+        "ins": "šatorom",
+        "loc": "šatoru"
+      },
+      "plural": "šatori"
+    }
   },
   "adult": {
     "text": "odrasla osoba",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "odrasla osoba",
+        "gen": "odrasle osobe",
+        "dat": "odrasloj osobi",
+        "acc": "odraslu osobu",
+        "voc": "odrasla osobo",
+        "ins": "odraslom osobom",
+        "loc": "odrasloj osobi"
+      },
+      "plural": "odrasle osobe"
+    }
   },
   "guest": {
     "text": "gost",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "gost",
+        "gen": "gosta",
+        "dat": "gostu",
+        "acc": "gosta",
+        "voc": "goste",
+        "ins": "gostom",
+        "loc": "gostu"
+      },
+      "plural": "gosti"
+    }
   },
   "stranger": {
     "text": "stranac",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "stranac",
+        "gen": "stranca",
+        "dat": "strancu",
+        "acc": "stranca",
+        "voc": "stranče",
+        "ins": "strancem",
+        "loc": "strancu"
+      },
+      "plural": "stranci"
+    }
   },
   "shower": {
     "text": "tuš",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "tuš",
+        "gen": "tuša",
+        "dat": "tušu",
+        "acc": "tuš",
+        "voc": "tušu",
+        "ins": "tušem",
+        "loc": "tušu"
+      },
+      "plural": "tuševi"
+    }
   },
   "fridge": {
     "text": "frižider",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "frižider",
+        "gen": "frižidera",
+        "dat": "frižideru",
+        "acc": "frižider",
+        "voc": "frižideru",
+        "ins": "frižiderom",
+        "loc": "frižideru"
+      },
+      "plural": "frižideri"
+    }
   },
   "stove": {
     "text": "šporet",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "šporet",
+        "gen": "šporeta",
+        "dat": "šporetu",
+        "acc": "šporet",
+        "voc": "šporete",
+        "ins": "šporetom",
+        "loc": "šporetu"
+      },
+      "plural": "šporeti"
+    }
   },
   "north": {
     "text": "sever",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "sever",
+        "gen": "severa",
+        "dat": "severu",
+        "acc": "sever",
+        "voc": "severe",
+        "ins": "severom",
+        "loc": "severu"
+      },
+      "plural": null
+    }
   },
   "south": {
     "text": "jug",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "jug",
+        "gen": "juga",
+        "dat": "jugu",
+        "acc": "jug",
+        "voc": "juže",
+        "ins": "jugom",
+        "loc": "jugu"
+      },
+      "plural": null
+    }
   },
   "east": {
     "text": "istok",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "istok",
+        "gen": "istoka",
+        "dat": "istoku",
+        "acc": "istok",
+        "voc": "istoče",
+        "ins": "istokom",
+        "loc": "istoku"
+      },
+      "plural": null
+    }
   },
   "west": {
     "text": "zapad",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "cases": {
+        "nom": "zapad",
+        "gen": "zapada",
+        "dat": "zapadu",
+        "acc": "zapad",
+        "voc": "zapade",
+        "ins": "zapadom",
+        "loc": "zapadu"
+      },
+      "plural": null
+    }
   },
   "northern": {
     "m": "severni",
@@ -8987,11 +14601,35 @@
   },
   "region": {
     "text": "regija",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "cases": {
+        "nom": "regija",
+        "gen": "regije",
+        "dat": "regiji",
+        "acc": "regiju",
+        "voc": "regijo",
+        "ins": "regijom",
+        "loc": "regiji"
+      },
+      "plural": "regije"
+    }
   },
   "area": {
     "text": "područje",
-    "gender": "n"
+    "gender": "n",
+    "forms": {
+      "cases": {
+        "nom": "područje",
+        "gen": "područja",
+        "dat": "području",
+        "acc": "područje",
+        "voc": "područje",
+        "ins": "područjem",
+        "loc": "području"
+      },
+      "plural": "područja"
+    }
   },
   "though": {
     "text": "mada"
@@ -9003,7 +14641,8 @@
     "text": "nego"
   },
   "like": {
-    "text": "poput"
+    "text": "poput",
+    "forms": null
   },
   "even": {
     "text": "čak"
@@ -9013,111 +14652,549 @@
   },
   "to_describe": {
     "imperfective": "opisivati",
-    "perfective": "opisati"
+    "perfective": "opisati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "opisujem",
+          "sg2": "opisuješ",
+          "sg3": "opisuje",
+          "pl1": "opisujemo",
+          "pl2": "opisujete",
+          "pl3": "opisuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "opišem",
+          "sg2": "opišeš",
+          "sg3": "opiše",
+          "pl1": "opišemo",
+          "pl2": "opišete",
+          "pl3": "opišu"
+        }
+      }
+    }
   },
   "to_mention": {
     "imperfective": "pominjati",
-    "perfective": "pomenuti"
+    "perfective": "pomenuti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "pominjem",
+          "sg2": "pominješ",
+          "sg3": "pominje",
+          "pl1": "pominjemo",
+          "pl2": "pominjete",
+          "pl3": "pominju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "pomenem",
+          "sg2": "pomeneš",
+          "sg3": "pomene",
+          "pl1": "pomenemo",
+          "pl2": "pomenete",
+          "pl3": "pomenu"
+        }
+      }
+    }
   },
   "to_discuss": {
     "text": "raspravljati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "raspravljam",
+        "sg2": "raspravljaš",
+        "sg3": "raspravlja",
+        "pl1": "raspravljamo",
+        "pl2": "raspravljate",
+        "pl3": "raspravljaju"
+      }
+    }
   },
   "to_argue": {
     "imperfective": "svađati se",
-    "perfective": "posvađati se"
+    "perfective": "posvađati se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "svađam se",
+          "sg2": "svađaš se",
+          "sg3": "svađa se",
+          "pl1": "svađamo se",
+          "pl2": "svađate se",
+          "pl3": "svađaju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "posvađam se",
+          "sg2": "posvađaš se",
+          "sg3": "posvađa se",
+          "pl1": "posvađamo se",
+          "pl2": "posvađate se",
+          "pl3": "posvađaju se"
+        }
+      }
+    }
   },
   "to_claim": {
     "text": "tvrditi",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "tvrdim",
+        "sg2": "tvrdiš",
+        "sg3": "tvrdi",
+        "pl1": "tvrdimo",
+        "pl2": "tvrdite",
+        "pl3": "tvrde"
+      }
+    }
   },
   "to_state": {
     "imperfective": "izjavljivati",
-    "perfective": "izjaviti"
+    "perfective": "izjaviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "izjavljujem",
+          "sg2": "izjavljuješ",
+          "sg3": "izjavljuje",
+          "pl1": "izjavljujemo",
+          "pl2": "izjavljujete",
+          "pl3": "izjavljuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "izjavim",
+          "sg2": "izjaviš",
+          "sg3": "izjavi",
+          "pl1": "izjavimo",
+          "pl2": "izjavite",
+          "pl3": "izjave"
+        }
+      }
+    }
   },
   "to_note": {
     "imperfective": "beležiti",
-    "perfective": "zabeležiti"
+    "perfective": "zabeležiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "beležim",
+          "sg2": "beležiš",
+          "sg3": "beleži",
+          "pl1": "beležimo",
+          "pl2": "beležite",
+          "pl3": "beleže"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "zabeležim",
+          "sg2": "zabeležiš",
+          "sg3": "zabeleži",
+          "pl1": "zabeležimo",
+          "pl2": "zabeležite",
+          "pl3": "zabeleže"
+        }
+      }
+    }
   },
   "to_respond": {
     "imperfective": "uzvraćati",
-    "perfective": "uzvratiti"
+    "perfective": "uzvratiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "uzvraćam",
+          "sg2": "uzvraćaš",
+          "sg3": "uzvraća",
+          "pl1": "uzvraćamo",
+          "pl2": "uzvraćate",
+          "pl3": "uzvraćaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "uzvratim",
+          "sg2": "uzvratiš",
+          "sg3": "uzvrati",
+          "pl1": "uzvratimo",
+          "pl2": "uzvratite",
+          "pl3": "uzvrate"
+        }
+      }
+    }
   },
   "to_announce": {
     "imperfective": "najavljivati",
-    "perfective": "najaviti"
+    "perfective": "najaviti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "najavljujem",
+          "sg2": "najavljuješ",
+          "sg3": "najavljuje",
+          "pl1": "najavljujemo",
+          "pl2": "najavljujete",
+          "pl3": "najavljuju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "najavim",
+          "sg2": "najaviš",
+          "sg3": "najavi",
+          "pl1": "najavimo",
+          "pl2": "najavite",
+          "pl3": "najave"
+        }
+      }
+    }
   },
   "to_admit": {
     "imperfective": "priznavati",
-    "perfective": "priznati"
+    "perfective": "priznati",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "priznajem",
+          "sg2": "priznaješ",
+          "sg3": "priznaje",
+          "pl1": "priznajemo",
+          "pl2": "priznajete",
+          "pl3": "priznaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "priznam",
+          "sg2": "priznaš",
+          "sg3": "prizna",
+          "pl1": "priznamo",
+          "pl2": "priznate",
+          "pl3": "priznaju"
+        }
+      }
+    }
   },
   "to_deny": {
     "imperfective": "poricati",
-    "perfective": "poreći"
+    "perfective": "poreći",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "poričem",
+          "sg2": "poričeš",
+          "sg3": "poriče",
+          "pl1": "poričemo",
+          "pl2": "poričete",
+          "pl3": "poriču"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "poreknem",
+          "sg2": "porekneš",
+          "sg3": "porekne",
+          "pl1": "poreknemo",
+          "pl2": "poreknete",
+          "pl3": "poreknu"
+        }
+      }
+    }
   },
   "to_refuse": {
     "imperfective": "odbijati",
-    "perfective": "odbiti"
+    "perfective": "odbiti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "odbijam",
+          "sg2": "odbijaš",
+          "sg3": "odbija",
+          "pl1": "odbijamo",
+          "pl2": "odbijate",
+          "pl3": "odbijaju"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "odbijem",
+          "sg2": "odbiješ",
+          "sg3": "odbije",
+          "pl1": "odbijemo",
+          "pl2": "odbijete",
+          "pl3": "odbiju"
+        }
+      }
+    }
   },
   "to_plan": {
     "text": "planirati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "planiram",
+        "sg2": "planiraš",
+        "sg3": "planira",
+        "pl1": "planiramo",
+        "pl2": "planirate",
+        "pl3": "planiraju"
+      }
+    }
   },
   "to_manage": {
     "text": "upravljati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "upravljam",
+        "sg2": "upravljaš",
+        "sg3": "upravlja",
+        "pl1": "upravljamo",
+        "pl2": "upravljate",
+        "pl3": "upravljaju"
+      }
+    }
   },
   "to_control": {
     "text": "kontrolisati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "kontrolišem",
+        "sg2": "kontrolišeš",
+        "sg3": "kontroliše",
+        "pl1": "kontrolišemo",
+        "pl2": "kontrolišete",
+        "pl3": "kontrolišu"
+      }
+    }
   },
   "to_design": {
     "text": "dizajnirati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "dizajniram",
+        "sg2": "dizajniraš",
+        "sg3": "dizajnira",
+        "pl1": "dizajniramo",
+        "pl2": "dizajnirate",
+        "pl3": "dizajniraju"
+      }
+    }
   },
   "to_apply": {
     "imperfective": "prijavljivati se",
-    "perfective": "prijaviti se"
+    "perfective": "prijaviti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "prijavljujem se",
+          "sg2": "prijavljuješ se",
+          "sg3": "prijavljuje se",
+          "pl1": "prijavljujemo se",
+          "pl2": "prijavljujete se",
+          "pl3": "prijavljuju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "prijavim se",
+          "sg2": "prijaviš se",
+          "sg3": "prijavi se",
+          "pl1": "prijavimo se",
+          "pl2": "prijavite se",
+          "pl3": "prijave se"
+        }
+      }
+    }
   },
   "to_present": {
     "text": "prezentovati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "prezentujem",
+        "sg2": "prezentuješ",
+        "sg3": "prezentuje",
+        "pl1": "prezentujemo",
+        "pl2": "prezentujete",
+        "pl3": "prezentuju"
+      }
+    }
   },
   "to_represent": {
     "text": "zastupati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "zastupam",
+        "sg2": "zastupaš",
+        "sg3": "zastupa",
+        "pl1": "zastupamo",
+        "pl2": "zastupate",
+        "pl3": "zastupaju"
+      }
+    }
   },
   "to_focus": {
     "imperfective": "usredsređivati se",
-    "perfective": "usredsrediti se"
+    "perfective": "usredsrediti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "usredsređujem se",
+          "sg2": "usredsređuješ se",
+          "sg3": "usredsređuje se",
+          "pl1": "usredsređujemo se",
+          "pl2": "usredsređujete se",
+          "pl3": "usredsređuju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "usredsredim se",
+          "sg2": "usredsrediš se",
+          "sg3": "usredsredi se",
+          "pl1": "usredsredimo se",
+          "pl2": "usredsredite se",
+          "pl3": "usredsrede se"
+        }
+      }
+    }
   },
   "to_deal": {
     "text": "baviti se",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "bavim se",
+        "sg2": "baviš se",
+        "sg3": "bavi se",
+        "pl1": "bavimo se",
+        "pl2": "bavite se",
+        "pl3": "bave se"
+      }
+    }
   },
   "to_act": {
     "text": "delovati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "delujem",
+        "sg2": "deluješ",
+        "sg3": "deluje",
+        "pl1": "delujemo",
+        "pl2": "delujete",
+        "pl3": "deluju"
+      }
+    }
   },
   "to_handle": {
     "text": "rukovati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "rukujem",
+        "sg2": "rukuješ",
+        "sg3": "rukuje",
+        "pl1": "rukujemo",
+        "pl2": "rukujete",
+        "pl3": "rukuju"
+      }
+    }
   },
   "to_conduct": {
     "imperfective": "sprovoditi",
-    "perfective": "sprovesti"
+    "perfective": "sprovesti",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "sprovodim",
+          "sg2": "sprovodiš",
+          "sg3": "sprovodi",
+          "pl1": "sprovodimo",
+          "pl2": "sprovodite",
+          "pl3": "sprovode"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "sprovedem",
+          "sg2": "sprovedeš",
+          "sg3": "sprovede",
+          "pl1": "sprovedemo",
+          "pl2": "sprovedete",
+          "pl3": "sprovedu"
+        }
+      }
+    }
   },
   "to_climb": {
     "imperfective": "penjati se",
-    "perfective": "popeti se"
+    "perfective": "popeti se",
+    "forms": {
+      "imperfective": {
+        "present": {
+          "sg1": "penjem se",
+          "sg2": "penješ se",
+          "sg3": "penje se",
+          "pl1": "penjemo se",
+          "pl2": "penjete se",
+          "pl3": "penju se"
+        }
+      },
+      "perfective": {
+        "present": {
+          "sg1": "popnem se",
+          "sg2": "popneš se",
+          "sg3": "popne se",
+          "pl1": "popnemo se",
+          "pl2": "popnete se",
+          "pl3": "popnu se"
+        }
+      }
+    }
   },
   "to_breathe": {
     "text": "disati",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "dišem",
+        "sg2": "dišeš",
+        "sg3": "diše",
+        "pl1": "dišemo",
+        "pl2": "dišete",
+        "pl3": "dišu"
+      }
+    }
   },
   "to_smoke": {
     "text": "pušiti",
-    "aspect": "imperfective"
+    "aspect": "imperfective",
+    "forms": {
+      "present": {
+        "sg1": "pušim",
+        "sg2": "pušiš",
+        "sg3": "puši",
+        "pl1": "pušimo",
+        "pl2": "pušite",
+        "pl3": "puše"
+      }
+    }
   },
   "to_yell": {
     "text": "drati se",
