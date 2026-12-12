@@ -4,9 +4,15 @@ class ProgressConstants {
   /// The points one term adds in a round when it is answered right at the
   /// first try: by picking among offered answers, and by typing. While its
   /// deck is being studied they go to the term's own studied value; once
-  /// the deck is fully studied they go to the practice of the deck.
+  /// the deck is fully studied they count toward the practice of the deck,
+  /// each of them [practiceGainPerTermPoint] times.
   static const int termPickIncrement = 10;
   static const int termWriteIncrement = 25;
+
+  /// How much practice one point of a term gives. The practice of a fully
+  /// studied deck counts the points of its terms twice, so it rises twice
+  /// as fast as those points alone would raise it.
+  static const double practiceGainPerTermPoint = 2.0;
 
   /// The share of those points a term adds when it was answered wrong at
   /// least once in the round.

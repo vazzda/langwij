@@ -77,8 +77,8 @@ lib/
 │   └── progress/                                  per-deck progress + retention tracking
 │       ├── model/
 │       │   ├── deck_progress.dart                   DeckProgress data class
-│       │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; the practice raise of a round
-│       │   ├── progress_constants.dart              term points by mode, the share of a wrong answer, caps, thresholds, the studied value of a term never asked, base contribution
+│       │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; the practice raise of a round (the terms' points counted by the practice factor)
+│       │   ├── progress_constants.dart              term points by mode, how much practice a term point gives, the share of a wrong answer, caps, thresholds, the studied value of a term never asked, base contribution
 │       │   ├── quiz_mode.dart                       QuizMode enum (targetShown, nativeShown, write)
 │       │   ├── retention_level.dart                 RetentionLevel enum
 │       │   └── round_record.dart                    RoundRecord data class
@@ -155,17 +155,17 @@ lib/
 │   │   ├── result/                                  quiz result subslice
 │   │   │   └── ui/
 │   │   │       ├── result_cards_limit_note.dart        ResultCardsLimitNote widget (the danger note under a deck that cards can take no further)
-│   │   │       ├── result_deck_progress_gain_block.dart ResultDeckProgressGainBlock widget (inside the score card: a deck's title with its practice box, the bar of the share's end state and the points gained)
+│   │   │       ├── result_deck_progress_gain_block.dart ResultDeckProgressGainBlock widget (inside the score card: a deck's title with its practice box, the share's end state as a percent and as a bar, and the points gained)
 │   │   │       ├── result_page.dart                    quiz result screen
 │   │   │       ├── result_score_card.dart              ResultScoreCard widget (the counts of right and wrong answers on one line, and the progress of every deck of the round)
 │   │   │       └── result_term_list.dart               ResultTermList widget (a title and one card with a row for every term)
 │   │   └── round/                                   quiz round subslice
 │   │       └── ui/
-│   │           ├── round_page.dart                     quiz round screen (the one path of every answer: card or no card, then record)
+│   │           ├── round_page.dart                     quiz round screen (the one path of every answer: card or no card, then record; the back button steps through the cards of the answers recorded)
 │   │           ├── round_pick_answer_area.dart         RoundPickAnswerArea widget (the grid of offered answers; judges the picked one)
 │   │           ├── round_question_card.dart            RoundQuestionCard widget (the word asked, its note, the hint for a pair of verbs)
 │   │           ├── round_settings_sheet.dart           showRoundSettingsSheet (the sheet with the round's settings as toggles: skip correct cards, ask perfective too)
-│   │           ├── round_typed_answer_area.dart        RoundTypedAnswerArea widget (one field for a word; for a pair of verbs two fields, or the imperfective one alone by the setting; judges what is typed)
+│   │           ├── round_typed_answer_area.dart        RoundTypedAnswerArea widget (one field for a word; for a pair of verbs two fields, or the imperfective one alone by the setting; judges what is typed; holds again what was typed once a card shown over it goes)
 │   │           ├── term_aspect_pair_lines.dart         TermAspectPairLines widget (the two verbs of an aspect pair, each behind the name of its aspect)
 │   │           ├── term_example.dart                   TermExample widget (a term's example behind its label, its marked word in bold)
 │   │           ├── term_forms_line.dart                TermFormsLine widget (a term's forms as one bold line with a link to the sheet of tables, "more" or "table"; two lines for a pair of verbs)
@@ -254,7 +254,7 @@ lib/
 │       │   └── segment_section.dart                   barrel (exports model/)
 │       ├── training_summary/                        training summary subslice
 │       │   └── ui/
-│       │       ├── vocab_mix_summary.dart               LangwijVocabMixSummary widget (the decks a mix is about to train, in the mode sheet: title + counted deck names)
+│       │       ├── vocab_mix_summary.dart               LangwijVocabMixSummary widget (the decks a mix is about to train, in the mode sheet: title + counted deck names + the shuffle button that asks for a new draw)
 │       │       └── vocab_training_summary.dart          LangwijVocabTrainingSummary widget (the deck the mode sheet is about to train: title, counted names, studied and mastery bars, practice box, list and test buttons)
 │       └── vocab.dart                               slice barrel (re-exports deck_card, segment_section)
 │

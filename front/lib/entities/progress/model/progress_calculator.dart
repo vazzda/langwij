@@ -33,8 +33,8 @@ class ProgressCalculator {
 
   /// The points one term adds in a round: more when its answers are typed
   /// than when they are picked, and only a share of them when the term was
-  /// answered wrong at least once in the round. Study and practice both
-  /// count by these points.
+  /// answered wrong at least once in the round. Study counts by these
+  /// points as they are, practice by a multiple of them.
   static double calculatePointsOfTerm({
     required QuizMode mode,
     required bool hadWrongAttempt,
@@ -99,10 +99,10 @@ class ProgressCalculator {
   }
 
   /// How much a round raises the practice of a fully studied deck: the
-  /// points of every term of the deck that the round asked, over the number
-  /// of terms the deck holds. So practice rises the way the studied share
-  /// of a deck does, and a round on a few terms raises it by less than a
-  /// round on the whole deck.
+  /// points of every term of the deck that the round asked, each counted
+  /// [ProgressConstants.practiceGainPerTermPoint] times, over the number of
+  /// terms the deck holds. So a round on a few terms raises practice by
+  /// less than a round on the whole deck.
   static double calculateRoundPracticeGain({
     required QuizMode mode,
     required List<CardResult> cardResultsOfDeck,
@@ -119,6 +119,8 @@ class ProgressCalculator {
             hadWrongAttempt: cardResult.hadWrongAttempt,
           ),
     );
-    return pointsOfAskedTerms / termCountOfDeck;
+    return pointsOfAskedTerms *
+        ProgressConstants.practiceGainPerTermPoint /
+        termCountOfDeck;
   }
 }

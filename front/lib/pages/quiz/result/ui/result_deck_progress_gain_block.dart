@@ -7,9 +7,9 @@ import 'package:langwij/widgets/vocab/elements/ui/vocab_deck_title_with_mastery_
 
 /// How far one deck moved forward in the round, as a block inside the score
 /// card: the title of the deck as the sheet of a deck shows it, with the
-/// practice box beside it for a fully studied deck, and under it one row
-/// with the bar of the share as it stands now and, at the end side, what
-/// the round added.
+/// practice box beside it for a fully studied deck, and under it one row:
+/// the share as it stands now as a percent, the bar of that share and, at
+/// the end side, what the round added.
 ///
 /// The bar has one look for the studied share and for the practice share.
 /// The block has no ground and no margin of its own: the card that holds it
@@ -40,6 +40,8 @@ class ResultDeckProgressGainBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final t = FlesselThemes.of(context);
+    // The font of the labels in the sheet of a deck.
+    final labelStyle = FlesselFonts.contentSAccent.copyWith(color: t.fg);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -52,6 +54,8 @@ class ResultDeckProgressGainBlock extends StatelessWidget {
         const FlesselGap.m(),
         Row(
           children: [
+            _buildPercentOfShare(l10n, labelStyle),
+            const FlesselGap.s(),
             Expanded(
               child: FlesselProgressBar(
                 value: (gain.endPercent / _fullPercent).clamp(0.0, 1.0),
@@ -63,12 +67,37 @@ class ResultDeckProgressGainBlock extends StatelessWidget {
               ),
             ),
             const FlesselGap.s(),
-            // The font of the labels in the sheet of a deck.
             Text(
               l10n.result_deckProgressGain(gain.gainedPercent),
-              style: FlesselFonts.contentSAccent.copyWith(color: t.fg),
+              style: labelStyle,
             ),
           ],
+        ),
+      ],
+    );
+  }
+
+  /// The share as it stands after the round, as a whole percent, at the end
+  /// side of a box as wide as the widest percent there is. The widest
+  /// percent is laid out unseen to give the box its width, so the bars of
+  /// all the decks of a round start on one line whatever the font size.
+  Widget _buildPercentOfShare(AppLocalizations l10n, TextStyle labelStyle) {
+    return Stack(
+      alignment: AlignmentDirectional.centerEnd,
+      children: [
+        Visibility(
+          visible: false,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: Text(
+            l10n.percentValue(_fullPercent.round()),
+            style: labelStyle,
+          ),
+        ),
+        Text(
+          l10n.percentValue(gain.endPercent.round()),
+          style: labelStyle,
         ),
       ],
     );

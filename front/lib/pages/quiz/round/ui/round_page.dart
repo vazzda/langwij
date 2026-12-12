@@ -26,6 +26,11 @@ import 'term_detail_card.dart';
 /// and hands it to the page, which shows its card or records it at once, by
 /// the rules of the round's kind and the learner's choice to skip the cards
 /// of correct answers.
+///
+/// The page keeps the answers it has recorded, each with its card. The back
+/// button under the question steps through them, one answer at a time, and
+/// shows each as it was shown, or would have been had its card not been
+/// skipped. Stepping records nothing.
 class RoundPage extends ConsumerStatefulWidget {
   const RoundPage({super.key});
 
@@ -36,8 +41,20 @@ class RoundPage extends ConsumerStatefulWidget {
 class _RoundPageState extends ConsumerState<RoundPage> {
   bool _hasFinalized = false;
 
-  /// The answer whose card is on screen; none while a question is asked.
+  /// The answer just given whose card is on screen, before it is recorded;
+  /// none while a question is asked.
   AnswerFeedback? _answerFeedback;
+
+  /// The answers the round has recorded so far, in the order they were
+  /// given, each with its card. The back button steps through them.
+  final List<({CardModel card, AnswerFeedback feedback})> _recordedAnswers =
+      [];
+
+  /// The place in [_recordedAnswers] of the earlier answer the learner
+  /// stepped back to, whose card is on screen. None while the present
+  /// screen is shown: the question being asked, or the card of the answer
+  /// just given.
+  int? _indexOfEarlierAnswerOnScreen;
 
   final _answerFeedbackPopupNotifier =
       ValueNotifier<({int seq, int col, bool isCorrect})>((
@@ -81,7 +98,12 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     }
 
     final card = round.currentCard!;
-    final shownAnswer = _answerFeedback;
+    // What is on screen: the earlier answer the learner stepped back to,
+    // with its card, or the card being asked, with the answer just given
+    // where its card is shown.
+    final earlierAnswer = _earlierAnswerOnScreen;
+    final cardOnScreen = earlierAnswer?.card ?? card;
+    final answerOnScreen = earlierAnswer?.feedback ?? _answerFeedback;
 
     return FlesselScaffold(
       topBar: LangwijHeader.withExitButton(
@@ -123,22 +145,22 @@ class _RoundPageState extends ConsumerState<RoundPage> {
               ),
             ),
             // The question, or the term card of a right answer, with the
-            // fault report and settings buttons under it, takes the room left
-            // above the answer section. Where that room is short, as with the
-            // keyboard open under the card of an answer, it scrolls and is
-            // not cut off.
+            // row of small buttons under it, takes the room left above the
+            // answer section. Where that room is short, as with the keyboard
+            // open under the card of an answer, it scrolls and is not cut
+            // off.
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    shownAnswer != null &&
-                            shownAnswer.isCorrect &&
-                            card is VocabCard
-                        ? TermDetailCard(card: card)
+                    answerOnScreen != null &&
+                            answerOnScreen.isCorrect &&
+                            cardOnScreen is VocabCard
+                        ? TermDetailCard(card: cardOnScreen)
                         : RoundQuestionCard(
-                            card: card,
+                            card: cardOnScreen,
                             mode: round.mode,
                             asksPerfectiveVerbOfPair:
                                 appSettings.asksPerfectiveVerbOfPair,
@@ -162,18 +184,28 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
   }
 
-  /// The two small buttons under the question, at the end side. First the
-  /// button that reports a fault in a term of the round; it lists every
-  /// term of the round, those still to come too. Then, at the very end,
-  /// the button that opens the settings a learner can change within the
-  /// round: an accented gear. Whether the card of a correct answer is
-  /// skipped is offered in a round that shows answer cards; a round that
-  /// shows none has nothing to skip. Whether the perfective verb of a pair
-  /// is asked too is offered in a round whose answers are typed.
+  /// The small buttons under the question. At the start side, in a round
+  /// that shows answer cards, the back button: an accented arrow that steps
+  /// back to the answer given before the one on screen, and is disabled
+  /// where there is none. At the end side, first the button that reports a
+  /// fault in a term of the round; it lists every term of the round, those
+  /// still to come too. Then, at the very end, the button that opens the
+  /// settings a learner can change within the round: an accented gear.
+  /// Whether the card of a correct answer is skipped is offered in a round
+  /// that shows answer cards; a round that shows none has nothing to skip.
+  /// Whether the perfective verb of a pair is asked too is offered in a
+  /// round whose answers are typed.
   Widget _buildButtonsUnderQuestion(RoundState round) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
       children: [
+        if (round.kind.showsAnswerCards)
+          FlesselButton(
+            variant: FlesselVariant.accent,
+            icon: PhosphorIconsBold.arrowLeft,
+            size: FlesselSize.s,
+            onPressed: _canStepBack ? _stepBackToEarlierAnswer : null,
+          ),
+        const Spacer(),
         LangwijTermBugReportButton(
           cards: round.cardsOfRound,
           size: FlesselSize.s,
@@ -193,57 +225,53 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
   }
 
-  /// The card of the answer just given, or the area where the question on
-  /// screen is answered: typing fields or a grid of offered answers, by the
+  /// The card of the answer on screen, or the area where the question being
+  /// asked is answered: typing fields or a grid of offered answers, by the
   /// mode of the round.
   ///
-  /// In a typing round the typing area stays in the tree while the card is
-  /// shown, off stage under it. Its field keeps the focus there, so the
-  /// keyboard does not leave and come back at every answer.
+  /// The area stays in the tree while a card is shown, off stage under it.
+  /// So the field of a typing round keeps the focus, and the keyboard does
+  /// not leave and come back at every answer; and the grid of a picking
+  /// round keeps the answers it offers, so a step back to an earlier answer
+  /// and forth again finds the same ones.
   Widget _buildAnswerSection(
     RoundState round,
     CardModel card,
     AppSettings appSettings,
   ) {
-    final shownAnswer = _answerFeedback;
-    final answerCard = shownAnswer == null
-        ? null
-        : AnswerFeedbackCard(
-            feedback: shownAnswer,
-            mode: round.mode,
-            onNext: () => _recordAnswerShownOnCard(shownAnswer),
-          );
-
-    return switch (round.mode) {
-      QuizMode.write => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Offstage(
-              offstage: shownAnswer != null,
-              child: RoundTypedAnswerArea(
-                card: card,
-                allCards: round.allCards,
-                asksPerfectiveVerbOfPair: appSettings.asksPerfectiveVerbOfPair,
-                isAnswerCardShown: shownAnswer != null,
-                onAnswered: _takeAnswer,
-                onNextRequested: _recordShownAnswerAndGoOn,
-              ),
-            ),
-            if (answerCard != null) answerCard,
-          ],
+    final answerOnScreen = _earlierAnswerOnScreen?.feedback ?? _answerFeedback;
+    final isAnswerCardShown = answerOnScreen != null;
+    final Widget answerArea = switch (round.mode) {
+      QuizMode.write => RoundTypedAnswerArea(
+          card: card,
+          allCards: round.allCards,
+          asksPerfectiveVerbOfPair: appSettings.asksPerfectiveVerbOfPair,
+          isAnswerCardShown: isAnswerCardShown,
+          onAnswered: _takeAnswer,
+          onNextRequested: _goOnFromAnswerOnScreen,
         ),
-      QuizMode.targetShown ||
-      QuizMode.nativeShown =>
-        answerCard ??
-            RoundPickAnswerArea(
-              card: card,
-              mode: round.mode,
-              allCards: round.allCards,
-              answersTakenBefore: round.correctCount + round.wrongCount,
-              onAnswered: _takeAnswer,
-            ),
+      QuizMode.targetShown || QuizMode.nativeShown => RoundPickAnswerArea(
+          card: card,
+          mode: round.mode,
+          allCards: round.allCards,
+          answersTakenBefore: round.correctCount + round.wrongCount,
+          onAnswered: _takeAnswer,
+        ),
     };
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Offstage(offstage: isAnswerCardShown, child: answerArea),
+        if (answerOnScreen != null)
+          AnswerFeedbackCard(
+            feedback: answerOnScreen,
+            mode: round.mode,
+            onNext: _goOnFromAnswerOnScreen,
+          ),
+      ],
+    );
   }
 
   /// Takes the answer the learner gave, whichever way it was given. Its
@@ -286,16 +314,67 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     });
   }
 
-  /// Asked for by the keyboard's action key while the card of an answer is
-  /// shown; it does what the card's own button does.
-  void _recordShownAnswerAndGoOn() {
-    final shownAnswer = _answerFeedback;
-    if (shownAnswer == null) return;
-    _recordAnswerShownOnCard(shownAnswer);
+  /// What the button of the answer card on screen does, and with it the
+  /// keyboard's action key while a card is shown. From an earlier answer it
+  /// steps forward. From the answer just given it records that answer,
+  /// which brings the next question.
+  void _goOnFromAnswerOnScreen() {
+    if (_indexOfEarlierAnswerOnScreen != null) {
+      _stepForwardFromEarlierAnswer();
+      return;
+    }
+
+    final answerJustGiven = _answerFeedback;
+    if (answerJustGiven == null) return;
+    _recordAnswerShownOnCard(answerJustGiven);
   }
 
+  /// The earlier answer the learner stepped back to, with its card; none
+  /// while the present screen is shown.
+  ({CardModel card, AnswerFeedback feedback})? get _earlierAnswerOnScreen {
+    final index = _indexOfEarlierAnswerOnScreen;
+    return index == null ? null : _recordedAnswers[index];
+  }
+
+  /// Whether an answer was given before the one on screen: any recorded
+  /// answer, while the present screen is shown.
+  bool get _canStepBack {
+    final index = _indexOfEarlierAnswerOnScreen;
+    return index == null ? _recordedAnswers.isNotEmpty : index > 0;
+  }
+
+  /// Shows the card of the answer given before the one on screen.
+  void _stepBackToEarlierAnswer() {
+    if (!_canStepBack) return;
+    setState(() {
+      _indexOfEarlierAnswerOnScreen =
+          (_indexOfEarlierAnswerOnScreen ?? _recordedAnswers.length) - 1;
+    });
+  }
+
+  /// Shows the card of the answer given after the earlier one on screen;
+  /// after the last recorded answer, the present screen again.
+  void _stepForwardFromEarlierAnswer() {
+    final index = _indexOfEarlierAnswerOnScreen;
+    if (index == null) return;
+
+    final indexOfNextAnswer = index + 1;
+    setState(() {
+      _indexOfEarlierAnswerOnScreen =
+          indexOfNextAnswer < _recordedAnswers.length
+              ? indexOfNextAnswer
+              : null;
+    });
+  }
+
+  /// Hands the answer to the round and keeps it, with its card, among the
+  /// recorded answers the back button steps through.
   void _recordAnswer(AnswerFeedback answer) {
     final roundNotifier = ref.read(QuizService.round.notifier);
+    final answeredCard = ref.read(QuizService.round)?.currentCard;
+    if (answeredCard != null) {
+      _recordedAnswers.add((card: answeredCard, feedback: answer));
+    }
     if (answer.isCorrect) {
       roundNotifier.answerCorrect();
     } else {

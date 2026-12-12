@@ -22,8 +22,10 @@ import 'answer_feedback_card.dart';
 /// The area also stays while the card of an answer is shown: the page keeps
 /// it in the tree, out of sight, and a field of it keeps the focus, so the
 /// keyboard does not leave. While the card is shown, the keyboard's action
-/// key asks for the next question, and what is typed meanwhile is dropped
-/// when the card goes.
+/// key asks for the next question. When the card goes, the fields hold
+/// again what they held when it came: nothing after an answer, and what was
+/// typed so far where the learner stepped back to an earlier answer. What
+/// is typed under the card is dropped.
 class RoundTypedAnswerArea extends StatefulWidget {
   const RoundTypedAnswerArea({
     super.key,
@@ -46,8 +48,9 @@ class RoundTypedAnswerArea extends StatefulWidget {
   /// field of its own; the imperfective verb alone is asked otherwise.
   final bool asksPerfectiveVerbOfPair;
 
-  /// Whether the card of the answer just given is on screen, in place of
-  /// this area. No answer is awaited then.
+  /// Whether the card of an answer is on screen in place of this area: the
+  /// answer just given, or an earlier one the learner stepped back to. No
+  /// answer is awaited then.
   final bool isAnswerCardShown;
 
   /// Told the outcome of the typed answer.
@@ -70,6 +73,11 @@ class _RoundTypedAnswerAreaState extends State<RoundTypedAnswerArea> {
   final _secondFieldController = TextEditingController();
   final _firstFieldFocusNode = FocusNode();
 
+  /// What the two fields held when the card of an answer came on screen
+  /// over this area. They hold it again when the card goes.
+  String _firstFieldTextBeforeAnswerCard = '';
+  String _secondFieldTextBeforeAnswerCard = '';
+
   @override
   void initState() {
     super.initState();
@@ -79,15 +87,34 @@ class _RoundTypedAnswerAreaState extends State<RoundTypedAnswerArea> {
   @override
   void didUpdateWidget(RoundTypedAnswerArea oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final hasAnswerCardCome =
+        !oldWidget.isAnswerCardShown && widget.isAnswerCardShown;
     final hasAnswerCardGone =
         oldWidget.isAnswerCardShown && !widget.isAnswerCardShown;
+    if (hasAnswerCardCome) {
+      _firstFieldTextBeforeAnswerCard = _firstFieldController.text;
+      _secondFieldTextBeforeAnswerCard = _secondFieldController.text;
+    }
     if (hasAnswerCardGone) {
       // The fields held the focus under the card; what was typed there
-      // meanwhile belongs to no question.
-      _firstFieldController.clear();
-      _secondFieldController.clear();
+      // meanwhile belongs to no question, so each field takes back what it
+      // held before the card.
+      _putTextInField(_firstFieldController, _firstFieldTextBeforeAnswerCard);
+      _putTextInField(
+        _secondFieldController,
+        _secondFieldTextBeforeAnswerCard,
+      );
       _requestFocusOnFirstField();
     }
+  }
+
+  /// Sets [text] as what the field of [controller] holds, with the cursor
+  /// after its last letter.
+  static void _putTextInField(TextEditingController controller, String text) {
+    controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 
   @override

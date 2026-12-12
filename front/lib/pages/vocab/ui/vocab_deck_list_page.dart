@@ -276,9 +276,15 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
   /// How many decks one mix draws its terms from.
   static const int _deckCountOfMix = 4;
 
+  /// How many terms the [decks] hold together.
+  static int _countTermsOfDecks(List<VocabDeckCardData> decks) =>
+      decks.fold(0, (sum, deckCard) => sum + deckCard.cardCount);
+
   /// Starts a mix of the segment: a few of its fully studied decks are drawn
-  /// by chance, the mode sheet names them above the modes, the count of
-  /// terms is chosen, and a training round over those decks begins.
+  /// by chance, and the mode sheet names them above the modes. Its shuffle
+  /// button draws them anew, as often as the learner asks. Then the count
+  /// of terms is chosen, and a training round begins over the decks the
+  /// sheet showed when the mode was picked.
   Future<void> _onMixTap(
     BuildContext context,
     VocabSegmentSectionData segmentSection,
@@ -287,16 +293,18 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     LanguagePack nativePack,
     AppLocalizations l10n,
   ) async {
-    final decksOfMix = VocabRefreshDeckPickerService.drawDecksOfMix(
-      decks: segmentSection.fullyStudiedDecks,
-      count: _deckCountOfMix,
-    );
-    final termCountOfMix = decksOfMix.fold(
-      0,
-      (sum, deckCard) => sum + deckCard.cardCount,
-    );
-    if (termCountOfMix <= 0) return;
+    List<VocabDeckCardData> drawDecksOfMix() =>
+        VocabRefreshDeckPickerService.drawDecksOfMix(
+          decks: segmentSection.fullyStudiedDecks,
+          count: _deckCountOfMix,
+        );
 
+    final decksDrawnFirst = drawDecksOfMix();
+    if (_countTermsOfDecks(decksDrawnFirst) <= 0) return;
+
+    // The decks of the mix as the sheet shows them; the sheet's summary
+    // listens to them, and its shuffle button puts a new draw here.
+    final decksOnScreen = ValueNotifier(decksDrawnFirst);
     final selection = await showLangwijModeSelectionSheet(
       context,
       l10n,
@@ -305,10 +313,21 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       nativeLangCode: nativePack.code,
       nativeLangName: l10n.langLabel(nativePack.labelKey),
       targetLangName: l10n.langLabel(targetPack.labelKey),
-      summaryBuilder: (_, _) =>
-          LangwijVocabMixSummary(l10n: l10n, decks: decksOfMix),
+      summaryBuilder: (_, _) => ValueListenableBuilder(
+        valueListenable: decksOnScreen,
+        builder: (_, shownDecks, _) => LangwijVocabMixSummary(
+          l10n: l10n,
+          decks: shownDecks,
+          onShuffleTap: () => decksOnScreen.value = drawDecksOfMix(),
+        ),
+      ),
     );
+    final decksOfMix = decksOnScreen.value;
+    decksOnScreen.dispose();
     if (selection == null || !context.mounted) return;
+
+    final termCountOfMix = _countTermsOfDecks(decksOfMix);
+    if (termCountOfMix <= 0) return;
 
     final questionCount = await showLangwijQuestionCountSheet(
       context,

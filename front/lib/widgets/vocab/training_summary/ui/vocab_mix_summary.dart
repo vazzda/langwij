@@ -8,11 +8,14 @@ import '../../elements/ui/vocab_counted_name_list.dart';
 /// The decks a mix is about to train, shown in the mode sheet above the
 /// modes, in a card of its own: a title and the count of the decks with
 /// their names, "4 decks: one, two, three, four". Their terms are not listed.
+/// Under the names, at the end side, stands the shuffle button: an accented
+/// icon button that asks for the decks to be drawn anew.
 class LangwijVocabMixSummary extends StatelessWidget {
   const LangwijVocabMixSummary({
     super.key,
     required this.l10n,
     required this.decks,
+    required this.onShuffleTap,
   });
 
   static const FlesselSize _paddingOfContent = FlesselSize.m;
@@ -21,6 +24,10 @@ class LangwijVocabMixSummary extends StatelessWidget {
 
   /// The decks the terms of the mix are drawn from.
   final List<VocabDeckCardData> decks;
+
+  /// Called on a tap on the shuffle button: the learner asks for other
+  /// decks to be drawn for the mix.
+  final VoidCallback onShuffleTap;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +51,18 @@ class LangwijVocabMixSummary extends StatelessWidget {
             l10n: l10n,
             deckNames: [for (final deck in decks) deck.name],
             length: VocabCountedNameListLength.full,
+          ),
+          const FlesselGap.s(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              FlesselButton(
+                variant: FlesselVariant.accent,
+                icon: PhosphorIconsBold.shuffle,
+                size: FlesselSize.s,
+                onPressed: onShuffleTap,
+              ),
+            ],
           ),
         ],
       ),
