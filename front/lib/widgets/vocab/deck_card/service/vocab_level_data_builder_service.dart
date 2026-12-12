@@ -26,6 +26,7 @@ class VocabLevelDataBuilderService {
       deckCards.add(
         _buildVocabDeckCardData(
           deck: deck,
+          name: nativePack.deckMeta[deck.id]?.name ?? deck.id,
           targetPack: targetPack,
           nativePack: nativePack,
           deckProgress: deckProgressByDeckId[deckId],
@@ -48,6 +49,26 @@ class VocabLevelDataBuilderService {
     );
   }
 
+  /// The display data of the deck of the learner's saved terms, [deck],
+  /// shown under [name]. No progress is stored for that deck: it shows as
+  /// a deck not started, with no studied share, no practice and no last
+  /// round.
+  static VocabDeckCardData buildVocabDeckCardDataOfSavedTerms({
+    required VocabDeckModel deck,
+    required String name,
+    required LanguagePack targetPack,
+    required LanguagePack nativePack,
+  }) {
+    return _buildVocabDeckCardData(
+      deck: deck,
+      name: name,
+      targetPack: targetPack,
+      nativePack: nativePack,
+      deckProgress: null,
+      deckNumber: null,
+    );
+  }
+
   /// A term makes a card only when both language packs translate it.
   static int countTermsTranslatedInBothLanguagePacks({
     required VocabDeckModel deck,
@@ -65,6 +86,7 @@ class VocabLevelDataBuilderService {
 
   static VocabDeckCardData _buildVocabDeckCardData({
     required VocabDeckModel deck,
+    required String name,
     required LanguagePack targetPack,
     required LanguagePack nativePack,
     required DeckProgress? deckProgress,
@@ -75,7 +97,7 @@ class VocabLevelDataBuilderService {
     final mastery = deckProgress?.mastery ?? 0;
     return VocabDeckCardData(
       deck: deck,
-      name: nativePack.deckMeta[deck.id]?.name ?? deck.id,
+      name: name,
       deckNumber: deckNumber,
       icon: deck.icon,
       cardCount: countTermsTranslatedInBothLanguagePacks(

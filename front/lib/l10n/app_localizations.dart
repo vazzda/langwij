@@ -1160,11 +1160,41 @@ abstract class AppLocalizations {
   /// **'In development'**
   String get language_inDevelopmentTitle;
 
+  /// No description provided for @savedTerms_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved terms'**
+  String get savedTerms_title;
+
+  /// No description provided for @savedTerms_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save term'**
+  String get savedTerms_save;
+
+  /// No description provided for @savedTerms_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get savedTerms_remove;
+
+  /// No description provided for @savedTerms_emptyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A personal deck. Terms saved while learning gather here and can be practiced apart from decks and levels.'**
+  String get savedTerms_emptyInfo;
+
   /// No description provided for @termCard_example.
   ///
   /// In en, this message translates to:
   /// **'Example:'**
   String get termCard_example;
+
+  /// No description provided for @termCard_variants.
+  ///
+  /// In en, this message translates to:
+  /// **'Variants:'**
+  String get termCard_variants;
 
   /// No description provided for @termCard_typePhrase.
   ///

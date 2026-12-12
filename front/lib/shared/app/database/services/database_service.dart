@@ -8,7 +8,11 @@ import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/database/database.dart';
 
 const _databaseName = 'langwij.db';
-const _databaseVersion = 8;
+const _databaseVersion = 9;
+
+/// The last version whose database has no table of saved terms and holds
+/// every other table as it is wanted now.
+const _lastVersionWithoutSavedTerms = 8;
 
 class DatabaseService {
   DatabaseService._();
@@ -92,13 +96,37 @@ class DatabaseService {
       DbSchema.colKey: DbSchema.colNativeLang,
       DbSchema.colValue: LangCodes.english,
     });
+    await _createSavedTermTable(db);
   }
 
+  /// Creates the table of the terms a learner saved to the deck of their
+  /// own, for each learned language apart, with the time each was saved at.
+  /// A table that is there already is left as it is: an older build run
+  /// over this database sets its version back and keeps the table.
+  static Future<void> _createSavedTermTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS ${DbSchema.tableSavedTerm} (
+        ${DbSchema.colTargetLang} TEXT NOT NULL,
+        ${DbSchema.colTermId} TEXT NOT NULL,
+        ${DbSchema.colSavedAt} INTEGER NOT NULL,
+        PRIMARY KEY (${DbSchema.colTargetLang}, ${DbSchema.colTermId})
+      )
+    ''');
+  }
+
+  /// Brings an older database up to this version. One of the last version
+  /// without saved terms gets that one table added, and nothing stored in
+  /// it is touched. An older one is dropped whole and made anew.
   static Future<void> _onUpgrade(
     Database db,
     int oldVersion,
     int newVersion,
   ) async {
+    if (oldVersion == _lastVersionWithoutSavedTerms) {
+      await _createSavedTermTable(db);
+      return;
+    }
+
     final tables = await db.rawQuery(
       "SELECT name FROM sqlite_master WHERE type='table' "
       "AND name NOT LIKE 'sqlite_%' AND name != 'android_metadata'",

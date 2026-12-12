@@ -607,7 +607,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get language_inDevelopmentTitle => 'In sviluppo';
 
   @override
+  String get savedTerms_title => 'Termini salvati';
+
+  @override
+  String get savedTerms_save => 'Salva termine';
+
+  @override
+  String get savedTerms_remove => 'Rimuovi dai salvati';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'Un mazzo personale. I termini salvati durante lo studio si raccolgono qui e si possono esercitare al di fuori di mazzi e livelli.';
+
+  @override
   String get termCard_example => 'Esempio:';
+
+  @override
+  String get termCard_variants => 'Varianti:';
 
   @override
   String get termCard_typePhrase => 'frase';

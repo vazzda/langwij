@@ -49,8 +49,10 @@ class QuizService {
   /// The studied value of each term of the present round's decks that has
   /// one, 0 to 100, by term id, as it is stored now: once the round is
   /// stored, the value the round left. A term no round has asked yet has
-  /// no entry. Empty when there is no round, and for a drill of the tools,
-  /// whose cards are no terms of a deck.
+  /// no entry. A round of the saved terms, which belong to no deck of
+  /// their own, has the value of every term of the language being learned.
+  /// Empty when there is no round and for a drill of the tools, whose cards
+  /// are no terms of a deck.
   static final studiedValueByTermIdOfRound =
       FutureProvider<Map<String, double>>((ref) async {
     final roundKind = ref.watch(round.select((roundState) => roundState?.kind));
@@ -73,6 +75,8 @@ class QuizService {
                 case final studiedValue?)
               termId: studiedValue,
         };
+      case SavedTermsRound():
+        return ref.watch(ProgressService.studiedValueByTermId.future);
       case ConjugationRound() || AgreementRound() || null:
         return const {};
     }
@@ -99,8 +103,10 @@ class QuizService {
   }
 
   /// Stores the finished round in the way of its kind: its answers in the
-  /// day's activity and its result in the progress. A test that was not
-  /// passed is the one round that stores nothing.
+  /// day's activity and its result in the progress. A round of the saved
+  /// terms stores its answers in the day's activity and nothing in the
+  /// progress. A test that was not passed is the one round that stores
+  /// nothing.
   Future<void> persistRound() async {
     try {
       final roundState = _ref.read(round);
@@ -131,6 +137,9 @@ class QuizService {
                 _persistTrainingOverDecks(roundState, trainingOverDecks),
           );
           await _addMetTermsOfRound(roundState);
+        case SavedTermsRound():
+          await _addRoundToDayActivity(roundState);
+          _ref.read(lastRoundContributed.notifier).state = true;
         case ConjugationRound(:final progressId) ||
               AgreementRound(:final progressId):
           await _addRoundToDayActivity(roundState);

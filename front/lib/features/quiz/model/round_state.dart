@@ -63,14 +63,6 @@ class RoundState {
         ...correctEntries,
       }.toList();
 
-  /// Every card of the round, each once: the one being asked first, then
-  /// [answeredCards], then the cards still to come.
-  List<CardModel> get cardsOfRound => <CardModel>{
-        if (currentCard case final cardBeingAsked?) cardBeingAsked,
-        ...answeredCards,
-        ...queue,
-      }.toList();
-
   RoundState copyWith({
     List<CardModel>? queue,
     int? correctCount,

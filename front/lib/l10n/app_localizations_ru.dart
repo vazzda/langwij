@@ -611,7 +611,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language_inDevelopmentTitle => 'В разработке';
 
   @override
+  String get savedTerms_title => 'Сохранённые термины';
+
+  @override
+  String get savedTerms_save => 'Сохранить термин';
+
+  @override
+  String get savedTerms_remove => 'Убрать из сохранённых';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'Личная колода. Термины, сохранённые во время учёбы, собираются здесь, и их можно практиковать отдельно от колод и уровней.';
+
+  @override
   String get termCard_example => 'Пример:';
+
+  @override
+  String get termCard_variants => 'Варианты:';
 
   @override
   String get termCard_typePhrase => 'фраза';

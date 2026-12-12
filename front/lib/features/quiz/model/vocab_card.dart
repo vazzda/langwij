@@ -30,10 +30,10 @@ sealed class VocabCard implements CardModel {
 
   String get speechText => targetText;
 
-  /// The lines of forms the term card shows under the word, top to bottom:
-  /// one for a single word, one for each verb of a pair. A word with
-  /// nothing to show has none.
-  List<WordFormLine> get shownFormLines;
+  /// The line of forms the term card shows: the forms of the word, of a
+  /// pair of verbs those of the imperfective one. Null for a word with
+  /// nothing to show.
+  WordFormLine? get shownFormLine;
 }
 
 class SimpleVocabCard extends VocabCard {
@@ -68,9 +68,10 @@ class SimpleVocabCard extends VocabCard {
   Set<String> get acceptedForms => formLine?.acceptedForms ?? const {};
 
   @override
-  List<WordFormLine> get shownFormLines => [
-        if (formLine case final line? when line.isShown) line,
-      ];
+  WordFormLine? get shownFormLine => switch (formLine) {
+        final line? when line.isShown => line,
+        _ => null,
+      };
 }
 
 class PairVocabCard extends VocabCard {
@@ -105,10 +106,10 @@ class PairVocabCard extends VocabCard {
       perfectiveFormLine?.acceptedForms ?? const {};
 
   @override
-  List<WordFormLine> get shownFormLines => [
-        if (imperfectiveFormLine case final line? when line.isShown) line,
-        if (perfectiveFormLine case final line? when line.isShown) line,
-      ];
+  WordFormLine? get shownFormLine => switch (imperfectiveFormLine) {
+        final line? when line.isShown => line,
+        _ => null,
+      };
 
   @override
   String get targetText => '$imperfectiveText / $perfectiveText';

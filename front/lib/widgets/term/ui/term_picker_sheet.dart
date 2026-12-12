@@ -25,10 +25,10 @@ Future<CardModel?> showLangwijTermPickerSheet(
       children: [
         // Every row but the last has the gap between rows under it.
         for (final (cardIndex, card) in cards.indexed)
-          LangwijTermRow(
+          LangwijTermRow.forPicking(
             card: card,
             hasMarginUnder: cardIndex < cards.length - 1,
-            onTap: () => Navigator.of(sheetContext).pop(card),
+            onPick: () => Navigator.of(sheetContext).pop(card),
           ),
       ],
     ),

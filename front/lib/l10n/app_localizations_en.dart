@@ -598,7 +598,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_inDevelopmentTitle => 'In development';
 
   @override
+  String get savedTerms_title => 'Saved terms';
+
+  @override
+  String get savedTerms_save => 'Save term';
+
+  @override
+  String get savedTerms_remove => 'Remove from saved';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'A personal deck. Terms saved while learning gather here and can be practiced apart from decks and levels.';
+
+  @override
   String get termCard_example => 'Example:';
+
+  @override
+  String get termCard_variants => 'Variants:';
 
   @override
   String get termCard_typePhrase => 'phrase';

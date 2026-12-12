@@ -607,7 +607,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get language_inDevelopmentTitle => 'En desarrollo';
 
   @override
+  String get savedTerms_title => 'Términos guardados';
+
+  @override
+  String get savedTerms_save => 'Guardar término';
+
+  @override
+  String get savedTerms_remove => 'Quitar de guardados';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'Un mazo personal. Los términos guardados durante el aprendizaje se reúnen aquí y pueden practicarse aparte de los mazos y niveles.';
+
+  @override
   String get termCard_example => 'Ejemplo:';
+
+  @override
+  String get termCard_variants => 'Variantes:';
 
   @override
   String get termCard_typePhrase => 'frase';

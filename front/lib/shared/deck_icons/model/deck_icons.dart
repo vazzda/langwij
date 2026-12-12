@@ -4,6 +4,9 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 class DeckIcons {
   static const IconData fallback = PhosphorIconsRegular.cards;
 
+  /// The name of the icon of the deck of the learner's saved terms.
+  static const String savedTermsIconName = 'bookmark-outline';
+
   static IconData fromString(String name) => _map[name] ?? fallback;
 
   static const _map = <String, IconData>{
@@ -83,5 +86,6 @@ class DeckIcons {
     'toolbox': PhosphorIconsRegular.toolbox,
     'ring': PhosphorIconsRegular.diamond,
     'fire': PhosphorIconsRegular.fire,
+    savedTermsIconName: PhosphorIconsRegular.bookmarkSimple,
   };
 }

@@ -245,7 +245,7 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
       targetLangName: l10n.langLabel(targetPack.labelKey),
       onTermListRequested: () => context.push<void>(
         AppRoutes.deckTerms,
-        extra: DeckTermsRouteArgs(
+        extra: DictionaryDeckTermsRouteArgs(
           deckId: deck.id,
           deckTitle: deckCard.numberedName,
         ),

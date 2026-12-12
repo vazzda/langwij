@@ -608,7 +608,23 @@ class AppLocalizationsSr extends AppLocalizations {
   String get language_inDevelopmentTitle => 'U razvoju';
 
   @override
+  String get savedTerms_title => 'Sačuvani termini';
+
+  @override
+  String get savedTerms_save => 'Sačuvaj termin';
+
+  @override
+  String get savedTerms_remove => 'Ukloni iz sačuvanih';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'Lični špil. Termini sačuvani tokom učenja skupljaju se ovde i mogu se vežbati nezavisno od špilova i nivoa.';
+
+  @override
   String get termCard_example => 'Primer:';
+
+  @override
+  String get termCard_variants => 'Varijante:';
 
   @override
   String get termCard_typePhrase => 'fraza';

@@ -74,6 +74,32 @@ class ProgressService {
     return repo.getTermCoverages(langSettings.targetLang, deckId);
   });
 
+  /// The studied value of every term that has one, 0 to 100, in the
+  /// language being learned, by term id, whatever deck the term stands in.
+  /// A term that stands in several decks has the highest of its values. A
+  /// term no round has asked yet has no entry.
+  static final studiedValueByTermId =
+      FutureProvider<Map<String, double>>((ref) async {
+    ref.watch(ProgressInternalService.revision);
+    final langSettings = await ref.watch(ConfigService.languageSettings.future);
+    final repo = await ref.watch(ProgressInternalService.deckProgressRepository.future);
+    final studiedValueByTermIdByDeckId =
+        await repo.getTermCoveragesByDeck(langSettings.targetLang);
+
+    final highestStudiedValueByTermId = <String, double>{};
+    for (final studiedValueByTermIdOfOneDeck
+        in studiedValueByTermIdByDeckId.values) {
+      for (final MapEntry(key: termId, value: studiedValue)
+          in studiedValueByTermIdOfOneDeck.entries) {
+        final highestSoFar = highestStudiedValueByTermId[termId];
+        if (highestSoFar == null || studiedValue > highestSoFar) {
+          highestStudiedValueByTermId[termId] = studiedValue;
+        }
+      }
+    }
+    return highestStudiedValueByTermId;
+  });
+
   static final levelProgress = Provider.family<double, String>((ref, levelId) {
     final dict = ref.watch(DictionaryService.dictionary).valueOrNull;
     if (dict == null) return 0.0;

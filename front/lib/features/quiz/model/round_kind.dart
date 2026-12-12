@@ -81,6 +81,18 @@ final class TrainingOverDecksRound extends RoundKind {
   bool get showsAnswerCards => true;
 }
 
+/// Training on the terms the learner saved to the deck of their own. The
+/// round moves no term's study and no deck's practice.
+final class SavedTermsRound extends RoundKind {
+  const SavedTermsRound();
+
+  @override
+  bool get asksWrongCardAgain => true;
+
+  @override
+  bool get showsAnswerCards => true;
+}
+
 /// A drill of the verb endings of one conjugation group.
 final class ConjugationRound extends RoundKind {
   const ConjugationRound({required this.groupId});

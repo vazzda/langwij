@@ -46,13 +46,13 @@ class ResultPage extends ConsumerWidget {
     // read, so their rows do not change once shown. Values that could not
     // be read are not shown at all.
     final areStudiedValuesBeingRead = asyncStudiedValueByTermId.isLoading;
-    final studiedValueByTermId = asyncStudiedValueByTermId.hasError
-        ? null
-        : asyncStudiedValueByTermId.valueOrNull;
-
     if (round == null) {
       return const Scaffold(body: Center(child: FlesselSpinner()));
     }
+
+    final studiedValueByTermId = asyncStudiedValueByTermId.hasError
+        ? null
+        : asyncStudiedValueByTermId.valueOrNull;
 
     return FlesselScaffold(
       topBar: LangwijHeader.withTitleAlone(title: l10n.resultTitle),

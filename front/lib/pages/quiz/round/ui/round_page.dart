@@ -39,6 +39,15 @@ class RoundPage extends ConsumerStatefulWidget {
 }
 
 class _RoundPageState extends ConsumerState<RoundPage> {
+  /// The size of the padding a card gives its content by default. The strip
+  /// of counts and the row of small buttons are padded at their sides by
+  /// it, so they stand in line with the content of the cards.
+  static const FlesselSize _paddingOfCardContent = FlesselSize.m;
+
+  /// The size of the padding above and below the row of small buttons,
+  /// inside the card that holds it.
+  static const FlesselSize _paddingAboveAndBelowSmallButtons = FlesselSize.xs;
+
   bool _hasFinalized = false;
 
   /// The answer just given whose card is on screen, before it is recorded;
@@ -125,7 +134,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
               // own value.
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: FlesselLayout.cardPadding(FlesselSize.m),
+                  horizontal: FlesselLayout.cardPadding(_paddingOfCardContent),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -165,8 +174,12 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                             asksPerfectiveVerbOfPair:
                                 appSettings.asksPerfectiveVerbOfPair,
                           ),
-                    const FlesselGap.xxs(),
-                    _buildButtonsUnderQuestion(round),
+                    const FlesselGap.xs(),
+                    _buildButtonsUnderQuestion(
+                      round,
+                      cardOfAnswerOnScreen:
+                          answerOnScreen == null ? null : cardOnScreen,
+                    ),
                   ],
                 ),
               ),
@@ -187,41 +200,65 @@ class _RoundPageState extends ConsumerState<RoundPage> {
   /// The small buttons under the question. At the start side, in a round
   /// that shows answer cards, the back button: an accented arrow that steps
   /// back to the answer given before the one on screen, and is disabled
-  /// where there is none. At the end side, first the button that reports a
-  /// fault in a term of the round; it lists every term of the round, those
-  /// still to come too. Then, at the very end, the button that opens the
-  /// settings a learner can change within the round: an accented gear.
-  /// Whether the card of a correct answer is skipped is offered in a round
-  /// that shows answer cards; a round that shows none has nothing to skip.
-  /// Whether the perfective verb of a pair is asked too is offered in a
-  /// round whose answers are typed.
-  Widget _buildButtonsUnderQuestion(RoundState round) {
-    return Row(
-      children: [
-        if (round.kind.showsAnswerCards)
-          FlesselButton(
-            variant: FlesselVariant.accent,
-            icon: PhosphorIconsBold.arrowLeft,
-            size: FlesselSize.s,
-            onPressed: _canStepBack ? _stepBackToEarlierAnswer : null,
-          ),
-        const Spacer(),
-        LangwijTermBugReportButton(
-          cards: round.cardsOfRound,
-          size: FlesselSize.s,
-        ),
-        const FlesselGap.s(),
-        FlesselButton(
-          variant: FlesselVariant.accent,
-          icon: PhosphorIconsBold.gear,
-          size: FlesselSize.s,
-          onPressed: () => showRoundSettingsSheet(
-            context,
-            offersSkippingCorrectAnswerCard: round.kind.showsAnswerCards,
-            offersAskingPerfectiveVerbOfPair: round.mode == QuizMode.write,
+  /// where there is none. At the end side, while the card of an answer is
+  /// on screen, the button that reports a fault in the term of that answer,
+  /// [cardOfAnswerOnScreen]: a tap reports that term at once. While a
+  /// question is being answered that card is null, and the button is not
+  /// there. Then, at the very end, the button that opens the settings a
+  /// learner can change within the round: an accented gear. Whether the
+  /// card of a correct answer is skipped is offered in a round that shows
+  /// answer cards; a round that shows none has nothing to skip. Whether the
+  /// perfective verb of a pair is asked too is offered in a round whose
+  /// answers are typed.
+  ///
+  /// The row stands in a card of its own, with a card's ground and border.
+  /// The card has no padding or margin of its own; the paddings are given
+  /// inside it: at the left and right sides the one a card gives its
+  /// content by default, above and below a smaller one.
+  Widget _buildButtonsUnderQuestion(
+    RoundState round, {
+    required CardModel? cardOfAnswerOnScreen,
+  }) {
+    return FlesselCard(
+      padding: FlesselSize.none,
+      margin: FlesselSize.none,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: FlesselLayout.cardPadding(_paddingOfCardContent),
+          vertical: FlesselLayout.cardPadding(
+            _paddingAboveAndBelowSmallButtons,
           ),
         ),
-      ],
+        child: Row(
+          children: [
+            if (round.kind.showsAnswerCards)
+              FlesselButton(
+                variant: FlesselVariant.accent,
+                icon: PhosphorIconsBold.arrowLeft,
+                size: FlesselSize.s,
+                onPressed: _canStepBack ? _stepBackToEarlierAnswer : null,
+              ),
+            const Spacer(),
+            if (cardOfAnswerOnScreen != null) ...[
+              LangwijTermBugReportButton.ofTerm(
+                card: cardOfAnswerOnScreen,
+                size: FlesselSize.s,
+              ),
+              const FlesselGap.s(),
+            ],
+            FlesselButton(
+              variant: FlesselVariant.accent,
+              icon: PhosphorIconsBold.gear,
+              size: FlesselSize.s,
+              onPressed: () => showRoundSettingsSheet(
+                context,
+                offersSkippingCorrectAnswerCard: round.kind.showsAnswerCards,
+                offersAskingPerfectiveVerbOfPair: round.mode == QuizMode.write,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

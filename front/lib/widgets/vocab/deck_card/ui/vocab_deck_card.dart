@@ -18,9 +18,14 @@ class LangwijVocabDeckCard extends StatelessWidget {
     required this.l10n,
     required this.onTap,
     this.transparent = true,
+    this.infoInPlaceOfNames,
   });
 
   static const double _fullPercent = 100.0;
+
+  /// How many lines the info in place of the names takes at most: as many
+  /// as the preview of the names stands on, so the card keeps its height.
+  static const int _infoLineCount = 2;
   static const int _daysSinceLastRoundCountedAsYesterday = 1;
 
   /// Three quarter turns clockwise stand a left-to-right bar upright with
@@ -35,6 +40,11 @@ class LangwijVocabDeckCard extends StatelessWidget {
   /// the card surface, inside a level block. A deck card that is not
   /// transparent paints the card surface itself.
   final bool transparent;
+
+  /// A text that stands where the term count and the names stand: what an
+  /// empty deck of the learner's own says of itself. Given, the card takes
+  /// a tap whatever its count.
+  final String? infoInPlaceOfNames;
 
   /// Practice and its finished rounds start counting once the deck is fully
   /// studied; the mastery stars and the practice share of the progress bar
@@ -54,7 +64,7 @@ class LangwijVocabDeckCard extends StatelessWidget {
     return FlesselCard(
       variant: transparent ? FlesselCardVariant.transparent : FlesselCardVariant.regular,
       margin: transparent ? FlesselSize.m : FlesselSize.none,
-      onTap: item.cardCount > 0 ? onTap : null,
+      onTap: item.cardCount > 0 || infoInPlaceOfNames != null ? onTap : null,
       // The row measures its own height first and gives it to every part,
       // so that the chevron can stand at the middle of it. The icon column
       // and the column of title and details fill from their top, so they
@@ -172,10 +182,12 @@ class LangwijVocabDeckCard extends StatelessWidget {
     );
   }
 
-  /// The deck title, the term count with the word preview and, once the
-  /// deck has had a round, the line on when it was last trained.
+  /// The deck title, the term count with the word preview, or the info
+  /// given in their place, and, once the deck has had a round, the line on
+  /// when it was last trained.
   Widget _buildTitleWithDetails(BuildContext context) {
     final lastRoundDate = item.progress?.lastRoundDate;
+    final infoInPlaceOfNames = this.infoInPlaceOfNames;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,15 +195,31 @@ class LangwijVocabDeckCard extends StatelessWidget {
       children: [
         _buildDeckTitle(context),
         const FlesselGap.xs(),
-        LangwijVocabCountedNameList(
-          l10n: l10n,
-          termCount: item.cardCount,
-          names: item.words,
-          length: VocabCountedNameListLength.preview,
-        ),
+        if (infoInPlaceOfNames != null)
+          _buildInfoInPlaceOfNames(context, infoInPlaceOfNames)
+        else
+          LangwijVocabCountedNameList(
+            l10n: l10n,
+            termCount: item.cardCount,
+            names: item.words,
+            length: VocabCountedNameListLength.preview,
+          ),
         if (lastRoundDate != null)
           _buildLastTrainedRow(context, lastRoundDate),
       ],
+    );
+  }
+
+  /// The info in the font of the names, cut with an ellipsis beyond its
+  /// lines.
+  Widget _buildInfoInPlaceOfNames(BuildContext context, String info) {
+    final t = FlesselThemes.of(context);
+
+    return Text(
+      info,
+      maxLines: _infoLineCount,
+      overflow: TextOverflow.ellipsis,
+      style: FlesselFonts.contentCaption.copyWith(color: t.fg),
     );
   }
 

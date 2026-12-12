@@ -614,7 +614,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get language_inDevelopmentTitle => 'En développement';
 
   @override
+  String get savedTerms_title => 'Termes enregistrés';
+
+  @override
+  String get savedTerms_save => 'Enregistrer le terme';
+
+  @override
+  String get savedTerms_remove => 'Retirer des enregistrés';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'Un paquet personnel. Les termes enregistrés pendant l\'apprentissage se rassemblent ici et peuvent être travaillés en dehors des paquets et des niveaux.';
+
+  @override
   String get termCard_example => 'Exemple :';
+
+  @override
+  String get termCard_variants => 'Variantes :';
 
   @override
   String get termCard_typePhrase => 'expression';

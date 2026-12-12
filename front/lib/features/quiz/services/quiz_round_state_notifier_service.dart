@@ -162,6 +162,42 @@ class QuizRoundStateNotifierService extends Notifier<RoundState?> {
     );
   }
 
+  /// Starts training on the terms the learner saved, the deck [deck]:
+  /// [questionCount] of them are drawn by chance. The round is titled with
+  /// [roundName].
+  void startSavedTermsTraining({
+    required VocabDeckModel deck,
+    required LanguagePack targetPack,
+    required LanguagePack nativePack,
+    required QuizMode mode,
+    required int questionCount,
+    required String roundName,
+    required String originRoute,
+    required Map<String, Term> terms,
+    double originScrollOffset = 0.0,
+  }) {
+    final cardsOfDeck = CardGenerationService().buildCards(
+      deck: deck,
+      targetPack: targetPack,
+      nativePack: nativePack,
+      terms: terms,
+    );
+    if (cardsOfDeck.isEmpty) return;
+
+    final queue = _drawCardsByChance(cardsOfDeck, questionCount);
+    state = RoundState(
+      kind: const SavedTermsRound(),
+      title: roundName,
+      mode: mode,
+      requestedCount: questionCount,
+      originRoute: originRoute,
+      originScrollOffset: originScrollOffset,
+      queue: queue,
+      allCards: cardsOfDeck,
+      roundWordIds: _collectWordIdsOfVocabCards(queue),
+    );
+  }
+
   /// Starts a drill of the verb endings of [group], a group of endings:
   /// [questionCount] of its cards are drawn by chance. The round is titled
   /// with [roundName].
@@ -297,6 +333,7 @@ class QuizRoundStateNotifierService extends Notifier<RoundState?> {
         );
       case DeckTestRound() ||
             TrainingOverDecksRound() ||
+            SavedTermsRound() ||
             ConjugationRound() ||
             AgreementRound():
         return _drawCardsByChance(
@@ -396,7 +433,8 @@ class QuizRoundStateNotifierService extends Notifier<RoundState?> {
     return switch (kind) {
       DeckTrainingRound() ||
       DeckTestRound() ||
-      TrainingOverDecksRound() =>
+      TrainingOverDecksRound() ||
+      SavedTermsRound() =>
         _collectWordIdsOfVocabCards(cards.whereType<VocabCard>()),
       ConjugationRound(:final progressId) ||
       AgreementRound(:final progressId) =>

@@ -32,6 +32,9 @@ abstract final class DbSchema {
   static const String colTermId          = 'term_id';
   static const String colCoverage        = 'coverage';
 
+  static const String tableSavedTerm     = 'saved_term';
+  static const String colSavedAt         = 'saved_at';
+
   static const String colTermsTouchedIds = 'terms_touched_ids';
 
   static const String colPercentage = 'percentage';

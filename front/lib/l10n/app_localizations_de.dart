@@ -608,7 +608,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get language_inDevelopmentTitle => 'In Entwicklung';
 
   @override
+  String get savedTerms_title => 'Gespeicherte Begriffe';
+
+  @override
+  String get savedTerms_save => 'Begriff speichern';
+
+  @override
+  String get savedTerms_remove => 'Aus Gespeicherten entfernen';
+
+  @override
+  String get savedTerms_emptyInfo =>
+      'Ein persönlicher Stapel. Beim Lernen gespeicherte Begriffe sammeln sich hier und können unabhängig von Stapeln und Stufen geübt werden.';
+
+  @override
   String get termCard_example => 'Beispiel:';
+
+  @override
+  String get termCard_variants => 'Varianten:';
 
   @override
   String get termCard_typePhrase => 'Phrase';
