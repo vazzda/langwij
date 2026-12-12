@@ -77,17 +77,17 @@ lib/
 │   └── progress/                                  per-deck progress + retention tracking
 │       ├── model/
 │       │   ├── deck_progress.dart                   DeckProgress data class
-│       │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the practice raise of a round
-│       │   ├── progress_constants.dart              term points by mode, the share of a wrong answer, caps, thresholds, base contribution
+│       │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; the practice raise of a round
+│       │   ├── progress_constants.dart              term points by mode, the share of a wrong answer, caps, thresholds, the studied value of a term never asked, base contribution
 │       │   ├── quiz_mode.dart                       QuizMode enum (targetShown, nativeShown, write)
 │       │   ├── retention_level.dart                 RetentionLevel enum
 │       │   └── round_record.dart                    RoundRecord data class
 │       ├── repository/
-│       │   ├── deck_progress_repository.dart         deck_progress + round_records tables
+│       │   ├── deck_progress_repository.dart         deck_progress (practice, finished practices, dates; a stored share only for the tools' drills) + term_coverage (the studied value of each term) tables
 │       │   └── language_stats_repository.dart        aggregate stats across languages
 │       ├── services/
 │       │   ├── progress_internal_service.dart        revision signal, internal providers
-│       │   └── progress_service.dart                 public reads + writes
+│       │   └── progress_service.dart                 public reads + writes; works out the studied share of each vocabulary deck from its terms (never stored)
 │       └── progress.dart                            barrel
 │
 ├── features/                                    — cross-cutting product features
@@ -113,7 +113,7 @@ lib/
 │       │   ├── missed_entry.dart                    MissedEntry (card + user typed answer)
 │       │   ├── mode_selection.dart                  ModeSelection (mode + isTest)
 │       │   ├── round_kind.dart                      RoundKind, sealed: DeckTrainingRound, DeckTestRound, TrainingOverDecksRound, ConjugationRound, AgreementRound (the rules a round goes by and the data of its kind)
-│       │   ├── round_state.dart                     RoundState (kind, title, mode, queue, scores, origin route)
+│       │   ├── round_state.dart                     RoundState (kind, title, mode, queue, scores, origin route, the cards of the round, the cards answered so far)
 │       │   ├── vocab_card.dart                      VocabCard extends CardModel
 │       │   └── word_form_line.dart                  WordFormLine + ShownFormGroup (the forms of a word as a line of up to six words, as groups for tables and as accepted answers)
 │       ├── services/
@@ -122,7 +122,7 @@ lib/
 │       │   ├── deck_progress_gain_builder_service.dart DeckProgressGainBuilderService (a deck's gain from its progress before a round and after it)
 │       │   ├── quiz_options_service.dart             QuizOptionsService (multiple choice options)
 │       │   ├── quiz_round_state_notifier_service.dart QuizRoundStateNotifierService (round state Notifier: a starter for each kind of round, the two answer methods, restart)
-│       │   ├── quiz_service.dart                     QuizService (round provider, persist by the round's kind, the last round's deck progress gains, end, nav state)
+│       │   ├── quiz_service.dart                     QuizService (round provider, persist by the round's kind, the last round's deck progress gains, the stored studied values of the round's terms, whether the last round was a test not passed, end, nav state)
 │       │   ├── quiz_utils_service.dart               QuizUtilsService (answer normalization/comparison, typed answers with word forms)
 │       │   └── word_form_line_builder_service.dart   WordFormLineBuilderService (a word's line and groups of forms from its forms and its type's scheme)
 │       ├── ui/
@@ -133,6 +133,10 @@ lib/
 │       └── quiz.dart                                barrel
 │
 ├── pages/                                       — screen-level slices
+│   ├── deck_terms/                                the terms of one deck
+│   │   └── ui/
+│   │       └── deck_terms_page.dart                 DeckTermsPage (a title with the deck's name, the count of terms and the fault report button; under it the terms of the deck in one card, each with how far it is studied; opened by the list button of the deck's sheet)
+│   │
 │   ├── language/                                  language management (subslices)
 │   │   ├── language/                                language settings subslice
 │   │   │   └── ui/
@@ -151,14 +155,17 @@ lib/
 │   │   ├── result/                                  quiz result subslice
 │   │   │   └── ui/
 │   │   │       ├── result_cards_limit_note.dart        ResultCardsLimitNote widget (the danger note under a deck that cards can take no further)
-│   │   │       ├── result_deck_progress_gain_card.dart ResultDeckProgressGainCard widget (a deck's title with its practice box, the bar of the share's end state and the points gained)
-│   │   │       └── result_page.dart                    quiz result screen
+│   │   │       ├── result_deck_progress_gain_block.dart ResultDeckProgressGainBlock widget (inside the score card: a deck's title with its practice box, the bar of the share's end state and the points gained)
+│   │   │       ├── result_page.dart                    quiz result screen
+│   │   │       ├── result_score_card.dart              ResultScoreCard widget (the counts of right and wrong answers on one line, and the progress of every deck of the round)
+│   │   │       └── result_term_list.dart               ResultTermList widget (a title and one card with a row for every term)
 │   │   └── round/                                   quiz round subslice
 │   │       └── ui/
 │   │           ├── round_page.dart                     quiz round screen (the one path of every answer: card or no card, then record)
 │   │           ├── round_pick_answer_area.dart         RoundPickAnswerArea widget (the grid of offered answers; judges the picked one)
 │   │           ├── round_question_card.dart            RoundQuestionCard widget (the word asked, its note, the hint for a pair of verbs)
-│   │           ├── round_typed_answer_area.dart        RoundTypedAnswerArea widget (one field for a word, two for a pair of verbs; judges what is typed)
+│   │           ├── round_settings_sheet.dart           showRoundSettingsSheet (the sheet with the round's settings as toggles: skip correct cards, ask perfective too)
+│   │           ├── round_typed_answer_area.dart        RoundTypedAnswerArea widget (one field for a word; for a pair of verbs two fields, or the imperfective one alone by the setting; judges what is typed)
 │   │           ├── term_aspect_pair_lines.dart         TermAspectPairLines widget (the two verbs of an aspect pair, each behind the name of its aspect)
 │   │           ├── term_example.dart                   TermExample widget (a term's example behind its label, its marked word in bold)
 │   │           ├── term_forms_line.dart                TermFormsLine widget (a term's forms as one bold line with a link to the sheet of tables, "more" or "table"; two lines for a pair of verbs)
@@ -201,6 +208,11 @@ lib/
 │   │   │   └── ui/
 │   │   │       └── drill_level_card.dart               LangwijDrillLevelCard widget
 │   │   └── drill.dart                               slice barrel (re-exports group_card)
+│   ├── term/                                      term display widgets
+│   │   └── ui/
+│   │       ├── term_bug_report_button.dart          LangwijTermBugReportButton widget (one fault report button for a screen of terms: opens the term picker, then the report sheet for the picked term)
+│   │       ├── term_picker_sheet.dart               showLangwijTermPickerSheet (a modal with a scrolling list of term rows; gives the tapped term)
+│   │       └── term_row.dart                        LangwijTermRow widget (the row of a term on every screen that lists terms: word and meaning or the typed answer, the studied percent with its thin bar where given, the gap between rows as a margin under the row that the list turns on, an optional tap on the whole row)
 │   └── vocab/                                     vocabulary display widgets (subslices)
 │       ├── daily_activity_card/                     activity card subslice
 │       │   └── ui/
@@ -243,7 +255,7 @@ lib/
 │       ├── training_summary/                        training summary subslice
 │       │   └── ui/
 │       │       ├── vocab_mix_summary.dart               LangwijVocabMixSummary widget (the decks a mix is about to train, in the mode sheet: title + counted deck names)
-│       │       └── vocab_training_summary.dart          LangwijVocabTrainingSummary widget (the deck the mode sheet is about to train: title, counted names, studied and mastery bars, practice box, test button)
+│       │       └── vocab_training_summary.dart          LangwijVocabTrainingSummary widget (the deck the mode sheet is about to train: title, counted names, studied and mastery bars, practice box, list and test buttons)
 │       └── vocab.dart                               slice barrel (re-exports deck_card, segment_section)
 │
 ├── shared/                                      — infrastructure, no domain
@@ -277,7 +289,8 @@ lib/
 │   │   │
 │   │   ├── routing/                                   route path constants
 │   │   │   ├── model/
-│   │   │   │   └── app_routes.dart                      AppRoutes (route path strings)
+│   │   │   │   ├── app_routes.dart                      AppRoutes (route path strings)
+│   │   │   │   └── deck_terms_route_args.dart           DeckTermsRouteArgs (the deck id and name the route of a deck's terms is opened with)
 │   │   │   └── routing.dart                             barrel
 │   │   │
 │   │   ├── validators/                                startup validation

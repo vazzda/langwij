@@ -2,6 +2,7 @@
   "@@locale": "es",
   "appTitle": "Langwij",
   "round_skipCorrectCards": "Saltar las correctas",
+  "round_askPerfectiveToo": "Preguntar también el perfectivo",
   "numberWithSign": "n.º {number}",
   "parentAgreement": "Concordancia de género",
   "groupWords": "Verbos básicos",
@@ -34,7 +35,6 @@
   "correctCount": "Correctas: {count}",
   "wrongCount": "Incorrectas: {count}",
   "reviewWrongTitle": "Tarjetas falladas",
-  "reviewWrongSubtitle": "Tarjetas con respuesta incorrecta",
   "again": "Otra vez",
   "back": "Atrás",
   "pageInfoTooltip": "Sobre esta página",
@@ -153,8 +153,11 @@
   "vocab_studiedLabel": "Estudiado:",
   "vocab_masteryLabel": "Dominio:",
   "vocab_nextStarIn": "siguiente estrella en {percent}%",
+  "vocab_termList": "Lista",
+  "percentValue": "{percent}%",
 
   "result_techWork": "Trabajo técnico: no cuenta para el progreso",
+  "result_testNotPassed": "Prueba no superada. El progreso no cambia.",
 
   "language_progressionEmpty": "Aún no hay progreso. ¡Hora de empezar a aprender idiomas!",
   "language_resetConfirmTitle": "Restablecer progreso",
@@ -162,7 +165,6 @@
   "language_resetButton": "Restablecer",
 
   "result_correctTitle": "Respuestas correctas",
-  "result_correctSubtitle": "Palabras con respuesta correcta",
   "result_cardsLimitNote": "Las tarjetas ya no pueden hacer avanzar este mazo. Para seguir, usa la escritura a partir de ahora.",
   "result_deckProgressGain": "+{percent}%",
 

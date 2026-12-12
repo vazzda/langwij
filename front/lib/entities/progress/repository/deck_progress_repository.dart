@@ -9,6 +9,13 @@ import '../model/progress_calculator.dart';
 import '../model/progress_constants.dart';
 import '../model/quiz_mode.dart';
 
+/// The stored progress: the record of each deck (its practice, its finished
+/// practices, its dates) and the studied value of each term.
+///
+/// The studied share of a vocabulary deck is not stored. It follows from
+/// the studied values of the deck's terms and is worked out by the progress
+/// service. The share stored with a record is that of a drill of the tools,
+/// which has no terms.
 class DeckProgressRepository {
   DeckProgressRepository({required Database db}) : _db = db;
 
@@ -26,6 +33,8 @@ class DeckProgressRepository {
     return _progressFromRow(rows.first, deckId);
   }
 
+  /// The stored record of every deck of the language, by deck id, with the
+  /// share stored with it.
   Future<Map<String, DeckProgress>> getAllProgress(String targetLang) async {
     final rows = await _db.query(
       DbSchema.tableDeckProgress,
@@ -72,33 +81,22 @@ class DeckProgressRepository {
   ///
   /// [cardResults] are the terms of this deck that the round asked. While
   /// the deck is being studied, the round lifts the studied values of those
-  /// terms and, through them, the studied share of the deck. Once the deck
-  /// is fully studied, the round raises its practice.
+  /// terms. For a deck that was fully studied before the round, which
+  /// [isDeckFullyStudied] tells, the round raises the deck's practice
+  /// instead, measured against [termCountOfDeck]. So the round that
+  /// completes the study adds nothing to practice.
   Future<void> recordVocabRound({
     required String targetLang,
     required String deckId,
     required QuizMode mode,
     required List<CardResult> cardResults,
-    required int totalDeckTerms,
+    required int termCountOfDeck,
+    required bool isDeckFullyStudied,
   }) async {
     final now = DateTime.now();
 
     await _db.transaction((txn) async {
-      final currentRow = await txn.query(
-        DbSchema.tableDeckProgress,
-        where: '${DbSchema.colTargetLang} = ? AND ${DbSchema.colDeckId} = ?',
-        whereArgs: [targetLang, deckId],
-      );
-
-      final existingCoverage = currentRow.isNotEmpty
-          ? (currentRow.first[DbSchema.colProgress] as num).toDouble()
-          : 0.0;
-      final coverageLocked = existingCoverage >= ProgressConstants.coverageMax;
-
-      double deckCoverage;
-      if (coverageLocked) {
-        deckCoverage = existingCoverage;
-      } else {
+      if (!isDeckFullyStudied) {
         for (final result in cardResults) {
           await _updateTermCoverage(
             txn: txn,
@@ -109,40 +107,18 @@ class DeckProgressRepository {
             hadWrongAttempt: result.hadWrongAttempt,
           );
         }
-        deckCoverage = await _recalcDeckCoverage(
-          txn,
-          targetLang,
-          deckId,
-          totalDeckTerms,
-        );
       }
 
-      double newPractice = 0.0;
-      int newMastery = 0;
-      String? lastPracticeDateStr;
+      final storedPractice = await _readStoredPractice(txn, targetLang, deckId);
+      double newPractice = storedPractice.practice;
+      int newMastery = storedPractice.mastery;
+      String? lastPracticeDateStr = storedPractice.lastPracticeDateStr;
 
-      if (currentRow.isNotEmpty) {
-        final stored = currentRow.first;
-        final storedPractice = (stored[DbSchema.colPractice] as num).toDouble();
-        newMastery = (stored[DbSchema.colMastery] as num).toInt();
-        lastPracticeDateStr = stored[DbSchema.colLastPracticeDate] as String?;
-        final lastPracticeDate = lastPracticeDateStr != null
-            ? DateTime.parse(lastPracticeDateStr)
-            : null;
-
-        newPractice = ProgressCalculator.applyPracticeDecay(
-          practice: storedPractice,
-          lastPracticeDate: lastPracticeDate,
-        );
-      }
-
-      // Practice is raised only for a deck that was fully studied before the
-      // round, so the round that completes the study adds nothing to it.
-      if (coverageLocked) {
+      if (isDeckFullyStudied) {
         final practiceGain = ProgressCalculator.calculateRoundPracticeGain(
           mode: mode,
           cardResultsOfDeck: cardResults,
-          termCountOfDeck: totalDeckTerms,
+          termCountOfDeck: termCountOfDeck,
         );
         newPractice = math.min(
           newPractice + practiceGain,
@@ -155,18 +131,48 @@ class DeckProgressRepository {
         lastPracticeDateStr = now.toIso8601String();
       }
 
-      await txn.insert(
-        DbSchema.tableDeckProgress,
-        {
-          DbSchema.colTargetLang: targetLang,
-          DbSchema.colDeckId: deckId,
-          DbSchema.colProgress: deckCoverage,
-          DbSchema.colLastRoundDate: now.toIso8601String(),
-          DbSchema.colPractice: newPractice,
-          DbSchema.colMastery: newMastery,
-          DbSchema.colLastPracticeDate: lastPracticeDateStr,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
+      await _writeRecordOfVocabDeck(
+        txn: txn,
+        targetLang: targetLang,
+        deckId: deckId,
+        lastRoundDate: now,
+        practice: newPractice,
+        mastery: newMastery,
+        lastPracticeDateStr: lastPracticeDateStr,
+      );
+    });
+  }
+
+  /// Records a passed test of a deck: every term in [termIds] is studied to
+  /// the full from now on. The deck's practice and finished practices stay
+  /// as they are.
+  Future<void> recordTestPassed({
+    required String targetLang,
+    required String deckId,
+    required Set<String> termIds,
+  }) async {
+    final now = DateTime.now();
+
+    await _db.transaction((txn) async {
+      for (final termId in termIds) {
+        await _writeTermCoverage(
+          txn: txn,
+          targetLang: targetLang,
+          deckId: deckId,
+          termId: termId,
+          coverage: ProgressConstants.coverageMax.toDouble(),
+        );
+      }
+
+      final storedPractice = await _readStoredPractice(txn, targetLang, deckId);
+      await _writeRecordOfVocabDeck(
+        txn: txn,
+        targetLang: targetLang,
+        deckId: deckId,
+        lastRoundDate: now,
+        practice: storedPractice.practice,
+        mastery: storedPractice.mastery,
+        lastPracticeDateStr: storedPractice.lastPracticeDateStr,
       );
     });
   }
@@ -186,6 +192,37 @@ class DeckProgressRepository {
       for (final row in rows)
         row[DbSchema.colTermId] as String:
             (row[DbSchema.colCoverage] as num).toDouble(),
+    };
+  }
+
+  /// The studied value of every term that has one in the language, 0 to
+  /// 100, by term id, under the id of the term's deck.
+  Future<Map<String, Map<String, double>>> getTermCoveragesByDeck(
+    String targetLang,
+  ) async {
+    final rows = await _db.query(
+      DbSchema.tableTermCoverage,
+      where: '${DbSchema.colTargetLang} = ?',
+      whereArgs: [targetLang],
+    );
+    return _groupTermCoveragesByDeck(rows);
+  }
+
+  /// The studied value of every term that has one, as
+  /// [getTermCoveragesByDeck] gives them, for every language that has any,
+  /// by the language's code.
+  Future<Map<String, Map<String, Map<String, double>>>>
+      getTermCoveragesByDeckOfAllLanguages() async {
+    final rows = await _db.query(DbSchema.tableTermCoverage);
+
+    final rowsByTargetLang = <String, List<Map<String, Object?>>>{};
+    for (final row in rows) {
+      final targetLang = row[DbSchema.colTargetLang] as String;
+      rowsByTargetLang.putIfAbsent(targetLang, () => []).add(row);
+    }
+    return {
+      for (final rowsOfTargetLang in rowsByTargetLang.entries)
+        rowsOfTargetLang.key: _groupTermCoveragesByDeck(rowsOfTargetLang.value),
     };
   }
 
@@ -235,54 +272,6 @@ class DeckProgressRepository {
     return true;
   }
 
-  Future<void> recordTestResult({
-    required String targetLang,
-    required String deckId,
-    required double testCoverage,
-  }) async {
-    final now = DateTime.now();
-    final currentRow = await _db.query(
-      DbSchema.tableDeckProgress,
-      where: '${DbSchema.colTargetLang} = ? AND ${DbSchema.colDeckId} = ?',
-      whereArgs: [targetLang, deckId],
-    );
-
-    final practice = currentRow.isNotEmpty
-        ? (currentRow.first[DbSchema.colPractice] as num?)?.toDouble() ?? 0.0
-        : 0.0;
-    final mastery = currentRow.isNotEmpty
-        ? (currentRow.first[DbSchema.colMastery] as num?)?.toInt() ?? 0
-        : 0;
-    final lastPracticeDateStr = currentRow.isNotEmpty
-        ? currentRow.first[DbSchema.colLastPracticeDate] as String?
-        : null;
-
-    await _db.insert(
-      DbSchema.tableDeckProgress,
-      {
-        DbSchema.colTargetLang: targetLang,
-        DbSchema.colDeckId: deckId,
-        DbSchema.colProgress: testCoverage,
-        DbSchema.colLastRoundDate: now.toIso8601String(),
-        DbSchema.colPractice: practice,
-        DbSchema.colMastery: mastery,
-        DbSchema.colLastPracticeDate: lastPracticeDateStr,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-  }
-
-  Future<Map<String, double>> getSumProgressAllLanguages() async {
-    final rows = await _db.query(DbSchema.tableDeckProgress);
-    final Map<String, double> sumByLang = {};
-    for (final row in rows) {
-      final lang = row[DbSchema.colTargetLang] as String;
-      final progress = (row[DbSchema.colProgress] as num).toDouble();
-      sumByLang[lang] = (sumByLang[lang] ?? 0.0) + progress;
-    }
-    return sumByLang;
-  }
-
   Future<void> deleteForLanguage(String targetLang) async {
     await _db.delete(
       DbSchema.tableDeckProgress,
@@ -293,6 +282,76 @@ class DeckProgressRepository {
       DbSchema.tableTermCoverage,
       where: '${DbSchema.colTargetLang} = ?',
       whereArgs: [targetLang],
+    );
+  }
+
+  static Map<String, Map<String, double>> _groupTermCoveragesByDeck(
+    List<Map<String, Object?>> rows,
+  ) {
+    final coverageByTermIdByDeckId = <String, Map<String, double>>{};
+    for (final row in rows) {
+      final deckId = row[DbSchema.colDeckId] as String;
+      final termId = row[DbSchema.colTermId] as String;
+      coverageByTermIdByDeckId.putIfAbsent(deckId, () => {})[termId] =
+          (row[DbSchema.colCoverage] as num).toDouble();
+    }
+    return coverageByTermIdByDeckId;
+  }
+
+  /// The practice stored with a deck, lowered by the days gone since its
+  /// last practice, its finished practices and the date of that practice;
+  /// none of them for a deck that has no record yet.
+  Future<({double practice, int mastery, String? lastPracticeDateStr})>
+      _readStoredPractice(
+    Transaction txn,
+    String targetLang,
+    String deckId,
+  ) async {
+    final rows = await txn.query(
+      DbSchema.tableDeckProgress,
+      where: '${DbSchema.colTargetLang} = ? AND ${DbSchema.colDeckId} = ?',
+      whereArgs: [targetLang, deckId],
+    );
+    if (rows.isEmpty) {
+      return (practice: 0.0, mastery: 0, lastPracticeDateStr: null);
+    }
+
+    final stored = rows.first;
+    final lastPracticeDateStr = stored[DbSchema.colLastPracticeDate] as String?;
+    return (
+      practice: ProgressCalculator.applyPracticeDecay(
+        practice: (stored[DbSchema.colPractice] as num).toDouble(),
+        lastPracticeDate: lastPracticeDateStr != null
+            ? DateTime.parse(lastPracticeDateStr)
+            : null,
+      ),
+      mastery: (stored[DbSchema.colMastery] as num).toInt(),
+      lastPracticeDateStr: lastPracticeDateStr,
+    );
+  }
+
+  /// Writes the record of a vocabulary deck. Its studied share is left out:
+  /// it is never stored, it follows from the deck's terms.
+  Future<void> _writeRecordOfVocabDeck({
+    required Transaction txn,
+    required String targetLang,
+    required String deckId,
+    required DateTime lastRoundDate,
+    required double practice,
+    required int mastery,
+    required String? lastPracticeDateStr,
+  }) async {
+    await txn.insert(
+      DbSchema.tableDeckProgress,
+      {
+        DbSchema.colTargetLang: targetLang,
+        DbSchema.colDeckId: deckId,
+        DbSchema.colLastRoundDate: lastRoundDate.toIso8601String(),
+        DbSchema.colPractice: practice,
+        DbSchema.colMastery: mastery,
+        DbSchema.colLastPracticeDate: lastPracticeDateStr,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 
@@ -310,17 +369,33 @@ class DeckProgressRepository {
           '${DbSchema.colTargetLang} = ? AND ${DbSchema.colDeckId} = ? AND ${DbSchema.colTermId} = ?',
       whereArgs: [targetLang, deckId, termId],
     );
-    // A value may hold half points. The column is declared for whole
-    // numbers; the database keeps a value with a fraction in it as it is.
     final coverageBeforeRound = rows.isEmpty
         ? 0.0
         : (rows.first[DbSchema.colCoverage] as num).toDouble();
-    final coverage = ProgressCalculator.calculateStudiedValueOfTermAfterRound(
-      valueBeforeRound: coverageBeforeRound,
-      mode: mode,
-      hadWrongAttempt: hadWrongAttempt,
-    );
 
+    await _writeTermCoverage(
+      txn: txn,
+      targetLang: targetLang,
+      deckId: deckId,
+      termId: termId,
+      coverage: ProgressCalculator.calculateStudiedValueOfTermAfterRound(
+        valueBeforeRound: coverageBeforeRound,
+        mode: mode,
+        hadWrongAttempt: hadWrongAttempt,
+      ),
+    );
+  }
+
+  /// Writes the studied value of one term. A value may hold half points.
+  /// The column is declared for whole numbers; the database keeps a value
+  /// with a fraction in it as it is.
+  Future<void> _writeTermCoverage({
+    required Transaction txn,
+    required String targetLang,
+    required String deckId,
+    required String termId,
+    required double coverage,
+  }) async {
     await txn.insert(
       DbSchema.tableTermCoverage,
       {
@@ -331,25 +406,6 @@ class DeckProgressRepository {
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
-  }
-
-  Future<double> _recalcDeckCoverage(
-    Transaction txn,
-    String targetLang,
-    String deckId,
-    int totalDeckTerms,
-  ) async {
-    if (totalDeckTerms <= 0) return 0.0;
-
-    final result = await txn.rawQuery(
-      'SELECT COALESCE(SUM(${DbSchema.colCoverage}), 0) as total '
-      'FROM ${DbSchema.tableTermCoverage} '
-      'WHERE ${DbSchema.colTargetLang} = ? AND ${DbSchema.colDeckId} = ?',
-      [targetLang, deckId],
-    );
-
-    final sum = (result.first['total'] as num).toDouble();
-    return sum / totalDeckTerms;
   }
 
   Future<void> _upsertProgress(String targetLang, String deckId,

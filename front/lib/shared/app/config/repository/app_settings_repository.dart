@@ -12,19 +12,34 @@ class AppSettingsRepository {
 
   /// The stored settings; a setting never stored keeps its default.
   Future<AppSettings> getSettings() async {
-    final storedSkipsCorrectAnswerCard = await _readStoredValueForKey(
-      DbSchema.appSettingsKeySkipsCorrectAnswerCard,
-    );
-    if (storedSkipsCorrectAnswerCard == null) return const AppSettings();
+    const defaultSettings = AppSettings();
     return AppSettings(
-      skipsCorrectAnswerCard: jsonDecode(storedSkipsCorrectAnswerCard) as bool,
+      skipsCorrectAnswerCard: await _readStoredBoolForKey(
+            DbSchema.appSettingsKeySkipsCorrectAnswerCard,
+          ) ??
+          defaultSettings.skipsCorrectAnswerCard,
+      asksPerfectiveVerbOfPair: await _readStoredBoolForKey(
+            DbSchema.appSettingsKeyAsksPerfectiveVerbOfPair,
+          ) ??
+          defaultSettings.asksPerfectiveVerbOfPair,
     );
   }
 
-  Future<void> saveSettings(AppSettings settings) async {
+  /// Each setting is saved alone, under its own key, so saving one leaves
+  /// the others as they are stored.
+  Future<void> saveSkipsCorrectAnswerCard(bool skipsCorrectAnswerCard) async {
     await _writeStoredValueForKey(
       DbSchema.appSettingsKeySkipsCorrectAnswerCard,
-      jsonEncode(settings.skipsCorrectAnswerCard),
+      jsonEncode(skipsCorrectAnswerCard),
+    );
+  }
+
+  Future<void> saveAsksPerfectiveVerbOfPair(
+    bool asksPerfectiveVerbOfPair,
+  ) async {
+    await _writeStoredValueForKey(
+      DbSchema.appSettingsKeyAsksPerfectiveVerbOfPair,
+      jsonEncode(asksPerfectiveVerbOfPair),
     );
   }
 
@@ -54,6 +69,12 @@ class AppSettingsRepository {
 
   static String _levelFoldOverridesKeyForTargetLanguage(String targetLang) =>
       DbSchema.appSettingsKeyLevelFoldOverridesPrefix + targetLang;
+
+  /// The yes or no stored under [key]; null when nothing is stored there.
+  Future<bool?> _readStoredBoolForKey(String key) async {
+    final storedValue = await _readStoredValueForKey(key);
+    return storedValue == null ? null : jsonDecode(storedValue) as bool;
+  }
 
   Future<String?> _readStoredValueForKey(String key) async {
     final rows = await _db.query(

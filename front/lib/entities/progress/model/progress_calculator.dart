@@ -81,6 +81,23 @@ class ProgressCalculator {
     return math.min(raisedValue, limitOfMode);
   }
 
+  /// The studied share of a deck, 0 to 100: the mean of the studied values
+  /// of its terms. A term without a value counts as not studied at all, and
+  /// a value of a term the deck does not hold is not counted. The share is
+  /// never stored; it is always worked out here from the terms.
+  static double calculateStudiedPercentOfDeck({
+    required List<String> termIdsOfDeck,
+    required Map<String, double> studiedValueByTermId,
+  }) {
+    if (termIdsOfDeck.isEmpty) return 0.0;
+
+    final studiedValueSum = termIdsOfDeck.fold(
+      0.0,
+      (sum, termId) => sum + (studiedValueByTermId[termId] ?? 0.0),
+    );
+    return studiedValueSum / termIdsOfDeck.length;
+  }
+
   /// How much a round raises the practice of a fully studied deck: the
   /// points of every term of the deck that the round asked, over the number
   /// of terms the deck holds. So practice rises the way the studied share

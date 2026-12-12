@@ -305,7 +305,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       nativeLangCode: nativePack.code,
       nativeLangName: l10n.langLabel(nativePack.labelKey),
       targetLangName: l10n.langLabel(targetPack.labelKey),
-      summaryBuilder: (_) =>
+      summaryBuilder: (_, _) =>
           LangwijVocabMixSummary(l10n: l10n, decks: decksOfMix),
     );
     if (selection == null || !context.mounted) return;
@@ -363,10 +363,19 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       nativeLangCode: nativePack.code,
       nativeLangName: l10n.langLabel(nativePack.labelKey),
       targetLangName: l10n.langLabel(targetPack.labelKey),
-      summaryBuilder: (onTestTap) => LangwijVocabTrainingSummary.ofDeck(
+      onTermListRequested: () => context.push<void>(
+        AppRoutes.deckTerms,
+        extra: DeckTermsRouteArgs(
+          deckId: deck.id,
+          deckTitle: deckCard.numberedName,
+        ),
+      ),
+      summaryBuilder: (onTestTap, onTermListTap) =>
+          LangwijVocabTrainingSummary.ofDeck(
         l10n: l10n,
         deck: deckCard,
         onTestTap: onTestTap,
+        onListTap: onTermListTap,
       ),
     );
     if (selection == null || !context.mounted) return;

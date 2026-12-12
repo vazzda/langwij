@@ -12,9 +12,10 @@ import '../../elements/ui/vocab_mastery_star.dart';
 /// modes, in a card of its own: its title, its term count with its words,
 /// its studied share and, once it is fully studied, its mastery: the
 /// practice box beside the title, the count of finished practices, what is
-/// left to the next one and the practice share. While it is not fully
-/// studied and a test is offered, the test button stands under the studied
-/// share.
+/// left to the next one and the practice share. Under the studied share
+/// stand the button that opens the list of the deck's terms, where that
+/// list is offered, and, while the deck is not fully studied and a test is
+/// offered, the test button.
 class LangwijVocabTrainingSummary extends StatelessWidget {
   /// The summary of one deck: its words are listed.
   LangwijVocabTrainingSummary.ofDeck({
@@ -22,6 +23,7 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
     required this.l10n,
     required VocabDeckCardData deck,
     this.onTestTap,
+    this.onListTap,
   })  : title = deck.numberedName,
         listedNames = deck.words,
         termCount = deck.cardCount,
@@ -58,6 +60,9 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
   /// Starts a test of the deck; null when no test is offered.
   final VoidCallback? onTestTap;
 
+  /// Opens the list of the deck's terms; null when no list is offered.
+  final VoidCallback? onListTap;
+
   /// What is left of the practice until it is finished once more, 0 to 100.
   int get _percentLeftToNextStar =>
       (_fullPercent - practicePercent).clamp(0.0, _fullPercent).round();
@@ -65,6 +70,10 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
   /// The test button shows while a test is offered and the deck is not
   /// fully studied, so it never stands beside the mastery section.
   bool get _showsTestButton => onTestTap != null && !isFullyStudied;
+
+  /// The list button shows on every deck whose list is offered, fully
+  /// studied or not.
+  bool get _showsListButton => onListTap != null;
 
   /// The content stands off the card's border by the card's regular
   /// padding. Without the mastery section the bottom padding is smaller.
@@ -122,8 +131,8 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
   }
 
   /// The studied label with the studied share as a percent, as one text:
-  /// "Studied: 45%". Directly under it, the bar of the studied share and,
-  /// while it shows, the test button.
+  /// "Studied: 45%". Directly under it, the bar of the studied share and
+  /// the buttons that show.
   Widget _buildStudiedSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -137,23 +146,35 @@ class LangwijVocabTrainingSummary extends StatelessWidget {
           progressPercent: studiedPercent,
           barVariant: FlesselProgressBarVariant.accent,
         ),
-        if (_showsTestButton) ...[
+        if (_showsListButton || _showsTestButton) ...[
           const FlesselGap.s(),
-          _buildTestButton(),
+          _buildButtonsUnderStudiedBar(),
         ],
       ],
     );
   }
 
-  /// The test button, as wide as its label, at the end of its line.
-  Widget _buildTestButton() {
-    return Align(
-      alignment: AlignmentDirectional.centerEnd,
-      child: FlesselButton(
-        label: l10n.mode_test,
-        size: FlesselSize.s,
-        onPressed: onTestTap,
-      ),
+  /// The buttons under the studied bar, each as wide as its label, at the
+  /// end of their line: the list button first, then the test button. One
+  /// of them stands there alone where the other does not show.
+  Widget _buildButtonsUnderStudiedBar() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        if (_showsListButton)
+          FlesselButton(
+            label: l10n.vocab_termList,
+            size: FlesselSize.s,
+            onPressed: onListTap,
+          ),
+        if (_showsListButton && _showsTestButton) const FlesselGap.s(),
+        if (_showsTestButton)
+          FlesselButton(
+            label: l10n.mode_test,
+            size: FlesselSize.s,
+            onPressed: onTestTap,
+          ),
+      ],
     );
   }
 

@@ -17,6 +17,10 @@ class ProgressConstants {
 
   static const int coverageMax = 100;
 
+  /// The studied value of a term no round has asked yet: it has no stored
+  /// value and is not studied at all.
+  static const double studiedValueOfTermNeverAsked = 0.0;
+
   static const int practiceMax = 100;
   static const double practiceDecayPerDay = 5.0;
   static const double practiceDecayFloor = 5.0;

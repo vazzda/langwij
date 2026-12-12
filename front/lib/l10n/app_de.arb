@@ -2,6 +2,7 @@
   "@@locale": "de",
   "appTitle": "Langwij",
   "round_skipCorrectCards": "Richtige überspringen",
+  "round_askPerfectiveToo": "Auch Perfektiv abfragen",
   "numberWithSign": "Nr. {number}",
   "parentAgreement": "Genus-Kongruenz",
   "groupWords": "Grundverben",
@@ -34,7 +35,6 @@
   "correctCount": "Richtig: {count}",
   "wrongCount": "Falsch: {count}",
   "reviewWrongTitle": "Verpasste Karten",
-  "reviewWrongSubtitle": "Karten mit falscher Antwort",
   "again": "Nochmal",
   "back": "Zurück",
   "pageInfoTooltip": "Über diese Seite",
@@ -153,8 +153,11 @@
   "vocab_studiedLabel": "Gelernt:",
   "vocab_masteryLabel": "Beherrschung:",
   "vocab_nextStarIn": "nächster Stern in {percent}%",
+  "vocab_termList": "Liste",
+  "percentValue": "{percent}%",
 
   "result_techWork": "Technische Runde — zählt nicht zum Fortschritt",
+  "result_testNotPassed": "Test nicht bestanden. Der Fortschritt bleibt unverändert.",
 
   "language_progressionEmpty": "Noch kein Fortschritt. Zeit, Sprachen zu lernen!",
   "language_resetConfirmTitle": "Fortschritt zurücksetzen",
@@ -162,7 +165,6 @@
   "language_resetButton": "Zurücksetzen",
 
   "result_correctTitle": "Richtige Antworten",
-  "result_correctSubtitle": "Wörter mit richtiger Antwort",
   "result_cardsLimitNote": "Mit Karten kommt dieser Stapel nicht weiter. Um voranzukommen, nutze ab jetzt das Tippen.",
   "result_deckProgressGain": "+{percent}%",
 

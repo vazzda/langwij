@@ -8,4 +8,7 @@ static const String round = '/round';
   static const String settings = '/settings';
   static const String langPicker = '/lang-picker';
   static const String specialized = '/specialized';
+
+  /// The terms of one deck; opened with [DeckTermsRouteArgs].
+  static const String deckTerms = '/deck-terms';
 }

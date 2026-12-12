@@ -2,6 +2,7 @@
   "@@locale": "ru",
   "appTitle": "Langwij",
   "round_skipCorrectCards": "Пропускать верные",
+  "round_askPerfectiveToo": "Спрашивать и совершенный вид",
   "numberWithSign": "№ {number}",
   "parentAgreement": "Согласование по роду",
   "groupWords": "Базовые глаголы",
@@ -34,7 +35,6 @@
   "correctCount": "Верно: {count}",
   "wrongCount": "Неверно: {count}",
   "reviewWrongTitle": "Ошибки",
-  "reviewWrongSubtitle": "Карточки с неверным ответом",
   "again": "Ещё раз",
   "back": "Назад",
   "pageInfoTooltip": "Об этой странице",
@@ -153,8 +153,11 @@
   "vocab_studiedLabel": "Изучено:",
   "vocab_masteryLabel": "Мастерство:",
   "vocab_nextStarIn": "до следующей звезды {percent}%",
+  "vocab_termList": "Список",
+  "percentValue": "{percent}%",
 
   "result_techWork": "Техническая работа — в прогресс не засчитывается",
+  "result_testNotPassed": "Тест не пройден. Прогресс не изменился.",
 
   "language_progressionEmpty": "Прогресса пока нет. Пора учить языки!",
   "language_resetConfirmTitle": "Сбросить прогресс",
@@ -162,7 +165,6 @@
   "language_resetButton": "Сбросить",
 
   "result_correctTitle": "Верные ответы",
-  "result_correctSubtitle": "Слова с верным ответом",
   "result_cardsLimitNote": "Карточки больше не продвигают эту колоду. Чтобы идти дальше, теперь нужен ввод.",
   "result_deckProgressGain": "+{percent}%",
 

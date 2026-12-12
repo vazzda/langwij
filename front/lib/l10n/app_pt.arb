@@ -2,6 +2,7 @@
   "@@locale": "pt",
   "appTitle": "Langwij",
   "round_skipCorrectCards": "Saltar as corretas",
+  "round_askPerfectiveToo": "Perguntar também o perfetivo",
   "numberWithSign": "n.º {number}",
   "parentAgreement": "Concordância de género",
   "groupWords": "Verbos básicos",
@@ -34,7 +35,6 @@
   "correctCount": "Certas: {count}",
   "wrongCount": "Erradas: {count}",
   "reviewWrongTitle": "Cartões falhados",
-  "reviewWrongSubtitle": "Cartões com resposta errada",
   "again": "Outra vez",
   "back": "Voltar",
   "pageInfoTooltip": "Sobre esta página",
@@ -153,8 +153,11 @@
   "vocab_studiedLabel": "Estudado:",
   "vocab_masteryLabel": "Domínio:",
   "vocab_nextStarIn": "próxima estrela em {percent}%",
+  "vocab_termList": "Lista",
+  "percentValue": "{percent}%",
 
   "result_techWork": "Trabalho técnico — não conta para o progresso",
+  "result_testNotPassed": "Teste não superado. O progresso não se altera.",
 
   "language_progressionEmpty": "Ainda não há progresso. Está na hora de começar a aprender línguas!",
   "language_resetConfirmTitle": "Repor progresso",
@@ -162,7 +165,6 @@
   "language_resetButton": "Repor",
 
   "result_correctTitle": "Respostas certas",
-  "result_correctSubtitle": "Palavras com resposta certa",
   "result_cardsLimitNote": "Os cartões já não fazem avançar este baralho. Para continuar, usa a digitação a partir de agora.",
   "result_deckProgressGain": "+{percent}%",
 

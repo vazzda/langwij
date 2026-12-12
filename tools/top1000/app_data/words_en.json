@@ -2381,418 +2381,843 @@
     }
   },
   "to_yell": {
-    "text": "to yell"
+    "text": "to yell",
+    "forms": {
+      "past": "yelled",
+      "participle": "yelled"
+    }
   },
   "to_whisper": {
-    "text": "to whisper"
+    "text": "to whisper",
+    "forms": {
+      "past": "whispered",
+      "participle": "whispered"
+    }
   },
   "to_scream": {
-    "text": "to scream"
+    "text": "to scream",
+    "forms": {
+      "past": "screamed",
+      "participle": "screamed"
+    }
   },
   "to_greet": {
-    "text": "to greet"
+    "text": "to greet",
+    "forms": {
+      "past": "greeted",
+      "participle": "greeted"
+    }
   },
   "to_apologize": {
-    "text": "to apologize"
+    "text": "to apologize",
+    "forms": {
+      "past": [
+        "apologized",
+        "apologised"
+      ],
+      "participle": [
+        "apologized",
+        "apologised"
+      ]
+    }
   },
   "to_forgive": {
-    "text": "to forgive"
+    "text": "to forgive",
+    "forms": {
+      "past": "forgave",
+      "participle": "forgiven"
+    }
   },
   "beach": {
-    "text": "beach"
+    "text": "beach",
+    "forms": {
+      "plural": "beaches"
+    }
   },
   "lip": {
-    "text": "lip"
+    "text": "lip",
+    "forms": {
+      "plural": "lips"
+    }
   },
   "throat": {
-    "text": "throat"
+    "text": "throat",
+    "forms": {
+      "plural": "throats"
+    }
   },
   "to_fix": {
-    "text": "to fix"
+    "text": "to fix",
+    "forms": {
+      "past": "fixed",
+      "participle": "fixed"
+    }
   },
   "to_repair": {
-    "text": "to repair"
+    "text": "to repair",
+    "forms": {
+      "past": "repaired",
+      "participle": "repaired"
+    }
   },
   "to_lock": {
-    "text": "to lock"
+    "text": "to lock",
+    "forms": {
+      "past": "locked",
+      "participle": "locked"
+    }
   },
   "closet": {
-    "text": "closet"
+    "text": "closet",
+    "forms": {
+      "plural": "closets"
+    }
   },
   "curtain": {
-    "text": "curtain"
+    "text": "curtain",
+    "forms": {
+      "plural": "curtains"
+    }
   },
   "carpet": {
-    "text": "carpet"
+    "text": "carpet",
+    "forms": {
+      "plural": "carpets"
+    }
   },
   "mattress": {
-    "text": "mattress"
+    "text": "mattress",
+    "forms": {
+      "plural": "mattresses"
+    }
   },
   "sofa": {
-    "text": "sofa"
+    "text": "sofa",
+    "forms": {
+      "plural": "sofas"
+    }
   },
   "pocket": {
-    "text": "pocket"
+    "text": "pocket",
+    "forms": {
+      "plural": "pockets"
+    }
   },
   "watch": {
     "text": "watch",
+    "forms": {
+      "plural": "watches"
+    },
     "note": "small clock on the wrist"
   },
   "belt": {
-    "text": "belt"
+    "text": "belt",
+    "forms": {
+      "plural": "belts"
+    }
   },
   "shorts": {
-    "text": "shorts"
+    "text": "shorts",
+    "forms": null
   },
   "underwear": {
-    "text": "underwear"
+    "text": "underwear",
+    "forms": null
   },
   "backpack": {
-    "text": "backpack"
+    "text": "backpack",
+    "forms": {
+      "plural": "backpacks"
+    }
   },
   "tie": {
     "text": "tie",
+    "forms": {
+      "plural": "ties"
+    },
     "note": "worn around the neck"
   },
   "uniform": {
-    "text": "uniform"
+    "text": "uniform",
+    "forms": {
+      "plural": "uniforms"
+    }
   },
   "button": {
-    "text": "button"
+    "text": "button",
+    "forms": {
+      "plural": "buttons"
+    }
   },
   "cap": {
-    "text": "cap"
+    "text": "cap",
+    "forms": {
+      "plural": "caps"
+    }
   },
   "sneaker": {
-    "text": "sneaker"
+    "text": "sneaker",
+    "forms": {
+      "plural": "sneakers"
+    }
   },
   "sandal": {
-    "text": "sandal"
+    "text": "sandal",
+    "forms": {
+      "plural": "sandals"
+    }
   },
   "swimsuit": {
-    "text": "swimsuit"
+    "text": "swimsuit",
+    "forms": {
+      "plural": "swimsuits"
+    }
   },
   "sunglasses": {
-    "text": "sunglasses"
+    "text": "sunglasses",
+    "forms": null
   },
   "clothes": {
-    "text": "clothes"
+    "text": "clothes",
+    "forms": null
   },
   "suit": {
-    "text": "suit"
+    "text": "suit",
+    "forms": {
+      "plural": "suits"
+    }
   },
   "laundry": {
-    "text": "laundry"
+    "text": "laundry",
+    "forms": null
   },
   "bucket": {
-    "text": "bucket"
+    "text": "bucket",
+    "forms": {
+      "plural": "buckets"
+    }
   },
   "trash": {
-    "text": "trash"
+    "text": "trash",
+    "forms": null
   },
   "heater": {
-    "text": "heater"
+    "text": "heater",
+    "forms": {
+      "plural": "heaters"
+    }
   },
   "bathtub": {
-    "text": "bathtub"
+    "text": "bathtub",
+    "forms": {
+      "plural": "bathtubs"
+    }
   },
   "ceiling": {
-    "text": "ceiling"
+    "text": "ceiling",
+    "forms": {
+      "plural": "ceilings"
+    }
   },
   "fence": {
-    "text": "fence"
+    "text": "fence",
+    "forms": {
+      "plural": "fences"
+    }
   },
   "gate": {
-    "text": "gate"
+    "text": "gate",
+    "forms": {
+      "plural": "gates"
+    }
   },
   "to_sweep": {
-    "text": "to sweep"
+    "text": "to sweep",
+    "forms": {
+      "past": "swept",
+      "participle": "swept"
+    }
   },
   "to_fold": {
-    "text": "to fold"
+    "text": "to fold",
+    "forms": {
+      "past": "folded",
+      "participle": "folded"
+    }
   },
   "to_wrap": {
-    "text": "to wrap"
+    "text": "to wrap",
+    "forms": {
+      "past": "wrapped",
+      "participle": "wrapped"
+    }
   },
   "recipe": {
-    "text": "recipe"
+    "text": "recipe",
+    "forms": {
+      "plural": "recipes"
+    }
   },
   "ingredient": {
-    "text": "ingredient"
+    "text": "ingredient",
+    "forms": {
+      "plural": "ingredients"
+    }
   },
   "to_fry": {
-    "text": "to fry"
+    "text": "to fry",
+    "forms": {
+      "past": "fried",
+      "participle": "fried"
+    }
   },
   "to_chop": {
-    "text": "to chop"
+    "text": "to chop",
+    "forms": {
+      "past": "chopped",
+      "participle": "chopped"
+    }
   },
   "to_pour": {
-    "text": "to pour"
+    "text": "to pour",
+    "forms": {
+      "past": "poured",
+      "participle": "poured"
+    }
   },
   "to_stir": {
-    "text": "to stir"
+    "text": "to stir",
+    "forms": {
+      "past": "stirred",
+      "participle": "stirred"
+    }
   },
   "to_boil": {
-    "text": "to boil"
+    "text": "to boil",
+    "forms": {
+      "past": "boiled",
+      "participle": "boiled"
+    }
   },
   "bean": {
-    "text": "bean"
+    "text": "bean",
+    "forms": {
+      "plural": "beans"
+    }
   },
   "corn": {
-    "text": "corn"
+    "text": "corn",
+    "forms": null
   },
   "nut": {
-    "text": "nut"
+    "text": "nut",
+    "forms": {
+      "plural": "nuts"
+    }
   },
   "grape": {
-    "text": "grape"
+    "text": "grape",
+    "forms": {
+      "plural": "grapes"
+    }
   },
   "strawberry": {
-    "text": "strawberry"
+    "text": "strawberry",
+    "forms": {
+      "plural": "strawberries"
+    }
   },
   "cucumber": {
-    "text": "cucumber"
+    "text": "cucumber",
+    "forms": {
+      "plural": "cucumbers"
+    }
   },
   "cabbage": {
-    "text": "cabbage"
+    "text": "cabbage",
+    "forms": {
+      "plural": "cabbages"
+    }
   },
   "yogurt": {
-    "text": "yogurt"
+    "text": "yogurt",
+    "forms": {
+      "plural": "yogurts"
+    }
   },
   "steak": {
-    "text": "steak"
+    "text": "steak",
+    "forms": {
+      "plural": "steaks"
+    }
   },
   "burger": {
-    "text": "burger"
+    "text": "burger",
+    "forms": {
+      "plural": "burgers"
+    }
   },
   "pie": {
-    "text": "pie"
+    "text": "pie",
+    "forms": {
+      "plural": "pies"
+    }
   },
   "cookie": {
-    "text": "cookie"
+    "text": "cookie",
+    "forms": {
+      "plural": "cookies"
+    }
   },
   "candy": {
-    "text": "candy"
+    "text": "candy",
+    "forms": {
+      "plural": "candies"
+    }
   },
   "keyboard": {
-    "text": "keyboard"
+    "text": "keyboard",
+    "forms": {
+      "plural": "keyboards"
+    }
   },
   "signal": {
-    "text": "signal"
+    "text": "signal",
+    "forms": {
+      "plural": "signals"
+    }
   },
   "to_click": {
-    "text": "to click"
+    "text": "to click",
+    "forms": {
+      "past": "clicked",
+      "participle": "clicked"
+    }
   },
   "to_print": {
-    "text": "to print"
+    "text": "to print",
+    "forms": {
+      "past": "printed",
+      "participle": "printed"
+    }
   },
   "to_delete": {
-    "text": "to delete"
+    "text": "to delete",
+    "forms": {
+      "past": "deleted",
+      "participle": "deleted"
+    }
   },
   "to_install": {
-    "text": "to install"
+    "text": "to install",
+    "forms": {
+      "past": "installed",
+      "participle": "installed"
+    }
   },
   "printer": {
-    "text": "printer"
+    "text": "printer",
+    "forms": {
+      "plural": "printers"
+    }
   },
   "headphones": {
-    "text": "headphones"
+    "text": "headphones",
+    "forms": null
   },
   "employer": {
-    "text": "employer"
+    "text": "employer",
+    "forms": {
+      "plural": "employers"
+    }
   },
   "profession": {
-    "text": "profession"
+    "text": "profession",
+    "forms": {
+      "plural": "professions"
+    }
   },
   "to_quit": {
-    "text": "to quit"
+    "text": "to quit",
+    "forms": {
+      "past": [
+        "quit",
+        "quitted"
+      ],
+      "participle": [
+        "quit",
+        "quitted"
+      ]
+    }
   },
   "conference": {
-    "text": "conference"
+    "text": "conference",
+    "forms": {
+      "plural": "conferences"
+    }
   },
   "task": {
-    "text": "task"
+    "text": "task",
+    "forms": {
+      "plural": "tasks"
+    }
   },
   "responsibility": {
-    "text": "responsibility"
+    "text": "responsibility",
+    "forms": {
+      "plural": "responsibilities"
+    }
   },
   "to_shave": {
-    "text": "to shave"
+    "text": "to shave",
+    "forms": {
+      "past": "shaved",
+      "participle": [
+        "shaved",
+        "shaven"
+      ]
+    }
   },
   "cancer": {
-    "text": "cancer"
+    "text": "cancer",
+    "forms": null
   },
   "disease": {
-    "text": "disease"
+    "text": "disease",
+    "forms": {
+      "plural": "diseases"
+    }
   },
   "treatment": {
-    "text": "treatment"
+    "text": "treatment",
+    "forms": {
+      "plural": "treatments"
+    }
   },
   "patient": {
-    "text": "patient"
+    "text": "patient",
+    "forms": {
+      "plural": "patients"
+    }
   },
   "drug": {
-    "text": "drug"
+    "text": "drug",
+    "forms": {
+      "plural": "drugs"
+    }
   },
   "care": {
-    "text": "care"
+    "text": "care",
+    "forms": null
   },
   "vaccine": {
-    "text": "vaccine"
+    "text": "vaccine",
+    "forms": {
+      "plural": "vaccines"
+    }
   },
   "vitamin": {
-    "text": "vitamin"
+    "text": "vitamin",
+    "forms": {
+      "plural": "vitamins"
+    }
   },
   "mask": {
-    "text": "mask"
+    "text": "mask",
+    "forms": {
+      "plural": "masks"
+    }
   },
   "diet": {
-    "text": "diet"
+    "text": "diet",
+    "forms": {
+      "plural": "diets"
+    }
   },
   "to_bleed": {
-    "text": "to bleed"
+    "text": "to bleed",
+    "forms": {
+      "past": "bled",
+      "participle": "bled"
+    }
   },
   "to_sneeze": {
-    "text": "to sneeze"
+    "text": "to sneeze",
+    "forms": {
+      "past": "sneezed",
+      "participle": "sneezed"
+    }
   },
   "abortion": {
-    "text": "abortion"
+    "text": "abortion",
+    "forms": {
+      "plural": "abortions"
+    }
   },
   "elbow": {
-    "text": "elbow"
+    "text": "elbow",
+    "forms": {
+      "plural": "elbows"
+    }
   },
   "wrist": {
-    "text": "wrist"
+    "text": "wrist",
+    "forms": {
+      "plural": "wrists"
+    }
   },
   "ankle": {
-    "text": "ankle"
+    "text": "ankle",
+    "forms": {
+      "plural": "ankles"
+    }
   },
   "thumb": {
-    "text": "thumb"
+    "text": "thumb",
+    "forms": {
+      "plural": "thumbs"
+    }
   },
   "cheek": {
-    "text": "cheek"
+    "text": "cheek",
+    "forms": {
+      "plural": "cheeks"
+    }
   },
   "chin": {
-    "text": "chin"
+    "text": "chin",
+    "forms": {
+      "plural": "chins"
+    }
   },
   "forehead": {
-    "text": "forehead"
+    "text": "forehead",
+    "forms": {
+      "plural": "foreheads"
+    }
   },
   "breast": {
-    "text": "breast"
+    "text": "breast",
+    "forms": {
+      "plural": "breasts"
+    }
   },
   "breath": {
-    "text": "breath"
+    "text": "breath",
+    "forms": {
+      "plural": "breaths"
+    }
   },
   "sleep": {
-    "text": "sleep"
+    "text": "sleep",
+    "forms": null
   },
   "gas": {
-    "text": "gas"
+    "text": "gas",
+    "forms": null
   },
   "vocabulary": {
-    "text": "vocabulary"
+    "text": "vocabulary",
+    "forms": null
   },
   "pencil": {
-    "text": "pencil"
+    "text": "pencil",
+    "forms": {
+      "plural": "pencils"
+    }
   },
   "notebook": {
-    "text": "notebook"
+    "text": "notebook",
+    "forms": {
+      "plural": "notebooks"
+    }
   },
   "dictionary": {
-    "text": "dictionary"
+    "text": "dictionary",
+    "forms": {
+      "plural": "dictionaries"
+    }
   },
   "grammar": {
-    "text": "grammar"
+    "text": "grammar",
+    "forms": {
+      "plural": "grammars"
+    }
   },
   "to_practice": {
-    "text": "to practice"
+    "text": "to practice",
+    "forms": {
+      "past": [
+        "practiced",
+        "practised"
+      ],
+      "participle": [
+        "practiced",
+        "practised"
+      ]
+    }
   },
   "to_graduate": {
-    "text": "to graduate"
+    "text": "to graduate",
+    "forms": {
+      "past": "graduated",
+      "participle": "graduated"
+    }
   },
   "guy": {
-    "text": "guy"
+    "text": "guy",
+    "forms": {
+      "plural": "guys"
+    }
   },
   "lady": {
-    "text": "lady"
+    "text": "lady",
+    "forms": {
+      "plural": "ladies"
+    }
   },
   "sir": {
-    "text": "sir"
+    "text": "sir",
+    "forms": {
+      "plural": "sirs"
+    }
   },
   "member": {
-    "text": "member"
+    "text": "member",
+    "forms": {
+      "plural": "members"
+    }
   },
   "fan": {
-    "text": "fan"
+    "text": "fan",
+    "forms": {
+      "plural": "fans"
+    }
   },
   "user": {
-    "text": "user"
+    "text": "user",
+    "forms": {
+      "plural": "users"
+    }
   },
   "owner": {
-    "text": "owner"
+    "text": "owner",
+    "forms": {
+      "plural": "owners"
+    }
   },
   "reader": {
-    "text": "reader"
+    "text": "reader",
+    "forms": {
+      "plural": "readers"
+    }
   },
   "consumer": {
-    "text": "consumer"
+    "text": "consumer",
+    "forms": {
+      "plural": "consumers"
+    }
   },
   "citizen": {
-    "text": "citizen"
+    "text": "citizen",
+    "forms": {
+      "plural": "citizens"
+    }
   },
   "resident": {
-    "text": "resident"
+    "text": "resident",
+    "forms": {
+      "plural": "residents"
+    }
   },
   "voter": {
-    "text": "voter"
+    "text": "voter",
+    "forms": {
+      "plural": "voters"
+    }
   },
   "participant": {
-    "text": "participant"
+    "text": "participant",
+    "forms": {
+      "plural": "participants"
+    }
   },
   "winner": {
-    "text": "winner"
+    "text": "winner",
+    "forms": {
+      "plural": "winners"
+    }
   },
   "speaker": {
-    "text": "speaker"
+    "text": "speaker",
+    "forms": {
+      "plural": "speakers"
+    }
   },
   "investor": {
-    "text": "investor"
+    "text": "investor",
+    "forms": {
+      "plural": "investors"
+    }
   },
   "miss": {
     "text": "miss",
+    "forms": {
+      "plural": "misses"
+    },
     "note": "title for a woman"
   },
   "host": {
-    "text": "host"
+    "text": "host",
+    "forms": {
+      "plural": "hosts"
+    }
   },
   "university": {
-    "text": "university"
+    "text": "university",
+    "forms": {
+      "plural": "universities"
+    }
   },
   "college": {
-    "text": "college"
+    "text": "college",
+    "forms": {
+      "plural": "colleges"
+    }
   },
   "education": {
-    "text": "education"
+    "text": "education",
+    "forms": null
   },
   "class": {
-    "text": "class"
+    "text": "class",
+    "forms": {
+      "plural": "classes"
+    }
   },
   "study": {
-    "text": "study"
+    "text": "study",
+    "forms": {
+      "plural": "studies"
+    }
   },
   "learning": {
-    "text": "learning"
+    "text": "learning",
+    "forms": null
   },
   "teaching": {
-    "text": "teaching"
+    "text": "teaching",
+    "forms": null
   },
   "reading": {
-    "text": "reading"
+    "text": "reading",
+    "forms": {
+      "plural": "readings"
+    }
   },
   "writing": {
-    "text": "writing"
+    "text": "writing",
+    "forms": null
   },
   "educational": {
     "text": "educational"
@@ -2801,88 +3226,165 @@
     "text": "academic"
   },
   "subject": {
-    "text": "subject"
+    "text": "subject",
+    "forms": {
+      "plural": "subjects"
+    }
   },
   "career": {
-    "text": "career"
+    "text": "career",
+    "forms": {
+      "plural": "careers"
+    }
   },
   "position": {
-    "text": "position"
+    "text": "position",
+    "forms": {
+      "plural": "positions"
+    }
   },
   "opportunity": {
-    "text": "opportunity"
+    "text": "opportunity",
+    "forms": {
+      "plural": "opportunities"
+    }
   },
   "skill": {
-    "text": "skill"
+    "text": "skill",
+    "forms": {
+      "plural": "skills"
+    }
   },
   "professional": {
     "text": "professional"
   },
   "plan": {
-    "text": "plan"
+    "text": "plan",
+    "forms": {
+      "plural": "plans"
+    }
   },
   "purpose": {
-    "text": "purpose"
+    "text": "purpose",
+    "forms": {
+      "plural": "purposes"
+    }
   },
   "effort": {
-    "text": "effort"
+    "text": "effort",
+    "forms": {
+      "plural": "efforts"
+    }
   },
   "practice": {
-    "text": "practice"
+    "text": "practice",
+    "forms": {
+      "plural": "practices"
+    }
   },
   "target": {
-    "text": "target"
+    "text": "target",
+    "forms": {
+      "plural": "targets"
+    }
   },
   "living": {
-    "text": "living"
+    "text": "living",
+    "forms": null
   },
   "business": {
-    "text": "business"
+    "text": "business",
+    "forms": {
+      "plural": "businesses"
+    }
   },
   "firm": {
-    "text": "firm"
+    "text": "firm",
+    "forms": {
+      "plural": "firms"
+    }
   },
   "corporation": {
-    "text": "corporation"
+    "text": "corporation",
+    "forms": {
+      "plural": "corporations"
+    }
   },
   "industry": {
-    "text": "industry"
+    "text": "industry",
+    "forms": {
+      "plural": "industries"
+    }
   },
   "organization": {
-    "text": "organization"
+    "text": "organization",
+    "forms": {
+      "plural": [
+        "organizations",
+        "organisations"
+      ]
+    }
   },
   "management": {
-    "text": "management"
+    "text": "management",
+    "forms": null
   },
   "sector": {
-    "text": "sector"
+    "text": "sector",
+    "forms": {
+      "plural": "sectors"
+    }
   },
   "program": {
-    "text": "program"
+    "text": "program",
+    "forms": {
+      "plural": [
+        "programs",
+        "programmes"
+      ]
+    }
   },
   "system": {
-    "text": "system"
+    "text": "system",
+    "forms": {
+      "plural": "systems"
+    }
   },
   "service": {
-    "text": "service"
+    "text": "service",
+    "forms": {
+      "plural": "services"
+    }
   },
   "product": {
-    "text": "product"
+    "text": "product",
+    "forms": {
+      "plural": "products"
+    }
   },
   "production": {
-    "text": "production"
+    "text": "production",
+    "forms": null
   },
   "construction": {
-    "text": "construction"
+    "text": "construction",
+    "forms": null
   },
   "percent": {
-    "text": "percent"
+    "text": "percent",
+    "forms": null
   },
   "percentage": {
-    "text": "percentage"
+    "text": "percentage",
+    "forms": {
+      "plural": "percentages"
+    }
   },
   "amount": {
-    "text": "amount"
+    "text": "amount",
+    "forms": {
+      "plural": "amounts"
+    }
   },
   "average": {
     "text": "average"
@@ -2891,126 +3393,247 @@
     "text": "million"
   },
   "rate": {
-    "text": "rate"
+    "text": "rate",
+    "forms": {
+      "plural": "rates"
+    }
   },
   "value": {
-    "text": "value"
+    "text": "value",
+    "forms": {
+      "plural": "values"
+    }
   },
   "cost": {
-    "text": "cost"
+    "text": "cost",
+    "forms": {
+      "plural": "costs"
+    }
   },
   "dollar": {
-    "text": "dollar"
+    "text": "dollar",
+    "forms": {
+      "plural": "dollars"
+    }
   },
   "pound": {
-    "text": "pound"
+    "text": "pound",
+    "forms": {
+      "plural": "pounds"
+    }
   },
   "increase": {
-    "text": "increase"
+    "text": "increase",
+    "forms": {
+      "plural": "increases"
+    }
   },
   "growth": {
-    "text": "growth"
+    "text": "growth",
+    "forms": null
   },
   "risk": {
-    "text": "risk"
+    "text": "risk",
+    "forms": {
+      "plural": "risks"
+    }
   },
   "benefit": {
-    "text": "benefit"
+    "text": "benefit",
+    "forms": {
+      "plural": "benefits"
+    }
   },
   "deal": {
-    "text": "deal"
+    "text": "deal",
+    "forms": {
+      "plural": "deals"
+    }
   },
   "mile": {
-    "text": "mile"
+    "text": "mile",
+    "forms": {
+      "plural": "miles"
+    }
   },
   "inch": {
-    "text": "inch"
+    "text": "inch",
+    "forms": {
+      "plural": "inches"
+    }
   },
   "mean": {
     "text": "mean",
+    "forms": {
+      "plural": "means"
+    },
     "note": "average"
   },
   "result": {
-    "text": "result"
+    "text": "result",
+    "forms": {
+      "plural": "results"
+    }
   },
   "development": {
-    "text": "development"
+    "text": "development",
+    "forms": null
   },
   "improvement": {
-    "text": "improvement"
+    "text": "improvement",
+    "forms": {
+      "plural": "improvements"
+    }
   },
   "progress": {
-    "text": "progress"
+    "text": "progress",
+    "forms": null
   },
   "performance": {
-    "text": "performance"
+    "text": "performance",
+    "forms": {
+      "plural": "performances"
+    }
   },
   "advantage": {
-    "text": "advantage"
+    "text": "advantage",
+    "forms": {
+      "plural": "advantages"
+    }
   },
   "demand": {
-    "text": "demand"
+    "text": "demand",
+    "forms": null
   },
   "supply": {
-    "text": "supply"
+    "text": "supply",
+    "forms": {
+      "plural": "supplies"
+    }
   },
   "resource": {
-    "text": "resource"
+    "text": "resource",
+    "forms": {
+      "plural": "resources"
+    }
   },
   "standard": {
-    "text": "standard"
+    "text": "standard",
+    "forms": {
+      "plural": "standards"
+    }
   },
   "quality": {
-    "text": "quality"
+    "text": "quality",
+    "forms": null
   },
   "status": {
-    "text": "status"
+    "text": "status",
+    "forms": {
+      "plural": "statuses"
+    }
   },
   "potential": {
     "text": "potential"
   },
   "requirement": {
-    "text": "requirement"
+    "text": "requirement",
+    "forms": {
+      "plural": "requirements"
+    }
   },
   "commitment": {
-    "text": "commitment"
+    "text": "commitment",
+    "forms": {
+      "plural": "commitments"
+    }
   },
   "contribution": {
-    "text": "contribution"
+    "text": "contribution",
+    "forms": {
+      "plural": "contributions"
+    }
   },
   "to_operate": {
-    "text": "to operate"
+    "text": "to operate",
+    "forms": {
+      "past": "operated",
+      "participle": "operated"
+    }
   },
   "to_organize": {
-    "text": "to organize"
+    "text": "to organize",
+    "forms": {
+      "past": [
+        "organized",
+        "organised"
+      ],
+      "participle": [
+        "organized",
+        "organised"
+      ]
+    }
   },
   "to_perform": {
-    "text": "to perform"
+    "text": "to perform",
+    "forms": {
+      "past": "performed",
+      "participle": "performed"
+    }
   },
   "to_complete": {
-    "text": "to complete"
+    "text": "to complete",
+    "forms": {
+      "past": "completed",
+      "participle": "completed"
+    }
   },
   "to_achieve": {
-    "text": "to achieve"
+    "text": "to achieve",
+    "forms": {
+      "past": "achieved",
+      "participle": "achieved"
+    }
   },
   "to_attend": {
-    "text": "to attend"
+    "text": "to attend",
+    "forms": {
+      "past": "attended",
+      "participle": "attended"
+    }
   },
   "to_fire": {
     "text": "to fire",
+    "forms": {
+      "past": "fired",
+      "participle": "fired"
+    },
     "note": "dismiss from a job"
   },
   "to_establish": {
-    "text": "to establish"
+    "text": "to establish",
+    "forms": {
+      "past": "established",
+      "participle": "established"
+    }
   },
   "to_maintain": {
-    "text": "to maintain"
+    "text": "to maintain",
+    "forms": {
+      "past": "maintained",
+      "participle": "maintained"
+    }
   },
   "to_launch": {
-    "text": "to launch"
+    "text": "to launch",
+    "forms": {
+      "past": "launched",
+      "participle": "launched"
+    }
   },
   "economy": {
-    "text": "economy"
+    "text": "economy",
+    "forms": null
   },
   "economic": {
     "text": "economic"
@@ -3019,64 +3642,110 @@
     "text": "financial"
   },
   "trade": {
-    "text": "trade"
+    "text": "trade",
+    "forms": null
   },
   "stock": {
-    "text": "stock"
+    "text": "stock",
+    "forms": {
+      "plural": "stocks"
+    }
   },
   "credit": {
-    "text": "credit"
+    "text": "credit",
+    "forms": null
   },
   "income": {
-    "text": "income"
+    "text": "income",
+    "forms": null
   },
   "investment": {
-    "text": "investment"
+    "text": "investment",
+    "forms": {
+      "plural": "investments"
+    }
   },
   "debt": {
-    "text": "debt"
+    "text": "debt",
+    "forms": {
+      "plural": "debts"
+    }
   },
   "sales": {
-    "text": "sales"
+    "text": "sales",
+    "forms": null
   },
   "revenue": {
-    "text": "revenue"
+    "text": "revenue",
+    "forms": null
   },
   "fund": {
-    "text": "fund"
+    "text": "fund",
+    "forms": {
+      "plural": "funds"
+    }
   },
   "capital": {
-    "text": "capital"
+    "text": "capital",
+    "forms": null
   },
   "share": {
-    "text": "share"
+    "text": "share",
+    "forms": {
+      "plural": "shares"
+    }
   },
   "property": {
-    "text": "property"
+    "text": "property",
+    "forms": {
+      "plural": "properties"
+    }
   },
   "estate": {
-    "text": "estate"
+    "text": "estate",
+    "forms": {
+      "plural": "estates"
+    }
   },
   "application": {
-    "text": "application"
+    "text": "application",
+    "forms": {
+      "plural": "applications"
+    }
   },
   "request": {
-    "text": "request"
+    "text": "request",
+    "forms": {
+      "plural": "requests"
+    }
   },
   "offer": {
-    "text": "offer"
+    "text": "offer",
+    "forms": {
+      "plural": "offers"
+    }
   },
   "package": {
-    "text": "package"
+    "text": "package",
+    "forms": {
+      "plural": "packages"
+    }
   },
   "item": {
-    "text": "item"
+    "text": "item",
+    "forms": {
+      "plural": "items"
+    }
   },
   "sample": {
-    "text": "sample"
+    "text": "sample",
+    "forms": {
+      "plural": "samples"
+    }
   },
   "labor": {
-    "text": "labor"
+    "text": "labor",
+    "forms": null
   },
   "successful": {
     "text": "successful"
@@ -3091,652 +3760,1261 @@
     "text": "commercial"
   },
   "relative": {
-    "text": "relative"
+    "text": "relative",
+    "forms": {
+      "plural": "relatives"
+    }
   },
   "twin": {
-    "text": "twin"
+    "text": "twin",
+    "forms": {
+      "plural": "twins"
+    }
   },
   "nephew": {
-    "text": "nephew"
+    "text": "nephew",
+    "forms": {
+      "plural": "nephews"
+    }
   },
   "niece": {
-    "text": "niece"
+    "text": "niece",
+    "forms": {
+      "plural": "nieces"
+    }
   },
   "teenager": {
-    "text": "teenager"
+    "text": "teenager",
+    "forms": {
+      "plural": "teenagers"
+    }
   },
   "immigrant": {
-    "text": "immigrant"
+    "text": "immigrant",
+    "forms": {
+      "plural": "immigrants"
+    }
   },
   "youth": {
-    "text": "youth"
+    "text": "youth",
+    "forms": null
   },
   "individual": {
-    "text": "individual"
+    "text": "individual",
+    "forms": {
+      "plural": "individuals"
+    }
   },
   "human": {
     "text": "human"
   },
   "self": {
-    "text": "self"
+    "text": "self",
+    "forms": null
   },
   "being": {
-    "text": "being"
+    "text": "being",
+    "forms": {
+      "plural": "beings"
+    }
   },
   "daddy": {
-    "text": "daddy"
+    "text": "daddy",
+    "forms": {
+      "plural": "daddies"
+    }
   },
   "writer": {
-    "text": "writer"
+    "text": "writer",
+    "forms": {
+      "plural": "writers"
+    }
   },
   "author": {
-    "text": "author"
+    "text": "author",
+    "forms": {
+      "plural": "authors"
+    }
   },
   "editor": {
-    "text": "editor"
+    "text": "editor",
+    "forms": {
+      "plural": "editors"
+    }
   },
   "reporter": {
-    "text": "reporter"
+    "text": "reporter",
+    "forms": {
+      "plural": "reporters"
+    }
   },
   "scientist": {
-    "text": "scientist"
+    "text": "scientist",
+    "forms": {
+      "plural": "scientists"
+    }
   },
   "researcher": {
-    "text": "researcher"
+    "text": "researcher",
+    "forms": {
+      "plural": "researchers"
+    }
   },
   "expert": {
-    "text": "expert"
+    "text": "expert",
+    "forms": {
+      "plural": "experts"
+    }
   },
   "agent": {
-    "text": "agent"
+    "text": "agent",
+    "forms": {
+      "plural": "agents"
+    }
   },
   "cop": {
-    "text": "cop"
+    "text": "cop",
+    "forms": {
+      "plural": "cops"
+    }
   },
   "guard": {
-    "text": "guard"
+    "text": "guard",
+    "forms": {
+      "plural": "guards"
+    }
   },
   "critic": {
-    "text": "critic"
+    "text": "critic",
+    "forms": {
+      "plural": "critics"
+    }
   },
   "master": {
-    "text": "master"
+    "text": "master",
+    "forms": {
+      "plural": "masters"
+    }
   },
   "president": {
-    "text": "president"
+    "text": "president",
+    "forms": {
+      "plural": "presidents"
+    }
   },
   "leader": {
-    "text": "leader"
+    "text": "leader",
+    "forms": {
+      "plural": "leaders"
+    }
   },
   "director": {
-    "text": "director"
+    "text": "director",
+    "forms": {
+      "plural": "directors"
+    }
   },
   "official": {
-    "text": "official"
+    "text": "official",
+    "forms": {
+      "plural": "officials"
+    }
   },
   "officer": {
-    "text": "officer"
+    "text": "officer",
+    "forms": {
+      "plural": "officers"
+    }
   },
   "chief": {
-    "text": "chief"
+    "text": "chief",
+    "forms": {
+      "plural": "chiefs"
+    }
   },
   "captain": {
-    "text": "captain"
+    "text": "captain",
+    "forms": {
+      "plural": "captains"
+    }
   },
   "minister": {
-    "text": "minister"
+    "text": "minister",
+    "forms": {
+      "plural": "ministers"
+    }
   },
   "mayor": {
-    "text": "mayor"
+    "text": "mayor",
+    "forms": {
+      "plural": "mayors"
+    }
   },
   "chairman": {
-    "text": "chairman"
+    "text": "chairman",
+    "forms": {
+      "plural": "chairmen"
+    }
   },
   "executive": {
-    "text": "executive"
+    "text": "executive",
+    "forms": {
+      "plural": "executives"
+    }
   },
   "secretary": {
-    "text": "secretary"
+    "text": "secretary",
+    "forms": {
+      "plural": "secretaries"
+    }
   },
   "candidate": {
-    "text": "candidate"
+    "text": "candidate",
+    "forms": {
+      "plural": "candidates"
+    }
   },
   "politician": {
-    "text": "politician"
+    "text": "politician",
+    "forms": {
+      "plural": "politicians"
+    }
   },
   "king": {
-    "text": "king"
+    "text": "king",
+    "forms": {
+      "plural": "kings"
+    }
   },
   "lord": {
-    "text": "lord"
+    "text": "lord",
+    "forms": {
+      "plural": "lords"
+    }
   },
   "general_n": {
     "text": "general",
+    "forms": {
+      "plural": "generals"
+    },
     "note": "army officer"
   },
   "to_insist": {
-    "text": "to insist"
+    "text": "to insist",
+    "forms": {
+      "past": "insisted",
+      "participle": "insisted"
+    }
   },
   "to_express": {
-    "text": "to express"
+    "text": "to express",
+    "forms": {
+      "past": "expressed",
+      "participle": "expressed"
+    }
   },
   "to_declare": {
-    "text": "to declare"
+    "text": "to declare",
+    "forms": {
+      "past": "declared",
+      "participle": "declared"
+    }
   },
   "to_propose": {
-    "text": "to propose"
+    "text": "to propose",
+    "forms": {
+      "past": "proposed",
+      "participle": "proposed"
+    }
   },
   "to_recommend": {
-    "text": "to recommend"
+    "text": "to recommend",
+    "forms": {
+      "past": "recommended",
+      "participle": "recommended"
+    }
   },
   "to_excuse": {
-    "text": "to excuse"
+    "text": "to excuse",
+    "forms": {
+      "past": "excused",
+      "participle": "excused"
+    }
   },
   "to_blame": {
-    "text": "to blame"
+    "text": "to blame",
+    "forms": {
+      "past": "blamed",
+      "participle": "blamed"
+    }
   },
   "to_accuse": {
-    "text": "to accuse"
+    "text": "to accuse",
+    "forms": {
+      "past": "accused",
+      "participle": "accused"
+    }
   },
   "to_convince": {
-    "text": "to convince"
+    "text": "to convince",
+    "forms": {
+      "past": "convinced",
+      "participle": "convinced"
+    }
   },
   "to_comment": {
-    "text": "to comment"
+    "text": "to comment",
+    "forms": {
+      "past": "commented",
+      "participle": "commented"
+    }
   },
   "to_question": {
-    "text": "to question"
+    "text": "to question",
+    "forms": {
+      "past": "questioned",
+      "participle": "questioned"
+    }
   },
   "to_cite": {
-    "text": "to cite"
+    "text": "to cite",
+    "forms": {
+      "past": "cited",
+      "participle": "cited"
+    }
   },
   "generation": {
-    "text": "generation"
+    "text": "generation",
+    "forms": {
+      "plural": "generations"
+    }
   },
   "crowd": {
-    "text": "crowd"
+    "text": "crowd",
+    "forms": {
+      "plural": "crowds"
+    }
   },
   "troop": {
-    "text": "troop"
+    "text": "troop",
+    "forms": {
+      "plural": "troops"
+    }
   },
   "crew": {
-    "text": "crew"
+    "text": "crew",
+    "forms": {
+      "plural": "crews"
+    }
   },
   "staff": {
-    "text": "staff"
+    "text": "staff",
+    "forms": null
   },
   "minority": {
-    "text": "minority"
+    "text": "minority",
+    "forms": {
+      "plural": "minorities"
+    }
   },
   "majority": {
-    "text": "majority"
+    "text": "majority",
+    "forms": null
   },
   "population": {
-    "text": "population"
+    "text": "population",
+    "forms": null
   },
   "community": {
-    "text": "community"
+    "text": "community",
+    "forms": {
+      "plural": "communities"
+    }
   },
   "society": {
-    "text": "society"
+    "text": "society",
+    "forms": {
+      "plural": "societies"
+    }
   },
   "public_n": {
     "text": "public",
+    "forms": null,
     "note": "people in general"
   },
   "folk": {
-    "text": "folk"
+    "text": "folk",
+    "forms": null
   },
   "enemy": {
-    "text": "enemy"
+    "text": "enemy",
+    "forms": {
+      "plural": "enemies"
+    }
   },
   "hero": {
-    "text": "hero"
+    "text": "hero",
+    "forms": {
+      "plural": "heroes"
+    }
   },
   "association": {
-    "text": "association"
+    "text": "association",
+    "forms": {
+      "plural": "associations"
+    }
   },
   "panel": {
-    "text": "panel"
+    "text": "panel",
+    "forms": {
+      "plural": "panels"
+    }
   },
   "call": {
-    "text": "call"
+    "text": "call",
+    "forms": {
+      "plural": "calls"
+    }
   },
   "talk": {
-    "text": "talk"
+    "text": "talk",
+    "forms": {
+      "plural": "talks"
+    }
   },
   "conversation": {
-    "text": "conversation"
+    "text": "conversation",
+    "forms": {
+      "plural": "conversations"
+    }
   },
   "discussion": {
-    "text": "discussion"
+    "text": "discussion",
+    "forms": {
+      "plural": "discussions"
+    }
   },
   "debate": {
-    "text": "debate"
+    "text": "debate",
+    "forms": {
+      "plural": "debates"
+    }
   },
   "statement": {
-    "text": "statement"
+    "text": "statement",
+    "forms": {
+      "plural": "statements"
+    }
   },
   "expression": {
-    "text": "expression"
+    "text": "expression",
+    "forms": {
+      "plural": "expressions"
+    }
   },
   "explanation": {
-    "text": "explanation"
+    "text": "explanation",
+    "forms": {
+      "plural": "explanations"
+    }
   },
   "instruction": {
-    "text": "instruction"
+    "text": "instruction",
+    "forms": {
+      "plural": "instructions"
+    }
   },
   "advice": {
-    "text": "advice"
+    "text": "advice",
+    "forms": null
   },
   "promise": {
-    "text": "promise"
+    "text": "promise",
+    "forms": {
+      "plural": "promises"
+    }
   },
   "claim": {
-    "text": "claim"
+    "text": "claim",
+    "forms": {
+      "plural": "claims"
+    }
   },
   "agreement": {
-    "text": "agreement"
+    "text": "agreement",
+    "forms": {
+      "plural": "agreements"
+    }
   },
   "joke": {
-    "text": "joke"
+    "text": "joke",
+    "forms": {
+      "plural": "jokes"
+    }
   },
   "note": {
-    "text": "note"
+    "text": "note",
+    "forms": {
+      "plural": "notes"
+    }
   },
   "contact": {
-    "text": "contact"
+    "text": "contact",
+    "forms": {
+      "plural": "contacts"
+    }
   },
   "connection": {
-    "text": "connection"
+    "text": "connection",
+    "forms": {
+      "plural": "connections"
+    }
   },
   "communication": {
-    "text": "communication"
+    "text": "communication",
+    "forms": null
   },
   "relation": {
-    "text": "relation"
+    "text": "relation",
+    "forms": {
+      "plural": "relations"
+    }
   },
   "interaction": {
-    "text": "interaction"
+    "text": "interaction",
+    "forms": {
+      "plural": "interactions"
+    }
   },
   "access": {
-    "text": "access"
+    "text": "access",
+    "forms": null
   },
   "support": {
-    "text": "support"
+    "text": "support",
+    "forms": null
   },
   "help": {
-    "text": "help"
+    "text": "help",
+    "forms": null
   },
   "report": {
-    "text": "report"
+    "text": "report",
+    "forms": {
+      "plural": "reports"
+    }
   },
   "record": {
-    "text": "record"
+    "text": "record",
+    "forms": {
+      "plural": "records"
+    }
   },
   "list": {
-    "text": "list"
+    "text": "list",
+    "forms": {
+      "plural": "lists"
+    }
   },
   "sign": {
-    "text": "sign"
+    "text": "sign",
+    "forms": {
+      "plural": "signs"
+    }
   },
   "sound": {
-    "text": "sound"
+    "text": "sound",
+    "forms": {
+      "plural": "sounds"
+    }
   },
   "reference": {
-    "text": "reference"
+    "text": "reference",
+    "forms": {
+      "plural": "references"
+    }
   },
   "coverage": {
-    "text": "coverage"
+    "text": "coverage",
+    "forms": null
   },
   "aid": {
-    "text": "aid"
+    "text": "aid",
+    "forms": null
   },
   "photograph": {
-    "text": "photograph"
+    "text": "photograph",
+    "forms": {
+      "plural": "photographs"
+    }
   },
   "tv": {
-    "text": "TV"
+    "text": "TV",
+    "forms": {
+      "plural": "TVs"
+    }
   },
   "episode": {
-    "text": "episode"
+    "text": "episode",
+    "forms": {
+      "plural": "episodes"
+    }
   },
   "scene": {
-    "text": "scene"
+    "text": "scene",
+    "forms": {
+      "plural": "scenes"
+    }
   },
   "stage": {
-    "text": "stage"
+    "text": "stage",
+    "forms": {
+      "plural": "stages"
+    }
   },
   "play": {
-    "text": "play"
+    "text": "play",
+    "forms": {
+      "plural": "plays"
+    }
   },
   "studio": {
-    "text": "studio"
+    "text": "studio",
+    "forms": {
+      "plural": "studios"
+    }
   },
   "media": {
-    "text": "media"
+    "text": "media",
+    "forms": null
   },
   "press": {
-    "text": "press"
+    "text": "press",
+    "forms": null
   },
   "newspaper": {
-    "text": "newspaper"
+    "text": "newspaper",
+    "forms": {
+      "plural": "newspapers"
+    }
   },
   "magazine": {
-    "text": "magazine"
+    "text": "magazine",
+    "forms": {
+      "plural": "magazines"
+    }
   },
   "journal": {
-    "text": "journal"
+    "text": "journal",
+    "forms": {
+      "plural": "journals"
+    }
   },
   "article": {
-    "text": "article"
+    "text": "article",
+    "forms": {
+      "plural": "articles"
+    }
   },
   "page": {
-    "text": "page"
+    "text": "page",
+    "forms": {
+      "plural": "pages"
+    }
   },
   "text": {
-    "text": "text"
+    "text": "text",
+    "forms": {
+      "plural": "texts"
+    }
   },
   "title": {
-    "text": "title"
+    "text": "title",
+    "forms": {
+      "plural": "titles"
+    }
   },
   "chapter": {
-    "text": "chapter"
+    "text": "chapter",
+    "forms": {
+      "plural": "chapters"
+    }
   },
   "novel": {
-    "text": "novel"
+    "text": "novel",
+    "forms": {
+      "plural": "novels"
+    }
   },
   "literature": {
-    "text": "literature"
+    "text": "literature",
+    "forms": null
   },
   "blog": {
-    "text": "blog"
+    "text": "blog",
+    "forms": {
+      "plural": "blogs"
+    }
   },
   "post": {
-    "text": "post"
+    "text": "post",
+    "forms": {
+      "plural": "posts"
+    }
   },
   "comment": {
-    "text": "comment"
+    "text": "comment",
+    "forms": {
+      "plural": "comments"
+    }
   },
   "image": {
-    "text": "image"
+    "text": "image",
+    "forms": {
+      "plural": "images"
+    }
   },
   "album": {
-    "text": "album"
+    "text": "album",
+    "forms": {
+      "plural": "albums"
+    }
   },
   "review": {
-    "text": "review"
+    "text": "review",
+    "forms": {
+      "plural": "reviews"
+    }
   },
   "content": {
-    "text": "content"
+    "text": "content",
+    "forms": {
+      "plural": "contents"
+    }
   },
   "ad": {
-    "text": "ad"
+    "text": "ad",
+    "forms": {
+      "plural": "ads"
+    }
   },
   "center": {
-    "text": "center"
+    "text": "center",
+    "forms": {
+      "plural": [
+        "centers",
+        "centres"
+      ]
+    }
   },
   "site": {
-    "text": "site"
+    "text": "site",
+    "forms": {
+      "plural": "sites"
+    }
   },
   "space": {
-    "text": "space"
+    "text": "space",
+    "forms": {
+      "plural": "spaces"
+    }
   },
   "ground": {
-    "text": "ground"
+    "text": "ground",
+    "forms": null
   },
   "location": {
-    "text": "location"
+    "text": "location",
+    "forms": {
+      "plural": "locations"
+    }
   },
   "camp": {
-    "text": "camp"
+    "text": "camp",
+    "forms": {
+      "plural": "camps"
+    }
   },
   "farm": {
-    "text": "farm"
+    "text": "farm",
+    "forms": {
+      "plural": "farms"
+    }
   },
   "yard": {
-    "text": "yard"
+    "text": "yard",
+    "forms": {
+      "plural": "yards"
+    }
   },
   "spot": {
-    "text": "spot"
+    "text": "spot",
+    "forms": {
+      "plural": "spots"
+    }
   },
   "setting": {
-    "text": "setting"
+    "text": "setting",
+    "forms": {
+      "plural": "settings"
+    }
   },
   "zone": {
-    "text": "zone"
+    "text": "zone",
+    "forms": {
+      "plural": "zones"
+    }
   },
   "band": {
-    "text": "band"
+    "text": "band",
+    "forms": {
+      "plural": "bands"
+    }
   },
   "dance": {
-    "text": "dance"
+    "text": "dance",
+    "forms": {
+      "plural": "dances"
+    }
   },
   "art": {
-    "text": "art"
+    "text": "art",
+    "forms": {
+      "plural": "arts"
+    }
   },
   "painting": {
-    "text": "painting"
+    "text": "painting",
+    "forms": {
+      "plural": "paintings"
+    }
   },
   "design": {
-    "text": "design"
+    "text": "design",
+    "forms": {
+      "plural": "designs"
+    }
   },
   "style": {
-    "text": "style"
+    "text": "style",
+    "forms": {
+      "plural": "styles"
+    }
   },
   "fashion": {
-    "text": "fashion"
+    "text": "fashion",
+    "forms": null
   },
   "technology": {
-    "text": "technology"
+    "text": "technology",
+    "forms": {
+      "plural": "technologies"
+    }
   },
   "web": {
-    "text": "web"
+    "text": "web",
+    "forms": null
   },
   "digital": {
     "text": "digital"
   },
   "link": {
-    "text": "link"
+    "text": "link",
+    "forms": {
+      "plural": "links"
+    }
   },
   "file": {
-    "text": "file"
+    "text": "file",
+    "forms": {
+      "plural": "files"
+    }
   },
   "device": {
-    "text": "device"
+    "text": "device",
+    "forms": {
+      "plural": "devices"
+    }
   },
   "machine": {
-    "text": "machine"
+    "text": "machine",
+    "forms": {
+      "plural": "machines"
+    }
   },
   "tool": {
-    "text": "tool"
+    "text": "tool",
+    "forms": {
+      "plural": "tools"
+    }
   },
   "information": {
-    "text": "information"
+    "text": "information",
+    "forms": null
   },
   "source": {
-    "text": "source"
+    "text": "source",
+    "forms": {
+      "plural": "sources"
+    }
   },
   "to_publish": {
-    "text": "to publish"
+    "text": "to publish",
+    "forms": {
+      "past": "published",
+      "participle": "published"
+    }
   },
   "to_post": {
-    "text": "to post"
+    "text": "to post",
+    "forms": {
+      "past": "posted",
+      "participle": "posted"
+    }
   },
   "to_release": {
-    "text": "to release"
+    "text": "to release",
+    "forms": {
+      "past": "released",
+      "participle": "released"
+    }
   },
   "to_record": {
-    "text": "to record"
+    "text": "to record",
+    "forms": {
+      "past": "recorded",
+      "participle": "recorded"
+    }
   },
   "to_capture": {
-    "text": "to capture"
+    "text": "to capture",
+    "forms": {
+      "past": "captured",
+      "participle": "captured"
+    }
   },
   "to_file": {
-    "text": "to file"
+    "text": "to file",
+    "forms": {
+      "past": "filed",
+      "participle": "filed"
+    }
   },
   "to_link": {
-    "text": "to link"
+    "text": "to link",
+    "forms": {
+      "past": "linked",
+      "participle": "linked"
+    }
   },
   "to_connect": {
-    "text": "to connect"
+    "text": "to connect",
+    "forms": {
+      "past": "connected",
+      "participle": "connected"
+    }
   },
   "to_direct": {
-    "text": "to direct"
+    "text": "to direct",
+    "forms": {
+      "past": "directed",
+      "participle": "directed"
+    }
   },
   "to_issue": {
-    "text": "to issue"
+    "text": "to issue",
+    "forms": {
+      "past": "issued",
+      "participle": "issued"
+    }
   },
   "to_feature": {
-    "text": "to feature"
+    "text": "to feature",
+    "forms": {
+      "past": "featured",
+      "participle": "featured"
+    }
   },
   "to_mark": {
-    "text": "to mark"
+    "text": "to mark",
+    "forms": {
+      "past": "marked",
+      "participle": "marked"
+    }
   },
   "to_list": {
-    "text": "to list"
+    "text": "to list",
+    "forms": {
+      "past": "listed",
+      "participle": "listed"
+    }
   },
   "to_paint": {
-    "text": "to paint"
+    "text": "to paint",
+    "forms": {
+      "past": "painted",
+      "participle": "painted"
+    }
   },
   "sport": {
-    "text": "sport"
+    "text": "sport",
+    "forms": {
+      "plural": "sports"
+    }
   },
   "club": {
-    "text": "club"
+    "text": "club",
+    "forms": {
+      "plural": "clubs"
+    }
   },
   "football": {
-    "text": "football"
+    "text": "football",
+    "forms": null
   },
   "baseball": {
-    "text": "baseball"
+    "text": "baseball",
+    "forms": null
   },
   "award": {
-    "text": "award"
+    "text": "award",
+    "forms": {
+      "plural": "awards"
+    }
   },
   "competition": {
-    "text": "competition"
+    "text": "competition",
+    "forms": {
+      "plural": "competitions"
+    }
   },
   "event": {
-    "text": "event"
+    "text": "event",
+    "forms": {
+      "plural": "events"
+    }
   },
   "activity": {
-    "text": "activity"
+    "text": "activity",
+    "forms": {
+      "plural": "activities"
+    }
   },
   "party": {
-    "text": "party"
+    "text": "party",
+    "forms": {
+      "plural": "parties"
+    }
   },
   "tour": {
-    "text": "tour"
+    "text": "tour",
+    "forms": {
+      "plural": "tours"
+    }
   },
   "visit": {
-    "text": "visit"
+    "text": "visit",
+    "forms": {
+      "plural": "visits"
+    }
   },
   "travel": {
-    "text": "travel"
+    "text": "travel",
+    "forms": null
   },
   "ride": {
-    "text": "ride"
+    "text": "ride",
+    "forms": {
+      "plural": "rides"
+    }
   },
   "drive": {
-    "text": "drive"
+    "text": "drive",
+    "forms": {
+      "plural": "drives"
+    }
   },
   "sight": {
-    "text": "sight"
+    "text": "sight",
+    "forms": {
+      "plural": "sights"
+    }
   },
   "stuff": {
-    "text": "stuff"
+    "text": "stuff",
+    "forms": null
   },
   "card": {
-    "text": "card"
+    "text": "card",
+    "forms": {
+      "plural": "cards"
+    }
   },
   "ring": {
-    "text": "ring"
+    "text": "ring",
+    "forms": {
+      "plural": "rings"
+    }
   },
   "chain": {
-    "text": "chain"
+    "text": "chain",
+    "forms": {
+      "plural": "chains"
+    }
   },
   "sheet": {
-    "text": "sheet"
+    "text": "sheet",
+    "forms": {
+      "plural": "sheets"
+    }
   },
   "copy": {
-    "text": "copy"
+    "text": "copy",
+    "forms": {
+      "plural": "copies"
+    }
   },
   "check": {
-    "text": "check"
+    "text": "check",
+    "forms": {
+      "plural": [
+        "checks",
+        "cheques"
+      ]
+    }
   },
   "cover": {
-    "text": "cover"
+    "text": "cover",
+    "forms": {
+      "plural": "covers"
+    }
   },
   "desk": {
-    "text": "desk"
+    "text": "desk",
+    "forms": {
+      "plural": "desks"
+    }
   },
   "equipment": {
-    "text": "equipment"
+    "text": "equipment",
+    "forms": null
   },
   "bunch": {
-    "text": "bunch"
+    "text": "bunch",
+    "forms": {
+      "plural": "bunches"
+    }
   },
   "pair": {
-    "text": "pair"
+    "text": "pair",
+    "forms": {
+      "plural": "pairs"
+    }
   },
   "collection": {
-    "text": "collection"
+    "text": "collection",
+    "forms": {
+      "plural": "collections"
+    }
   },
   "bay": {
-    "text": "bay"
+    "text": "bay",
+    "forms": {
+      "plural": "bays"
+    }
   },
   "nature": {
-    "text": "nature"
+    "text": "nature",
+    "forms": null
   },
   "natural": {
     "text": "natural"
   },
   "environment": {
-    "text": "environment"
+    "text": "environment",
+    "forms": null
   },
   "environmental": {
     "text": "environmental"
   },
   "clinic": {
-    "text": "clinic"
+    "text": "clinic",
+    "forms": {
+      "plural": "clinics"
+    }
   },
   "stadium": {
-    "text": "stadium"
+    "text": "stadium",
+    "forms": {
+      "plural": "stadiums"
+    }
   },
   "tower": {
-    "text": "tower"
+    "text": "tower",
+    "forms": {
+      "plural": "towers"
+    }
   },
   "castle": {
-    "text": "castle"
+    "text": "castle",
+    "forms": {
+      "plural": "castles"
+    }
   },
   "temple": {
-    "text": "temple"
+    "text": "temple",
+    "forms": {
+      "plural": "temples"
+    }
   },
   "sidewalk": {
-    "text": "sidewalk"
+    "text": "sidewalk",
+    "forms": {
+      "plural": "sidewalks"
+    }
   },
   "tunnel": {
-    "text": "tunnel"
+    "text": "tunnel",
+    "forms": {
+      "plural": "tunnels"
+    }
   },
   "zoo": {
-    "text": "zoo"
+    "text": "zoo",
+    "forms": {
+      "plural": "zoos"
+    }
   },
   "hairdresser": {
-    "text": "hairdresser"
+    "text": "hairdresser",
+    "forms": {
+      "plural": "hairdressers"
+    }
   },
   "bar": {
-    "text": "bar"
+    "text": "bar",
+    "forms": {
+      "plural": "bars"
+    }
   },
   "top": {
     "text": "top",
+    "forms": {
+      "plural": "tops"
+    },
     "note": "highest part"
   },
   "bottom": {
-    "text": "bottom"
+    "text": "bottom",
+    "forms": {
+      "plural": "bottoms"
+    }
   },
   "side": {
-    "text": "side"
+    "text": "side",
+    "forms": {
+      "plural": "sides"
+    }
   },
   "middle": {
     "text": "middle"
@@ -3745,101 +5023,185 @@
     "text": "front"
   },
   "direction": {
-    "text": "direction"
+    "text": "direction",
+    "forms": {
+      "plural": "directions"
+    }
   },
   "path": {
-    "text": "path"
+    "text": "path",
+    "forms": {
+      "plural": "paths"
+    }
   },
   "track": {
-    "text": "track"
+    "text": "track",
+    "forms": {
+      "plural": "tracks"
+    }
   },
   "trail": {
-    "text": "trail"
+    "text": "trail",
+    "forms": {
+      "plural": "trails"
+    }
   },
   "section": {
-    "text": "section"
+    "text": "section",
+    "forms": {
+      "plural": "sections"
+    }
   },
   "division": {
-    "text": "division"
+    "text": "division",
+    "forms": {
+      "plural": "divisions"
+    }
   },
   "quarter": {
-    "text": "quarter"
+    "text": "quarter",
+    "forms": {
+      "plural": "quarters"
+    }
   },
   "base": {
-    "text": "base"
+    "text": "base",
+    "forms": {
+      "plural": "bases"
+    }
   },
   "hall": {
-    "text": "hall"
+    "text": "hall",
+    "forms": {
+      "plural": "halls"
+    }
   },
   "facility": {
-    "text": "facility"
+    "text": "facility",
+    "forms": {
+      "plural": "facilities"
+    }
   },
   "institute": {
-    "text": "institute"
+    "text": "institute",
+    "forms": {
+      "plural": "institutes"
+    }
   },
   "sand": {
-    "text": "sand"
+    "text": "sand",
+    "forms": null
   },
   "dust": {
-    "text": "dust"
+    "text": "dust",
+    "forms": null
   },
   "smoke": {
-    "text": "smoke"
+    "text": "smoke",
+    "forms": null
   },
   "seed": {
-    "text": "seed"
+    "text": "seed",
+    "forms": {
+      "plural": "seeds"
+    }
   },
   "branch": {
-    "text": "branch"
+    "text": "branch",
+    "forms": {
+      "plural": "branches"
+    }
   },
   "rose": {
-    "text": "rose"
+    "text": "rose",
+    "forms": {
+      "plural": "roses"
+    }
   },
   "flood": {
-    "text": "flood"
+    "text": "flood",
+    "forms": {
+      "plural": "floods"
+    }
   },
   "fog": {
-    "text": "fog"
+    "text": "fog",
+    "forms": null
   },
   "rock": {
-    "text": "rock"
+    "text": "rock",
+    "forms": {
+      "plural": "rocks"
+    }
   },
   "plant": {
-    "text": "plant"
+    "text": "plant",
+    "forms": {
+      "plural": "plants"
+    }
   },
   "leaf": {
-    "text": "leaf"
+    "text": "leaf",
+    "forms": {
+      "plural": "leaves"
+    }
   },
   "root": {
-    "text": "root"
+    "text": "root",
+    "forms": {
+      "plural": "roots"
+    }
   },
   "wing": {
-    "text": "wing"
+    "text": "wing",
+    "forms": {
+      "plural": "wings"
+    }
   },
   "wave": {
-    "text": "wave"
+    "text": "wave",
+    "forms": {
+      "plural": "waves"
+    }
   },
   "shadow": {
-    "text": "shadow"
+    "text": "shadow",
+    "forms": {
+      "plural": "shadows"
+    }
   },
   "air": {
-    "text": "air"
+    "text": "air",
+    "forms": null
   },
   "light_n": {
     "text": "light",
+    "forms": null,
     "note": "what makes things visible"
   },
   "duck": {
-    "text": "duck"
+    "text": "duck",
+    "forms": {
+      "plural": "ducks"
+    }
   },
   "tiger": {
-    "text": "tiger"
+    "text": "tiger",
+    "forms": {
+      "plural": "tigers"
+    }
   },
   "pet": {
-    "text": "pet"
+    "text": "pet",
+    "forms": {
+      "plural": "pets"
+    }
   },
   "tail": {
-    "text": "tail"
+    "text": "tail",
+    "forms": {
+      "plural": "tails"
+    }
   },
   "strange": {
     "text": "strange"
@@ -3926,43 +5288,95 @@
     "text": "careful"
   },
   "to_beat": {
-    "text": "to beat"
+    "text": "to beat",
+    "forms": {
+      "past": "beat",
+      "participle": "beaten"
+    }
   },
   "to_kick": {
-    "text": "to kick"
+    "text": "to kick",
+    "forms": {
+      "past": "kicked",
+      "participle": "kicked"
+    }
   },
   "to_strike": {
-    "text": "to strike"
+    "text": "to strike",
+    "forms": {
+      "past": "struck",
+      "participle": "struck"
+    }
   },
   "to_blow": {
-    "text": "to blow"
+    "text": "to blow",
+    "forms": {
+      "past": "blew",
+      "participle": "blown"
+    }
   },
   "to_roll": {
-    "text": "to roll"
+    "text": "to roll",
+    "forms": {
+      "past": "rolled",
+      "participle": "rolled"
+    }
   },
   "to_lift": {
-    "text": "to lift"
+    "text": "to lift",
+    "forms": {
+      "past": "lifted",
+      "participle": "lifted"
+    }
   },
   "to_press": {
-    "text": "to press"
+    "text": "to press",
+    "forms": {
+      "past": "pressed",
+      "participle": "pressed"
+    }
   },
   "to_knock": {
-    "text": "to knock"
+    "text": "to knock",
+    "forms": {
+      "past": "knocked",
+      "participle": "knocked"
+    }
   },
   "to_grab": {
-    "text": "to grab"
+    "text": "to grab",
+    "forms": {
+      "past": "grabbed",
+      "participle": "grabbed"
+    }
   },
   "to_stick": {
-    "text": "to stick"
+    "text": "to stick",
+    "forms": {
+      "past": "stuck",
+      "participle": "stuck"
+    }
   },
   "to_ring": {
-    "text": "to ring"
+    "text": "to ring",
+    "forms": {
+      "past": "rang",
+      "participle": "rung"
+    }
   },
   "to_bite": {
-    "text": "to bite"
+    "text": "to bite",
+    "forms": {
+      "past": "bit",
+      "participle": "bitten"
+    }
   },
   "to_swallow": {
-    "text": "to swallow"
+    "text": "to swallow",
+    "forms": {
+      "past": "swallowed",
+      "participle": "swallowed"
+    }
   },
   "willing": {
     "text": "willing"
@@ -4016,7 +5430,10 @@
     "text": "thin"
   },
   "fat": {
-    "text": "fat"
+    "text": "fat",
+    "forms": {
+      "plural": "fats"
+    }
   },
   "narrow": {
     "text": "narrow"
@@ -4098,7 +5515,10 @@
     "text": "equal"
   },
   "gender": {
-    "text": "gender"
+    "text": "gender",
+    "forms": {
+      "plural": "genders"
+    }
   },
   "major": {
     "text": "major"
@@ -4181,89 +5601,149 @@
     "text": "native"
   },
   "feeling": {
-    "text": "feeling"
+    "text": "feeling",
+    "forms": {
+      "plural": "feelings"
+    }
   },
   "surprise": {
-    "text": "surprise"
+    "text": "surprise",
+    "forms": {
+      "plural": "surprises"
+    }
   },
   "smile": {
-    "text": "smile"
+    "text": "smile",
+    "forms": {
+      "plural": "smiles"
+    }
   },
   "tear": {
-    "text": "tear"
+    "text": "tear",
+    "forms": {
+      "plural": "tears"
+    }
   },
   "confidence": {
-    "text": "confidence"
+    "text": "confidence",
+    "forms": null
   },
   "doubt": {
-    "text": "doubt"
+    "text": "doubt",
+    "forms": {
+      "plural": "doubts"
+    }
   },
   "respect": {
-    "text": "respect"
+    "text": "respect",
+    "forms": null
   },
   "honor": {
-    "text": "honor"
+    "text": "honor",
+    "forms": null
   },
   "luck": {
-    "text": "luck"
+    "text": "luck",
+    "forms": null
   },
   "attention": {
-    "text": "attention"
+    "text": "attention",
+    "forms": null
   },
   "interest": {
-    "text": "interest"
+    "text": "interest",
+    "forms": {
+      "plural": "interests"
+    }
   },
   "concern": {
-    "text": "concern"
+    "text": "concern",
+    "forms": {
+      "plural": "concerns"
+    }
   },
   "beauty": {
-    "text": "beauty"
+    "text": "beauty",
+    "forms": null
   },
   "expectation": {
-    "text": "expectation"
+    "text": "expectation",
+    "forms": {
+      "plural": "expectations"
+    }
   },
   "ability": {
-    "text": "ability"
+    "text": "ability",
+    "forms": {
+      "plural": "abilities"
+    }
   },
   "intelligence": {
-    "text": "intelligence"
+    "text": "intelligence",
+    "forms": null
   },
   "identity": {
-    "text": "identity"
+    "text": "identity",
+    "forms": {
+      "plural": "identities"
+    }
   },
   "character": {
-    "text": "character"
+    "text": "character",
+    "forms": {
+      "plural": "characters"
+    }
   },
   "behavior": {
-    "text": "behavior"
+    "text": "behavior",
+    "forms": null
   },
   "manner": {
-    "text": "manner"
+    "text": "manner",
+    "forms": {
+      "plural": "manners"
+    }
   },
   "appearance": {
-    "text": "appearance"
+    "text": "appearance",
+    "forms": null
   },
   "leadership": {
-    "text": "leadership"
+    "text": "leadership",
+    "forms": null
   },
   "presence": {
-    "text": "presence"
+    "text": "presence",
+    "forms": null
   },
   "talent": {
-    "text": "talent"
+    "text": "talent",
+    "forms": {
+      "plural": "talents"
+    }
   },
   "strength": {
-    "text": "strength"
+    "text": "strength",
+    "forms": {
+      "plural": "strengths"
+    }
   },
   "role": {
-    "text": "role"
+    "text": "role",
+    "forms": {
+      "plural": "roles"
+    }
   },
   "will": {
     "text": "will",
+    "forms": null,
     "note": "wish, determination"
   },
   "background": {
-    "text": "background"
+    "text": "background",
+    "forms": {
+      "plural": "backgrounds"
+    }
   },
   "supposed": {
     "text": "supposed"
@@ -4298,694 +5778,1466 @@
     "text": "public"
   },
   "to_tie": {
-    "text": "to tie"
+    "text": "to tie",
+    "forms": {
+      "past": "tied",
+      "participle": "tied"
+    }
   },
   "to_shut": {
-    "text": "to shut"
+    "text": "to shut",
+    "forms": {
+      "past": "shut",
+      "participle": "shut"
+    }
   },
   "to_hide": {
-    "text": "to hide"
+    "text": "to hide",
+    "forms": {
+      "past": "hid",
+      "participle": "hidden"
+    }
   },
   "to_seek": {
-    "text": "to seek"
+    "text": "to seek",
+    "forms": {
+      "past": "sought",
+      "participle": "sought"
+    }
   },
   "to_step": {
-    "text": "to step"
+    "text": "to step",
+    "forms": {
+      "past": "stepped",
+      "participle": "stepped"
+    }
   },
   "to_lean": {
-    "text": "to lean"
+    "text": "to lean",
+    "forms": {
+      "past": [
+        "leaned",
+        "leant"
+      ],
+      "participle": [
+        "leaned",
+        "leant"
+      ]
+    }
   },
   "to_stare": {
-    "text": "to stare"
+    "text": "to stare",
+    "forms": {
+      "past": "stared",
+      "participle": "stared"
+    }
   },
   "to_nod": {
-    "text": "to nod"
+    "text": "to nod",
+    "forms": {
+      "past": "nodded",
+      "participle": "nodded"
+    }
   },
   "to_point": {
-    "text": "to point"
+    "text": "to point",
+    "forms": {
+      "past": "pointed",
+      "participle": "pointed"
+    }
   },
   "to_head": {
     "text": "to head",
+    "forms": {
+      "past": "headed",
+      "participle": "headed"
+    },
     "note": "go in a direction, lead"
   },
   "to_escape": {
-    "text": "to escape"
+    "text": "to escape",
+    "forms": {
+      "past": "escaped",
+      "participle": "escaped"
+    }
   },
   "to_disappear": {
-    "text": "to disappear"
+    "text": "to disappear",
+    "forms": {
+      "past": "disappeared",
+      "participle": "disappeared"
+    }
   },
   "to_emerge": {
-    "text": "to emerge"
+    "text": "to emerge",
+    "forms": {
+      "past": "emerged",
+      "participle": "emerged"
+    }
   },
   "to_own": {
-    "text": "to own"
+    "text": "to own",
+    "forms": {
+      "past": "owned",
+      "participle": "owned"
+    }
   },
   "to_belong": {
-    "text": "to belong"
+    "text": "to belong",
+    "forms": {
+      "past": "belonged",
+      "participle": "belonged"
+    }
   },
   "to_obtain": {
-    "text": "to obtain"
+    "text": "to obtain",
+    "forms": {
+      "past": "obtained",
+      "participle": "obtained"
+    }
   },
   "to_afford": {
-    "text": "to afford"
+    "text": "to afford",
+    "forms": {
+      "past": "afforded",
+      "participle": "afforded"
+    }
   },
   "to_purchase": {
-    "text": "to purchase"
+    "text": "to purchase",
+    "forms": {
+      "past": "purchased",
+      "participle": "purchased"
+    }
   },
   "to_invest": {
-    "text": "to invest"
+    "text": "to invest",
+    "forms": {
+      "past": "invested",
+      "participle": "invested"
+    }
   },
   "to_collect": {
-    "text": "to collect"
+    "text": "to collect",
+    "forms": {
+      "past": "collected",
+      "participle": "collected"
+    }
   },
   "to_gather": {
-    "text": "to gather"
+    "text": "to gather",
+    "forms": {
+      "past": "gathered",
+      "participle": "gathered"
+    }
   },
   "to_select": {
-    "text": "to select"
+    "text": "to select",
+    "forms": {
+      "past": "selected",
+      "participle": "selected"
+    }
   },
   "to_adopt": {
-    "text": "to adopt"
+    "text": "to adopt",
+    "forms": {
+      "past": "adopted",
+      "participle": "adopted"
+    }
   },
   "to_grant": {
-    "text": "to grant"
+    "text": "to grant",
+    "forms": {
+      "past": "granted",
+      "participle": "granted"
+    }
   },
   "to_contribute": {
-    "text": "to contribute"
+    "text": "to contribute",
+    "forms": {
+      "past": "contributed",
+      "participle": "contributed"
+    }
   },
   "to_participate": {
-    "text": "to participate"
+    "text": "to participate",
+    "forms": {
+      "past": "participated",
+      "participle": "participated"
+    }
   },
   "to_engage": {
-    "text": "to engage"
+    "text": "to engage",
+    "forms": {
+      "past": "engaged",
+      "participle": "engaged"
+    }
   },
   "to_exist": {
-    "text": "to exist"
+    "text": "to exist",
+    "forms": {
+      "past": "existed",
+      "participle": "existed"
+    }
   },
   "to_occur": {
-    "text": "to occur"
+    "text": "to occur",
+    "forms": {
+      "past": "occurred",
+      "participle": "occurred"
+    }
   },
   "to_affect": {
-    "text": "to affect"
+    "text": "to affect",
+    "forms": {
+      "past": "affected",
+      "participle": "affected"
+    }
   },
   "to_influence": {
-    "text": "to influence"
+    "text": "to influence",
+    "forms": {
+      "past": "influenced",
+      "participle": "influenced"
+    }
   },
   "to_involve": {
-    "text": "to involve"
+    "text": "to involve",
+    "forms": {
+      "past": "involved",
+      "participle": "involved"
+    }
   },
   "to_matter": {
     "text": "to matter",
+    "forms": {
+      "past": "mattered",
+      "participle": "mattered"
+    },
     "note": "be important"
   },
   "to_tend": {
-    "text": "to tend"
+    "text": "to tend",
+    "forms": {
+      "past": "tended",
+      "participle": "tended"
+    }
   },
   "to_last": {
     "text": "to last",
+    "forms": {
+      "past": "lasted",
+      "participle": "lasted"
+    },
     "note": "continue for a time"
   },
   "to_be_born": {
     "text": "to be born",
+    "forms": {
+      "past": [
+        "was born",
+        "were born"
+      ],
+      "participle": "been born"
+    },
     "note": "come into life"
   },
   "to_experience": {
-    "text": "to experience"
+    "text": "to experience",
+    "forms": {
+      "past": "experienced",
+      "participle": "experienced"
+    }
   },
   "to_face": {
-    "text": "to face"
+    "text": "to face",
+    "forms": {
+      "past": "faced",
+      "participle": "faced"
+    }
   },
   "to_surround": {
-    "text": "to surround"
+    "text": "to surround",
+    "forms": {
+      "past": "surrounded",
+      "participle": "surrounded"
+    }
   },
   "to_identify": {
-    "text": "to identify"
+    "text": "to identify",
+    "forms": {
+      "past": "identified",
+      "participle": "identified"
+    }
   },
   "to_determine": {
-    "text": "to determine"
+    "text": "to determine",
+    "forms": {
+      "past": "determined",
+      "participle": "determined"
+    }
   },
   "to_prove": {
-    "text": "to prove"
+    "text": "to prove",
+    "forms": {
+      "past": "proved",
+      "participle": [
+        "proven",
+        "proved"
+      ]
+    }
   },
   "to_indicate": {
-    "text": "to indicate"
+    "text": "to indicate",
+    "forms": {
+      "past": "indicated",
+      "participle": "indicated"
+    }
   },
   "to_figure": {
-    "text": "to figure"
+    "text": "to figure",
+    "forms": {
+      "past": "figured",
+      "participle": "figured"
+    }
   },
   "to_discover": {
-    "text": "to discover"
+    "text": "to discover",
+    "forms": {
+      "past": "discovered",
+      "participle": "discovered"
+    }
   },
   "to_reveal": {
-    "text": "to reveal"
+    "text": "to reveal",
+    "forms": {
+      "past": "revealed",
+      "participle": "revealed"
+    }
   },
   "to_examine": {
-    "text": "to examine"
+    "text": "to examine",
+    "forms": {
+      "past": "examined",
+      "participle": "examined"
+    }
   },
   "to_test": {
-    "text": "to test"
+    "text": "to test",
+    "forms": {
+      "past": "tested",
+      "participle": "tested"
+    }
   },
   "to_observe": {
-    "text": "to observe"
+    "text": "to observe",
+    "forms": {
+      "past": "observed",
+      "participle": "observed"
+    }
   },
   "to_investigate": {
-    "text": "to investigate"
+    "text": "to investigate",
+    "forms": {
+      "past": "investigated",
+      "participle": "investigated"
+    }
   },
   "to_explore": {
-    "text": "to explore"
+    "text": "to explore",
+    "forms": {
+      "past": "explored",
+      "participle": "explored"
+    }
   },
   "size": {
-    "text": "size"
+    "text": "size",
+    "forms": {
+      "plural": "sizes"
+    }
   },
   "length": {
-    "text": "length"
+    "text": "length",
+    "forms": {
+      "plural": "lengths"
+    }
   },
   "weight": {
-    "text": "weight"
+    "text": "weight",
+    "forms": {
+      "plural": "weights"
+    }
   },
   "volume": {
-    "text": "volume"
+    "text": "volume",
+    "forms": {
+      "plural": "volumes"
+    }
   },
   "distance": {
-    "text": "distance"
+    "text": "distance",
+    "forms": {
+      "plural": "distances"
+    }
   },
   "range": {
-    "text": "range"
+    "text": "range",
+    "forms": {
+      "plural": "ranges"
+    }
   },
   "scale": {
-    "text": "scale"
+    "text": "scale",
+    "forms": {
+      "plural": "scales"
+    }
   },
   "unit": {
-    "text": "unit"
+    "text": "unit",
+    "forms": {
+      "plural": "units"
+    }
   },
   "shape": {
-    "text": "shape"
+    "text": "shape",
+    "forms": {
+      "plural": "shapes"
+    }
   },
   "circle": {
-    "text": "circle"
+    "text": "circle",
+    "forms": {
+      "plural": "circles"
+    }
   },
   "edge": {
-    "text": "edge"
+    "text": "edge",
+    "forms": {
+      "plural": "edges"
+    }
   },
   "surface": {
-    "text": "surface"
+    "text": "surface",
+    "forms": {
+      "plural": "surfaces"
+    }
   },
   "hole": {
-    "text": "hole"
+    "text": "hole",
+    "forms": {
+      "plural": "holes"
+    }
   },
   "block": {
-    "text": "block"
+    "text": "block",
+    "forms": {
+      "plural": "blocks"
+    }
   },
   "object": {
-    "text": "object"
+    "text": "object",
+    "forms": {
+      "plural": "objects"
+    }
   },
   "piece": {
-    "text": "piece"
+    "text": "piece",
+    "forms": {
+      "plural": "pieces"
+    }
   },
   "material": {
-    "text": "material"
+    "text": "material",
+    "forms": {
+      "plural": "materials"
+    }
   },
   "capacity": {
-    "text": "capacity"
+    "text": "capacity",
+    "forms": {
+      "plural": "capacities"
+    }
   },
   "to_increase": {
-    "text": "to increase"
+    "text": "to increase",
+    "forms": {
+      "past": "increased",
+      "participle": "increased"
+    }
   },
   "to_reduce": {
-    "text": "to reduce"
+    "text": "to reduce",
+    "forms": {
+      "past": "reduced",
+      "participle": "reduced"
+    }
   },
   "to_rise": {
-    "text": "to rise"
+    "text": "to rise",
+    "forms": {
+      "past": "rose",
+      "participle": "risen"
+    }
   },
   "to_improve": {
-    "text": "to improve"
+    "text": "to improve",
+    "forms": {
+      "past": "improved",
+      "participle": "improved"
+    }
   },
   "to_expand": {
-    "text": "to expand"
+    "text": "to expand",
+    "forms": {
+      "past": "expanded",
+      "participle": "expanded"
+    }
   },
   "to_extend": {
-    "text": "to extend"
+    "text": "to extend",
+    "forms": {
+      "past": "extended",
+      "participle": "extended"
+    }
   },
   "to_spread": {
-    "text": "to spread"
+    "text": "to spread",
+    "forms": {
+      "past": "spread",
+      "participle": "spread"
+    }
   },
   "to_gain": {
-    "text": "to gain"
+    "text": "to gain",
+    "forms": {
+      "past": "gained",
+      "participle": "gained"
+    }
   },
   "to_limit": {
-    "text": "to limit"
+    "text": "to limit",
+    "forms": {
+      "past": "limited",
+      "participle": "limited"
+    }
   },
   "to_shift": {
-    "text": "to shift"
+    "text": "to shift",
+    "forms": {
+      "past": "shifted",
+      "participle": "shifted"
+    }
   },
   "to_measure": {
-    "text": "to measure"
+    "text": "to measure",
+    "forms": {
+      "past": "measured",
+      "participle": "measured"
+    }
   },
   "to_compare": {
-    "text": "to compare"
+    "text": "to compare",
+    "forms": {
+      "past": "compared",
+      "participle": "compared"
+    }
   },
   "to_estimate": {
-    "text": "to estimate"
+    "text": "to estimate",
+    "forms": {
+      "past": "estimated",
+      "participle": "estimated"
+    }
   },
   "to_cost": {
-    "text": "to cost"
+    "text": "to cost",
+    "forms": {
+      "past": "cost",
+      "participle": "cost"
+    }
   },
   "to_contain": {
-    "text": "to contain"
+    "text": "to contain",
+    "forms": {
+      "past": "contained",
+      "participle": "contained"
+    }
   },
   "to_combine": {
-    "text": "to combine"
+    "text": "to combine",
+    "forms": {
+      "past": "combined",
+      "participle": "combined"
+    }
   },
   "to_replace": {
-    "text": "to replace"
+    "text": "to replace",
+    "forms": {
+      "past": "replaced",
+      "participle": "replaced"
+    }
   },
   "to_generate": {
-    "text": "to generate"
+    "text": "to generate",
+    "forms": {
+      "past": "generated",
+      "participle": "generated"
+    }
   },
   "to_result": {
-    "text": "to result"
+    "text": "to result",
+    "forms": {
+      "past": "resulted",
+      "participle": "resulted"
+    }
   },
   "to_depend": {
-    "text": "to depend"
+    "text": "to depend",
+    "forms": {
+      "past": "depended",
+      "participle": "depended"
+    }
   },
   "to_predict": {
-    "text": "to predict"
+    "text": "to predict",
+    "forms": {
+      "past": "predicted",
+      "participle": "predicted"
+    }
   },
   "to_define": {
-    "text": "to define"
+    "text": "to define",
+    "forms": {
+      "past": "defined",
+      "participle": "defined"
+    }
   },
   "to_review": {
-    "text": "to review"
+    "text": "to review",
+    "forms": {
+      "past": "reviewed",
+      "participle": "reviewed"
+    }
   },
   "to_demonstrate": {
-    "text": "to demonstrate"
+    "text": "to demonstrate",
+    "forms": {
+      "past": "demonstrated",
+      "participle": "demonstrated"
+    }
   },
   "to_solve": {
-    "text": "to solve"
+    "text": "to solve",
+    "forms": {
+      "past": "solved",
+      "participle": "solved"
+    }
   },
   "to_locate": {
-    "text": "to locate"
+    "text": "to locate",
+    "forms": {
+      "past": "located",
+      "participle": "located"
+    }
   },
   "to_refer": {
-    "text": "to refer"
+    "text": "to refer",
+    "forms": {
+      "past": "referred",
+      "participle": "referred"
+    }
   },
   "to_relate": {
-    "text": "to relate"
+    "text": "to relate",
+    "forms": {
+      "past": "related",
+      "participle": "related"
+    }
   },
   "to_associate": {
-    "text": "to associate"
+    "text": "to associate",
+    "forms": {
+      "past": "associated",
+      "participle": "associated"
+    }
   },
   "to_conclude": {
-    "text": "to conclude"
+    "text": "to conclude",
+    "forms": {
+      "past": "concluded",
+      "participle": "concluded"
+    }
   },
   "to_reflect": {
-    "text": "to reflect"
+    "text": "to reflect",
+    "forms": {
+      "past": "reflected",
+      "participle": "reflected"
+    }
   },
   "to_view": {
-    "text": "to view"
+    "text": "to view",
+    "forms": {
+      "past": "viewed",
+      "participle": "viewed"
+    }
   },
   "to_demand": {
-    "text": "to demand"
+    "text": "to demand",
+    "forms": {
+      "past": "demanded",
+      "participle": "demanded"
+    }
   },
   "to_attempt": {
-    "text": "to attempt"
+    "text": "to attempt",
+    "forms": {
+      "past": "attempted",
+      "participle": "attempted"
+    }
   },
   "to_pursue": {
-    "text": "to pursue"
+    "text": "to pursue",
+    "forms": {
+      "past": "pursued",
+      "participle": "pursued"
+    }
   },
   "to_expose": {
-    "text": "to expose"
+    "text": "to expose",
+    "forms": {
+      "past": "exposed",
+      "participle": "exposed"
+    }
   },
   "to_acknowledge": {
-    "text": "to acknowledge"
+    "text": "to acknowledge",
+    "forms": {
+      "past": "acknowledged",
+      "participle": "acknowledged"
+    }
   },
   "to_rely": {
-    "text": "to rely"
+    "text": "to rely",
+    "forms": {
+      "past": "relied",
+      "participle": "relied"
+    }
   },
   "to_ensure": {
-    "text": "to ensure"
+    "text": "to ensure",
+    "forms": {
+      "past": "ensured",
+      "participle": "ensured"
+    }
   },
   "to_encourage": {
-    "text": "to encourage"
+    "text": "to encourage",
+    "forms": {
+      "past": "encouraged",
+      "participle": "encouraged"
+    }
   },
   "to_ignore": {
-    "text": "to ignore"
+    "text": "to ignore",
+    "forms": {
+      "past": "ignored",
+      "participle": "ignored"
+    }
   },
   "to_approach": {
-    "text": "to approach"
+    "text": "to approach",
+    "forms": {
+      "past": "approached",
+      "participle": "approached"
+    }
   },
   "to_address": {
-    "text": "to address"
+    "text": "to address",
+    "forms": {
+      "past": "addressed",
+      "participle": "addressed"
+    }
   },
   "to_form": {
-    "text": "to form"
+    "text": "to form",
+    "forms": {
+      "past": "formed",
+      "participle": "formed"
+    }
   },
   "to_base": {
-    "text": "to base"
+    "text": "to base",
+    "forms": {
+      "past": "based",
+      "participle": "based"
+    }
   },
   "to_produce": {
-    "text": "to produce"
+    "text": "to produce",
+    "forms": {
+      "past": "produced",
+      "participle": "produced"
+    }
   },
   "to_treat": {
-    "text": "to treat"
+    "text": "to treat",
+    "forms": {
+      "past": "treated",
+      "participle": "treated"
+    }
   },
   "to_name": {
-    "text": "to name"
+    "text": "to name",
+    "forms": {
+      "past": "named",
+      "participle": "named"
+    }
   },
   "to_sound": {
-    "text": "to sound"
+    "text": "to sound",
+    "forms": {
+      "past": "sounded",
+      "participle": "sounded"
+    }
   },
   "to_fit": {
-    "text": "to fit"
+    "text": "to fit",
+    "forms": {
+      "past": [
+        "fitted",
+        "fit"
+      ],
+      "participle": [
+        "fitted",
+        "fit"
+      ]
+    }
   },
   "to_dress": {
-    "text": "to dress"
+    "text": "to dress",
+    "forms": {
+      "past": "dressed",
+      "participle": "dressed"
+    }
   },
   "to_match": {
-    "text": "to match"
+    "text": "to match",
+    "forms": {
+      "past": "matched",
+      "participle": "matched"
+    }
   },
   "to_bet": {
-    "text": "to bet"
+    "text": "to bet",
+    "forms": {
+      "past": "bet",
+      "participle": "bet"
+    }
   },
   "to_fuck": {
-    "text": "to fuck"
+    "text": "to fuck",
+    "forms": {
+      "past": "fucked",
+      "participle": "fucked"
+    }
   },
   "to_bear": {
     "text": "to bear",
+    "forms": {
+      "past": "bore",
+      "participle": "borne"
+    },
     "note": "carry, endure"
   },
   "to_clear": {
-    "text": "to clear"
+    "text": "to clear",
+    "forms": {
+      "past": "cleared",
+      "participle": "cleared"
+    }
   },
   "to_score": {
-    "text": "to score"
+    "text": "to score",
+    "forms": {
+      "past": "scored",
+      "participle": "scored"
+    }
   },
   "to_celebrate": {
-    "text": "to celebrate"
+    "text": "to celebrate",
+    "forms": {
+      "past": "celebrated",
+      "participle": "celebrated"
+    }
   },
   "to_settle": {
-    "text": "to settle"
+    "text": "to settle",
+    "forms": {
+      "past": "settled",
+      "participle": "settled"
+    }
   },
   "hell": {
-    "text": "hell"
+    "text": "hell",
+    "forms": null
   },
   "shit": {
-    "text": "shit"
+    "text": "shit",
+    "forms": null
   },
   "ass": {
-    "text": "ass"
+    "text": "ass",
+    "forms": {
+      "plural": "asses"
+    }
   },
   "case": {
-    "text": "case"
+    "text": "case",
+    "forms": {
+      "plural": "cases"
+    }
   },
   "matter": {
-    "text": "matter"
+    "text": "matter",
+    "forms": {
+      "plural": "matters"
+    }
   },
   "issue": {
-    "text": "issue"
+    "text": "issue",
+    "forms": {
+      "plural": "issues"
+    }
   },
   "situation": {
-    "text": "situation"
+    "text": "situation",
+    "forms": {
+      "plural": "situations"
+    }
   },
   "condition": {
-    "text": "condition"
+    "text": "condition",
+    "forms": {
+      "plural": "conditions"
+    }
   },
   "circumstance": {
-    "text": "circumstance"
+    "text": "circumstance",
+    "forms": {
+      "plural": "circumstances"
+    }
   },
   "context": {
-    "text": "context"
+    "text": "context",
+    "forms": {
+      "plural": "contexts"
+    }
   },
   "possibility": {
-    "text": "possibility"
+    "text": "possibility",
+    "forms": {
+      "plural": "possibilities"
+    }
   },
   "option": {
-    "text": "option"
+    "text": "option",
+    "forms": {
+      "plural": "options"
+    }
   },
   "choice": {
-    "text": "choice"
+    "text": "choice",
+    "forms": {
+      "plural": "choices"
+    }
   },
   "trouble": {
-    "text": "trouble"
+    "text": "trouble",
+    "forms": null
   },
   "difficulty": {
-    "text": "difficulty"
+    "text": "difficulty",
+    "forms": {
+      "plural": "difficulties"
+    }
   },
   "challenge": {
-    "text": "challenge"
+    "text": "challenge",
+    "forms": {
+      "plural": "challenges"
+    }
   },
   "error": {
-    "text": "error"
+    "text": "error",
+    "forms": {
+      "plural": "errors"
+    }
   },
   "lack": {
-    "text": "lack"
+    "text": "lack",
+    "forms": null
   },
   "damage": {
-    "text": "damage"
+    "text": "damage",
+    "forms": null
   },
   "stress": {
-    "text": "stress"
+    "text": "stress",
+    "forms": null
   },
   "type": {
-    "text": "type"
+    "text": "type",
+    "forms": {
+      "plural": "types"
+    }
   },
   "sort": {
-    "text": "sort"
+    "text": "sort",
+    "forms": {
+      "plural": "sorts"
+    }
   },
   "form": {
-    "text": "form"
+    "text": "form",
+    "forms": {
+      "plural": "forms"
+    }
   },
   "model": {
-    "text": "model"
+    "text": "model",
+    "forms": {
+      "plural": "models"
+    }
   },
   "version": {
-    "text": "version"
+    "text": "version",
+    "forms": {
+      "plural": "versions"
+    }
   },
   "variety": {
-    "text": "variety"
+    "text": "variety",
+    "forms": null
   },
   "category": {
-    "text": "category"
+    "text": "category",
+    "forms": {
+      "plural": "categories"
+    }
   },
   "aspect": {
-    "text": "aspect"
+    "text": "aspect",
+    "forms": {
+      "plural": "aspects"
+    }
   },
   "component": {
-    "text": "component"
+    "text": "component",
+    "forms": {
+      "plural": "components"
+    }
   },
   "core": {
-    "text": "core"
+    "text": "core",
+    "forms": {
+      "plural": "cores"
+    }
   },
   "basis": {
-    "text": "basis"
+    "text": "basis",
+    "forms": {
+      "plural": "bases"
+    }
   },
   "foundation": {
-    "text": "foundation"
+    "text": "foundation",
+    "forms": {
+      "plural": "foundations"
+    }
   },
   "structure": {
-    "text": "structure"
+    "text": "structure",
+    "forms": {
+      "plural": "structures"
+    }
   },
   "function": {
-    "text": "function"
+    "text": "function",
+    "forms": {
+      "plural": "functions"
+    }
   },
   "feature": {
-    "text": "feature"
+    "text": "feature",
+    "forms": {
+      "plural": "features"
+    }
   },
   "cause": {
-    "text": "cause"
+    "text": "cause",
+    "forms": {
+      "plural": "causes"
+    }
   },
   "effect": {
-    "text": "effect"
+    "text": "effect",
+    "forms": {
+      "plural": "effects"
+    }
   },
   "impact": {
-    "text": "impact"
+    "text": "impact",
+    "forms": {
+      "plural": "impacts"
+    }
   },
   "influence": {
-    "text": "influence"
+    "text": "influence",
+    "forms": {
+      "plural": "influences"
+    }
   },
   "consequence": {
-    "text": "consequence"
+    "text": "consequence",
+    "forms": {
+      "plural": "consequences"
+    }
   },
   "outcome": {
-    "text": "outcome"
+    "text": "outcome",
+    "forms": {
+      "plural": "outcomes"
+    }
   },
   "response": {
-    "text": "response"
+    "text": "response",
+    "forms": {
+      "plural": "responses"
+    }
   },
   "process": {
-    "text": "process"
+    "text": "process",
+    "forms": {
+      "plural": "processes"
+    }
   },
   "procedure": {
-    "text": "procedure"
+    "text": "procedure",
+    "forms": {
+      "plural": "procedures"
+    }
   },
   "technique": {
-    "text": "technique"
+    "text": "technique",
+    "forms": {
+      "plural": "techniques"
+    }
   },
   "approach": {
-    "text": "approach"
+    "text": "approach",
+    "forms": {
+      "plural": "approaches"
+    }
   },
   "solution": {
-    "text": "solution"
+    "text": "solution",
+    "forms": {
+      "plural": "solutions"
+    }
   },
   "change": {
-    "text": "change"
+    "text": "change",
+    "forms": {
+      "plural": "changes"
+    }
   },
   "difference": {
-    "text": "difference"
+    "text": "difference",
+    "forms": {
+      "plural": "differences"
+    }
   },
   "factor": {
-    "text": "factor"
+    "text": "factor",
+    "forms": {
+      "plural": "factors"
+    }
   },
   "variable": {
-    "text": "variable"
+    "text": "variable",
+    "forms": {
+      "plural": "variables"
+    }
   },
   "concept": {
-    "text": "concept"
+    "text": "concept",
+    "forms": {
+      "plural": "concepts"
+    }
   },
   "principle": {
-    "text": "principle"
+    "text": "principle",
+    "forms": {
+      "plural": "principles"
+    }
   },
   "definition": {
-    "text": "definition"
+    "text": "definition",
+    "forms": {
+      "plural": "definitions"
+    }
   },
   "knowledge": {
-    "text": "knowledge"
+    "text": "knowledge",
+    "forms": null
   },
   "notion": {
-    "text": "notion"
+    "text": "notion",
+    "forms": {
+      "plural": "notions"
+    }
   },
   "perspective": {
-    "text": "perspective"
+    "text": "perspective",
+    "forms": {
+      "plural": "perspectives"
+    }
   },
   "vision": {
-    "text": "vision"
+    "text": "vision",
+    "forms": {
+      "plural": "visions"
+    }
   },
   "view": {
-    "text": "view"
+    "text": "view",
+    "forms": {
+      "plural": "views"
+    }
   },
   "sense": {
-    "text": "sense"
+    "text": "sense",
+    "forms": {
+      "plural": "senses"
+    }
   },
   "mind": {
-    "text": "mind"
+    "text": "mind",
+    "forms": {
+      "plural": "minds"
+    }
   },
   "thought": {
-    "text": "thought"
+    "text": "thought",
+    "forms": {
+      "plural": "thoughts"
+    }
   },
   "understanding": {
-    "text": "understanding"
+    "text": "understanding",
+    "forms": null
   },
   "opinion": {
-    "text": "opinion"
+    "text": "opinion",
+    "forms": {
+      "plural": "opinions"
+    }
   },
   "attitude": {
-    "text": "attitude"
+    "text": "attitude",
+    "forms": {
+      "plural": "attitudes"
+    }
   },
   "extent": {
-    "text": "extent"
+    "text": "extent",
+    "forms": null
   },
   "importance": {
-    "text": "importance"
+    "text": "importance",
+    "forms": null
   },
   "conclusion": {
-    "text": "conclusion"
+    "text": "conclusion",
+    "forms": {
+      "plural": "conclusions"
+    }
   },
   "thinking": {
-    "text": "thinking"
+    "text": "thinking",
+    "forms": null
   },
   "rule": {
-    "text": "rule"
+    "text": "rule",
+    "forms": {
+      "plural": "rules"
+    }
   },
   "order": {
-    "text": "order"
+    "text": "order",
+    "forms": null
   },
   "control": {
-    "text": "control"
+    "text": "control",
+    "forms": null
   },
   "action": {
-    "text": "action"
+    "text": "action",
+    "forms": {
+      "plural": "actions"
+    }
   },
   "decision": {
-    "text": "decision"
+    "text": "decision",
+    "forms": {
+      "plural": "decisions"
+    }
   },
   "act": {
-    "text": "act"
+    "text": "act",
+    "forms": {
+      "plural": "acts"
+    }
   },
   "test": {
-    "text": "test"
+    "text": "test",
+    "forms": {
+      "plural": "tests"
+    }
   },
   "limit": {
-    "text": "limit"
+    "text": "limit",
+    "forms": {
+      "plural": "limits"
+    }
   },
   "balance": {
-    "text": "balance"
+    "text": "balance",
+    "forms": null
   },
   "focus": {
-    "text": "focus"
+    "text": "focus",
+    "forms": null
   },
   "use": {
-    "text": "use"
+    "text": "use",
+    "forms": null
   },
   "need": {
-    "text": "need"
+    "text": "need",
+    "forms": {
+      "plural": "needs"
+    }
   },
   "trend": {
-    "text": "trend"
+    "text": "trend",
+    "forms": {
+      "plural": "trends"
+    }
   },
   "theme": {
-    "text": "theme"
+    "text": "theme",
+    "forms": {
+      "plural": "themes"
+    }
   },
   "topic": {
-    "text": "topic"
+    "text": "topic",
+    "forms": {
+      "plural": "topics"
+    }
   },
   "detail": {
-    "text": "detail"
+    "text": "detail",
+    "forms": {
+      "plural": "details"
+    }
   },
   "measure": {
-    "text": "measure"
+    "text": "measure",
+    "forms": {
+      "plural": "measures"
+    }
   },
   "move": {
-    "text": "move"
+    "text": "move",
+    "forms": {
+      "plural": "moves"
+    }
   },
   "run": {
-    "text": "run"
+    "text": "run",
+    "forms": {
+      "plural": "runs"
+    }
   },
   "cut": {
-    "text": "cut"
+    "text": "cut",
+    "forms": {
+      "plural": "cuts"
+    }
   },
   "lead": {
-    "text": "lead"
+    "text": "lead",
+    "forms": null
   },
   "return": {
-    "text": "return"
+    "text": "return",
+    "forms": null
   },
   "search": {
-    "text": "search"
+    "text": "search",
+    "forms": {
+      "plural": "searches"
+    }
   },
   "fight": {
-    "text": "fight"
+    "text": "fight",
+    "forms": {
+      "plural": "fights"
+    }
   },
   "release": {
-    "text": "release"
+    "text": "release",
+    "forms": {
+      "plural": "releases"
+    }
   },
   "look": {
-    "text": "look"
+    "text": "look",
+    "forms": {
+      "plural": "looks"
+    }
   },
   "rest": {
-    "text": "rest"
+    "text": "rest",
+    "forms": null
   },
   "set": {
-    "text": "set"
+    "text": "set",
+    "forms": {
+      "plural": "sets"
+    }
   },
   "figure": {
-    "text": "figure"
+    "text": "figure",
+    "forms": {
+      "plural": "figures"
+    }
   },
   "fall": {
     "text": "fall",
+    "forms": {
+      "plural": "falls"
+    },
     "note": "the act of falling"
   },
   "attempt": {
-    "text": "attempt"
+    "text": "attempt",
+    "forms": {
+      "plural": "attempts"
+    }
   },
   "thus": {
     "text": "thus"
@@ -5036,61 +7288,102 @@
     "text": "throughout"
   },
   "science": {
-    "text": "science"
+    "text": "science",
+    "forms": {
+      "plural": "sciences"
+    }
   },
   "scientific": {
     "text": "scientific"
   },
   "method": {
-    "text": "method"
+    "text": "method",
+    "forms": {
+      "plural": "methods"
+    }
   },
   "analysis": {
-    "text": "analysis"
+    "text": "analysis",
+    "forms": {
+      "plural": "analyses"
+    }
   },
   "finding": {
-    "text": "finding"
+    "text": "finding",
+    "forms": {
+      "plural": "findings"
+    }
   },
   "survey": {
-    "text": "survey"
+    "text": "survey",
+    "forms": {
+      "plural": "surveys"
+    }
   },
   "assessment": {
-    "text": "assessment"
+    "text": "assessment",
+    "forms": {
+      "plural": "assessments"
+    }
   },
   "element": {
-    "text": "element"
+    "text": "element",
+    "forms": {
+      "plural": "elements"
+    }
   },
   "planet": {
-    "text": "planet"
+    "text": "planet",
+    "forms": {
+      "plural": "planets"
+    }
   },
   "universe": {
-    "text": "universe"
+    "text": "universe",
+    "forms": null
   },
   "culture": {
-    "text": "culture"
+    "text": "culture",
+    "forms": {
+      "plural": "cultures"
+    }
   },
   "cultural": {
     "text": "cultural"
   },
   "tradition": {
-    "text": "tradition"
+    "text": "tradition",
+    "forms": {
+      "plural": "traditions"
+    }
   },
   "traditional": {
     "text": "traditional"
   },
   "religion": {
-    "text": "religion"
+    "text": "religion",
+    "forms": {
+      "plural": "religions"
+    }
   },
   "religious": {
     "text": "religious"
   },
   "faith": {
-    "text": "faith"
+    "text": "faith",
+    "forms": null
   },
   "belief": {
-    "text": "belief"
+    "text": "belief",
+    "forms": {
+      "plural": "beliefs"
+    }
   },
   "spirit": {
-    "text": "spirit"
+    "text": "spirit",
+    "forms": {
+      "plural": "spirits"
+    }
   },
   "holy": {
     "text": "holy"
@@ -5105,7 +7398,8 @@
     "text": "Jewish"
   },
   "christmas": {
-    "text": "Christmas"
+    "text": "Christmas",
+    "forms": null
   },
   "clearly": {
     "text": "clearly"
@@ -5150,70 +7444,153 @@
     "text": "increasingly"
   },
   "marriage": {
-    "text": "marriage"
+    "text": "marriage",
+    "forms": {
+      "plural": "marriages"
+    }
   },
   "bond": {
-    "text": "bond"
+    "text": "bond",
+    "forms": {
+      "plural": "bonds"
+    }
   },
   "to_hurt": {
-    "text": "to hurt"
+    "text": "to hurt",
+    "forms": {
+      "past": "hurt",
+      "participle": "hurt"
+    }
   },
   "to_force": {
-    "text": "to force"
+    "text": "to force",
+    "forms": {
+      "past": "forced",
+      "participle": "forced"
+    }
   },
   "to_attack": {
-    "text": "to attack"
+    "text": "to attack",
+    "forms": {
+      "past": "attacked",
+      "participle": "attacked"
+    }
   },
   "to_defend": {
-    "text": "to defend"
+    "text": "to defend",
+    "forms": {
+      "past": "defended",
+      "participle": "defended"
+    }
   },
   "to_destroy": {
-    "text": "to destroy"
+    "text": "to destroy",
+    "forms": {
+      "past": "destroyed",
+      "participle": "destroyed"
+    }
   },
   "to_threaten": {
-    "text": "to threaten"
+    "text": "to threaten",
+    "forms": {
+      "past": "threatened",
+      "participle": "threatened"
+    }
   },
   "to_steal": {
-    "text": "to steal"
+    "text": "to steal",
+    "forms": {
+      "past": "stole",
+      "participle": "stolen"
+    }
   },
   "to_arrest": {
-    "text": "to arrest"
+    "text": "to arrest",
+    "forms": {
+      "past": "arrested",
+      "participle": "arrested"
+    }
   },
   "to_commit": {
-    "text": "to commit"
+    "text": "to commit",
+    "forms": {
+      "past": "committed",
+      "participle": "committed"
+    }
   },
   "to_suffer": {
-    "text": "to suffer"
+    "text": "to suffer",
+    "forms": {
+      "past": "suffered",
+      "participle": "suffered"
+    }
   },
   "to_survive": {
-    "text": "to survive"
+    "text": "to survive",
+    "forms": {
+      "past": "survived",
+      "participle": "survived"
+    }
   },
   "to_struggle": {
-    "text": "to struggle"
+    "text": "to struggle",
+    "forms": {
+      "past": "struggled",
+      "participle": "struggled"
+    }
   },
   "to_prevent": {
-    "text": "to prevent"
+    "text": "to prevent",
+    "forms": {
+      "past": "prevented",
+      "participle": "prevented"
+    }
   },
   "to_fail": {
-    "text": "to fail"
+    "text": "to fail",
+    "forms": {
+      "past": "failed",
+      "participle": "failed"
+    }
   },
   "to_challenge": {
-    "text": "to challenge"
+    "text": "to challenge",
+    "forms": {
+      "past": "challenged",
+      "participle": "challenged"
+    }
   },
   "to_judge": {
-    "text": "to judge"
+    "text": "to judge",
+    "forms": {
+      "past": "judged",
+      "participle": "judged"
+    }
   },
   "to_vote": {
-    "text": "to vote"
+    "text": "to vote",
+    "forms": {
+      "past": "voted",
+      "participle": "voted"
+    }
   },
   "state": {
-    "text": "state"
+    "text": "state",
+    "forms": {
+      "plural": "states"
+    }
   },
   "government": {
-    "text": "government"
+    "text": "government",
+    "forms": {
+      "plural": "governments"
+    }
   },
   "nation": {
-    "text": "nation"
+    "text": "nation",
+    "forms": {
+      "plural": "nations"
+    }
   },
   "national": {
     "text": "national"
@@ -5222,25 +7599,44 @@
     "text": "political"
   },
   "politics": {
-    "text": "politics"
+    "text": "politics",
+    "forms": null
   },
   "policy": {
-    "text": "policy"
+    "text": "policy",
+    "forms": {
+      "plural": "policies"
+    }
   },
   "election": {
-    "text": "election"
+    "text": "election",
+    "forms": {
+      "plural": "elections"
+    }
   },
   "campaign": {
-    "text": "campaign"
+    "text": "campaign",
+    "forms": {
+      "plural": "campaigns"
+    }
   },
   "vote": {
-    "text": "vote"
+    "text": "vote",
+    "forms": {
+      "plural": "votes"
+    }
   },
   "poll": {
-    "text": "poll"
+    "text": "poll",
+    "forms": {
+      "plural": "polls"
+    }
   },
   "democracy": {
-    "text": "democracy"
+    "text": "democracy",
+    "forms": {
+      "plural": "democracies"
+    }
   },
   "liberal": {
     "text": "liberal"
@@ -5249,76 +7645,141 @@
     "text": "conservative"
   },
   "reform": {
-    "text": "reform"
+    "text": "reform",
+    "forms": {
+      "plural": "reforms"
+    }
   },
   "movement": {
-    "text": "movement"
+    "text": "movement",
+    "forms": {
+      "plural": "movements"
+    }
   },
   "administration": {
-    "text": "administration"
+    "text": "administration",
+    "forms": {
+      "plural": "administrations"
+    }
   },
   "agency": {
-    "text": "agency"
+    "text": "agency",
+    "forms": {
+      "plural": "agencies"
+    }
   },
   "committee": {
-    "text": "committee"
+    "text": "committee",
+    "forms": {
+      "plural": "committees"
+    }
   },
   "commission": {
-    "text": "commission"
+    "text": "commission",
+    "forms": {
+      "plural": "commissions"
+    }
   },
   "council": {
-    "text": "council"
+    "text": "council",
+    "forms": {
+      "plural": "councils"
+    }
   },
   "institution": {
-    "text": "institution"
+    "text": "institution",
+    "forms": {
+      "plural": "institutions"
+    }
   },
   "union": {
-    "text": "union"
+    "text": "union",
+    "forms": {
+      "plural": "unions"
+    }
   },
   "authority": {
-    "text": "authority"
+    "text": "authority",
+    "forms": {
+      "plural": "authorities"
+    }
   },
   "district": {
-    "text": "district"
+    "text": "district",
+    "forms": {
+      "plural": "districts"
+    }
   },
   "civil": {
     "text": "civil"
   },
   "regulation": {
-    "text": "regulation"
+    "text": "regulation",
+    "forms": {
+      "plural": "regulations"
+    }
   },
   "convention": {
-    "text": "convention"
+    "text": "convention",
+    "forms": {
+      "plural": "conventions"
+    }
   },
   "investigation": {
-    "text": "investigation"
+    "text": "investigation",
+    "forms": {
+      "plural": "investigations"
+    }
   },
   "intervention": {
-    "text": "intervention"
+    "text": "intervention",
+    "forms": {
+      "plural": "interventions"
+    }
   },
   "abuse": {
-    "text": "abuse"
+    "text": "abuse",
+    "forms": {
+      "plural": "abuses"
+    }
   },
   "incident": {
-    "text": "incident"
+    "text": "incident",
+    "forms": {
+      "plural": "incidents"
+    }
   },
   "protection": {
-    "text": "protection"
+    "text": "protection",
+    "forms": null
   },
   "safety": {
-    "text": "safety"
+    "text": "safety",
+    "forms": null
   },
   "duty": {
-    "text": "duty"
+    "text": "duty",
+    "forms": {
+      "plural": "duties"
+    }
   },
   "board": {
-    "text": "board"
+    "text": "board",
+    "forms": {
+      "plural": "boards"
+    }
   },
   "jury": {
-    "text": "jury"
+    "text": "jury",
+    "forms": {
+      "plural": "juries"
+    }
   },
   "hearing": {
-    "text": "hearing"
+    "text": "hearing",
+    "forms": {
+      "plural": "hearings"
+    }
   },
   "criminal": {
     "text": "criminal"
@@ -5331,64 +7792,110 @@
   },
   "right_n": {
     "text": "right",
+    "forms": {
+      "plural": "rights"
+    },
     "note": "what a person is allowed to have"
   },
   "prison": {
-    "text": "prison"
+    "text": "prison",
+    "forms": {
+      "plural": "prisons"
+    }
   },
   "murder": {
-    "text": "murder"
+    "text": "murder",
+    "forms": {
+      "plural": "murders"
+    }
   },
   "military": {
     "text": "military"
   },
   "army": {
-    "text": "army"
+    "text": "army",
+    "forms": {
+      "plural": "armies"
+    }
   },
   "weapon": {
-    "text": "weapon"
+    "text": "weapon",
+    "forms": {
+      "plural": "weapons"
+    }
   },
   "gun": {
-    "text": "gun"
+    "text": "gun",
+    "forms": {
+      "plural": "guns"
+    }
   },
   "shot": {
-    "text": "shot"
+    "text": "shot",
+    "forms": {
+      "plural": "shots"
+    }
   },
   "defense": {
-    "text": "defense"
+    "text": "defense",
+    "forms": null
   },
   "attack": {
-    "text": "attack"
+    "text": "attack",
+    "forms": {
+      "plural": "attacks"
+    }
   },
   "battle": {
-    "text": "battle"
+    "text": "battle",
+    "forms": {
+      "plural": "battles"
+    }
   },
   "conflict": {
-    "text": "conflict"
+    "text": "conflict",
+    "forms": {
+      "plural": "conflicts"
+    }
   },
   "crisis": {
-    "text": "crisis"
+    "text": "crisis",
+    "forms": {
+      "plural": "crises"
+    }
   },
   "threat": {
-    "text": "threat"
+    "text": "threat",
+    "forms": {
+      "plural": "threats"
+    }
   },
   "violence": {
-    "text": "violence"
+    "text": "violence",
+    "forms": null
   },
   "security": {
-    "text": "security"
+    "text": "security",
+    "forms": null
   },
   "force": {
-    "text": "force"
+    "text": "force",
+    "forms": null
   },
   "nuclear": {
     "text": "nuclear"
   },
   "mission": {
-    "text": "mission"
+    "text": "mission",
+    "forms": {
+      "plural": "missions"
+    }
   },
   "operation": {
-    "text": "operation"
+    "text": "operation",
+    "forms": {
+      "plural": "operations"
+    }
   },
   "broken": {
     "text": "broken"

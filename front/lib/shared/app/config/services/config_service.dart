@@ -105,9 +105,17 @@ class ConfigService {
   /// settings be read anew.
   Future<void> setSkipsCorrectAnswerCard(bool skipsCorrectAnswerCard) async {
     final repo = await _ref.read(ConfigInternalService.appSettingsRepository.future);
-    await repo.saveSettings(
-      AppSettings(skipsCorrectAnswerCard: skipsCorrectAnswerCard),
-    );
+    await repo.saveSkipsCorrectAnswerCard(skipsCorrectAnswerCard);
+    _ref.invalidate(ConfigService.appSettings);
+  }
+
+  /// Stores whether a typed pair of verbs is asked with its perfective verb
+  /// too, and makes the settings be read anew.
+  Future<void> setAsksPerfectiveVerbOfPair(
+    bool asksPerfectiveVerbOfPair,
+  ) async {
+    final repo = await _ref.read(ConfigInternalService.appSettingsRepository.future);
+    await repo.saveAsksPerfectiveVerbOfPair(asksPerfectiveVerbOfPair);
     _ref.invalidate(ConfigService.appSettings);
   }
 

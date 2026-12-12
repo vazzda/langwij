@@ -5,19 +5,52 @@ import 'package:langwij/shared/app/config/config.dart';
 import '../model/card_result.dart';
 import '../model/quiz_mode.dart';
 import '../model/deck_progress.dart';
+import '../model/progress_calculator.dart';
+import '../model/progress_constants.dart';
 import 'progress_internal_service.dart';
 
 class ProgressService {
   ProgressService(this._ref);
   final Ref _ref;
 
+  static const double _fullPercent = 100.0;
+
   static final instance = Provider((ref) => ProgressService(ref));
 
+  /// The progress of every deck in the language being learned, by deck id.
+  ///
+  /// The studied share of a vocabulary deck is not stored: it is worked out
+  /// here, and only here, from the studied values of the deck's terms.
+  /// Practice, finished practices and dates come from the deck's stored
+  /// record. A record that belongs to no vocabulary deck, that of a drill
+  /// of the tools, keeps the share stored with it. A vocabulary deck with
+  /// no record and no studied term has no entry.
   static final allDeckProgress = FutureProvider<Map<String, DeckProgress>>((ref) async {
     ref.watch(ProgressInternalService.revision);
     final langSettings = await ref.watch(ConfigService.languageSettings.future);
     final repo = await ref.watch(ProgressInternalService.deckProgressRepository.future);
-    return repo.getAllProgress(langSettings.targetLang);
+    final dictionary = await ref.watch(DictionaryService.dictionary.future);
+
+    final storedProgressByDeckId =
+        await repo.getAllProgress(langSettings.targetLang);
+    final studiedValueByTermIdByDeckId =
+        await repo.getTermCoveragesByDeck(langSettings.targetLang);
+
+    final progressByDeckId = {...storedProgressByDeckId};
+    for (final deck in dictionary.decks) {
+      final studiedPercent = ProgressCalculator.calculateStudiedPercentOfDeck(
+        termIdsOfDeck: deck.termIds,
+        studiedValueByTermId:
+            studiedValueByTermIdByDeckId[deck.id] ?? const {},
+      );
+      final storedProgress = storedProgressByDeckId[deck.id];
+      if (storedProgress == null && studiedPercent <= 0) continue;
+
+      progressByDeckId[deck.id] =
+          (storedProgress ?? DeckProgress(deckId: deck.id))
+              .copyWith(progress: studiedPercent);
+    }
+    return progressByDeckId;
   });
 
   /// How many terms of each deck are studied to the full in the language
@@ -28,6 +61,17 @@ class ProgressService {
     final langSettings = await ref.watch(ConfigService.languageSettings.future);
     final repo = await ref.watch(ProgressInternalService.deckProgressRepository.future);
     return repo.getFullyStudiedTermCountsByDeck(langSettings.targetLang);
+  });
+
+  /// The studied value of each term of one deck that has one, 0 to 100, in
+  /// the language being learned, by term id; the deck is given by its id.
+  /// A term no round has asked yet has no entry.
+  static final studiedValueByTermIdOfDeck =
+      FutureProvider.family<Map<String, double>, String>((ref, deckId) async {
+    ref.watch(ProgressInternalService.revision);
+    final langSettings = await ref.watch(ConfigService.languageSettings.future);
+    final repo = await ref.watch(ProgressInternalService.deckProgressRepository.future);
+    return repo.getTermCoverages(langSettings.targetLang, deckId);
   });
 
   static final levelProgress = Provider.family<double, String>((ref, levelId) {
@@ -51,17 +95,35 @@ class ProgressService {
     return total / level.deckIds.length;
   });
 
+  /// How far each language with any studied term is studied, from 0.0 to
+  /// 1.0, by the language's code: the mean studied share of the vocabulary
+  /// decks, each share worked out from the deck's terms.
   static final allLanguagesProgress = FutureProvider<Map<String, double>>((ref) async {
     ref.watch(ProgressInternalService.revision);
     final repo = await ref.watch(ProgressInternalService.deckProgressRepository.future);
     final dict = ref.watch(DictionaryService.dictionary).valueOrNull;
-    final totalDecks = dict?.decks.length ?? 0;
-    if (totalDecks == 0) return {};
+    final decks = dict?.decks ?? const [];
+    if (decks.isEmpty) return {};
 
-    final sumByLang = await repo.getSumProgressAllLanguages();
+    final studiedValueByTermIdByDeckIdByLang =
+        await repo.getTermCoveragesByDeckOfAllLanguages();
     return {
-      for (final entry in sumByLang.entries)
-        entry.key: (entry.value / (totalDecks * 100.0)).clamp(0.0, 1.0),
+      for (final MapEntry(
+            key: targetLang,
+            value: studiedValueByTermIdByDeckId,
+          ) in studiedValueByTermIdByDeckIdByLang.entries)
+        targetLang: (decks.fold(
+                  0.0,
+                  (studiedPercentSum, deck) =>
+                      studiedPercentSum +
+                      ProgressCalculator.calculateStudiedPercentOfDeck(
+                        termIdsOfDeck: deck.termIds,
+                        studiedValueByTermId:
+                            studiedValueByTermIdByDeckId[deck.id] ?? const {},
+                      ),
+                ) /
+                (decks.length * _fullPercent))
+            .clamp(0.0, 1.0),
     };
   });
 
@@ -72,20 +134,28 @@ class ProgressService {
     return repo.getTermsTouched(langSettings.targetLang);
   });
 
+  /// Records what one deck took part in of a vocabulary round: the round
+  /// lifts the terms of a deck that is being studied, and raises the
+  /// practice of a deck that was fully studied before it.
   Future<void> recordVocabRound({
     required String deckId,
     required QuizMode mode,
     required List<CardResult> cardResults,
-    required int totalDeckTerms,
+    required int termCountOfDeck,
   }) async {
     final langSettings = await _ref.read(ConfigService.languageSettings.future);
     final repo = await _ref.read(ProgressInternalService.deckProgressRepository.future);
+    final progressByDeckId = await _ref.read(allDeckProgress.future);
+    final studiedPercentOfDeck = progressByDeckId[deckId]?.progress ?? 0.0;
+
     await repo.recordVocabRound(
       targetLang: langSettings.targetLang,
       deckId: deckId,
       mode: mode,
       cardResults: cardResults,
-      totalDeckTerms: totalDeckTerms,
+      termCountOfDeck: termCountOfDeck,
+      isDeckFullyStudied:
+          studiedPercentOfDeck >= ProgressConstants.coverageMax,
     );
     _ref.read(ProgressInternalService.revision.notifier).state++;
   }
@@ -124,16 +194,18 @@ class ProgressService {
     return result;
   }
 
-  Future<void> recordTestResult({
+  /// Records a passed test of a deck: every term in [termIds] is studied to
+  /// the full from now on, and with them the deck.
+  Future<void> recordTestPassed({
     required String deckId,
-    required double testCoverage,
+    required Set<String> termIds,
   }) async {
     final langSettings = await _ref.read(ConfigService.languageSettings.future);
     final repo = await _ref.read(ProgressInternalService.deckProgressRepository.future);
-    await repo.recordTestResult(
+    await repo.recordTestPassed(
       targetLang: langSettings.targetLang,
       deckId: deckId,
-      testCoverage: testCoverage,
+      termIds: termIds,
     );
     _ref.read(ProgressInternalService.revision.notifier).state++;
   }

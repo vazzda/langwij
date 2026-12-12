@@ -119,10 +119,11 @@ class SeedLoaderService {
     final lastPracticeDaysAgo = deckSeed.lastPracticeDaysAgo;
     final lastRoundDaysAgo = lastPracticeDaysAgo ?? deckSeed.lastRoundDaysAgo;
 
+    // The studied share of the deck is not written: it is never stored, it
+    // follows from the coverage of the deck's terms written beside this.
     await txn.insert(DbSchema.tableDeckProgress, {
       DbSchema.colTargetLang: targetLang,
       DbSchema.colDeckId: deckSeed.deckId,
-      DbSchema.colProgress: studiedPercentOfDeck,
       DbSchema.colLastRoundDate:
           _roundDateTextOrNull(todayDate, lastRoundDaysAgo),
       DbSchema.colPractice: deckSeed.practicePercent,

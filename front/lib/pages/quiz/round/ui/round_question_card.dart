@@ -14,7 +14,12 @@ import 'term_title.dart';
 /// about, the note of that word under it, and, where a pair of verbs is to
 /// be typed, the hint that both verbs are wanted.
 class RoundQuestionCard extends StatelessWidget {
-  const RoundQuestionCard({super.key, required this.card, required this.mode});
+  const RoundQuestionCard({
+    super.key,
+    required this.card,
+    required this.mode,
+    required this.asksPerfectiveVerbOfPair,
+  });
 
   /// The card being asked.
   final CardModel card;
@@ -22,6 +27,10 @@ class RoundQuestionCard extends StatelessWidget {
   /// How the answers of the round are given; it decides which of the card's
   /// two words is the question.
   final QuizMode mode;
+
+  /// Whether a typed pair of verbs is asked with its perfective verb too;
+  /// the hint that both verbs are wanted shows only then.
+  final bool asksPerfectiveVerbOfPair;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +48,9 @@ class RoundQuestionCard extends StatelessWidget {
             const FlesselGap.s(),
             TermExample(example: noteOfQuestionWord),
           ],
-          if (card is PairVocabCard && mode == QuizMode.write) ...[
+          if (card is PairVocabCard &&
+              mode == QuizMode.write &&
+              asksPerfectiveVerbOfPair) ...[
             const FlesselGap.s(),
             FlesselNote(text: l10n.quiz_aspectPairPrompt),
           ],

@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Langwij",
   "round_skipCorrectCards": "Skip correct cards",
+  "round_askPerfectiveToo": "Ask perfective too",
   "numberWithSign": "#{number}",
   "@numberWithSign": {
     "placeholders": {
@@ -69,7 +70,6 @@
     }
   },
   "reviewWrongTitle": "Missed cards",
-  "reviewWrongSubtitle": "Cards you got wrong",
   "again": "Again",
   "back": "Back",
   "pageInfoTooltip": "About this page",
@@ -278,8 +278,18 @@
       }
     }
   },
+  "vocab_termList": "List",
+  "percentValue": "{percent}%",
+  "@percentValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
 
   "result_techWork": "Tech work — no progress contribution",
+  "result_testNotPassed": "Test not passed. Progress is unchanged.",
 
   "language_progressionEmpty": "No progress have been made. Time to start learning languages!",
   "language_resetConfirmTitle": "Reset progress",
@@ -292,7 +302,6 @@
   "language_resetButton": "Reset",
 
   "result_correctTitle": "Review Correct",
-  "result_correctSubtitle": "Words you answered correctly",
   "result_cardsLimitNote": "Cards can take this deck no further. To move on, use typing from now.",
   "result_deckProgressGain": "+{percent}%",
   "@result_deckProgressGain": {

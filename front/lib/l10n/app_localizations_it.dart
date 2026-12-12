@@ -15,6 +15,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get round_skipCorrectCards => 'Salta le corrette';
 
   @override
+  String get round_askPerfectiveToo => 'Chiedi anche il perfettivo';
+
+  @override
   String numberWithSign(int number) {
     return 'n. $number';
   }
@@ -131,9 +134,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reviewWrongTitle => 'Carte sbagliate';
-
-  @override
-  String get reviewWrongSubtitle => 'Carte con risposta sbagliata';
 
   @override
   String get again => 'Ancora';
@@ -505,7 +505,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get vocab_termList => 'Elenco';
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
   String get result_techWork => 'Lavoro tecnico — non conta per i progressi';
+
+  @override
+  String get result_testNotPassed =>
+      'Test non superato. I progressi restano invariati.';
 
   @override
   String get language_progressionEmpty =>
@@ -524,9 +536,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get result_correctTitle => 'Risposte corrette';
-
-  @override
-  String get result_correctSubtitle => 'Parole con risposta corretta';
 
   @override
   String get result_cardsLimitNote =>

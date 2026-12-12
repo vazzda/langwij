@@ -4,6 +4,7 @@ import 'package:flessel/flessel.dart';
 
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
+import 'package:langwij/pages/deck_terms/ui/deck_terms_page.dart';
 import 'package:langwij/pages/language/language/ui/language_page.dart';
 import 'package:langwij/pages/language/picker/ui/lang_picker_page.dart';
 import 'package:langwij/pages/progress/ui/progress_page.dart';
@@ -102,6 +103,14 @@ GoRoute(
         pageBuilder: (context, state) => _slidePage(
           context,
           LangPickerPage(mode: state.extra as LangPickerMode),
+          state,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.deckTerms,
+        pageBuilder: (context, state) => _slidePage(
+          context,
+          DeckTermsPage(args: state.extra as DeckTermsRouteArgs),
           state,
         ),
       ),

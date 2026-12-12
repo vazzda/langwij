@@ -7,23 +7,48 @@ import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/entities/group/group.dart';
 import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/features/quiz/quiz.dart';
-import 'package:langwij/features/quiz/ui/display_english.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
-import 'package:langwij/shared/bug_report/ui/bug_report_sheet.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
+import 'package:langwij/widgets/term/ui/term_bug_report_button.dart';
+import 'package:langwij/widgets/term/ui/term_row.dart';
 
 import 'result_cards_limit_note.dart';
-import 'result_deck_progress_gain_card.dart';
+import 'result_score_card.dart';
+import 'result_term_list.dart';
 
 class ResultPage extends ConsumerWidget {
   const ResultPage({super.key});
 
+  /// How far the term of [card] is studied, as its row shows it. A term no
+  /// round has asked yet has no stored value, and neither has a card of a
+  /// drill of the tools, which is no term of a deck: both show as not
+  /// studied at all. Null where the stored values could not be read: the
+  /// row then shows no percent and no bar.
+  static double? _findStudiedPercentOf(
+    CardModel card,
+    Map<String, double>? studiedValueByTermId,
+  ) {
+    if (studiedValueByTermId == null) return null;
+
+    final storedValue =
+        card is VocabCard ? studiedValueByTermId[card.termId] : null;
+    return storedValue ?? ProgressConstants.studiedValueOfTermNeverAsked;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final t = FlesselThemes.of(context);
     final round = ref.watch(QuizService.round);
     final deckProgressGains = ref.watch(QuizService.lastRoundDeckProgressGains);
+    final asyncStudiedValueByTermId =
+        ref.watch(QuizService.studiedValueByTermIdOfRound);
+    // The lists of the round's terms wait until the studied values are
+    // read, so their rows do not change once shown. Values that could not
+    // be read are not shown at all.
+    final areStudiedValuesBeingRead = asyncStudiedValueByTermId.isLoading;
+    final studiedValueByTermId = asyncStudiedValueByTermId.hasError
+        ? null
+        : asyncStudiedValueByTermId.valueOrNull;
 
     if (round == null) {
       return const Scaffold(body: Center(child: FlesselSpinner()));
@@ -36,193 +61,108 @@ class ResultPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            FlesselCard(
-              surface: FlesselSurface.s21,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.correctCount(round.correctCount),
-                    style: FlesselFonts.contentXxxlAccent.copyWith(color: t.accentColor),
-                  ),
-                  const FlesselGap.s(),
-                  Text(
-                    l10n.wrongCount(round.wrongCount),
-                    style: FlesselFonts.contentXxxlAccent.copyWith(color: t.dangerColor),
-                  ),
-                ],
-              ),
+            // The counts of the round and, in the same card, how far each
+            // of its decks moved forward.
+            ResultScoreCard(
+              correctCount: round.correctCount,
+              wrongCount: round.wrongCount,
+              deckProgressGains: deckProgressGains,
             ),
-            // How far each deck of the round moved forward, a card for each
-            // deck whose share rose; nothing for a round without such gains.
-            for (final (gainIndex, gain) in deckProgressGains.indexed) ...[
-              if (gainIndex > 0) const FlesselGap.s(),
-              ResultDeckProgressGainCard(gain: gain),
-            ],
             // Under a deck that a round of cards could not move: why it
             // stands still and what moves it on.
             if (deckProgressGains.any(
               (gain) => gain is StudiedShareHeldAtPickLimit,
-            )) ...[
-              const FlesselGap.s(),
+            ))
               const ResultCardsLimitNote(),
-            ],
             const FlesselGap.xl(),
             Row(
               children: [
-                Expanded(
-                  child: FlesselButton(
-                    variant: FlesselVariant.accent,
-                    label: l10n.again,
-                    onPressed: () async {
-                      if (ref.read(QuizService.round) == null) return;
-
-                      await ref
-                          .read(QuizService.round.notifier)
-                          .restartFromAllCards();
-                      if (context.mounted) {
-                        context.go(AppRoutes.round);
-                      }
-                    },
-                  ),
+                // Reports a fault in a term of the round: it lists the
+                // terms of the two lists below, each once.
+                LangwijTermBugReportButton(cards: round.answeredCards),
+                const Spacer(),
+                FlesselButton(
+                  label: l10n.back,
+                  onPressed: () {
+                    final originRoute = ref.read(QuizService.instance).endRound();
+                    if (context.mounted) {
+                      context.go(originRoute);
+                    }
+                  },
                 ),
                 const FlesselGap.m(),
-                Expanded(
-                  child: FlesselButton(
-                    label: l10n.back,
-                    onPressed: () {
-                      final originRoute = ref.read(QuizService.instance).endRound();
-                      if (context.mounted) {
-                        context.go(originRoute);
-                      }
-                    },
-                  ),
+                FlesselButton(
+                  variant: FlesselVariant.accent,
+                  label: l10n.again,
+                  onPressed: () async {
+                    if (ref.read(QuizService.round) == null) return;
+
+                    await ref
+                        .read(QuizService.round.notifier)
+                        .restartFromAllCards();
+                    if (context.mounted) {
+                      context.go(AppRoutes.round);
+                    }
+                  },
                 ),
               ],
             ),
-            if (!ref.watch(QuizService.lastRoundContributed)) ...[
+            // A test that was not passed stored nothing, and says so; any
+            // other round that did not count shows the technical note.
+            if (ref.watch(QuizService.lastRoundTestNotPassed)) ...[
+              const FlesselGap.l(),
+              FlesselNote(text: l10n.result_testNotPassed),
+            ] else if (!ref.watch(QuizService.lastRoundContributed)) ...[
               const FlesselGap.l(),
               FlesselNote(text: l10n.result_techWork),
             ],
-            if (round.missedEntries.isNotEmpty) ...[
+            if (!areStudiedValuesBeingRead &&
+                round.missedEntries.isNotEmpty) ...[
               const FlesselGap.xl(),
-              Text(
-                l10n.reviewWrongTitle,
-                style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
-              ),
-              const FlesselGap.xs(),
-              Text(
-                l10n.reviewWrongSubtitle,
-                style: FlesselFonts.contentM.copyWith(color: t.fg),
-              ),
-              const FlesselGap.m(),
-              ...round.missedEntries.map(
-                (entry) => _ResultEntryTile(
-                  card: entry.card,
-                  mode: round.mode,
-                  userTypedAnswer: entry.userTypedAnswer,
-                ),
+              ResultTermList(
+                title: l10n.reviewWrongTitle,
+                // What was typed shows for a round of typed answers only.
+                // Every row but the last has the gap between rows under it.
+                termRows: [
+                  for (final (entryIndex, entry)
+                      in round.missedEntries.indexed)
+                    LangwijTermRow(
+                      card: entry.card,
+                      typedAnswer: round.mode == QuizMode.write
+                          ? entry.userTypedAnswer
+                          : null,
+                      studiedPercent: _findStudiedPercentOf(
+                        entry.card,
+                        studiedValueByTermId,
+                      ),
+                      hasMarginUnder:
+                          entryIndex < round.missedEntries.length - 1,
+                    ),
+                ],
               ),
             ],
-            if (round.correctEntries.isNotEmpty) ...[
+            if (!areStudiedValuesBeingRead &&
+                round.correctEntries.isNotEmpty) ...[
               const FlesselGap.xl(),
-              Text(
-                l10n.result_correctTitle,
-                style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
-              ),
-              const FlesselGap.xs(),
-              Text(
-                l10n.result_correctSubtitle,
-                style: FlesselFonts.contentM.copyWith(color: t.fg),
-              ),
-              const FlesselGap.m(),
-              ...round.correctEntries.map(
-                (card) => _ResultEntryTile(card: card, mode: round.mode),
+              ResultTermList(
+                title: l10n.result_correctTitle,
+                // Every row but the last has the gap between rows under it.
+                termRows: [
+                  for (final (cardIndex, card) in round.correctEntries.indexed)
+                    LangwijTermRow(
+                      card: card,
+                      studiedPercent: _findStudiedPercentOf(
+                        card,
+                        studiedValueByTermId,
+                      ),
+                      hasMarginUnder:
+                          cardIndex < round.correctEntries.length - 1,
+                    ),
+                ],
               ),
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ResultEntryTile extends StatelessWidget {
-  const _ResultEntryTile({
-    required this.card,
-    required this.mode,
-    this.userTypedAnswer,
-  });
-
-  final CardModel card;
-  final QuizMode mode;
-  final String? userTypedAnswer;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = FlesselThemes.of(context);
-    final l10n = AppLocalizations.of(context)!;
-
-    final isWriteWithTyped = mode == QuizMode.write && userTypedAnswer != null;
-
-    return FlesselCard(
-      margin: FlesselSize.xs,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: isWriteWithTyped
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${l10n.youWrote} ${userTypedAnswer!.isEmpty ? l10n.emptyAnswer : userTypedAnswer}',
-                        style: FlesselFonts.contentL.copyWith(color: t.fg),
-                      ),
-                      const FlesselGap.xs(),
-                      Text(
-                        '${l10n.correctAnswerLabel} ${card.targetAnswer} → ${displayNativeForCard(card, l10n)}',
-                        style: FlesselFonts.contentLAccent.copyWith(color: t.fg),
-                      ),
-                    ],
-                  )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          card.targetAnswer,
-                          style: FlesselFonts.contentLAccent.copyWith(
-                            color: t.fg,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        ' → ',
-                        style: FlesselFonts.contentL.copyWith(color: t.fg),
-                      ),
-                      Expanded(
-                        child: Text(
-                          displayNativeForCard(card, l10n),
-                          style: FlesselFonts.contentL.copyWith(color: t.fg),
-                        ),
-                      ),
-                    ],
-                  ),
-          ),
-          const FlesselGap.s(),
-          FlesselButton(
-            variant: FlesselVariant.danger,
-            icon: PhosphorIconsBold.bug,
-            size: FlesselSize.s,
-            onPressed: () => showLangwijBugReportSheet(
-              context,
-              targetText: card.targetAnswer,
-              nativeText: card.nativeText,
-            ),
-          ),
-        ],
       ),
     );
   }

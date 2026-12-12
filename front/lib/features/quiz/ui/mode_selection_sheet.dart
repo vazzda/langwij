@@ -11,6 +11,10 @@ import '../model/mode_selection.dart';
 /// [summaryBuilder] builds the description of what is about to be trained;
 /// it stands above the modes. It is handed the action that starts a test,
 /// or null when [enableTest] is false, and shows the test button itself.
+/// It is handed [onTermListRequested] too, the action that opens the list
+/// of the terms about to be trained, or null where no list is offered, and
+/// shows the list button itself. The sheet stays open on that action, so
+/// the learner comes back from the list to the sheet.
 /// [nativeLangName] and [targetLangName] are read by nothing since
 /// the guessing tiles lost their label; they stay while the tiles of flags
 /// alone are on trial.
@@ -23,7 +27,9 @@ Future<ModeSelection?> showLangwijModeSelectionSheet(
   String nativeLangCode = '',
   String nativeLangName = '',
   String targetLangName = '',
-  Widget Function(VoidCallback? onTestTap)? summaryBuilder,
+  VoidCallback? onTermListRequested,
+  Widget Function(VoidCallback? onTestTap, VoidCallback? onTermListTap)?
+      summaryBuilder,
 }) {
   return showFlesselBottomSheet<ModeSelection>(
     context: context,
@@ -43,6 +49,7 @@ Future<ModeSelection?> showLangwijModeSelectionSheet(
                             mode: QuizMode.write, isTest: true),
                       )
                   : null,
+              onTermListRequested,
             ),
             const FlesselGap.l(),
           ],

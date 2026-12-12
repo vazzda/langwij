@@ -10,10 +10,12 @@ import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
+import 'package:langwij/widgets/term/ui/term_bug_report_button.dart';
 
 import 'answer_feedback_card.dart';
 import 'round_pick_answer_area.dart';
 import 'round_question_card.dart';
+import 'round_settings_sheet.dart';
 import 'round_typed_answer_area.dart';
 import 'term_detail_card.dart';
 
@@ -55,7 +57,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     final l10n = AppLocalizations.of(context)!;
     final t = FlesselThemes.of(context);
     final round = ref.watch(QuizService.round);
-    final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
+    final appSettings = _readAppSettingsIn(
       ref.watch(ConfigService.appSettings),
     );
 
@@ -120,28 +122,38 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                 ),
               ),
             ),
-            shownAnswer != null && shownAnswer.isCorrect && card is VocabCard
-                ? TermDetailCard(card: card)
-                : RoundQuestionCard(card: card, mode: round.mode),
-            // A round that shows no answer cards offers no choice about
-            // skipping one.
-            if (round.kind.showsAnswerCards)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FlesselSwitchLabeled(
-                  value: skipsCorrectAnswerCard,
-                  label: l10n.round_skipCorrectCards,
-                  onChanged: (isOn) => ref
-                      .read(ConfigService.instance)
-                      .setSkipsCorrectAnswerCard(isOn),
+            // The question, or the term card of a right answer, with the
+            // fault report and settings buttons under it, takes the room left
+            // above the answer section. Where that room is short, as with the
+            // keyboard open under the card of an answer, it scrolls and is
+            // not cut off.
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    shownAnswer != null &&
+                            shownAnswer.isCorrect &&
+                            card is VocabCard
+                        ? TermDetailCard(card: card)
+                        : RoundQuestionCard(
+                            card: card,
+                            mode: round.mode,
+                            asksPerfectiveVerbOfPair:
+                                appSettings.asksPerfectiveVerbOfPair,
+                          ),
+                    const FlesselGap.xxs(),
+                    _buildButtonsUnderQuestion(round),
+                  ],
                 ),
               ),
-            const Spacer(),
+            ),
             Stack(
               clipBehavior: Clip.none,
               children: [
                 _AnswerFeedbackPopup(notifier: _answerFeedbackPopupNotifier),
-                _buildAnswerSection(round, card),
+                _buildAnswerSection(round, card, appSettings),
               ],
             ),
           ],
@@ -150,32 +162,87 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
   }
 
+  /// The two small buttons under the question, at the end side. First the
+  /// button that reports a fault in a term of the round; it lists every
+  /// term of the round, those still to come too. Then, at the very end,
+  /// the button that opens the settings a learner can change within the
+  /// round: an accented gear. Whether the card of a correct answer is
+  /// skipped is offered in a round that shows answer cards; a round that
+  /// shows none has nothing to skip. Whether the perfective verb of a pair
+  /// is asked too is offered in a round whose answers are typed.
+  Widget _buildButtonsUnderQuestion(RoundState round) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        LangwijTermBugReportButton(
+          cards: round.cardsOfRound,
+          size: FlesselSize.s,
+        ),
+        const FlesselGap.s(),
+        FlesselButton(
+          variant: FlesselVariant.accent,
+          icon: PhosphorIconsBold.gear,
+          size: FlesselSize.s,
+          onPressed: () => showRoundSettingsSheet(
+            context,
+            offersSkippingCorrectAnswerCard: round.kind.showsAnswerCards,
+            offersAskingPerfectiveVerbOfPair: round.mode == QuizMode.write,
+          ),
+        ),
+      ],
+    );
+  }
+
   /// The card of the answer just given, or the area where the question on
   /// screen is answered: typing fields or a grid of offered answers, by the
   /// mode of the round.
-  Widget _buildAnswerSection(RoundState round, CardModel card) {
+  ///
+  /// In a typing round the typing area stays in the tree while the card is
+  /// shown, off stage under it. Its field keeps the focus there, so the
+  /// keyboard does not leave and come back at every answer.
+  Widget _buildAnswerSection(
+    RoundState round,
+    CardModel card,
+    AppSettings appSettings,
+  ) {
     final shownAnswer = _answerFeedback;
-    if (shownAnswer != null) {
-      return AnswerFeedbackCard(
-        feedback: shownAnswer,
-        mode: round.mode,
-        onNext: () => _recordAnswerShownOnCard(shownAnswer),
-      );
-    }
+    final answerCard = shownAnswer == null
+        ? null
+        : AnswerFeedbackCard(
+            feedback: shownAnswer,
+            mode: round.mode,
+            onNext: () => _recordAnswerShownOnCard(shownAnswer),
+          );
 
     return switch (round.mode) {
-      QuizMode.write => RoundTypedAnswerArea(
-          card: card,
-          allCards: round.allCards,
-          onAnswered: _takeAnswer,
+      QuizMode.write => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Offstage(
+              offstage: shownAnswer != null,
+              child: RoundTypedAnswerArea(
+                card: card,
+                allCards: round.allCards,
+                asksPerfectiveVerbOfPair: appSettings.asksPerfectiveVerbOfPair,
+                isAnswerCardShown: shownAnswer != null,
+                onAnswered: _takeAnswer,
+                onNextRequested: _recordShownAnswerAndGoOn,
+              ),
+            ),
+            if (answerCard != null) answerCard,
+          ],
         ),
-      QuizMode.targetShown || QuizMode.nativeShown => RoundPickAnswerArea(
-          card: card,
-          mode: round.mode,
-          allCards: round.allCards,
-          answersTakenBefore: round.correctCount + round.wrongCount,
-          onAnswered: _takeAnswer,
-        ),
+      QuizMode.targetShown ||
+      QuizMode.nativeShown =>
+        answerCard ??
+            RoundPickAnswerArea(
+              card: card,
+              mode: round.mode,
+              allCards: round.allCards,
+              answersTakenBefore: round.correctCount + round.wrongCount,
+              onAnswered: _takeAnswer,
+            ),
     };
   }
 
@@ -204,10 +271,10 @@ class _RoundPageState extends ConsumerState<RoundPage> {
   bool _showsCardOfAnswer(AnswerFeedback answer, RoundKind kind) {
     if (!kind.showsAnswerCards) return false;
 
-    final skipsCorrectAnswerCard = _skipsCorrectAnswerCardIn(
+    final appSettings = _readAppSettingsIn(
       ref.read(ConfigService.appSettings),
     );
-    return !(answer.isCorrect && skipsCorrectAnswerCard);
+    return !(answer.isCorrect && appSettings.skipsCorrectAnswerCard);
   }
 
   /// Records the answer whose card is on screen and takes the card away,
@@ -217,6 +284,14 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     setState(() {
       _answerFeedback = null;
     });
+  }
+
+  /// Asked for by the keyboard's action key while the card of an answer is
+  /// shown; it does what the card's own button does.
+  void _recordShownAnswerAndGoOn() {
+    final shownAnswer = _answerFeedback;
+    if (shownAnswer == null) return;
+    _recordAnswerShownOnCard(shownAnswer);
   }
 
   void _recordAnswer(AnswerFeedback answer) {
@@ -281,10 +356,10 @@ class _RoundPageState extends ConsumerState<RoundPage> {
     );
   }
 
-  /// Whether the stored settings ask rounds to skip the card of a correct
-  /// answer; the setting's default while the settings are still being read.
-  bool _skipsCorrectAnswerCardIn(AsyncValue<AppSettings> appSettings) =>
-      (appSettings.valueOrNull ?? const AppSettings()).skipsCorrectAnswerCard;
+  /// The stored settings; every setting at its default while they are still
+  /// being read.
+  AppSettings _readAppSettingsIn(AsyncValue<AppSettings> appSettings) =>
+      appSettings.valueOrNull ?? const AppSettings();
 }
 
 const _answerFeedbackPopupEnterMs = 100;

@@ -36,11 +36,47 @@ class QuizService {
 
   static final lastRoundContributed = StateProvider<bool>((ref) => true);
 
+  /// Whether the last finished round was a test that was not passed. Such a
+  /// round stores nothing at all, and the result of the round says so.
+  static final lastRoundTestNotPassed = StateProvider<bool>((ref) => false);
+
   /// How far each deck of the last stored round moved forward in it, in
   /// the order of the round's decks. Only the decks whose share rose are
   /// here; a round of a kind that shows no such gains leaves none.
   static final lastRoundDeckProgressGains =
       StateProvider<List<DeckProgressGain>>((ref) => const []);
+
+  /// The studied value of each term of the present round's decks that has
+  /// one, 0 to 100, by term id, as it is stored now: once the round is
+  /// stored, the value the round left. A term no round has asked yet has
+  /// no entry. Empty when there is no round, and for a drill of the tools,
+  /// whose cards are no terms of a deck.
+  static final studiedValueByTermIdOfRound =
+      FutureProvider<Map<String, double>>((ref) async {
+    final roundKind = ref.watch(round.select((roundState) => roundState?.kind));
+    switch (roundKind) {
+      case DeckTrainingRound(:final deckId) || DeckTestRound(:final deckId):
+        return ref.watch(
+          ProgressService.studiedValueByTermIdOfDeck(deckId).future,
+        );
+      case TrainingOverDecksRound(:final deckIdByTermId):
+        final studiedValueByTermIdByDeckId = {
+          for (final deckId in deckIdByTermId.values.toSet())
+            deckId: await ref.watch(
+              ProgressService.studiedValueByTermIdOfDeck(deckId).future,
+            ),
+        };
+        return {
+          for (final MapEntry(key: termId, value: deckId)
+              in deckIdByTermId.entries)
+            if (studiedValueByTermIdByDeckId[deckId]?[termId]
+                case final studiedValue?)
+              termId: studiedValue,
+        };
+      case ConjugationRound() || AgreementRound() || null:
+        return const {};
+    }
+  });
 
   static final selectedGroup = StateProvider<GroupModel?>((ref) => null);
 
@@ -62,8 +98,9 @@ class QuizService {
     _ref.read(scrollOffsetToRestore.notifier).state = null;
   }
 
-  /// Stores the finished round: its answers in the day's activity, then its
-  /// result in the way of its kind.
+  /// Stores the finished round in the way of its kind: its answers in the
+  /// day's activity and its result in the progress. A test that was not
+  /// passed is the one round that stores nothing.
   Future<void> persistRound() async {
     try {
       final roundState = _ref.read(round);
@@ -72,14 +109,11 @@ class QuizService {
         return;
       }
       _ref.read(lastRoundDeckProgressGains.notifier).state = const [];
-      await _ref.read(ActivityService.instance).addRound(
-        correct: roundState.correctCount,
-        wrong: roundState.wrongCount,
-        wordIds: roundState.roundWordIds,
-      );
+      _ref.read(lastRoundTestNotPassed.notifier).state = false;
 
       switch (roundState.kind) {
         case final DeckTrainingRound deckTraining:
+          await _addRoundToDayActivity(roundState);
           await _persistAndPublishDeckProgressGains(
             deckNameByDeckId: {deckTraining.deckId: deckTraining.deckName},
             mode: roundState.mode,
@@ -88,8 +122,8 @@ class QuizService {
           await _addMetTermsOfRound(roundState);
         case final DeckTestRound deckTest:
           await _persistDeckTest(roundState, deckTest);
-          await _addMetTermsOfRound(roundState);
         case final TrainingOverDecksRound trainingOverDecks:
+          await _addRoundToDayActivity(roundState);
           await _persistAndPublishDeckProgressGains(
             deckNameByDeckId: trainingOverDecks.deckNameByDeckId,
             mode: roundState.mode,
@@ -99,11 +133,22 @@ class QuizService {
           await _addMetTermsOfRound(roundState);
         case ConjugationRound(:final progressId) ||
               AgreementRound(:final progressId):
+          await _addRoundToDayActivity(roundState);
           await _persistDrillRound(roundState, progressId);
       }
     } catch (e, st) {
       debugPrint('QuizService.persistRound error: $e\n$st');
     }
+  }
+
+  /// Adds the answers of the round and the words it asked to the day's
+  /// activity.
+  Future<void> _addRoundToDayActivity(RoundState roundState) async {
+    await _ref.read(ActivityService.instance).addRound(
+      correct: roundState.correctCount,
+      wrong: roundState.wrongCount,
+      wordIds: roundState.roundWordIds,
+    );
   }
 
   /// Runs [persist], which stores a round answered in [mode], and publishes
@@ -153,25 +198,34 @@ class QuizService {
       deckId: deckTraining.deckId,
       mode: roundState.mode,
       cardResults: cardResults,
-      totalDeckTerms: deckTraining.termCountOfDeck,
+      termCountOfDeck: deckTraining.termCountOfDeck,
     );
 
     _ref.read(lastRoundContributed.notifier).state = true;
   }
 
+  /// Stores the test of a deck. A test with no wrong answer is passed:
+  /// every term the test asked is studied to the full from now on, and the
+  /// round counts in the day's activity and for the met terms like any
+  /// other. A test with a wrong answer is not passed and stores nothing at
+  /// all.
   Future<void> _persistDeckTest(
     RoundState roundState,
     DeckTestRound deckTest,
   ) async {
-    final termCountOfDeck = deckTest.termCountOfDeck;
-    final testCoverage = termCountOfDeck > 0
-        ? (roundState.firstPassCorrect / termCountOfDeck) * _fullScorePercent
-        : 0.0;
+    final isTestPassed = roundState.wrongCount == 0;
+    if (!isTestPassed) {
+      _ref.read(lastRoundTestNotPassed.notifier).state = true;
+      _ref.read(lastRoundContributed.notifier).state = false;
+      return;
+    }
 
-    await _ref.read(ProgressService.instance).recordTestResult(
+    await _addRoundToDayActivity(roundState);
+    await _ref.read(ProgressService.instance).recordTestPassed(
       deckId: deckTest.deckId,
-      testCoverage: testCoverage,
+      termIds: roundState.roundWordIds,
     );
+    await _addMetTermsOfRound(roundState);
 
     _ref.read(lastRoundContributed.notifier).state = true;
   }
@@ -200,7 +254,7 @@ class QuizService {
         deckId: deckId,
         mode: roundState.mode,
         cardResults: cardResults,
-        totalDeckTerms: trainingOverDecks.termCountByDeckId[deckId] ?? 0,
+        termCountOfDeck: trainingOverDecks.termCountByDeckId[deckId] ?? 0,
       );
     }
 

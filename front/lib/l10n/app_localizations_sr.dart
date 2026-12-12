@@ -15,6 +15,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get round_skipCorrectCards => 'Preskači tačne';
 
   @override
+  String get round_askPerfectiveToo => 'Pitaj i svršeni vid';
+
+  @override
   String numberWithSign(int number) {
     return 'br. $number';
   }
@@ -133,9 +136,6 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get reviewWrongTitle => 'Promašene kartice';
-
-  @override
-  String get reviewWrongSubtitle => 'Kartice sa netačnim odgovorom';
 
   @override
   String get again => 'Ponovo';
@@ -506,7 +506,19 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
+  String get vocab_termList => 'Spisak';
+
+  @override
+  String percentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
   String get result_techWork => 'Tehnički rad — ne računa se u napredak';
+
+  @override
+  String get result_testNotPassed =>
+      'Test nije položen. Napredak je ostao isti.';
 
   @override
   String get language_progressionEmpty =>
@@ -525,9 +537,6 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get result_correctTitle => 'Tačni odgovori';
-
-  @override
-  String get result_correctSubtitle => 'Reči sa tačnim odgovorom';
 
   @override
   String get result_cardsLimitNote =>

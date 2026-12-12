@@ -122,6 +122,12 @@ abstract class AppLocalizations {
   /// **'Skip correct cards'**
   String get round_skipCorrectCards;
 
+  /// No description provided for @round_askPerfectiveToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask perfective too'**
+  String get round_askPerfectiveToo;
+
   /// No description provided for @numberWithSign.
   ///
   /// In en, this message translates to:
@@ -313,12 +319,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Missed cards'**
   String get reviewWrongTitle;
-
-  /// No description provided for @reviewWrongSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cards you got wrong'**
-  String get reviewWrongSubtitle;
 
   /// No description provided for @again.
   ///
@@ -986,11 +986,29 @@ abstract class AppLocalizations {
   /// **'next star in {percent}%'**
   String vocab_nextStarIn(int percent);
 
+  /// No description provided for @vocab_termList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get vocab_termList;
+
+  /// No description provided for @percentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String percentValue(int percent);
+
   /// No description provided for @result_techWork.
   ///
   /// In en, this message translates to:
   /// **'Tech work — no progress contribution'**
   String get result_techWork;
+
+  /// No description provided for @result_testNotPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Test not passed. Progress is unchanged.'**
+  String get result_testNotPassed;
 
   /// No description provided for @language_progressionEmpty.
   ///
@@ -1021,12 +1039,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review Correct'**
   String get result_correctTitle;
-
-  /// No description provided for @result_correctSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Words you answered correctly'**
-  String get result_correctSubtitle;
 
   /// No description provided for @result_cardsLimitNote.
   ///

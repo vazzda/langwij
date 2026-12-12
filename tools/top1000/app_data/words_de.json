@@ -3740,635 +3740,1420 @@
     }
   },
   "to_yell": {
-    "text": "brüllen"
+    "text": "brüllen",
+    "forms": {
+      "present": {
+        "sg1": "brülle",
+        "sg2": "brüllst",
+        "sg3": "brüllt",
+        "pl1": "brüllen",
+        "pl2": "brüllt",
+        "pl3": "brüllen"
+      }
+    }
   },
   "to_whisper": {
-    "text": "flüstern"
+    "text": "flüstern",
+    "forms": {
+      "present": {
+        "sg1": "flüstere",
+        "sg2": "flüsterst",
+        "sg3": "flüstert",
+        "pl1": "flüstern",
+        "pl2": "flüstert",
+        "pl3": "flüstern"
+      }
+    }
   },
   "to_scream": {
-    "text": "kreischen"
+    "text": "kreischen",
+    "forms": {
+      "present": {
+        "sg1": "kreische",
+        "sg2": "kreischst",
+        "sg3": "kreischt",
+        "pl1": "kreischen",
+        "pl2": "kreischt",
+        "pl3": "kreischen"
+      }
+    }
   },
   "to_greet": {
-    "text": "grüßen"
+    "text": "grüßen",
+    "forms": {
+      "present": {
+        "sg1": "grüße",
+        "sg2": "grüßt",
+        "sg3": "grüßt",
+        "pl1": "grüßen",
+        "pl2": "grüßt",
+        "pl3": "grüßen"
+      }
+    }
   },
   "to_apologize": {
-    "text": "sich entschuldigen"
+    "text": "sich entschuldigen",
+    "forms": {
+      "present": {
+        "sg1": "entschuldige mich",
+        "sg2": "entschuldigst dich",
+        "sg3": "entschuldigt sich",
+        "pl1": "entschuldigen uns",
+        "pl2": "entschuldigt euch",
+        "pl3": "entschuldigen sich"
+      }
+    }
   },
   "to_forgive": {
-    "text": "vergeben"
+    "text": "vergeben",
+    "forms": {
+      "present": {
+        "sg1": "vergebe",
+        "sg2": "vergibst",
+        "sg3": "vergibt",
+        "pl1": "vergeben",
+        "pl2": "vergebt",
+        "pl3": "vergeben"
+      }
+    }
   },
   "beach": {
     "text": "Strand",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Strandes",
+        "Strands"
+      ],
+      "plural": "Strände"
+    }
   },
   "lip": {
     "text": "Lippe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Lippe",
+      "plural": "Lippen"
+    }
   },
   "throat": {
     "text": "Hals",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Halses",
+      "plural": "Hälse"
+    }
   },
   "to_fix": {
-    "text": "in Ordnung bringen"
+    "text": "in Ordnung bringen",
+    "forms": {
+      "present": {
+        "sg1": "bringe in Ordnung",
+        "sg2": "bringst in Ordnung",
+        "sg3": "bringt in Ordnung",
+        "pl1": "bringen in Ordnung",
+        "pl2": "bringt in Ordnung",
+        "pl3": "bringen in Ordnung"
+      }
+    }
   },
   "to_repair": {
-    "text": "reparieren"
+    "text": "reparieren",
+    "forms": {
+      "present": {
+        "sg1": "repariere",
+        "sg2": "reparierst",
+        "sg3": "repariert",
+        "pl1": "reparieren",
+        "pl2": "repariert",
+        "pl3": "reparieren"
+      }
+    }
   },
   "to_lock": {
-    "text": "abschließen"
+    "text": "abschließen",
+    "forms": {
+      "present": {
+        "sg1": "schließe ab",
+        "sg2": "schließt ab",
+        "sg3": "schließt ab",
+        "pl1": "schließen ab",
+        "pl2": "schließt ab",
+        "pl3": "schließen ab"
+      }
+    }
   },
   "closet": {
     "text": "Wandschrank",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Wandschrankes",
+        "Wandschranks"
+      ],
+      "plural": "Wandschränke"
+    }
   },
   "curtain": {
     "text": "Vorhang",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Vorhanges",
+        "Vorhangs"
+      ],
+      "plural": "Vorhänge"
+    }
   },
   "carpet": {
     "text": "Teppich",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Teppichs",
+      "plural": "Teppiche"
+    }
   },
   "mattress": {
     "text": "Matratze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Matratze",
+      "plural": "Matratzen"
+    }
   },
   "sofa": {
     "text": "Sofa",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Sofas",
+      "plural": "Sofas"
+    }
   },
   "pocket": {
     "text": "Tasche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tasche",
+      "plural": "Taschen"
+    }
   },
   "watch": {
     "text": "Armbanduhr",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Armbanduhr",
+      "plural": "Armbanduhren"
+    }
   },
   "belt": {
     "text": "Gürtel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Gürtels",
+      "plural": "Gürtel"
+    }
   },
   "shorts": {
     "text": "Shorts",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Shorts",
+      "plural": null
+    }
   },
   "underwear": {
     "text": "Unterwäsche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Unterwäsche",
+      "plural": null
+    }
   },
   "backpack": {
     "text": "Rucksack",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rucksackes",
+        "Rucksacks"
+      ],
+      "plural": "Rucksäcke"
+    }
   },
   "tie": {
     "text": "Krawatte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Krawatte",
+      "plural": "Krawatten"
+    }
   },
   "uniform": {
     "text": "Uniform",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Uniform",
+      "plural": "Uniformen"
+    }
   },
   "button": {
     "text": "Knopf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Knopfes",
+        "Knopfs"
+      ],
+      "plural": "Knöpfe"
+    }
   },
   "cap": {
     "text": "Mütze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mütze",
+      "plural": "Mützen"
+    }
   },
   "sneaker": {
     "text": "Turnschuh",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Turnschuhes",
+        "Turnschuhs"
+      ],
+      "plural": "Turnschuhe"
+    }
   },
   "sandal": {
     "text": "Sandale",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Sandale",
+      "plural": "Sandalen"
+    }
   },
   "swimsuit": {
     "text": "Badeanzug",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Badeanzuges",
+        "Badeanzugs"
+      ],
+      "plural": "Badeanzüge"
+    }
   },
   "sunglasses": {
     "text": "Sonnenbrille",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Sonnenbrille",
+      "plural": "Sonnenbrillen"
+    }
   },
   "clothes": {
     "text": "Kleidung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kleidung",
+      "plural": null
+    }
   },
   "suit": {
     "text": "Anzug",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Anzuges",
+        "Anzugs"
+      ],
+      "plural": "Anzüge"
+    }
   },
   "laundry": {
     "text": "Wäsche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wäsche",
+      "plural": null
+    }
   },
   "bucket": {
     "text": "Eimer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Eimers",
+      "plural": "Eimer"
+    }
   },
   "trash": {
     "text": "Abfall",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Abfalles",
+        "Abfalls"
+      ],
+      "plural": "Abfälle"
+    }
   },
   "heater": {
     "text": "Heizung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Heizung",
+      "plural": "Heizungen"
+    }
   },
   "bathtub": {
     "text": "Badewanne",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Badewanne",
+      "plural": "Badewannen"
+    }
   },
   "ceiling": {
     "text": "Decke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Decke",
+      "plural": "Decken"
+    }
   },
   "fence": {
     "text": "Zaun",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Zaunes",
+        "Zauns"
+      ],
+      "plural": "Zäune"
+    }
   },
   "gate": {
     "text": "Tor",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Tores",
+        "Tors"
+      ],
+      "plural": "Tore"
+    }
   },
   "to_sweep": {
-    "text": "fegen"
+    "text": "fegen",
+    "forms": {
+      "present": {
+        "sg1": "fege",
+        "sg2": "fegst",
+        "sg3": "fegt",
+        "pl1": "fegen",
+        "pl2": "fegt",
+        "pl3": "fegen"
+      }
+    }
   },
   "to_fold": {
-    "text": "falten"
+    "text": "falten",
+    "forms": {
+      "present": {
+        "sg1": "falte",
+        "sg2": "faltest",
+        "sg3": "faltet",
+        "pl1": "falten",
+        "pl2": "faltet",
+        "pl3": "falten"
+      }
+    }
   },
   "to_wrap": {
-    "text": "einwickeln"
+    "text": "einwickeln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "wickle ein",
+          "wickele ein"
+        ],
+        "sg2": "wickelst ein",
+        "sg3": "wickelt ein",
+        "pl1": "wickeln ein",
+        "pl2": "wickelt ein",
+        "pl3": "wickeln ein"
+      }
+    }
   },
   "recipe": {
     "text": "Rezept",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Rezeptes",
+        "Rezepts"
+      ],
+      "plural": "Rezepte"
+    }
   },
   "ingredient": {
     "text": "Zutat",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Zutat",
+      "plural": "Zutaten"
+    }
   },
   "to_fry": {
-    "text": "braten"
+    "text": "braten",
+    "forms": {
+      "present": {
+        "sg1": "brate",
+        "sg2": "brätst",
+        "sg3": "brät",
+        "pl1": "braten",
+        "pl2": "bratet",
+        "pl3": "braten"
+      }
+    }
   },
   "to_chop": {
-    "text": "hacken"
+    "text": "hacken",
+    "forms": {
+      "present": {
+        "sg1": "hacke",
+        "sg2": "hackst",
+        "sg3": "hackt",
+        "pl1": "hacken",
+        "pl2": "hackt",
+        "pl3": "hacken"
+      }
+    }
   },
   "to_pour": {
-    "text": "gießen"
+    "text": "gießen",
+    "forms": {
+      "present": {
+        "sg1": "gieße",
+        "sg2": "gießt",
+        "sg3": "gießt",
+        "pl1": "gießen",
+        "pl2": "gießt",
+        "pl3": "gießen"
+      }
+    }
   },
   "to_stir": {
-    "text": "rühren"
+    "text": "rühren",
+    "forms": {
+      "present": {
+        "sg1": "rühre",
+        "sg2": "rührst",
+        "sg3": "rührt",
+        "pl1": "rühren",
+        "pl2": "rührt",
+        "pl3": "rühren"
+      }
+    }
   },
   "to_boil": {
-    "text": "sieden"
+    "text": "sieden",
+    "forms": {
+      "present": {
+        "sg1": "siede",
+        "sg2": "siedest",
+        "sg3": "siedet",
+        "pl1": "sieden",
+        "pl2": "siedet",
+        "pl3": "sieden"
+      }
+    }
   },
   "bean": {
     "text": "Bohne",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bohne",
+      "plural": "Bohnen"
+    }
   },
   "corn": {
     "text": "Mais",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Maises",
+      "plural": null
+    }
   },
   "nut": {
     "text": "Nuss",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Nuss",
+      "plural": "Nüsse"
+    }
   },
   "grape": {
     "text": "Traube",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Traube",
+      "plural": "Trauben"
+    }
   },
   "strawberry": {
     "text": "Erdbeere",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Erdbeere",
+      "plural": "Erdbeeren"
+    }
   },
   "cucumber": {
     "text": "Gurke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gurke",
+      "plural": "Gurken"
+    }
   },
   "cabbage": {
     "text": "Kohl",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Kohles",
+        "Kohls"
+      ],
+      "plural": null
+    }
   },
   "yogurt": {
     "text": "Joghurt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Joghurts",
+      "plural": "Joghurts"
+    }
   },
   "steak": {
     "text": "Steak",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Steaks",
+      "plural": "Steaks"
+    }
   },
   "burger": {
     "text": "Burger",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Burgers",
+      "plural": "Burger"
+    }
   },
   "pie": {
     "text": "Pastete",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Pastete",
+      "plural": "Pasteten"
+    }
   },
   "cookie": {
     "text": "Keks",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kekses",
+      "plural": "Kekse"
+    }
   },
   "candy": {
     "text": "Bonbon",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Bonbons",
+      "plural": "Bonbons"
+    }
   },
   "keyboard": {
     "text": "Tastatur",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tastatur",
+      "plural": "Tastaturen"
+    }
   },
   "signal": {
     "text": "Signal",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Signals",
+      "plural": "Signale"
+    }
   },
   "to_click": {
-    "text": "klicken"
+    "text": "klicken",
+    "forms": {
+      "present": {
+        "sg1": "klicke",
+        "sg2": "klickst",
+        "sg3": "klickt",
+        "pl1": "klicken",
+        "pl2": "klickt",
+        "pl3": "klicken"
+      }
+    }
   },
   "to_print": {
-    "text": "drucken"
+    "text": "drucken",
+    "forms": {
+      "present": {
+        "sg1": "drucke",
+        "sg2": "druckst",
+        "sg3": "druckt",
+        "pl1": "drucken",
+        "pl2": "druckt",
+        "pl3": "drucken"
+      }
+    }
   },
   "to_delete": {
-    "text": "löschen"
+    "text": "löschen",
+    "forms": {
+      "present": {
+        "sg1": "lösche",
+        "sg2": "löschst",
+        "sg3": "löscht",
+        "pl1": "löschen",
+        "pl2": "löscht",
+        "pl3": "löschen"
+      }
+    }
   },
   "to_install": {
-    "text": "installieren"
+    "text": "installieren",
+    "forms": {
+      "present": {
+        "sg1": "installiere",
+        "sg2": "installierst",
+        "sg3": "installiert",
+        "pl1": "installieren",
+        "pl2": "installiert",
+        "pl3": "installieren"
+      }
+    }
   },
   "printer": {
     "text": "Drucker",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Druckers",
+      "plural": "Drucker"
+    }
   },
   "headphones": {
     "text": "Kopfhörer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kopfhörers",
+      "plural": "Kopfhörer"
+    }
   },
   "employer": {
     "text": "Arbeitgeber",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Arbeitgebers",
+      "plural": "Arbeitgeber"
+    }
   },
   "profession": {
     "text": "Beruf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Berufes",
+        "Berufs"
+      ],
+      "plural": "Berufe"
+    }
   },
   "to_quit": {
-    "text": "kündigen"
+    "text": "kündigen",
+    "forms": {
+      "present": {
+        "sg1": "kündige",
+        "sg2": "kündigst",
+        "sg3": "kündigt",
+        "pl1": "kündigen",
+        "pl2": "kündigt",
+        "pl3": "kündigen"
+      }
+    }
   },
   "conference": {
     "text": "Konferenz",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Konferenz",
+      "plural": "Konferenzen"
+    }
   },
   "task": {
     "text": "Aufgabe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Aufgabe",
+      "plural": "Aufgaben"
+    }
   },
   "responsibility": {
     "text": "Verantwortung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Verantwortung",
+      "plural": null
+    }
   },
   "to_shave": {
-    "text": "sich rasieren"
+    "text": "sich rasieren",
+    "forms": {
+      "present": {
+        "sg1": "rasiere mich",
+        "sg2": "rasierst dich",
+        "sg3": "rasiert sich",
+        "pl1": "rasieren uns",
+        "pl2": "rasiert euch",
+        "pl3": "rasieren sich"
+      }
+    }
   },
   "cancer": {
     "text": "Krebs",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Krebses",
+      "plural": null
+    }
   },
   "disease": {
     "text": "Krankheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Krankheit",
+      "plural": "Krankheiten"
+    }
   },
   "treatment": {
     "text": "Behandlung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Behandlung",
+      "plural": "Behandlungen"
+    }
   },
   "patient": {
     "text": "Patient",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Patienten",
+      "plural": "Patienten"
+    }
   },
   "drug": {
     "text": "Droge",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Droge",
+      "plural": "Drogen"
+    }
   },
   "care": {
     "text": "Pflege",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Pflege",
+      "plural": null
+    }
   },
   "vaccine": {
     "text": "Impfstoff",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Impfstoffes",
+        "Impfstoffs"
+      ],
+      "plural": "Impfstoffe"
+    }
   },
   "vitamin": {
     "text": "Vitamin",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Vitamins",
+      "plural": "Vitamine"
+    }
   },
   "mask": {
     "text": "Maske",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Maske",
+      "plural": "Masken"
+    }
   },
   "diet": {
     "text": "Diät",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Diät",
+      "plural": "Diäten"
+    }
   },
   "to_bleed": {
-    "text": "bluten"
+    "text": "bluten",
+    "forms": {
+      "present": {
+        "sg1": "blute",
+        "sg2": "blutest",
+        "sg3": "blutet",
+        "pl1": "bluten",
+        "pl2": "blutet",
+        "pl3": "bluten"
+      }
+    }
   },
   "to_sneeze": {
-    "text": "niesen"
+    "text": "niesen",
+    "forms": {
+      "present": {
+        "sg1": "niese",
+        "sg2": "niest",
+        "sg3": "niest",
+        "pl1": "niesen",
+        "pl2": "niest",
+        "pl3": "niesen"
+      }
+    }
   },
   "abortion": {
     "text": "Abtreibung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Abtreibung",
+      "plural": "Abtreibungen"
+    }
   },
   "elbow": {
     "text": "Ellbogen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ellbogens",
+      "plural": "Ellbogen"
+    }
   },
   "wrist": {
     "text": "Handgelenk",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Handgelenkes",
+        "Handgelenks"
+      ],
+      "plural": "Handgelenke"
+    }
   },
   "ankle": {
     "text": "Knöchel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Knöchels",
+      "plural": "Knöchel"
+    }
   },
   "thumb": {
     "text": "Daumen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Daumens",
+      "plural": "Daumen"
+    }
   },
   "cheek": {
     "text": "Wange",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wange",
+      "plural": "Wangen"
+    }
   },
   "chin": {
     "text": "Kinn",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Kinnes",
+        "Kinns"
+      ],
+      "plural": "Kinne"
+    }
   },
   "forehead": {
     "text": "Stirn",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stirn",
+      "plural": "Stirnen"
+    }
   },
   "breast": {
     "text": "Brust",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Brust",
+      "plural": "Brüste"
+    }
   },
   "breath": {
     "text": "Atem",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Atems",
+      "plural": null
+    }
   },
   "sleep": {
     "text": "Schlaf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Schlafes",
+        "Schlafs"
+      ],
+      "plural": null
+    }
   },
   "gas": {
     "text": "Benzin",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Benzins",
+      "plural": null
+    }
   },
   "vocabulary": {
     "text": "Wortschatz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Wortschatzes",
+      "plural": null
+    }
   },
   "pencil": {
     "text": "Bleistift",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bleistiftes",
+        "Bleistifts"
+      ],
+      "plural": "Bleistifte"
+    }
   },
   "notebook": {
     "text": "Heft",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Heftes",
+        "Hefts"
+      ],
+      "plural": "Hefte"
+    }
   },
   "dictionary": {
     "text": "Wörterbuch",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Wörterbuches",
+        "Wörterbuchs"
+      ],
+      "plural": "Wörterbücher"
+    }
   },
   "grammar": {
     "text": "Grammatik",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Grammatik",
+      "plural": "Grammatiken"
+    }
   },
   "to_practice": {
-    "text": "üben"
+    "text": "üben",
+    "forms": {
+      "present": {
+        "sg1": "übe",
+        "sg2": "übst",
+        "sg3": "übt",
+        "pl1": "üben",
+        "pl2": "übt",
+        "pl3": "üben"
+      }
+    }
   },
   "to_graduate": {
-    "text": "den Abschluss machen"
+    "text": "den Abschluss machen",
+    "forms": {
+      "present": {
+        "sg1": "mache den Abschluss",
+        "sg2": "machst den Abschluss",
+        "sg3": "macht den Abschluss",
+        "pl1": "machen den Abschluss",
+        "pl2": "macht den Abschluss",
+        "pl3": "machen den Abschluss"
+      }
+    }
   },
   "guy": {
     "text": "Typ",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Typs",
+        "Typen"
+      ],
+      "plural": "Typen"
+    }
   },
   "lady": {
     "text": "Dame",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Dame",
+      "plural": "Damen"
+    }
   },
   "sir": {
     "text": "Herr",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Herrn",
+      "plural": "Herren"
+    }
   },
   "member": {
     "text": "Mitglied",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Mitgliedes",
+        "Mitglieds"
+      ],
+      "plural": "Mitglieder"
+    }
   },
   "fan": {
     "text": "Fan",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Fans",
+      "plural": "Fans"
+    }
   },
   "user": {
     "text": "Nutzer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Nutzers",
+      "plural": "Nutzer"
+    }
   },
   "owner": {
     "text": "Besitzer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Besitzers",
+      "plural": "Besitzer"
+    }
   },
   "reader": {
     "text": "Leser",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Lesers",
+      "plural": "Leser"
+    }
   },
   "consumer": {
     "text": "Verbraucher",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Verbrauchers",
+      "plural": "Verbraucher"
+    }
   },
   "citizen": {
     "text": "Bürger",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Bürgers",
+      "plural": "Bürger"
+    }
   },
   "resident": {
     "text": "Einwohner",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Einwohners",
+      "plural": "Einwohner"
+    }
   },
   "voter": {
     "text": "Wähler",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Wählers",
+      "plural": "Wähler"
+    }
   },
   "participant": {
     "text": "Teilnehmer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Teilnehmers",
+      "plural": "Teilnehmer"
+    }
   },
   "winner": {
     "text": "Gewinner",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Gewinners",
+      "plural": "Gewinner"
+    }
   },
   "speaker": {
     "text": "Redner",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Redners",
+      "plural": "Redner"
+    }
   },
   "investor": {
     "text": "Investor",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Investors",
+      "plural": "Investoren"
+    }
   },
   "miss": {
     "text": "Fräulein",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Fräuleins",
+      "plural": "Fräulein"
+    }
   },
   "host": {
     "text": "Gastgeber",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Gastgebers",
+      "plural": "Gastgeber"
+    }
   },
   "university": {
     "text": "Universität",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Universität",
+      "plural": "Universitäten"
+    }
   },
   "college": {
     "text": "Hochschule",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Hochschule",
+      "plural": "Hochschulen"
+    }
   },
   "education": {
     "text": "Bildung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bildung",
+      "plural": null
+    }
   },
   "class": {
     "text": "Klasse",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Klasse",
+      "plural": "Klassen"
+    }
   },
   "study": {
     "text": "Studium",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Studiums",
+      "plural": "Studien"
+    }
   },
   "learning": {
     "text": "Lernen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Lernens",
+      "plural": null
+    }
   },
   "teaching": {
     "text": "Unterricht",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Unterrichtes",
+        "Unterrichts"
+      ],
+      "plural": null
+    }
   },
   "reading": {
     "text": "Lesen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Lesens",
+      "plural": null
+    }
   },
   "writing": {
     "text": "Schreiben",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Schreibens",
+      "plural": null
+    }
   },
   "educational": {
     "text": "pädagogisch"
@@ -4379,27 +5164,50 @@
   "subject": {
     "text": "Fach",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Faches",
+        "Fachs"
+      ],
+      "plural": "Fächer"
+    }
   },
   "career": {
     "text": "Karriere",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Karriere",
+      "plural": "Karrieren"
+    }
   },
   "position": {
     "text": "Stelle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stelle",
+      "plural": "Stellen"
+    }
   },
   "opportunity": {
     "text": "Gelegenheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gelegenheit",
+      "plural": "Gelegenheiten"
+    }
   },
   "skill": {
     "text": "Fähigkeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Fähigkeit",
+      "plural": "Fähigkeiten"
+    }
   },
   "professional": {
     "text": "professionell"
@@ -4407,112 +5215,233 @@
   "plan": {
     "text": "Plan",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Planes",
+        "Plans"
+      ],
+      "plural": "Pläne"
+    }
   },
   "purpose": {
     "text": "Zweck",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Zweckes",
+        "Zwecks"
+      ],
+      "plural": "Zwecke"
+    }
   },
   "effort": {
     "text": "Mühe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mühe",
+      "plural": null
+    }
   },
   "practice": {
     "text": "Praxis",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Praxis",
+      "plural": null
+    }
   },
   "target": {
     "text": "Ziel",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Zieles",
+        "Ziels"
+      ],
+      "plural": "Ziele"
+    }
   },
   "living": {
     "text": "Lebensunterhalt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Lebensunterhaltes",
+        "Lebensunterhalts"
+      ],
+      "plural": null
+    }
   },
   "business": {
     "text": "Geschäft",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Geschäftes",
+        "Geschäfts"
+      ],
+      "plural": "Geschäfte"
+    }
   },
   "firm": {
     "text": "Firma",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Firma",
+      "plural": "Firmen"
+    }
   },
   "corporation": {
     "text": "Konzern",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Konzernes",
+        "Konzerns"
+      ],
+      "plural": "Konzerne"
+    }
   },
   "industry": {
     "text": "Industrie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Industrie",
+      "plural": "Industrien"
+    }
   },
   "organization": {
     "text": "Organisation",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Organisation",
+      "plural": "Organisationen"
+    }
   },
   "management": {
     "text": "Geschäftsführung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Geschäftsführung",
+      "plural": null
+    }
   },
   "sector": {
     "text": "Sektor",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Sektors",
+      "plural": "Sektoren"
+    }
   },
   "program": {
     "text": "Programm",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Programmes",
+        "Programms"
+      ],
+      "plural": "Programme"
+    }
   },
   "system": {
     "text": "System",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Systems",
+      "plural": "Systeme"
+    }
   },
   "service": {
     "text": "Dienstleistung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Dienstleistung",
+      "plural": "Dienstleistungen"
+    }
   },
   "product": {
     "text": "Produkt",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Produktes",
+        "Produkts"
+      ],
+      "plural": "Produkte"
+    }
   },
   "production": {
     "text": "Produktion",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Produktion",
+      "plural": null
+    }
   },
   "construction": {
     "text": "Bau",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Baues",
+        "Baus"
+      ],
+      "plural": null
+    }
   },
   "percent": {
     "text": "Prozent",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Prozentes",
+        "Prozents"
+      ],
+      "plural": "Prozente"
+    }
   },
   "percentage": {
     "text": "Prozentsatz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Prozentsatzes",
+      "plural": "Prozentsätze"
+    }
   },
   "amount": {
     "text": "Betrag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Betrages",
+        "Betrags"
+      ],
+      "plural": "Beträge"
+    }
   },
   "average": {
     "text": "durchschnittlich"
@@ -4523,127 +5452,251 @@
   "rate": {
     "text": "Rate",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rate",
+      "plural": "Raten"
+    }
   },
   "value": {
     "text": "Wert",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Wertes",
+        "Werts"
+      ],
+      "plural": "Werte"
+    }
   },
   "cost": {
     "text": "Kosten",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kosten",
+      "plural": null
+    }
   },
   "dollar": {
     "text": "Dollar",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Dollars",
+      "plural": [
+        "Dollars",
+        "Dollar"
+      ]
+    }
   },
   "pound": {
     "text": "Pfund",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Pfundes",
+        "Pfunds"
+      ],
+      "plural": "Pfunde"
+    }
   },
   "increase": {
     "text": "Erhöhung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Erhöhung",
+      "plural": "Erhöhungen"
+    }
   },
   "growth": {
     "text": "Wachstum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Wachstums",
+      "plural": null
+    }
   },
   "risk": {
     "text": "Risiko",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Risikos",
+      "plural": [
+        "Risiken",
+        "Risikos"
+      ]
+    }
   },
   "benefit": {
     "text": "Nutzen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Nutzens",
+      "plural": null
+    }
   },
   "deal": {
     "text": "Abmachung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Abmachung",
+      "plural": "Abmachungen"
+    }
   },
   "mile": {
     "text": "Meile",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Meile",
+      "plural": "Meilen"
+    }
   },
   "inch": {
     "text": "Zoll",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Zolles",
+        "Zolls"
+      ],
+      "plural": "Zoll"
+    }
   },
   "mean": {
     "text": "Mittelwert",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Mittelwertes",
+        "Mittelwerts"
+      ],
+      "plural": "Mittelwerte"
+    }
   },
   "result": {
     "text": "Ergebnis",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Ergebnisses",
+      "plural": "Ergebnisse"
+    }
   },
   "development": {
     "text": "Entwicklung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Entwicklung",
+      "plural": "Entwicklungen"
+    }
   },
   "improvement": {
     "text": "Verbesserung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Verbesserung",
+      "plural": "Verbesserungen"
+    }
   },
   "progress": {
     "text": "Fortschritt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Fortschrittes",
+        "Fortschritts"
+      ],
+      "plural": "Fortschritte"
+    }
   },
   "performance": {
     "text": "Leistung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Leistung",
+      "plural": "Leistungen"
+    }
   },
   "advantage": {
     "text": "Vorteil",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Vorteiles",
+        "Vorteils"
+      ],
+      "plural": "Vorteile"
+    }
   },
   "demand": {
     "text": "Nachfrage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Nachfrage",
+      "plural": null
+    }
   },
   "supply": {
     "text": "Versorgung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Versorgung",
+      "plural": null
+    }
   },
   "resource": {
     "text": "Ressource",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ressource",
+      "plural": "Ressourcen"
+    }
   },
   "standard": {
     "text": "Standard",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Standards",
+      "plural": "Standards"
+    }
   },
   "quality": {
     "text": "Qualität",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Qualität",
+      "plural": null
+    }
   },
   "status": {
     "text": "Status",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Status",
+      "plural": "Status"
+    }
   },
   "potential": {
     "text": "potenziell"
@@ -4651,52 +5704,171 @@
   "requirement": {
     "text": "Anforderung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Anforderung",
+      "plural": "Anforderungen"
+    }
   },
   "commitment": {
     "text": "Verpflichtung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Verpflichtung",
+      "plural": "Verpflichtungen"
+    }
   },
   "contribution": {
     "text": "Beitrag",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Beitrages",
+        "Beitrags"
+      ],
+      "plural": "Beiträge"
+    }
   },
   "to_operate": {
-    "text": "betreiben"
+    "text": "betreiben",
+    "forms": {
+      "present": {
+        "sg1": "betreibe",
+        "sg2": "betreibst",
+        "sg3": "betreibt",
+        "pl1": "betreiben",
+        "pl2": "betreibt",
+        "pl3": "betreiben"
+      }
+    }
   },
   "to_organize": {
-    "text": "organisieren"
+    "text": "organisieren",
+    "forms": {
+      "present": {
+        "sg1": "organisiere",
+        "sg2": "organisierst",
+        "sg3": "organisiert",
+        "pl1": "organisieren",
+        "pl2": "organisiert",
+        "pl3": "organisieren"
+      }
+    }
   },
   "to_perform": {
-    "text": "auftreten"
+    "text": "auftreten",
+    "forms": {
+      "present": {
+        "sg1": "trete auf",
+        "sg2": "trittst auf",
+        "sg3": "tritt auf",
+        "pl1": "treten auf",
+        "pl2": "tretet auf",
+        "pl3": "treten auf"
+      }
+    }
   },
   "to_complete": {
-    "text": "vervollständigen"
+    "text": "vervollständigen",
+    "forms": {
+      "present": {
+        "sg1": "vervollständige",
+        "sg2": "vervollständigst",
+        "sg3": "vervollständigt",
+        "pl1": "vervollständigen",
+        "pl2": "vervollständigt",
+        "pl3": "vervollständigen"
+      }
+    }
   },
   "to_achieve": {
-    "text": "erreichen"
+    "text": "erreichen",
+    "forms": {
+      "present": {
+        "sg1": "erreiche",
+        "sg2": "erreichst",
+        "sg3": "erreicht",
+        "pl1": "erreichen",
+        "pl2": "erreicht",
+        "pl3": "erreichen"
+      }
+    }
   },
   "to_attend": {
-    "text": "teilnehmen"
+    "text": "teilnehmen",
+    "forms": {
+      "present": {
+        "sg1": "nehme teil",
+        "sg2": "nimmst teil",
+        "sg3": "nimmt teil",
+        "pl1": "nehmen teil",
+        "pl2": "nehmt teil",
+        "pl3": "nehmen teil"
+      }
+    }
   },
   "to_fire": {
-    "text": "entlassen"
+    "text": "entlassen",
+    "forms": {
+      "present": {
+        "sg1": "entlasse",
+        "sg2": "entlässt",
+        "sg3": "entlässt",
+        "pl1": "entlassen",
+        "pl2": "entlasst",
+        "pl3": "entlassen"
+      }
+    }
   },
   "to_establish": {
-    "text": "gründen"
+    "text": "gründen",
+    "forms": {
+      "present": {
+        "sg1": "gründe",
+        "sg2": "gründest",
+        "sg3": "gründet",
+        "pl1": "gründen",
+        "pl2": "gründet",
+        "pl3": "gründen"
+      }
+    }
   },
   "to_maintain": {
-    "text": "aufrechterhalten"
+    "text": "aufrechterhalten",
+    "forms": {
+      "present": {
+        "sg1": "erhalte aufrecht",
+        "sg2": "erhältst aufrecht",
+        "sg3": "erhält aufrecht",
+        "pl1": "erhalten aufrecht",
+        "pl2": "erhaltet aufrecht",
+        "pl3": "erhalten aufrecht"
+      }
+    }
   },
   "to_launch": {
-    "text": "auf den Markt bringen"
+    "text": "auf den Markt bringen",
+    "forms": {
+      "present": {
+        "sg1": "bringe auf den Markt",
+        "sg2": "bringst auf den Markt",
+        "sg3": "bringt auf den Markt",
+        "pl1": "bringen auf den Markt",
+        "pl2": "bringt auf den Markt",
+        "pl3": "bringen auf den Markt"
+      }
+    }
   },
   "economy": {
     "text": "Wirtschaft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wirtschaft",
+      "plural": null
+    }
   },
   "economic": {
     "text": "wirtschaftlich"
@@ -4707,102 +5879,200 @@
   "trade": {
     "text": "Handel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Handels",
+      "plural": null
+    }
   },
   "stock": {
     "text": "Aktie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Aktie",
+      "plural": "Aktien"
+    }
   },
   "credit": {
     "text": "Kredit",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Kredites",
+        "Kredits"
+      ],
+      "plural": "Kredite"
+    }
   },
   "income": {
     "text": "Einkommen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Einkommens",
+      "plural": "Einkommen"
+    }
   },
   "investment": {
     "text": "Investition",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Investition",
+      "plural": "Investitionen"
+    }
   },
   "debt": {
     "text": "Schulden",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Schulden",
+      "plural": null
+    }
   },
   "sales": {
     "text": "Verkauf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Verkaufes",
+        "Verkaufs"
+      ],
+      "plural": "Verkäufe"
+    }
   },
   "revenue": {
     "text": "Umsatz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Umsatzes",
+      "plural": "Umsätze"
+    }
   },
   "fund": {
     "text": "Fonds",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Fonds",
+      "plural": "Fonds"
+    }
   },
   "capital": {
     "text": "Kapital",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Kapitals",
+      "plural": null
+    }
   },
   "share": {
     "text": "Anteil",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Anteiles",
+        "Anteils"
+      ],
+      "plural": "Anteile"
+    }
   },
   "property": {
     "text": "Eigentum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Eigentumes",
+        "Eigentums"
+      ],
+      "plural": null
+    }
   },
   "estate": {
     "text": "Anwesen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Anwesens",
+      "plural": "Anwesen"
+    }
   },
   "application": {
     "text": "Bewerbung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bewerbung",
+      "plural": "Bewerbungen"
+    }
   },
   "request": {
     "text": "Anfrage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Anfrage",
+      "plural": "Anfragen"
+    }
   },
   "offer": {
     "text": "Angebot",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Angebotes",
+        "Angebots"
+      ],
+      "plural": "Angebote"
+    }
   },
   "package": {
     "text": "Paket",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Paketes",
+        "Pakets"
+      ],
+      "plural": "Pakete"
+    }
   },
   "item": {
     "text": "Artikel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Artikels",
+      "plural": "Artikel"
+    }
   },
   "sample": {
     "text": "Probe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Probe",
+      "plural": "Proben"
+    }
   },
   "labor": {
     "text": "Arbeitskraft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Arbeitskraft",
+      "plural": "Arbeitskräfte"
+    }
   },
   "successful": {
     "text": "erfolgreich"
@@ -4819,42 +6089,74 @@
   "relative": {
     "text": "Verwandter",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Verwandten",
+      "plural": "Verwandten"
+    }
   },
   "twin": {
     "text": "Zwilling",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Zwillings",
+      "plural": "Zwillinge"
+    }
   },
   "nephew": {
     "text": "Neffe",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Neffen",
+      "plural": "Neffen"
+    }
   },
   "niece": {
     "text": "Nichte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Nichte",
+      "plural": "Nichten"
+    }
   },
   "teenager": {
     "text": "Teenager",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Teenagers",
+      "plural": "Teenager"
+    }
   },
   "immigrant": {
     "text": "Einwanderer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Einwanderers",
+      "plural": "Einwanderer"
+    }
   },
   "youth": {
     "text": "Jugend",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Jugend",
+      "plural": null
+    }
   },
   "individual": {
     "text": "Individuum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Individuums",
+      "plural": "Individuen"
+    }
   },
   "human": {
     "text": "menschlich"
@@ -4862,668 +6164,1355 @@
   "self": {
     "text": "Selbst",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Selbst",
+      "plural": null
+    }
   },
   "being": {
     "text": "Wesen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Wesens",
+      "plural": "Wesen"
+    }
   },
   "daddy": {
     "text": "Papi",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Papis",
+      "plural": "Papis"
+    }
   },
   "writer": {
     "text": "Schriftsteller",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schriftstellers",
+      "plural": "Schriftsteller"
+    }
   },
   "author": {
     "text": "Autor",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Autors",
+      "plural": "Autoren"
+    }
   },
   "editor": {
     "text": "Redakteur",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Redakteurs",
+      "plural": "Redakteure"
+    }
   },
   "reporter": {
     "text": "Reporter",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Reporters",
+      "plural": "Reporter"
+    }
   },
   "scientist": {
     "text": "Wissenschaftler",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Wissenschaftlers",
+      "plural": "Wissenschaftler"
+    }
   },
   "researcher": {
     "text": "Forscher",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Forschers",
+      "plural": "Forscher"
+    }
   },
   "expert": {
     "text": "Experte",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Experten",
+      "plural": "Experten"
+    }
   },
   "agent": {
     "text": "Agent",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Agenten",
+      "plural": "Agenten"
+    }
   },
   "cop": {
     "text": "Bulle",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Bullen",
+      "plural": "Bullen"
+    }
   },
   "guard": {
     "text": "Wächter",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Wächters",
+      "plural": "Wächter"
+    }
   },
   "critic": {
     "text": "Kritiker",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kritikers",
+      "plural": "Kritiker"
+    }
   },
   "master": {
     "text": "Meister",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Meisters",
+      "plural": "Meister"
+    }
   },
   "president": {
     "text": "Präsident",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Präsidenten",
+      "plural": "Präsidenten"
+    }
   },
   "leader": {
     "text": "Anführer",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Anführers",
+      "plural": "Anführer"
+    }
   },
   "director": {
     "text": "Direktor",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Direktors",
+      "plural": "Direktoren"
+    }
   },
   "official": {
     "text": "Beamter",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Beamten",
+      "plural": "Beamten"
+    }
   },
   "officer": {
     "text": "Offizier",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Offiziers",
+      "plural": "Offiziere"
+    }
   },
   "chief": {
     "text": "Chef",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Chefs",
+      "plural": "Chefs"
+    }
   },
   "captain": {
     "text": "Kapitän",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kapitäns",
+      "plural": "Kapitäne"
+    }
   },
   "minister": {
     "text": "Minister",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ministers",
+      "plural": "Minister"
+    }
   },
   "mayor": {
     "text": "Bürgermeister",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Bürgermeisters",
+      "plural": "Bürgermeister"
+    }
   },
   "chairman": {
     "text": "Vorsitzender",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Vorsitzenden",
+      "plural": "Vorsitzenden"
+    }
   },
   "executive": {
     "text": "Führungskraft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Führungskraft",
+      "plural": "Führungskräfte"
+    }
   },
   "secretary": {
     "text": "Sekretär",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Sekretärs",
+      "plural": "Sekretäre"
+    }
   },
   "candidate": {
     "text": "Kandidat",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kandidaten",
+      "plural": "Kandidaten"
+    }
   },
   "politician": {
     "text": "Politiker",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Politikers",
+      "plural": "Politiker"
+    }
   },
   "king": {
     "text": "König",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Königs",
+      "plural": "Könige"
+    }
   },
   "lord": {
     "text": "Lord",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Lords",
+      "plural": "Lords"
+    }
   },
   "general_n": {
     "text": "General",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Generals",
+      "plural": [
+        "Generale",
+        "Generäle"
+      ]
+    }
   },
   "to_insist": {
-    "text": "bestehen"
+    "text": "bestehen",
+    "forms": {
+      "present": {
+        "sg1": "bestehe",
+        "sg2": "bestehst",
+        "sg3": "besteht",
+        "pl1": "bestehen",
+        "pl2": "besteht",
+        "pl3": "bestehen"
+      }
+    }
   },
   "to_express": {
-    "text": "ausdrücken"
+    "text": "ausdrücken",
+    "forms": {
+      "present": {
+        "sg1": "drücke aus",
+        "sg2": "drückst aus",
+        "sg3": "drückt aus",
+        "pl1": "drücken aus",
+        "pl2": "drückt aus",
+        "pl3": "drücken aus"
+      }
+    }
   },
   "to_declare": {
-    "text": "erklären"
+    "text": "erklären",
+    "forms": {
+      "present": {
+        "sg1": "erkläre",
+        "sg2": "erklärst",
+        "sg3": "erklärt",
+        "pl1": "erklären",
+        "pl2": "erklärt",
+        "pl3": "erklären"
+      }
+    }
   },
   "to_propose": {
-    "text": "vorschlagen"
+    "text": "vorschlagen",
+    "forms": {
+      "present": {
+        "sg1": "schlage vor",
+        "sg2": "schlägst vor",
+        "sg3": "schlägt vor",
+        "pl1": "schlagen vor",
+        "pl2": "schlagt vor",
+        "pl3": "schlagen vor"
+      }
+    }
   },
   "to_recommend": {
-    "text": "empfehlen"
+    "text": "empfehlen",
+    "forms": {
+      "present": {
+        "sg1": "empfehle",
+        "sg2": "empfiehlst",
+        "sg3": "empfiehlt",
+        "pl1": "empfehlen",
+        "pl2": "empfehlt",
+        "pl3": "empfehlen"
+      }
+    }
   },
   "to_excuse": {
-    "text": "entschuldigen"
+    "text": "entschuldigen",
+    "forms": {
+      "present": {
+        "sg1": "entschuldige",
+        "sg2": "entschuldigst",
+        "sg3": "entschuldigt",
+        "pl1": "entschuldigen",
+        "pl2": "entschuldigt",
+        "pl3": "entschuldigen"
+      }
+    }
   },
   "to_blame": {
-    "text": "beschuldigen"
+    "text": "beschuldigen",
+    "forms": {
+      "present": {
+        "sg1": "beschuldige",
+        "sg2": "beschuldigst",
+        "sg3": "beschuldigt",
+        "pl1": "beschuldigen",
+        "pl2": "beschuldigt",
+        "pl3": "beschuldigen"
+      }
+    }
   },
   "to_accuse": {
-    "text": "anklagen"
+    "text": "anklagen",
+    "forms": {
+      "present": {
+        "sg1": "klage an",
+        "sg2": "klagst an",
+        "sg3": "klagt an",
+        "pl1": "klagen an",
+        "pl2": "klagt an",
+        "pl3": "klagen an"
+      }
+    }
   },
   "to_convince": {
-    "text": "überzeugen"
+    "text": "überzeugen",
+    "forms": {
+      "present": {
+        "sg1": "überzeuge",
+        "sg2": "überzeugst",
+        "sg3": "überzeugt",
+        "pl1": "überzeugen",
+        "pl2": "überzeugt",
+        "pl3": "überzeugen"
+      }
+    }
   },
   "to_comment": {
-    "text": "kommentieren"
+    "text": "kommentieren",
+    "forms": {
+      "present": {
+        "sg1": "kommentiere",
+        "sg2": "kommentierst",
+        "sg3": "kommentiert",
+        "pl1": "kommentieren",
+        "pl2": "kommentiert",
+        "pl3": "kommentieren"
+      }
+    }
   },
   "to_question": {
-    "text": "befragen"
+    "text": "befragen",
+    "forms": {
+      "present": {
+        "sg1": "befrage",
+        "sg2": "befragst",
+        "sg3": "befragt",
+        "pl1": "befragen",
+        "pl2": "befragt",
+        "pl3": "befragen"
+      }
+    }
   },
   "to_cite": {
-    "text": "zitieren"
+    "text": "zitieren",
+    "forms": {
+      "present": {
+        "sg1": "zitiere",
+        "sg2": "zitierst",
+        "sg3": "zitiert",
+        "pl1": "zitieren",
+        "pl2": "zitiert",
+        "pl3": "zitieren"
+      }
+    }
   },
   "generation": {
     "text": "Generation",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Generation",
+      "plural": "Generationen"
+    }
   },
   "crowd": {
     "text": "Menschenmenge",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Menschenmenge",
+      "plural": "Menschenmengen"
+    }
   },
   "troop": {
     "text": "Truppe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Truppe",
+      "plural": "Truppen"
+    }
   },
   "crew": {
     "text": "Besatzung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Besatzung",
+      "plural": "Besatzungen"
+    }
   },
   "staff": {
     "text": "Personal",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Personals",
+      "plural": null
+    }
   },
   "minority": {
     "text": "Minderheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Minderheit",
+      "plural": "Minderheiten"
+    }
   },
   "majority": {
     "text": "Mehrheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mehrheit",
+      "plural": null
+    }
   },
   "population": {
     "text": "Bevölkerung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bevölkerung",
+      "plural": null
+    }
   },
   "community": {
     "text": "Gemeinschaft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gemeinschaft",
+      "plural": "Gemeinschaften"
+    }
   },
   "society": {
     "text": "Gesellschaft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gesellschaft",
+      "plural": "Gesellschaften"
+    }
   },
   "public_n": {
     "text": "Öffentlichkeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Öffentlichkeit",
+      "plural": null
+    }
   },
   "folk": {
     "text": "Volk",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Volkes",
+        "Volks"
+      ],
+      "plural": "Völker"
+    }
   },
   "enemy": {
     "text": "Feind",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Feindes",
+        "Feinds"
+      ],
+      "plural": "Feinde"
+    }
   },
   "hero": {
     "text": "Held",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Helden",
+      "plural": "Helden"
+    }
   },
   "association": {
     "text": "Verein",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Vereines",
+        "Vereins"
+      ],
+      "plural": "Vereine"
+    }
   },
   "panel": {
     "text": "Podium",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Podiums",
+      "plural": "Podien"
+    }
   },
   "call": {
     "text": "Anruf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Anrufes",
+        "Anrufs"
+      ],
+      "plural": "Anrufe"
+    }
   },
   "talk": {
     "text": "Gespräch",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Gespräches",
+        "Gesprächs"
+      ],
+      "plural": "Gespräche"
+    }
   },
   "conversation": {
     "text": "Unterhaltung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Unterhaltung",
+      "plural": "Unterhaltungen"
+    }
   },
   "discussion": {
     "text": "Diskussion",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Diskussion",
+      "plural": "Diskussionen"
+    }
   },
   "debate": {
     "text": "Debatte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Debatte",
+      "plural": "Debatten"
+    }
   },
   "statement": {
     "text": "Aussage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Aussage",
+      "plural": "Aussagen"
+    }
   },
   "expression": {
     "text": "Ausdruck",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Ausdruckes",
+        "Ausdrucks"
+      ],
+      "plural": "Ausdrücke"
+    }
   },
   "explanation": {
     "text": "Erklärung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Erklärung",
+      "plural": "Erklärungen"
+    }
   },
   "instruction": {
     "text": "Anweisung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Anweisung",
+      "plural": "Anweisungen"
+    }
   },
   "advice": {
     "text": "Rat",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rates",
+        "Rats"
+      ],
+      "plural": null
+    }
   },
   "promise": {
     "text": "Versprechen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Versprechens",
+      "plural": "Versprechen"
+    }
   },
   "claim": {
     "text": "Behauptung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Behauptung",
+      "plural": "Behauptungen"
+    }
   },
   "agreement": {
     "text": "Vereinbarung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Vereinbarung",
+      "plural": "Vereinbarungen"
+    }
   },
   "joke": {
     "text": "Witz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Witzes",
+      "plural": "Witze"
+    }
   },
   "note": {
     "text": "Notiz",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Notiz",
+      "plural": "Notizen"
+    }
   },
   "contact": {
     "text": "Kontakt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Kontaktes",
+        "Kontakts"
+      ],
+      "plural": "Kontakte"
+    }
   },
   "connection": {
     "text": "Verbindung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Verbindung",
+      "plural": "Verbindungen"
+    }
   },
   "communication": {
     "text": "Kommunikation",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kommunikation",
+      "plural": null
+    }
   },
   "relation": {
     "text": "Beziehung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Beziehung",
+      "plural": "Beziehungen"
+    }
   },
   "interaction": {
     "text": "Wechselwirkung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wechselwirkung",
+      "plural": "Wechselwirkungen"
+    }
   },
   "access": {
     "text": "Zugang",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Zuganges",
+        "Zugangs"
+      ],
+      "plural": null
+    }
   },
   "support": {
     "text": "Unterstützung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Unterstützung",
+      "plural": null
+    }
   },
   "help": {
     "text": "Hilfe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Hilfe",
+      "plural": null
+    }
   },
   "report": {
     "text": "Bericht",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Berichtes",
+        "Berichts"
+      ],
+      "plural": "Berichte"
+    }
   },
   "record": {
     "text": "Aufzeichnung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Aufzeichnung",
+      "plural": "Aufzeichnungen"
+    }
   },
   "list": {
     "text": "Liste",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Liste",
+      "plural": "Listen"
+    }
   },
   "sign": {
     "text": "Zeichen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Zeichens",
+      "plural": "Zeichen"
+    }
   },
   "sound": {
     "text": "Klang",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Klanges",
+        "Klangs"
+      ],
+      "plural": "Klänge"
+    }
   },
   "reference": {
     "text": "Referenz",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Referenz",
+      "plural": "Referenzen"
+    }
   },
   "coverage": {
     "text": "Berichterstattung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Berichterstattung",
+      "plural": null
+    }
   },
   "aid": {
     "text": "Beihilfe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Beihilfe",
+      "plural": null
+    }
   },
   "photograph": {
     "text": "Fotografie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Fotografie",
+      "plural": "Fotografien"
+    }
   },
   "tv": {
     "text": "Fernseher",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Fernsehers",
+      "plural": "Fernseher"
+    }
   },
   "episode": {
     "text": "Folge",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Folge",
+      "plural": "Folgen"
+    }
   },
   "scene": {
     "text": "Szene",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Szene",
+      "plural": "Szenen"
+    }
   },
   "stage": {
     "text": "Bühne",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bühne",
+      "plural": "Bühnen"
+    }
   },
   "play": {
     "text": "Theaterstück",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Theaterstückes",
+        "Theaterstücks"
+      ],
+      "plural": "Theaterstücke"
+    }
   },
   "studio": {
     "text": "Studio",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Studios",
+      "plural": "Studios"
+    }
   },
   "media": {
     "text": "Medien",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Medien",
+      "plural": null
+    }
   },
   "press": {
     "text": "Presse",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Presse",
+      "plural": null
+    }
   },
   "newspaper": {
     "text": "Zeitung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Zeitung",
+      "plural": "Zeitungen"
+    }
   },
   "magazine": {
     "text": "Zeitschrift",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Zeitschrift",
+      "plural": "Zeitschriften"
+    }
   },
   "journal": {
     "text": "Fachzeitschrift",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Fachzeitschrift",
+      "plural": "Fachzeitschriften"
+    }
   },
   "article": {
     "text": "Artikel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Artikels",
+      "plural": "Artikel"
+    }
   },
   "page": {
     "text": "Seite",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Seite",
+      "plural": "Seiten"
+    }
   },
   "text": {
     "text": "Text",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Textes",
+        "Texts"
+      ],
+      "plural": "Texte"
+    }
   },
   "title": {
     "text": "Titel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Titels",
+      "plural": "Titel"
+    }
   },
   "chapter": {
     "text": "Kapitel",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Kapitels",
+      "plural": "Kapitel"
+    }
   },
   "novel": {
     "text": "Roman",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Romans",
+      "plural": "Romane"
+    }
   },
   "literature": {
     "text": "Literatur",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Literatur",
+      "plural": null
+    }
   },
   "blog": {
     "text": "Blog",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Blogs",
+      "plural": "Blogs"
+    }
   },
   "post": {
     "text": "Posting",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Postings",
+      "plural": "Postings"
+    }
   },
   "comment": {
     "text": "Kommentar",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kommentars",
+      "plural": "Kommentare"
+    }
   },
   "image": {
     "text": "Abbildung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Abbildung",
+      "plural": "Abbildungen"
+    }
   },
   "album": {
     "text": "Album",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Albums",
+      "plural": "Alben"
+    }
   },
   "review": {
     "text": "Rezension",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rezension",
+      "plural": "Rezensionen"
+    }
   },
   "content": {
     "text": "Inhalt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Inhaltes",
+        "Inhalts"
+      ],
+      "plural": "Inhalte"
+    }
   },
   "ad": {
     "text": "Anzeige",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Anzeige",
+      "plural": "Anzeigen"
+    }
   },
   "center": {
     "text": "Zentrum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Zentrums",
+      "plural": "Zentren"
+    }
   },
   "site": {
     "text": "Stätte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stätte",
+      "plural": "Stätten"
+    }
   },
   "space": {
     "text": "Raum",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Raumes",
+        "Raums"
+      ],
+      "plural": "Räume"
+    }
   },
   "ground": {
     "text": "Boden",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Bodens",
+      "plural": "Böden"
+    }
   },
   "location": {
     "text": "Standort",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Standortes",
+        "Standorts"
+      ],
+      "plural": "Standorte"
+    }
   },
   "camp": {
     "text": "Lager",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Lagers",
+      "plural": "Lager"
+    }
   },
   "farm": {
     "text": "Bauernhof",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bauernhofes",
+        "Bauernhofs"
+      ],
+      "plural": "Bauernhöfe"
+    }
   },
   "yard": {
     "text": "Hof",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Hofes",
+        "Hofs"
+      ],
+      "plural": "Höfe"
+    }
   },
   "spot": {
     "text": "Fleck",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Fleckes",
+        "Flecks"
+      ],
+      "plural": "Flecke"
+    }
   },
   "setting": {
     "text": "Umgebung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Umgebung",
+      "plural": "Umgebungen"
+    }
   },
   "zone": {
     "text": "Zone",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Zone",
+      "plural": "Zonen"
+    }
   },
   "band": {
     "text": "Band",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Band",
+      "plural": "Bands"
+    }
   },
   "dance": {
     "text": "Tanz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Tanzes",
+      "plural": "Tänze"
+    }
   },
   "art": {
     "text": "Kunst",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kunst",
+      "plural": "Künste"
+    }
   },
   "painting": {
     "text": "Gemälde",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Gemäldes",
+      "plural": "Gemälde"
+    }
   },
   "design": {
     "text": "Design",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Designs",
+      "plural": "Designs"
+    }
   },
   "style": {
     "text": "Stil",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Stiles",
+        "Stils"
+      ],
+      "plural": "Stile"
+    }
   },
   "fashion": {
     "text": "Mode",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mode",
+      "plural": "Moden"
+    }
   },
   "technology": {
     "text": "Technologie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Technologie",
+      "plural": "Technologien"
+    }
   },
   "web": {
     "text": "Web",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Webs",
+      "plural": null
+    }
   },
   "digital": {
     "text": "digital"
@@ -5531,229 +7520,553 @@
   "link": {
     "text": "Link",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Links",
+      "plural": "Links"
+    }
   },
   "file": {
     "text": "Datei",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Datei",
+      "plural": "Dateien"
+    }
   },
   "device": {
     "text": "Gerät",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Gerätes",
+        "Geräts"
+      ],
+      "plural": "Geräte"
+    }
   },
   "machine": {
     "text": "Maschine",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Maschine",
+      "plural": "Maschinen"
+    }
   },
   "tool": {
     "text": "Werkzeug",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Werkzeuges",
+        "Werkzeugs"
+      ],
+      "plural": "Werkzeuge"
+    }
   },
   "information": {
     "text": "Information",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Information",
+      "plural": "Informationen"
+    }
   },
   "source": {
     "text": "Quelle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Quelle",
+      "plural": "Quellen"
+    }
   },
   "to_publish": {
-    "text": "veröffentlichen"
+    "text": "veröffentlichen",
+    "forms": {
+      "present": {
+        "sg1": "veröffentliche",
+        "sg2": "veröffentlichst",
+        "sg3": "veröffentlicht",
+        "pl1": "veröffentlichen",
+        "pl2": "veröffentlicht",
+        "pl3": "veröffentlichen"
+      }
+    }
   },
   "to_post": {
-    "text": "posten"
+    "text": "posten",
+    "forms": {
+      "present": {
+        "sg1": "poste",
+        "sg2": "postest",
+        "sg3": "postet",
+        "pl1": "posten",
+        "pl2": "postet",
+        "pl3": "posten"
+      }
+    }
   },
   "to_release": {
-    "text": "freigeben"
+    "text": "freigeben",
+    "forms": {
+      "present": {
+        "sg1": "gebe frei",
+        "sg2": "gibst frei",
+        "sg3": "gibt frei",
+        "pl1": "geben frei",
+        "pl2": "gebt frei",
+        "pl3": "geben frei"
+      }
+    }
   },
   "to_record": {
-    "text": "aufnehmen"
+    "text": "aufnehmen",
+    "forms": {
+      "present": {
+        "sg1": "nehme auf",
+        "sg2": "nimmst auf",
+        "sg3": "nimmt auf",
+        "pl1": "nehmen auf",
+        "pl2": "nehmt auf",
+        "pl3": "nehmen auf"
+      }
+    }
   },
   "to_capture": {
-    "text": "einfangen"
+    "text": "einfangen",
+    "forms": {
+      "present": {
+        "sg1": "fange ein",
+        "sg2": "fängst ein",
+        "sg3": "fängt ein",
+        "pl1": "fangen ein",
+        "pl2": "fangt ein",
+        "pl3": "fangen ein"
+      }
+    }
   },
   "to_file": {
-    "text": "ablegen"
+    "text": "ablegen",
+    "forms": {
+      "present": {
+        "sg1": "lege ab",
+        "sg2": "legst ab",
+        "sg3": "legt ab",
+        "pl1": "legen ab",
+        "pl2": "legt ab",
+        "pl3": "legen ab"
+      }
+    }
   },
   "to_link": {
-    "text": "verknüpfen"
+    "text": "verknüpfen",
+    "forms": {
+      "present": {
+        "sg1": "verknüpfe",
+        "sg2": "verknüpfst",
+        "sg3": "verknüpft",
+        "pl1": "verknüpfen",
+        "pl2": "verknüpft",
+        "pl3": "verknüpfen"
+      }
+    }
   },
   "to_connect": {
-    "text": "verbinden"
+    "text": "verbinden",
+    "forms": {
+      "present": {
+        "sg1": "verbinde",
+        "sg2": "verbindest",
+        "sg3": "verbindet",
+        "pl1": "verbinden",
+        "pl2": "verbindet",
+        "pl3": "verbinden"
+      }
+    }
   },
   "to_direct": {
-    "text": "Regie führen"
+    "text": "Regie führen",
+    "forms": {
+      "present": {
+        "sg1": "führe Regie",
+        "sg2": "führst Regie",
+        "sg3": "führt Regie",
+        "pl1": "führen Regie",
+        "pl2": "führt Regie",
+        "pl3": "führen Regie"
+      }
+    }
   },
   "to_issue": {
-    "text": "ausstellen"
+    "text": "ausstellen",
+    "forms": {
+      "present": {
+        "sg1": "stelle aus",
+        "sg2": "stellst aus",
+        "sg3": "stellt aus",
+        "pl1": "stellen aus",
+        "pl2": "stellt aus",
+        "pl3": "stellen aus"
+      }
+    }
   },
   "to_feature": {
-    "text": "hervorheben"
+    "text": "hervorheben",
+    "forms": {
+      "present": {
+        "sg1": "hebe hervor",
+        "sg2": "hebst hervor",
+        "sg3": "hebt hervor",
+        "pl1": "heben hervor",
+        "pl2": "hebt hervor",
+        "pl3": "heben hervor"
+      }
+    }
   },
   "to_mark": {
-    "text": "markieren"
+    "text": "markieren",
+    "forms": {
+      "present": {
+        "sg1": "markiere",
+        "sg2": "markierst",
+        "sg3": "markiert",
+        "pl1": "markieren",
+        "pl2": "markiert",
+        "pl3": "markieren"
+      }
+    }
   },
   "to_list": {
-    "text": "auflisten"
+    "text": "auflisten",
+    "forms": {
+      "present": {
+        "sg1": "liste auf",
+        "sg2": "listest auf",
+        "sg3": "listet auf",
+        "pl1": "listen auf",
+        "pl2": "listet auf",
+        "pl3": "listen auf"
+      }
+    }
   },
   "to_paint": {
-    "text": "malen"
+    "text": "malen",
+    "forms": {
+      "present": {
+        "sg1": "male",
+        "sg2": "malst",
+        "sg3": "malt",
+        "pl1": "malen",
+        "pl2": "malt",
+        "pl3": "malen"
+      }
+    }
   },
   "sport": {
     "text": "Sport",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sportes",
+        "Sports"
+      ],
+      "plural": null
+    }
   },
   "club": {
     "text": "Klub",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Klubs",
+      "plural": "Klubs"
+    }
   },
   "football": {
     "text": "Fußball",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Fußballes",
+        "Fußballs"
+      ],
+      "plural": null
+    }
   },
   "baseball": {
     "text": "Baseball",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Baseballs",
+      "plural": null
+    }
   },
   "award": {
     "text": "Auszeichnung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Auszeichnung",
+      "plural": "Auszeichnungen"
+    }
   },
   "competition": {
     "text": "Wettbewerb",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Wettbewerbes",
+        "Wettbewerbs"
+      ],
+      "plural": "Wettbewerbe"
+    }
   },
   "event": {
     "text": "Veranstaltung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Veranstaltung",
+      "plural": "Veranstaltungen"
+    }
   },
   "activity": {
     "text": "Aktivität",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Aktivität",
+      "plural": "Aktivitäten"
+    }
   },
   "party": {
     "text": "Party",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Party",
+      "plural": "Partys"
+    }
   },
   "tour": {
     "text": "Rundgang",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rundganges",
+        "Rundgangs"
+      ],
+      "plural": "Rundgänge"
+    }
   },
   "visit": {
     "text": "Besuch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Besuches",
+        "Besuchs"
+      ],
+      "plural": "Besuche"
+    }
   },
   "travel": {
     "text": "Reisen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Reisens",
+      "plural": null
+    }
   },
   "ride": {
     "text": "Fahrt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Fahrt",
+      "plural": "Fahrten"
+    }
   },
   "drive": {
     "text": "Autofahrt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Autofahrt",
+      "plural": "Autofahrten"
+    }
   },
   "sight": {
     "text": "Anblick",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Anblickes",
+        "Anblicks"
+      ],
+      "plural": "Anblicke"
+    }
   },
   "stuff": {
     "text": "Zeug",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Zeuges",
+        "Zeugs"
+      ],
+      "plural": null
+    }
   },
   "card": {
     "text": "Karte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Karte",
+      "plural": "Karten"
+    }
   },
   "ring": {
     "text": "Ring",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Ringes",
+        "Rings"
+      ],
+      "plural": "Ringe"
+    }
   },
   "chain": {
     "text": "Kette",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kette",
+      "plural": "Ketten"
+    }
   },
   "sheet": {
     "text": "Laken",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Lakens",
+      "plural": "Laken"
+    }
   },
   "copy": {
     "text": "Kopie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kopie",
+      "plural": "Kopien"
+    }
   },
   "check": {
     "text": "Scheck",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schecks",
+      "plural": "Schecks"
+    }
   },
   "cover": {
     "text": "Deckel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Deckels",
+      "plural": "Deckel"
+    }
   },
   "desk": {
     "text": "Schreibtisch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Schreibtisches",
+        "Schreibtischs"
+      ],
+      "plural": "Schreibtische"
+    }
   },
   "equipment": {
     "text": "Ausrüstung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ausrüstung",
+      "plural": null
+    }
   },
   "bunch": {
     "text": "Haufen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Haufens",
+      "plural": "Haufen"
+    }
   },
   "pair": {
     "text": "Paar",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Paares",
+        "Paars"
+      ],
+      "plural": "Paare"
+    }
   },
   "collection": {
     "text": "Sammlung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Sammlung",
+      "plural": "Sammlungen"
+    }
   },
   "bay": {
     "text": "Bucht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bucht",
+      "plural": "Buchten"
+    }
   },
   "nature": {
     "text": "Natur",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Natur",
+      "plural": null
+    }
   },
   "natural": {
     "text": "natürlich"
@@ -5761,7 +8074,11 @@
   "environment": {
     "text": "Umwelt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Umwelt",
+      "plural": null
+    }
   },
   "environmental": {
     "text": "ökologisch"
@@ -5769,67 +8086,128 @@
   "clinic": {
     "text": "Klinik",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Klinik",
+      "plural": "Kliniken"
+    }
   },
   "stadium": {
     "text": "Stadion",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Stadions",
+      "plural": "Stadien"
+    }
   },
   "tower": {
     "text": "Turm",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Turmes",
+        "Turms"
+      ],
+      "plural": "Türme"
+    }
   },
   "castle": {
     "text": "Schloss",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Schlosses",
+      "plural": "Schlösser"
+    }
   },
   "temple": {
     "text": "Tempel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Tempels",
+      "plural": "Tempel"
+    }
   },
   "sidewalk": {
     "text": "Gehweg",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Gehweges",
+        "Gehwegs"
+      ],
+      "plural": "Gehwege"
+    }
   },
   "tunnel": {
     "text": "Tunnel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Tunnels",
+      "plural": [
+        "Tunnel",
+        "Tunnels"
+      ]
+    }
   },
   "zoo": {
     "text": "Zoo",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Zoos",
+      "plural": "Zoos"
+    }
   },
   "hairdresser": {
     "text": "Friseur",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Friseurs",
+      "plural": "Friseure"
+    }
   },
   "bar": {
     "text": "Bar",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bar",
+      "plural": "Bars"
+    }
   },
   "top": {
     "text": "Spitze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Spitze",
+      "plural": "Spitzen"
+    }
   },
   "bottom": {
     "text": "Unterseite",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Unterseite",
+      "plural": "Unterseiten"
+    }
   },
   "side": {
     "text": "Seite",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Seite",
+      "plural": "Seiten"
+    }
   },
   "middle": {
     "text": "mittlere"
@@ -5840,162 +8218,320 @@
   "direction": {
     "text": "Richtung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Richtung",
+      "plural": "Richtungen"
+    }
   },
   "path": {
     "text": "Pfad",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Pfades",
+        "Pfads"
+      ],
+      "plural": "Pfade"
+    }
   },
   "track": {
     "text": "Gleis",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Gleises",
+      "plural": "Gleise"
+    }
   },
   "trail": {
     "text": "Spur",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Spur",
+      "plural": "Spuren"
+    }
   },
   "section": {
     "text": "Abschnitt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Abschnittes",
+        "Abschnitts"
+      ],
+      "plural": "Abschnitte"
+    }
   },
   "division": {
     "text": "Teilung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Teilung",
+      "plural": "Teilungen"
+    }
   },
   "quarter": {
     "text": "Viertel",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Viertels",
+      "plural": "Viertel"
+    }
   },
   "base": {
     "text": "Basis",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Basis",
+      "plural": "Basen"
+    }
   },
   "hall": {
     "text": "Halle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Halle",
+      "plural": "Hallen"
+    }
   },
   "facility": {
     "text": "Einrichtung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Einrichtung",
+      "plural": "Einrichtungen"
+    }
   },
   "institute": {
     "text": "Institut",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Institutes",
+        "Instituts"
+      ],
+      "plural": "Institute"
+    }
   },
   "sand": {
     "text": "Sand",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sandes",
+        "Sands"
+      ],
+      "plural": null
+    }
   },
   "dust": {
     "text": "Staub",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Staubes",
+        "Staubs"
+      ],
+      "plural": null
+    }
   },
   "smoke": {
     "text": "Rauch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rauches",
+        "Rauchs"
+      ],
+      "plural": null
+    }
   },
   "seed": {
     "text": "Samen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Samens",
+      "plural": "Samen"
+    }
   },
   "branch": {
     "text": "Ast",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Astes",
+        "Asts"
+      ],
+      "plural": "Äste"
+    }
   },
   "rose": {
     "text": "Rose",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rose",
+      "plural": "Rosen"
+    }
   },
   "flood": {
     "text": "Überschwemmung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Überschwemmung",
+      "plural": "Überschwemmungen"
+    }
   },
   "fog": {
     "text": "Nebel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Nebels",
+      "plural": null
+    }
   },
   "rock": {
     "text": "Felsen",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Felsens",
+      "plural": "Felsen"
+    }
   },
   "plant": {
     "text": "Pflanze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Pflanze",
+      "plural": "Pflanzen"
+    }
   },
   "leaf": {
     "text": "Blatt",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Blattes",
+        "Blatts"
+      ],
+      "plural": "Blätter"
+    }
   },
   "root": {
     "text": "Wurzel",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wurzel",
+      "plural": "Wurzeln"
+    }
   },
   "wing": {
     "text": "Flügel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Flügels",
+      "plural": "Flügel"
+    }
   },
   "wave": {
     "text": "Welle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Welle",
+      "plural": "Wellen"
+    }
   },
   "shadow": {
     "text": "Schatten",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schattens",
+      "plural": "Schatten"
+    }
   },
   "air": {
     "text": "Luft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Luft",
+      "plural": null
+    }
   },
   "light_n": {
     "text": "Licht",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Lichtes",
+        "Lichts"
+      ],
+      "plural": null
+    }
   },
   "duck": {
     "text": "Ente",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ente",
+      "plural": "Enten"
+    }
   },
   "tiger": {
     "text": "Tiger",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Tigers",
+      "plural": "Tiger"
+    }
   },
   "pet": {
     "text": "Haustier",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Haustieres",
+        "Haustiers"
+      ],
+      "plural": "Haustiere"
+    }
   },
   "tail": {
     "text": "Schwanz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schwanzes",
+      "plural": "Schwänze"
+    }
   },
   "strange": {
     "text": "seltsam"
@@ -6082,43 +8618,176 @@
     "text": "vorsichtig"
   },
   "to_beat": {
-    "text": "besiegen"
+    "text": "besiegen",
+    "forms": {
+      "present": {
+        "sg1": "besiege",
+        "sg2": "besiegst",
+        "sg3": "besiegt",
+        "pl1": "besiegen",
+        "pl2": "besiegt",
+        "pl3": "besiegen"
+      }
+    }
   },
   "to_kick": {
-    "text": "treten"
+    "text": "treten",
+    "forms": {
+      "present": {
+        "sg1": "trete",
+        "sg2": "trittst",
+        "sg3": "tritt",
+        "pl1": "treten",
+        "pl2": "tretet",
+        "pl3": "treten"
+      }
+    }
   },
   "to_strike": {
-    "text": "zuschlagen"
+    "text": "zuschlagen",
+    "forms": {
+      "present": {
+        "sg1": "schlage zu",
+        "sg2": "schlägst zu",
+        "sg3": "schlägt zu",
+        "pl1": "schlagen zu",
+        "pl2": "schlagt zu",
+        "pl3": "schlagen zu"
+      }
+    }
   },
   "to_blow": {
-    "text": "blasen"
+    "text": "blasen",
+    "forms": {
+      "present": {
+        "sg1": "blase",
+        "sg2": "bläst",
+        "sg3": "bläst",
+        "pl1": "blasen",
+        "pl2": "blast",
+        "pl3": "blasen"
+      }
+    }
   },
   "to_roll": {
-    "text": "rollen"
+    "text": "rollen",
+    "forms": {
+      "present": {
+        "sg1": "rolle",
+        "sg2": "rollst",
+        "sg3": "rollt",
+        "pl1": "rollen",
+        "pl2": "rollt",
+        "pl3": "rollen"
+      }
+    }
   },
   "to_lift": {
-    "text": "heben"
+    "text": "heben",
+    "forms": {
+      "present": {
+        "sg1": "hebe",
+        "sg2": "hebst",
+        "sg3": "hebt",
+        "pl1": "heben",
+        "pl2": "hebt",
+        "pl3": "heben"
+      }
+    }
   },
   "to_press": {
-    "text": "drücken"
+    "text": "drücken",
+    "forms": {
+      "present": {
+        "sg1": "drücke",
+        "sg2": "drückst",
+        "sg3": "drückt",
+        "pl1": "drücken",
+        "pl2": "drückt",
+        "pl3": "drücken"
+      }
+    }
   },
   "to_knock": {
-    "text": "klopfen"
+    "text": "klopfen",
+    "forms": {
+      "present": {
+        "sg1": "klopfe",
+        "sg2": "klopfst",
+        "sg3": "klopft",
+        "pl1": "klopfen",
+        "pl2": "klopft",
+        "pl3": "klopfen"
+      }
+    }
   },
   "to_grab": {
-    "text": "greifen"
+    "text": "greifen",
+    "forms": {
+      "present": {
+        "sg1": "greife",
+        "sg2": "greifst",
+        "sg3": "greift",
+        "pl1": "greifen",
+        "pl2": "greift",
+        "pl3": "greifen"
+      }
+    }
   },
   "to_stick": {
-    "text": "kleben"
+    "text": "kleben",
+    "forms": {
+      "present": {
+        "sg1": "klebe",
+        "sg2": "klebst",
+        "sg3": "klebt",
+        "pl1": "kleben",
+        "pl2": "klebt",
+        "pl3": "kleben"
+      }
+    }
   },
   "to_ring": {
-    "text": "klingeln"
+    "text": "klingeln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "klingle",
+          "klingele"
+        ],
+        "sg2": "klingelst",
+        "sg3": "klingelt",
+        "pl1": "klingeln",
+        "pl2": "klingelt",
+        "pl3": "klingeln"
+      }
+    }
   },
   "to_bite": {
-    "text": "beißen"
+    "text": "beißen",
+    "forms": {
+      "present": {
+        "sg1": "beiße",
+        "sg2": "beißt",
+        "sg3": "beißt",
+        "pl1": "beißen",
+        "pl2": "beißt",
+        "pl3": "beißen"
+      }
+    }
   },
   "to_swallow": {
-    "text": "schlucken"
+    "text": "schlucken",
+    "forms": {
+      "present": {
+        "sg1": "schlucke",
+        "sg2": "schluckst",
+        "sg3": "schluckt",
+        "pl1": "schlucken",
+        "pl2": "schluckt",
+        "pl3": "schlucken"
+      }
+    }
   },
   "willing": {
     "text": "bereitwillig"
@@ -6174,7 +8843,14 @@
   "fat": {
     "text": "Fett",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Fettes",
+        "Fetts"
+      ],
+      "plural": "Fette"
+    }
   },
   "narrow": {
     "text": "schmal"
@@ -6257,7 +8933,14 @@
   "gender": {
     "text": "Geschlecht",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Geschlechtes",
+        "Geschlechts"
+      ],
+      "plural": "Geschlechter"
+    }
   },
   "major": {
     "text": "bedeutend"
@@ -6340,142 +9023,269 @@
   "feeling": {
     "text": "Gefühl",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Gefühles",
+        "Gefühls"
+      ],
+      "plural": "Gefühle"
+    }
   },
   "surprise": {
     "text": "Überraschung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Überraschung",
+      "plural": "Überraschungen"
+    }
   },
   "smile": {
     "text": "Lächeln",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Lächelns",
+      "plural": "Lächeln"
+    }
   },
   "tear": {
     "text": "Träne",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Träne",
+      "plural": "Tränen"
+    }
   },
   "confidence": {
     "text": "Selbstvertrauen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Selbstvertrauens",
+      "plural": null
+    }
   },
   "doubt": {
     "text": "Zweifel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Zweifels",
+      "plural": "Zweifel"
+    }
   },
   "respect": {
     "text": "Respekt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Respektes",
+        "Respekts"
+      ],
+      "plural": null
+    }
   },
   "honor": {
     "text": "Ehre",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ehre",
+      "plural": null
+    }
   },
   "luck": {
     "text": "Glück",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Glückes",
+        "Glücks"
+      ],
+      "plural": null
+    }
   },
   "attention": {
     "text": "Aufmerksamkeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Aufmerksamkeit",
+      "plural": null
+    }
   },
   "interest": {
     "text": "Interesse",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Interesses",
+      "plural": "Interessen"
+    }
   },
   "concern": {
     "text": "Sorge",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Sorge",
+      "plural": "Sorgen"
+    }
   },
   "beauty": {
     "text": "Schönheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Schönheit",
+      "plural": "Schönheiten"
+    }
   },
   "expectation": {
     "text": "Erwartung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Erwartung",
+      "plural": "Erwartungen"
+    }
   },
   "ability": {
     "text": "Können",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Könnens",
+      "plural": null
+    }
   },
   "intelligence": {
     "text": "Intelligenz",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Intelligenz",
+      "plural": null
+    }
   },
   "identity": {
     "text": "Identität",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Identität",
+      "plural": "Identitäten"
+    }
   },
   "character": {
     "text": "Charakter",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Charakters",
+      "plural": "Charaktere"
+    }
   },
   "behavior": {
     "text": "Verhalten",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Verhaltens",
+      "plural": null
+    }
   },
   "manner": {
     "text": "Art und Weise",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Art und Weise",
+      "plural": null
+    }
   },
   "appearance": {
     "text": "Aussehen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Aussehens",
+      "plural": null
+    }
   },
   "leadership": {
     "text": "Führung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Führung",
+      "plural": null
+    }
   },
   "presence": {
     "text": "Anwesenheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Anwesenheit",
+      "plural": null
+    }
   },
   "talent": {
     "text": "Talent",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Talentes",
+        "Talents"
+      ],
+      "plural": "Talente"
+    }
   },
   "strength": {
     "text": "Stärke",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stärke",
+      "plural": "Stärken"
+    }
   },
   "role": {
     "text": "Rolle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rolle",
+      "plural": "Rollen"
+    }
   },
   "will": {
     "text": "Wille",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Willens",
+      "plural": null
+    }
   },
   "background": {
     "text": "Hintergrund",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Hintergrundes",
+        "Hintergrunds"
+      ],
+      "plural": "Hintergründe"
+    }
   },
   "supposed": {
     "text": "angeblich"
@@ -6508,924 +9318,2619 @@
     "text": "öffentlich"
   },
   "to_tie": {
-    "text": "binden"
+    "text": "binden",
+    "forms": {
+      "present": {
+        "sg1": "binde",
+        "sg2": "bindest",
+        "sg3": "bindet",
+        "pl1": "binden",
+        "pl2": "bindet",
+        "pl3": "binden"
+      }
+    }
   },
   "to_shut": {
-    "text": "zumachen"
+    "text": "zumachen",
+    "forms": {
+      "present": {
+        "sg1": "mache zu",
+        "sg2": "machst zu",
+        "sg3": "macht zu",
+        "pl1": "machen zu",
+        "pl2": "macht zu",
+        "pl3": "machen zu"
+      }
+    }
   },
   "to_hide": {
-    "text": "verstecken"
+    "text": "verstecken",
+    "forms": {
+      "present": {
+        "sg1": "verstecke",
+        "sg2": "versteckst",
+        "sg3": "versteckt",
+        "pl1": "verstecken",
+        "pl2": "versteckt",
+        "pl3": "verstecken"
+      }
+    }
   },
   "to_seek": {
-    "text": "streben"
+    "text": "streben",
+    "forms": {
+      "present": {
+        "sg1": "strebe",
+        "sg2": "strebst",
+        "sg3": "strebt",
+        "pl1": "streben",
+        "pl2": "strebt",
+        "pl3": "streben"
+      }
+    }
   },
   "to_step": {
-    "text": "schreiten"
+    "text": "schreiten",
+    "forms": {
+      "present": {
+        "sg1": "schreite",
+        "sg2": "schreitest",
+        "sg3": "schreitet",
+        "pl1": "schreiten",
+        "pl2": "schreitet",
+        "pl3": "schreiten"
+      }
+    }
   },
   "to_lean": {
-    "text": "sich lehnen"
+    "text": "sich lehnen",
+    "forms": {
+      "present": {
+        "sg1": "lehne mich",
+        "sg2": "lehnst dich",
+        "sg3": "lehnt sich",
+        "pl1": "lehnen uns",
+        "pl2": "lehnt euch",
+        "pl3": "lehnen sich"
+      }
+    }
   },
   "to_stare": {
-    "text": "starren"
+    "text": "starren",
+    "forms": {
+      "present": {
+        "sg1": "starre",
+        "sg2": "starrst",
+        "sg3": "starrt",
+        "pl1": "starren",
+        "pl2": "starrt",
+        "pl3": "starren"
+      }
+    }
   },
   "to_nod": {
-    "text": "nicken"
+    "text": "nicken",
+    "forms": {
+      "present": {
+        "sg1": "nicke",
+        "sg2": "nickst",
+        "sg3": "nickt",
+        "pl1": "nicken",
+        "pl2": "nickt",
+        "pl3": "nicken"
+      }
+    }
   },
   "to_point": {
-    "text": "deuten"
+    "text": "deuten",
+    "forms": {
+      "present": {
+        "sg1": "deute",
+        "sg2": "deutest",
+        "sg3": "deutet",
+        "pl1": "deuten",
+        "pl2": "deutet",
+        "pl3": "deuten"
+      }
+    }
   },
   "to_head": {
-    "text": "zusteuern"
+    "text": "zusteuern",
+    "forms": {
+      "present": {
+        "sg1": "steuere zu",
+        "sg2": "steuerst zu",
+        "sg3": "steuert zu",
+        "pl1": "steuern zu",
+        "pl2": "steuert zu",
+        "pl3": "steuern zu"
+      }
+    }
   },
   "to_escape": {
-    "text": "entkommen"
+    "text": "entkommen",
+    "forms": {
+      "present": {
+        "sg1": "entkomme",
+        "sg2": "entkommst",
+        "sg3": "entkommt",
+        "pl1": "entkommen",
+        "pl2": "entkommt",
+        "pl3": "entkommen"
+      }
+    }
   },
   "to_disappear": {
-    "text": "verschwinden"
+    "text": "verschwinden",
+    "forms": {
+      "present": {
+        "sg1": "verschwinde",
+        "sg2": "verschwindest",
+        "sg3": "verschwindet",
+        "pl1": "verschwinden",
+        "pl2": "verschwindet",
+        "pl3": "verschwinden"
+      }
+    }
   },
   "to_emerge": {
-    "text": "auftauchen"
+    "text": "auftauchen",
+    "forms": {
+      "present": {
+        "sg1": "tauche auf",
+        "sg2": "tauchst auf",
+        "sg3": "taucht auf",
+        "pl1": "tauchen auf",
+        "pl2": "taucht auf",
+        "pl3": "tauchen auf"
+      }
+    }
   },
   "to_own": {
-    "text": "besitzen"
+    "text": "besitzen",
+    "forms": {
+      "present": {
+        "sg1": "besitze",
+        "sg2": "besitzt",
+        "sg3": "besitzt",
+        "pl1": "besitzen",
+        "pl2": "besitzt",
+        "pl3": "besitzen"
+      }
+    }
   },
   "to_belong": {
-    "text": "gehören"
+    "text": "gehören",
+    "forms": {
+      "present": {
+        "sg1": "gehöre",
+        "sg2": "gehörst",
+        "sg3": "gehört",
+        "pl1": "gehören",
+        "pl2": "gehört",
+        "pl3": "gehören"
+      }
+    }
   },
   "to_obtain": {
-    "text": "erlangen"
+    "text": "erlangen",
+    "forms": {
+      "present": {
+        "sg1": "erlange",
+        "sg2": "erlangst",
+        "sg3": "erlangt",
+        "pl1": "erlangen",
+        "pl2": "erlangt",
+        "pl3": "erlangen"
+      }
+    }
   },
   "to_afford": {
-    "text": "sich leisten"
+    "text": "sich leisten",
+    "forms": {
+      "present": {
+        "sg1": "leiste mir",
+        "sg2": "leistest dir",
+        "sg3": "leistet sich",
+        "pl1": "leisten uns",
+        "pl2": "leistet euch",
+        "pl3": "leisten sich"
+      }
+    }
   },
   "to_purchase": {
-    "text": "erwerben"
+    "text": "erwerben",
+    "forms": {
+      "present": {
+        "sg1": "erwerbe",
+        "sg2": "erwirbst",
+        "sg3": "erwirbt",
+        "pl1": "erwerben",
+        "pl2": "erwerbt",
+        "pl3": "erwerben"
+      }
+    }
   },
   "to_invest": {
-    "text": "investieren"
+    "text": "investieren",
+    "forms": {
+      "present": {
+        "sg1": "investiere",
+        "sg2": "investierst",
+        "sg3": "investiert",
+        "pl1": "investieren",
+        "pl2": "investiert",
+        "pl3": "investieren"
+      }
+    }
   },
   "to_collect": {
-    "text": "sammeln"
+    "text": "sammeln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "sammle",
+          "sammele"
+        ],
+        "sg2": "sammelst",
+        "sg3": "sammelt",
+        "pl1": "sammeln",
+        "pl2": "sammelt",
+        "pl3": "sammeln"
+      }
+    }
   },
   "to_gather": {
-    "text": "versammeln"
+    "text": "versammeln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "versammle",
+          "versammele"
+        ],
+        "sg2": "versammelst",
+        "sg3": "versammelt",
+        "pl1": "versammeln",
+        "pl2": "versammelt",
+        "pl3": "versammeln"
+      }
+    }
   },
   "to_select": {
-    "text": "auswählen"
+    "text": "auswählen",
+    "forms": {
+      "present": {
+        "sg1": "wähle aus",
+        "sg2": "wählst aus",
+        "sg3": "wählt aus",
+        "pl1": "wählen aus",
+        "pl2": "wählt aus",
+        "pl3": "wählen aus"
+      }
+    }
   },
   "to_adopt": {
-    "text": "adoptieren"
+    "text": "adoptieren",
+    "forms": {
+      "present": {
+        "sg1": "adoptiere",
+        "sg2": "adoptierst",
+        "sg3": "adoptiert",
+        "pl1": "adoptieren",
+        "pl2": "adoptiert",
+        "pl3": "adoptieren"
+      }
+    }
   },
   "to_grant": {
-    "text": "gewähren"
+    "text": "gewähren",
+    "forms": {
+      "present": {
+        "sg1": "gewähre",
+        "sg2": "gewährst",
+        "sg3": "gewährt",
+        "pl1": "gewähren",
+        "pl2": "gewährt",
+        "pl3": "gewähren"
+      }
+    }
   },
   "to_contribute": {
-    "text": "beitragen"
+    "text": "beitragen",
+    "forms": {
+      "present": {
+        "sg1": "trage bei",
+        "sg2": "trägst bei",
+        "sg3": "trägt bei",
+        "pl1": "tragen bei",
+        "pl2": "tragt bei",
+        "pl3": "tragen bei"
+      }
+    }
   },
   "to_participate": {
-    "text": "sich beteiligen"
+    "text": "sich beteiligen",
+    "forms": {
+      "present": {
+        "sg1": "beteilige mich",
+        "sg2": "beteiligst dich",
+        "sg3": "beteiligt sich",
+        "pl1": "beteiligen uns",
+        "pl2": "beteiligt euch",
+        "pl3": "beteiligen sich"
+      }
+    }
   },
   "to_engage": {
-    "text": "sich engagieren"
+    "text": "sich engagieren",
+    "forms": {
+      "present": {
+        "sg1": "engagiere mich",
+        "sg2": "engagierst dich",
+        "sg3": "engagiert sich",
+        "pl1": "engagieren uns",
+        "pl2": "engagiert euch",
+        "pl3": "engagieren sich"
+      }
+    }
   },
   "to_exist": {
-    "text": "existieren"
+    "text": "existieren",
+    "forms": {
+      "present": {
+        "sg1": "existiere",
+        "sg2": "existierst",
+        "sg3": "existiert",
+        "pl1": "existieren",
+        "pl2": "existiert",
+        "pl3": "existieren"
+      }
+    }
   },
   "to_occur": {
-    "text": "sich ereignen"
+    "text": "sich ereignen",
+    "forms": {
+      "present": {
+        "sg1": "ereigne mich",
+        "sg2": "ereignest dich",
+        "sg3": "ereignet sich",
+        "pl1": "ereignen uns",
+        "pl2": "ereignet euch",
+        "pl3": "ereignen sich"
+      }
+    }
   },
   "to_affect": {
-    "text": "sich auswirken"
+    "text": "sich auswirken",
+    "forms": {
+      "present": {
+        "sg1": "wirke mich aus",
+        "sg2": "wirkst dich aus",
+        "sg3": "wirkt sich aus",
+        "pl1": "wirken uns aus",
+        "pl2": "wirkt euch aus",
+        "pl3": "wirken sich aus"
+      }
+    }
   },
   "to_influence": {
-    "text": "beeinflussen"
+    "text": "beeinflussen",
+    "forms": {
+      "present": {
+        "sg1": "beeinflusse",
+        "sg2": "beeinflusst",
+        "sg3": "beeinflusst",
+        "pl1": "beeinflussen",
+        "pl2": "beeinflusst",
+        "pl3": "beeinflussen"
+      }
+    }
   },
   "to_involve": {
-    "text": "einbeziehen"
+    "text": "einbeziehen",
+    "forms": {
+      "present": {
+        "sg1": "beziehe ein",
+        "sg2": "beziehst ein",
+        "sg3": "bezieht ein",
+        "pl1": "beziehen ein",
+        "pl2": "bezieht ein",
+        "pl3": "beziehen ein"
+      }
+    }
   },
   "to_matter": {
-    "text": "von Bedeutung sein"
+    "text": "von Bedeutung sein",
+    "forms": {
+      "present": {
+        "sg1": "bin von Bedeutung",
+        "sg2": "bist von Bedeutung",
+        "sg3": "ist von Bedeutung",
+        "pl1": "sind von Bedeutung",
+        "pl2": "seid von Bedeutung",
+        "pl3": "sind von Bedeutung"
+      }
+    }
   },
   "to_tend": {
-    "text": "neigen"
+    "text": "neigen",
+    "forms": {
+      "present": {
+        "sg1": "neige",
+        "sg2": "neigst",
+        "sg3": "neigt",
+        "pl1": "neigen",
+        "pl2": "neigt",
+        "pl3": "neigen"
+      }
+    }
   },
   "to_last": {
-    "text": "dauern"
+    "text": "dauern",
+    "forms": {
+      "present": {
+        "sg1": "dauere",
+        "sg2": "dauerst",
+        "sg3": "dauert",
+        "pl1": "dauern",
+        "pl2": "dauert",
+        "pl3": "dauern"
+      }
+    }
   },
   "to_be_born": {
-    "text": "geboren werden"
+    "text": "geboren werden",
+    "forms": {
+      "present": {
+        "sg1": "werde geboren",
+        "sg2": "wirst geboren",
+        "sg3": "wird geboren",
+        "pl1": "werden geboren",
+        "pl2": "werdet geboren",
+        "pl3": "werden geboren"
+      }
+    }
   },
   "to_experience": {
-    "text": "erleben"
+    "text": "erleben",
+    "forms": {
+      "present": {
+        "sg1": "erlebe",
+        "sg2": "erlebst",
+        "sg3": "erlebt",
+        "pl1": "erleben",
+        "pl2": "erlebt",
+        "pl3": "erleben"
+      }
+    }
   },
   "to_face": {
-    "text": "gegenüberstehen"
+    "text": "gegenüberstehen",
+    "forms": {
+      "present": {
+        "sg1": "stehe gegenüber",
+        "sg2": "stehst gegenüber",
+        "sg3": "steht gegenüber",
+        "pl1": "stehen gegenüber",
+        "pl2": "steht gegenüber",
+        "pl3": "stehen gegenüber"
+      }
+    }
   },
   "to_surround": {
-    "text": "umgeben"
+    "text": "umgeben",
+    "forms": {
+      "present": {
+        "sg1": "umgebe",
+        "sg2": "umgibst",
+        "sg3": "umgibt",
+        "pl1": "umgeben",
+        "pl2": "umgebt",
+        "pl3": "umgeben"
+      }
+    }
   },
   "to_identify": {
-    "text": "identifizieren"
+    "text": "identifizieren",
+    "forms": {
+      "present": {
+        "sg1": "identifiziere",
+        "sg2": "identifizierst",
+        "sg3": "identifiziert",
+        "pl1": "identifizieren",
+        "pl2": "identifiziert",
+        "pl3": "identifizieren"
+      }
+    }
   },
   "to_determine": {
-    "text": "bestimmen"
+    "text": "bestimmen",
+    "forms": {
+      "present": {
+        "sg1": "bestimme",
+        "sg2": "bestimmst",
+        "sg3": "bestimmt",
+        "pl1": "bestimmen",
+        "pl2": "bestimmt",
+        "pl3": "bestimmen"
+      }
+    }
   },
   "to_prove": {
-    "text": "beweisen"
+    "text": "beweisen",
+    "forms": {
+      "present": {
+        "sg1": "beweise",
+        "sg2": "beweist",
+        "sg3": "beweist",
+        "pl1": "beweisen",
+        "pl2": "beweist",
+        "pl3": "beweisen"
+      }
+    }
   },
   "to_indicate": {
-    "text": "hinweisen"
+    "text": "hinweisen",
+    "forms": {
+      "present": {
+        "sg1": "weise hin",
+        "sg2": "weist hin",
+        "sg3": "weist hin",
+        "pl1": "weisen hin",
+        "pl2": "weist hin",
+        "pl3": "weisen hin"
+      }
+    }
   },
   "to_figure": {
-    "text": "herausfinden"
+    "text": "herausfinden",
+    "forms": {
+      "present": {
+        "sg1": "finde heraus",
+        "sg2": "findest heraus",
+        "sg3": "findet heraus",
+        "pl1": "finden heraus",
+        "pl2": "findet heraus",
+        "pl3": "finden heraus"
+      }
+    }
   },
   "to_discover": {
-    "text": "entdecken"
+    "text": "entdecken",
+    "forms": {
+      "present": {
+        "sg1": "entdecke",
+        "sg2": "entdeckst",
+        "sg3": "entdeckt",
+        "pl1": "entdecken",
+        "pl2": "entdeckt",
+        "pl3": "entdecken"
+      }
+    }
   },
   "to_reveal": {
-    "text": "enthüllen"
+    "text": "enthüllen",
+    "forms": {
+      "present": {
+        "sg1": "enthülle",
+        "sg2": "enthüllst",
+        "sg3": "enthüllt",
+        "pl1": "enthüllen",
+        "pl2": "enthüllt",
+        "pl3": "enthüllen"
+      }
+    }
   },
   "to_examine": {
-    "text": "untersuchen"
+    "text": "untersuchen",
+    "forms": {
+      "present": {
+        "sg1": "untersuche",
+        "sg2": "untersuchst",
+        "sg3": "untersucht",
+        "pl1": "untersuchen",
+        "pl2": "untersucht",
+        "pl3": "untersuchen"
+      }
+    }
   },
   "to_test": {
-    "text": "testen"
+    "text": "testen",
+    "forms": {
+      "present": {
+        "sg1": "teste",
+        "sg2": "testest",
+        "sg3": "testet",
+        "pl1": "testen",
+        "pl2": "testet",
+        "pl3": "testen"
+      }
+    }
   },
   "to_observe": {
-    "text": "beobachten"
+    "text": "beobachten",
+    "forms": {
+      "present": {
+        "sg1": "beobachte",
+        "sg2": "beobachtest",
+        "sg3": "beobachtet",
+        "pl1": "beobachten",
+        "pl2": "beobachtet",
+        "pl3": "beobachten"
+      }
+    }
   },
   "to_investigate": {
-    "text": "ermitteln"
+    "text": "ermitteln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "ermittle",
+          "ermittele"
+        ],
+        "sg2": "ermittelst",
+        "sg3": "ermittelt",
+        "pl1": "ermitteln",
+        "pl2": "ermittelt",
+        "pl3": "ermitteln"
+      }
+    }
   },
   "to_explore": {
-    "text": "erkunden"
+    "text": "erkunden",
+    "forms": {
+      "present": {
+        "sg1": "erkunde",
+        "sg2": "erkundest",
+        "sg3": "erkundet",
+        "pl1": "erkunden",
+        "pl2": "erkundet",
+        "pl3": "erkunden"
+      }
+    }
   },
   "size": {
     "text": "Größe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Größe",
+      "plural": "Größen"
+    }
   },
   "length": {
     "text": "Länge",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Länge",
+      "plural": "Längen"
+    }
   },
   "weight": {
     "text": "Gewicht",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Gewichtes",
+        "Gewichts"
+      ],
+      "plural": "Gewichte"
+    }
   },
   "volume": {
     "text": "Volumen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Volumens",
+      "plural": [
+        "Volumen",
+        "Volumina"
+      ]
+    }
   },
   "distance": {
     "text": "Entfernung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Entfernung",
+      "plural": "Entfernungen"
+    }
   },
   "range": {
     "text": "Bereich",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bereiches",
+        "Bereichs"
+      ],
+      "plural": "Bereiche"
+    }
   },
   "scale": {
     "text": "Maßstab",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Maßstabes",
+        "Maßstabs"
+      ],
+      "plural": "Maßstäbe"
+    }
   },
   "unit": {
     "text": "Einheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Einheit",
+      "plural": "Einheiten"
+    }
   },
   "shape": {
     "text": "Form",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Form",
+      "plural": "Formen"
+    }
   },
   "circle": {
     "text": "Kreis",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Kreises",
+      "plural": "Kreise"
+    }
   },
   "edge": {
     "text": "Kante",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kante",
+      "plural": "Kanten"
+    }
   },
   "surface": {
     "text": "Oberfläche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Oberfläche",
+      "plural": "Oberflächen"
+    }
   },
   "hole": {
     "text": "Loch",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Loches",
+        "Lochs"
+      ],
+      "plural": "Löcher"
+    }
   },
   "block": {
     "text": "Block",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Blockes",
+        "Blocks"
+      ],
+      "plural": [
+        "Blöcke",
+        "Blocks"
+      ]
+    }
   },
   "object": {
     "text": "Gegenstand",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Gegenstandes",
+        "Gegenstands"
+      ],
+      "plural": "Gegenstände"
+    }
   },
   "piece": {
     "text": "Stück",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Stückes",
+        "Stücks"
+      ],
+      "plural": "Stücke"
+    }
   },
   "material": {
     "text": "Material",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Materials",
+      "plural": "Materialien"
+    }
   },
   "capacity": {
     "text": "Kapazität",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kapazität",
+      "plural": "Kapazitäten"
+    }
   },
   "to_increase": {
-    "text": "erhöhen"
+    "text": "erhöhen",
+    "forms": {
+      "present": {
+        "sg1": "erhöhe",
+        "sg2": "erhöhst",
+        "sg3": "erhöht",
+        "pl1": "erhöhen",
+        "pl2": "erhöht",
+        "pl3": "erhöhen"
+      }
+    }
   },
   "to_reduce": {
-    "text": "verringern"
+    "text": "verringern",
+    "forms": {
+      "present": {
+        "sg1": "verringere",
+        "sg2": "verringerst",
+        "sg3": "verringert",
+        "pl1": "verringern",
+        "pl2": "verringert",
+        "pl3": "verringern"
+      }
+    }
   },
   "to_rise": {
-    "text": "steigen"
+    "text": "steigen",
+    "forms": {
+      "present": {
+        "sg1": "steige",
+        "sg2": "steigst",
+        "sg3": "steigt",
+        "pl1": "steigen",
+        "pl2": "steigt",
+        "pl3": "steigen"
+      }
+    }
   },
   "to_improve": {
-    "text": "verbessern"
+    "text": "verbessern",
+    "forms": {
+      "present": {
+        "sg1": "verbessere",
+        "sg2": "verbesserst",
+        "sg3": "verbessert",
+        "pl1": "verbessern",
+        "pl2": "verbessert",
+        "pl3": "verbessern"
+      }
+    }
   },
   "to_expand": {
-    "text": "erweitern"
+    "text": "erweitern",
+    "forms": {
+      "present": {
+        "sg1": "erweitere",
+        "sg2": "erweiterst",
+        "sg3": "erweitert",
+        "pl1": "erweitern",
+        "pl2": "erweitert",
+        "pl3": "erweitern"
+      }
+    }
   },
   "to_extend": {
-    "text": "verlängern"
+    "text": "verlängern",
+    "forms": {
+      "present": {
+        "sg1": "verlängere",
+        "sg2": "verlängerst",
+        "sg3": "verlängert",
+        "pl1": "verlängern",
+        "pl2": "verlängert",
+        "pl3": "verlängern"
+      }
+    }
   },
   "to_spread": {
-    "text": "verbreiten"
+    "text": "verbreiten",
+    "forms": {
+      "present": {
+        "sg1": "verbreite",
+        "sg2": "verbreitest",
+        "sg3": "verbreitet",
+        "pl1": "verbreiten",
+        "pl2": "verbreitet",
+        "pl3": "verbreiten"
+      }
+    }
   },
   "to_gain": {
-    "text": "zunehmen"
+    "text": "zunehmen",
+    "forms": {
+      "present": {
+        "sg1": "nehme zu",
+        "sg2": "nimmst zu",
+        "sg3": "nimmt zu",
+        "pl1": "nehmen zu",
+        "pl2": "nehmt zu",
+        "pl3": "nehmen zu"
+      }
+    }
   },
   "to_limit": {
-    "text": "begrenzen"
+    "text": "begrenzen",
+    "forms": {
+      "present": {
+        "sg1": "begrenze",
+        "sg2": "begrenzt",
+        "sg3": "begrenzt",
+        "pl1": "begrenzen",
+        "pl2": "begrenzt",
+        "pl3": "begrenzen"
+      }
+    }
   },
   "to_shift": {
-    "text": "verschieben"
+    "text": "verschieben",
+    "forms": {
+      "present": {
+        "sg1": "verschiebe",
+        "sg2": "verschiebst",
+        "sg3": "verschiebt",
+        "pl1": "verschieben",
+        "pl2": "verschiebt",
+        "pl3": "verschieben"
+      }
+    }
   },
   "to_measure": {
-    "text": "messen"
+    "text": "messen",
+    "forms": {
+      "present": {
+        "sg1": "messe",
+        "sg2": "misst",
+        "sg3": "misst",
+        "pl1": "messen",
+        "pl2": "messt",
+        "pl3": "messen"
+      }
+    }
   },
   "to_compare": {
-    "text": "vergleichen"
+    "text": "vergleichen",
+    "forms": {
+      "present": {
+        "sg1": "vergleiche",
+        "sg2": "vergleichst",
+        "sg3": "vergleicht",
+        "pl1": "vergleichen",
+        "pl2": "vergleicht",
+        "pl3": "vergleichen"
+      }
+    }
   },
   "to_estimate": {
-    "text": "abschätzen"
+    "text": "abschätzen",
+    "forms": {
+      "present": {
+        "sg1": "schätze ab",
+        "sg2": "schätzt ab",
+        "sg3": "schätzt ab",
+        "pl1": "schätzen ab",
+        "pl2": "schätzt ab",
+        "pl3": "schätzen ab"
+      }
+    }
   },
   "to_cost": {
-    "text": "kosten"
+    "text": "kosten",
+    "forms": {
+      "present": {
+        "sg1": "koste",
+        "sg2": "kostest",
+        "sg3": "kostet",
+        "pl1": "kosten",
+        "pl2": "kostet",
+        "pl3": "kosten"
+      }
+    }
   },
   "to_contain": {
-    "text": "enthalten"
+    "text": "enthalten",
+    "forms": {
+      "present": {
+        "sg1": "enthalte",
+        "sg2": "enthältst",
+        "sg3": "enthält",
+        "pl1": "enthalten",
+        "pl2": "enthaltet",
+        "pl3": "enthalten"
+      }
+    }
   },
   "to_combine": {
-    "text": "kombinieren"
+    "text": "kombinieren",
+    "forms": {
+      "present": {
+        "sg1": "kombiniere",
+        "sg2": "kombinierst",
+        "sg3": "kombiniert",
+        "pl1": "kombinieren",
+        "pl2": "kombiniert",
+        "pl3": "kombinieren"
+      }
+    }
   },
   "to_replace": {
-    "text": "ersetzen"
+    "text": "ersetzen",
+    "forms": {
+      "present": {
+        "sg1": "ersetze",
+        "sg2": "ersetzt",
+        "sg3": "ersetzt",
+        "pl1": "ersetzen",
+        "pl2": "ersetzt",
+        "pl3": "ersetzen"
+      }
+    }
   },
   "to_generate": {
-    "text": "erzeugen"
+    "text": "erzeugen",
+    "forms": {
+      "present": {
+        "sg1": "erzeuge",
+        "sg2": "erzeugst",
+        "sg3": "erzeugt",
+        "pl1": "erzeugen",
+        "pl2": "erzeugt",
+        "pl3": "erzeugen"
+      }
+    }
   },
   "to_result": {
-    "text": "sich ergeben"
+    "text": "sich ergeben",
+    "forms": {
+      "present": {
+        "sg1": "ergebe mich",
+        "sg2": "ergibst dich",
+        "sg3": "ergibt sich",
+        "pl1": "ergeben uns",
+        "pl2": "ergebt euch",
+        "pl3": "ergeben sich"
+      }
+    }
   },
   "to_depend": {
-    "text": "abhängen"
+    "text": "abhängen",
+    "forms": {
+      "present": {
+        "sg1": "hänge ab",
+        "sg2": "hängst ab",
+        "sg3": "hängt ab",
+        "pl1": "hängen ab",
+        "pl2": "hängt ab",
+        "pl3": "hängen ab"
+      }
+    }
   },
   "to_predict": {
-    "text": "vorhersagen"
+    "text": "vorhersagen",
+    "forms": {
+      "present": {
+        "sg1": "sage vorher",
+        "sg2": "sagst vorher",
+        "sg3": "sagt vorher",
+        "pl1": "sagen vorher",
+        "pl2": "sagt vorher",
+        "pl3": "sagen vorher"
+      }
+    }
   },
   "to_define": {
-    "text": "definieren"
+    "text": "definieren",
+    "forms": {
+      "present": {
+        "sg1": "definiere",
+        "sg2": "definierst",
+        "sg3": "definiert",
+        "pl1": "definieren",
+        "pl2": "definiert",
+        "pl3": "definieren"
+      }
+    }
   },
   "to_review": {
-    "text": "überprüfen"
+    "text": "überprüfen",
+    "forms": {
+      "present": {
+        "sg1": "überprüfe",
+        "sg2": "überprüfst",
+        "sg3": "überprüft",
+        "pl1": "überprüfen",
+        "pl2": "überprüft",
+        "pl3": "überprüfen"
+      }
+    }
   },
   "to_demonstrate": {
-    "text": "vorführen"
+    "text": "vorführen",
+    "forms": {
+      "present": {
+        "sg1": "führe vor",
+        "sg2": "führst vor",
+        "sg3": "führt vor",
+        "pl1": "führen vor",
+        "pl2": "führt vor",
+        "pl3": "führen vor"
+      }
+    }
   },
   "to_solve": {
-    "text": "lösen"
+    "text": "lösen",
+    "forms": {
+      "present": {
+        "sg1": "löse",
+        "sg2": "löst",
+        "sg3": "löst",
+        "pl1": "lösen",
+        "pl2": "löst",
+        "pl3": "lösen"
+      }
+    }
   },
   "to_locate": {
-    "text": "orten"
+    "text": "orten",
+    "forms": {
+      "present": {
+        "sg1": "orte",
+        "sg2": "ortest",
+        "sg3": "ortet",
+        "pl1": "orten",
+        "pl2": "ortet",
+        "pl3": "orten"
+      }
+    }
   },
   "to_refer": {
-    "text": "sich beziehen"
+    "text": "sich beziehen",
+    "forms": {
+      "present": {
+        "sg1": "beziehe mich",
+        "sg2": "beziehst dich",
+        "sg3": "bezieht sich",
+        "pl1": "beziehen uns",
+        "pl2": "bezieht euch",
+        "pl3": "beziehen sich"
+      }
+    }
   },
   "to_relate": {
-    "text": "in Beziehung setzen"
+    "text": "in Beziehung setzen",
+    "forms": {
+      "present": {
+        "sg1": "setze in Beziehung",
+        "sg2": "setzt in Beziehung",
+        "sg3": "setzt in Beziehung",
+        "pl1": "setzen in Beziehung",
+        "pl2": "setzt in Beziehung",
+        "pl3": "setzen in Beziehung"
+      }
+    }
   },
   "to_associate": {
-    "text": "assoziieren"
+    "text": "assoziieren",
+    "forms": {
+      "present": {
+        "sg1": "assoziiere",
+        "sg2": "assoziierst",
+        "sg3": "assoziiert",
+        "pl1": "assoziieren",
+        "pl2": "assoziiert",
+        "pl3": "assoziieren"
+      }
+    }
   },
   "to_conclude": {
-    "text": "schlussfolgern"
+    "text": "schlussfolgern",
+    "forms": {
+      "present": {
+        "sg1": "schlussfolgere",
+        "sg2": "schlussfolgerst",
+        "sg3": "schlussfolgert",
+        "pl1": "schlussfolgern",
+        "pl2": "schlussfolgert",
+        "pl3": "schlussfolgern"
+      }
+    }
   },
   "to_reflect": {
-    "text": "widerspiegeln"
+    "text": "widerspiegeln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "spiegle wider",
+          "spiegele wider"
+        ],
+        "sg2": "spiegelst wider",
+        "sg3": "spiegelt wider",
+        "pl1": "spiegeln wider",
+        "pl2": "spiegelt wider",
+        "pl3": "spiegeln wider"
+      }
+    }
   },
   "to_view": {
-    "text": "ansehen"
+    "text": "ansehen",
+    "forms": {
+      "present": {
+        "sg1": "sehe an",
+        "sg2": "siehst an",
+        "sg3": "sieht an",
+        "pl1": "sehen an",
+        "pl2": "seht an",
+        "pl3": "sehen an"
+      }
+    }
   },
   "to_demand": {
-    "text": "verlangen"
+    "text": "verlangen",
+    "forms": {
+      "present": {
+        "sg1": "verlange",
+        "sg2": "verlangst",
+        "sg3": "verlangt",
+        "pl1": "verlangen",
+        "pl2": "verlangt",
+        "pl3": "verlangen"
+      }
+    }
   },
   "to_attempt": {
-    "text": "versuchen"
+    "text": "versuchen",
+    "forms": {
+      "present": {
+        "sg1": "versuche",
+        "sg2": "versuchst",
+        "sg3": "versucht",
+        "pl1": "versuchen",
+        "pl2": "versucht",
+        "pl3": "versuchen"
+      }
+    }
   },
   "to_pursue": {
-    "text": "verfolgen"
+    "text": "verfolgen",
+    "forms": {
+      "present": {
+        "sg1": "verfolge",
+        "sg2": "verfolgst",
+        "sg3": "verfolgt",
+        "pl1": "verfolgen",
+        "pl2": "verfolgt",
+        "pl3": "verfolgen"
+      }
+    }
   },
   "to_expose": {
-    "text": "entlarven"
+    "text": "entlarven",
+    "forms": {
+      "present": {
+        "sg1": "entlarve",
+        "sg2": "entlarvst",
+        "sg3": "entlarvt",
+        "pl1": "entlarven",
+        "pl2": "entlarvt",
+        "pl3": "entlarven"
+      }
+    }
   },
   "to_acknowledge": {
-    "text": "anerkennen"
+    "text": "anerkennen",
+    "forms": {
+      "present": {
+        "sg1": "erkenne an",
+        "sg2": "erkennst an",
+        "sg3": "erkennt an",
+        "pl1": "erkennen an",
+        "pl2": "erkennt an",
+        "pl3": "erkennen an"
+      }
+    }
   },
   "to_rely": {
-    "text": "sich verlassen"
+    "text": "sich verlassen",
+    "forms": {
+      "present": {
+        "sg1": "verlasse mich",
+        "sg2": "verlässt dich",
+        "sg3": "verlässt sich",
+        "pl1": "verlassen uns",
+        "pl2": "verlasst euch",
+        "pl3": "verlassen sich"
+      }
+    }
   },
   "to_ensure": {
-    "text": "sicherstellen"
+    "text": "sicherstellen",
+    "forms": {
+      "present": {
+        "sg1": "stelle sicher",
+        "sg2": "stellst sicher",
+        "sg3": "stellt sicher",
+        "pl1": "stellen sicher",
+        "pl2": "stellt sicher",
+        "pl3": "stellen sicher"
+      }
+    }
   },
   "to_encourage": {
-    "text": "ermutigen"
+    "text": "ermutigen",
+    "forms": {
+      "present": {
+        "sg1": "ermutige",
+        "sg2": "ermutigst",
+        "sg3": "ermutigt",
+        "pl1": "ermutigen",
+        "pl2": "ermutigt",
+        "pl3": "ermutigen"
+      }
+    }
   },
   "to_ignore": {
-    "text": "ignorieren"
+    "text": "ignorieren",
+    "forms": {
+      "present": {
+        "sg1": "ignoriere",
+        "sg2": "ignorierst",
+        "sg3": "ignoriert",
+        "pl1": "ignorieren",
+        "pl2": "ignoriert",
+        "pl3": "ignorieren"
+      }
+    }
   },
   "to_approach": {
-    "text": "sich nähern"
+    "text": "sich nähern",
+    "forms": {
+      "present": {
+        "sg1": "nähere mich",
+        "sg2": "näherst dich",
+        "sg3": "nähert sich",
+        "pl1": "nähern uns",
+        "pl2": "nähert euch",
+        "pl3": "nähern sich"
+      }
+    }
   },
   "to_address": {
-    "text": "ansprechen"
+    "text": "ansprechen",
+    "forms": {
+      "present": {
+        "sg1": "spreche an",
+        "sg2": "sprichst an",
+        "sg3": "spricht an",
+        "pl1": "sprechen an",
+        "pl2": "sprecht an",
+        "pl3": "sprechen an"
+      }
+    }
   },
   "to_form": {
-    "text": "bilden"
+    "text": "bilden",
+    "forms": {
+      "present": {
+        "sg1": "bilde",
+        "sg2": "bildest",
+        "sg3": "bildet",
+        "pl1": "bilden",
+        "pl2": "bildet",
+        "pl3": "bilden"
+      }
+    }
   },
   "to_base": {
-    "text": "basieren"
+    "text": "basieren",
+    "forms": {
+      "present": {
+        "sg1": "basiere",
+        "sg2": "basierst",
+        "sg3": "basiert",
+        "pl1": "basieren",
+        "pl2": "basiert",
+        "pl3": "basieren"
+      }
+    }
   },
   "to_produce": {
-    "text": "herstellen"
+    "text": "herstellen",
+    "forms": {
+      "present": {
+        "sg1": "stelle her",
+        "sg2": "stellst her",
+        "sg3": "stellt her",
+        "pl1": "stellen her",
+        "pl2": "stellt her",
+        "pl3": "stellen her"
+      }
+    }
   },
   "to_treat": {
-    "text": "behandeln"
+    "text": "behandeln",
+    "forms": {
+      "present": {
+        "sg1": [
+          "behandle",
+          "behandele"
+        ],
+        "sg2": "behandelst",
+        "sg3": "behandelt",
+        "pl1": "behandeln",
+        "pl2": "behandelt",
+        "pl3": "behandeln"
+      }
+    }
   },
   "to_name": {
-    "text": "benennen"
+    "text": "benennen",
+    "forms": {
+      "present": {
+        "sg1": "benenne",
+        "sg2": "benennst",
+        "sg3": "benennt",
+        "pl1": "benennen",
+        "pl2": "benennt",
+        "pl3": "benennen"
+      }
+    }
   },
   "to_sound": {
-    "text": "klingen"
+    "text": "klingen",
+    "forms": {
+      "present": {
+        "sg1": "klinge",
+        "sg2": "klingst",
+        "sg3": "klingt",
+        "pl1": "klingen",
+        "pl2": "klingt",
+        "pl3": "klingen"
+      }
+    }
   },
   "to_fit": {
-    "text": "passen"
+    "text": "passen",
+    "forms": {
+      "present": {
+        "sg1": "passe",
+        "sg2": "passt",
+        "sg3": "passt",
+        "pl1": "passen",
+        "pl2": "passt",
+        "pl3": "passen"
+      }
+    }
   },
   "to_dress": {
-    "text": "sich anziehen"
+    "text": "sich anziehen",
+    "forms": {
+      "present": {
+        "sg1": "ziehe mich an",
+        "sg2": "ziehst dich an",
+        "sg3": "zieht sich an",
+        "pl1": "ziehen uns an",
+        "pl2": "zieht euch an",
+        "pl3": "ziehen sich an"
+      }
+    }
   },
   "to_match": {
-    "text": "zusammenpassen"
+    "text": "zusammenpassen",
+    "forms": {
+      "present": {
+        "sg1": "passe zusammen",
+        "sg2": "passt zusammen",
+        "sg3": "passt zusammen",
+        "pl1": "passen zusammen",
+        "pl2": "passt zusammen",
+        "pl3": "passen zusammen"
+      }
+    }
   },
   "to_bet": {
-    "text": "wetten"
+    "text": "wetten",
+    "forms": {
+      "present": {
+        "sg1": "wette",
+        "sg2": "wettest",
+        "sg3": "wettet",
+        "pl1": "wetten",
+        "pl2": "wettet",
+        "pl3": "wetten"
+      }
+    }
   },
   "to_fuck": {
-    "text": "ficken"
+    "text": "ficken",
+    "forms": {
+      "present": {
+        "sg1": "ficke",
+        "sg2": "fickst",
+        "sg3": "fickt",
+        "pl1": "ficken",
+        "pl2": "fickt",
+        "pl3": "ficken"
+      }
+    }
   },
   "to_bear": {
-    "text": "ertragen"
+    "text": "ertragen",
+    "forms": {
+      "present": {
+        "sg1": "ertrage",
+        "sg2": "erträgst",
+        "sg3": "erträgt",
+        "pl1": "ertragen",
+        "pl2": "ertragt",
+        "pl3": "ertragen"
+      }
+    }
   },
   "to_clear": {
-    "text": "räumen"
+    "text": "räumen",
+    "forms": {
+      "present": {
+        "sg1": "räume",
+        "sg2": "räumst",
+        "sg3": "räumt",
+        "pl1": "räumen",
+        "pl2": "räumt",
+        "pl3": "räumen"
+      }
+    }
   },
   "to_score": {
-    "text": "ein Tor schießen"
+    "text": "ein Tor schießen",
+    "forms": {
+      "present": {
+        "sg1": "schieße ein Tor",
+        "sg2": "schießt ein Tor",
+        "sg3": "schießt ein Tor",
+        "pl1": "schießen ein Tor",
+        "pl2": "schießt ein Tor",
+        "pl3": "schießen ein Tor"
+      }
+    }
   },
   "to_celebrate": {
-    "text": "feiern"
+    "text": "feiern",
+    "forms": {
+      "present": {
+        "sg1": "feiere",
+        "sg2": "feierst",
+        "sg3": "feiert",
+        "pl1": "feiern",
+        "pl2": "feiert",
+        "pl3": "feiern"
+      }
+    }
   },
   "to_settle": {
-    "text": "sich niederlassen"
+    "text": "sich niederlassen",
+    "forms": {
+      "present": {
+        "sg1": "lasse mich nieder",
+        "sg2": "lässt dich nieder",
+        "sg3": "lässt sich nieder",
+        "pl1": "lassen uns nieder",
+        "pl2": "lasst euch nieder",
+        "pl3": "lassen sich nieder"
+      }
+    }
   },
   "hell": {
     "text": "Hölle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Hölle",
+      "plural": null
+    }
   },
   "shit": {
     "text": "Scheiße",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Scheiße",
+      "plural": null
+    }
   },
   "ass": {
     "text": "Arsch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Arsches",
+        "Arschs"
+      ],
+      "plural": "Ärsche"
+    }
   },
   "case": {
     "text": "Fall",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Falles",
+        "Falls"
+      ],
+      "plural": "Fälle"
+    }
   },
   "matter": {
     "text": "Angelegenheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Angelegenheit",
+      "plural": "Angelegenheiten"
+    }
   },
   "issue": {
     "text": "Streitfrage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Streitfrage",
+      "plural": "Streitfragen"
+    }
   },
   "situation": {
     "text": "Situation",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Situation",
+      "plural": "Situationen"
+    }
   },
   "condition": {
     "text": "Bedingung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bedingung",
+      "plural": "Bedingungen"
+    }
   },
   "circumstance": {
     "text": "Umstand",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Umstandes",
+        "Umstands"
+      ],
+      "plural": "Umstände"
+    }
   },
   "context": {
     "text": "Kontext",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Kontextes",
+        "Kontexts"
+      ],
+      "plural": "Kontexte"
+    }
   },
   "possibility": {
     "text": "Möglichkeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Möglichkeit",
+      "plural": "Möglichkeiten"
+    }
   },
   "option": {
     "text": "Option",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Option",
+      "plural": "Optionen"
+    }
   },
   "choice": {
     "text": "Wahl",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wahl",
+      "plural": null
+    }
   },
   "trouble": {
     "text": "Ärger",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ärgers",
+      "plural": null
+    }
   },
   "difficulty": {
     "text": "Schwierigkeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Schwierigkeit",
+      "plural": "Schwierigkeiten"
+    }
   },
   "challenge": {
     "text": "Herausforderung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Herausforderung",
+      "plural": "Herausforderungen"
+    }
   },
   "error": {
     "text": "Irrtum",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Irrtumes",
+        "Irrtums"
+      ],
+      "plural": "Irrtümer"
+    }
   },
   "lack": {
     "text": "Mangel",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Mangels",
+      "plural": null
+    }
   },
   "damage": {
     "text": "Schaden",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schadens",
+      "plural": "Schäden"
+    }
   },
   "stress": {
     "text": "Stress",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Stresses",
+      "plural": null
+    }
   },
   "type": {
     "text": "Typ",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Typs",
+      "plural": "Typen"
+    }
   },
   "sort": {
     "text": "Sorte",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Sorte",
+      "plural": "Sorten"
+    }
   },
   "form": {
     "text": "Formular",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Formulars",
+      "plural": "Formulare"
+    }
   },
   "model": {
     "text": "Modell",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Modells",
+      "plural": "Modelle"
+    }
   },
   "version": {
     "text": "Version",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Version",
+      "plural": "Versionen"
+    }
   },
   "variety": {
     "text": "Vielfalt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Vielfalt",
+      "plural": null
+    }
   },
   "category": {
     "text": "Kategorie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kategorie",
+      "plural": "Kategorien"
+    }
   },
   "aspect": {
     "text": "Aspekt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Aspektes",
+        "Aspekts"
+      ],
+      "plural": "Aspekte"
+    }
   },
   "component": {
     "text": "Komponente",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Komponente",
+      "plural": "Komponenten"
+    }
   },
   "core": {
     "text": "Kern",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Kernes",
+        "Kerns"
+      ],
+      "plural": "Kerne"
+    }
   },
   "basis": {
     "text": "Grundlage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Grundlage",
+      "plural": "Grundlagen"
+    }
   },
   "foundation": {
     "text": "Fundament",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Fundamentes",
+        "Fundaments"
+      ],
+      "plural": "Fundamente"
+    }
   },
   "structure": {
     "text": "Struktur",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Struktur",
+      "plural": "Strukturen"
+    }
   },
   "function": {
     "text": "Funktion",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Funktion",
+      "plural": "Funktionen"
+    }
   },
   "feature": {
     "text": "Merkmal",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Merkmales",
+        "Merkmals"
+      ],
+      "plural": "Merkmale"
+    }
   },
   "cause": {
     "text": "Ursache",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ursache",
+      "plural": "Ursachen"
+    }
   },
   "effect": {
     "text": "Wirkung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wirkung",
+      "plural": "Wirkungen"
+    }
   },
   "impact": {
     "text": "Auswirkung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Auswirkung",
+      "plural": "Auswirkungen"
+    }
   },
   "influence": {
     "text": "Einfluss",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Einflusses",
+      "plural": "Einflüsse"
+    }
   },
   "consequence": {
     "text": "Konsequenz",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Konsequenz",
+      "plural": "Konsequenzen"
+    }
   },
   "outcome": {
     "text": "Ausgang",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Ausganges",
+        "Ausgangs"
+      ],
+      "plural": "Ausgänge"
+    }
   },
   "response": {
     "text": "Rückmeldung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rückmeldung",
+      "plural": "Rückmeldungen"
+    }
   },
   "process": {
     "text": "Prozess",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Prozesses",
+      "plural": "Prozesse"
+    }
   },
   "procedure": {
     "text": "Verfahren",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Verfahrens",
+      "plural": "Verfahren"
+    }
   },
   "technique": {
     "text": "Technik",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Technik",
+      "plural": "Techniken"
+    }
   },
   "approach": {
     "text": "Ansatz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ansatzes",
+      "plural": "Ansätze"
+    }
   },
   "solution": {
     "text": "Lösung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Lösung",
+      "plural": "Lösungen"
+    }
   },
   "change": {
     "text": "Veränderung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Veränderung",
+      "plural": "Veränderungen"
+    }
   },
   "difference": {
     "text": "Unterschied",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Unterschiedes",
+        "Unterschieds"
+      ],
+      "plural": "Unterschiede"
+    }
   },
   "factor": {
     "text": "Faktor",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Faktors",
+      "plural": "Faktoren"
+    }
   },
   "variable": {
     "text": "Variable",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": [
+        "Variable",
+        "Variablen"
+      ],
+      "plural": "Variablen"
+    }
   },
   "concept": {
     "text": "Konzept",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Konzeptes",
+        "Konzepts"
+      ],
+      "plural": "Konzepte"
+    }
   },
   "principle": {
     "text": "Prinzip",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Prinzips",
+      "plural": [
+        "Prinzipien",
+        "Prinzipe"
+      ]
+    }
   },
   "definition": {
     "text": "Definition",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Definition",
+      "plural": "Definitionen"
+    }
   },
   "knowledge": {
     "text": "Wissen",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Wissens",
+      "plural": null
+    }
   },
   "notion": {
     "text": "Vorstellung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Vorstellung",
+      "plural": "Vorstellungen"
+    }
   },
   "perspective": {
     "text": "Perspektive",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Perspektive",
+      "plural": "Perspektiven"
+    }
   },
   "vision": {
     "text": "Vision",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Vision",
+      "plural": "Visionen"
+    }
   },
   "view": {
     "text": "Ansicht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ansicht",
+      "plural": "Ansichten"
+    }
   },
   "sense": {
     "text": "Sinn",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sinnes",
+        "Sinns"
+      ],
+      "plural": "Sinne"
+    }
   },
   "mind": {
     "text": "Verstand",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Verstandes",
+        "Verstands"
+      ],
+      "plural": null
+    }
   },
   "thought": {
     "text": "Gedanke",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Gedankens",
+      "plural": "Gedanken"
+    }
   },
   "understanding": {
     "text": "Verständnis",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Verständnisses",
+      "plural": null
+    }
   },
   "opinion": {
     "text": "Meinung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Meinung",
+      "plural": "Meinungen"
+    }
   },
   "attitude": {
     "text": "Einstellung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Einstellung",
+      "plural": "Einstellungen"
+    }
   },
   "extent": {
     "text": "Ausmaß",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Ausmaßes",
+      "plural": "Ausmaße"
+    }
   },
   "importance": {
     "text": "Wichtigkeit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wichtigkeit",
+      "plural": null
+    }
   },
   "conclusion": {
     "text": "Schlussfolgerung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Schlussfolgerung",
+      "plural": "Schlussfolgerungen"
+    }
   },
   "thinking": {
     "text": "Denken",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Denkens",
+      "plural": null
+    }
   },
   "rule": {
     "text": "Regel",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Regel",
+      "plural": "Regeln"
+    }
   },
   "order": {
     "text": "Ordnung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ordnung",
+      "plural": null
+    }
   },
   "control": {
     "text": "Kontrolle",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kontrolle",
+      "plural": "Kontrollen"
+    }
   },
   "action": {
     "text": "Handlung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Handlung",
+      "plural": "Handlungen"
+    }
   },
   "decision": {
     "text": "Entscheidung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Entscheidung",
+      "plural": "Entscheidungen"
+    }
   },
   "act": {
     "text": "Tat",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tat",
+      "plural": "Taten"
+    }
   },
   "test": {
     "text": "Test",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Tests",
+        "Testes"
+      ],
+      "plural": [
+        "Tests",
+        "Teste"
+      ]
+    }
   },
   "limit": {
     "text": "Grenze",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Grenze",
+      "plural": "Grenzen"
+    }
   },
   "balance": {
     "text": "Gleichgewicht",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Gleichgewichtes",
+        "Gleichgewichts"
+      ],
+      "plural": null
+    }
   },
   "focus": {
     "text": "Fokus",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Fokus",
+      "plural": null
+    }
   },
   "use": {
     "text": "Gebrauch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Gebrauches",
+        "Gebrauchs"
+      ],
+      "plural": null
+    }
   },
   "need": {
     "text": "Bedürfnis",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Bedürfnisses",
+      "plural": "Bedürfnisse"
+    }
   },
   "trend": {
     "text": "Trend",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Trends",
+      "plural": "Trends"
+    }
   },
   "theme": {
     "text": "Thema",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Themas",
+      "plural": "Themen"
+    }
   },
   "topic": {
     "text": "Gesprächsthema",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Gesprächsthemas",
+      "plural": "Gesprächsthemen"
+    }
   },
   "detail": {
     "text": "Detail",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Details",
+      "plural": "Details"
+    }
   },
   "measure": {
     "text": "Maßnahme",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Maßnahme",
+      "plural": "Maßnahmen"
+    }
   },
   "move": {
     "text": "Zug",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Zuges",
+        "Zugs"
+      ],
+      "plural": "Züge"
+    }
   },
   "run": {
     "text": "Lauf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Laufes",
+        "Laufs"
+      ],
+      "plural": "Läufe"
+    }
   },
   "cut": {
     "text": "Schnitt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Schnittes",
+        "Schnitts"
+      ],
+      "plural": "Schnitte"
+    }
   },
   "lead": {
     "text": "Vorsprung",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Vorsprunges",
+        "Vorsprungs"
+      ],
+      "plural": "Vorsprünge"
+    }
   },
   "return": {
     "text": "Rückkehr",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rückkehr",
+      "plural": null
+    }
   },
   "search": {
     "text": "Suche",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Suche",
+      "plural": "Suchen"
+    }
   },
   "fight": {
     "text": "Kampf",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Kampfes",
+        "Kampfs"
+      ],
+      "plural": "Kämpfe"
+    }
   },
   "release": {
     "text": "Veröffentlichung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Veröffentlichung",
+      "plural": "Veröffentlichungen"
+    }
   },
   "look": {
     "text": "Blick",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Blickes",
+        "Blicks"
+      ],
+      "plural": "Blicke"
+    }
   },
   "rest": {
     "text": "Rast",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Rast",
+      "plural": "Rasten"
+    }
   },
   "set": {
     "text": "Satz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Satzes",
+      "plural": "Sätze"
+    }
   },
   "figure": {
     "text": "Ziffer",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ziffer",
+      "plural": "Ziffern"
+    }
   },
   "fall": {
     "text": "Sturz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Sturzes",
+      "plural": "Stürze"
+    }
   },
   "attempt": {
     "text": "Versuch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Versuches",
+        "Versuchs"
+      ],
+      "plural": "Versuche"
+    }
   },
   "thus": {
     "text": "somit"
@@ -7478,7 +11983,11 @@
   "science": {
     "text": "Wissenschaft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wissenschaft",
+      "plural": "Wissenschaften"
+    }
   },
   "scientific": {
     "text": "wissenschaftlich"
@@ -7486,47 +11995,89 @@
   "method": {
     "text": "Methode",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Methode",
+      "plural": "Methoden"
+    }
   },
   "analysis": {
     "text": "Analyse",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Analyse",
+      "plural": "Analysen"
+    }
   },
   "finding": {
     "text": "Befund",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Befundes",
+        "Befunds"
+      ],
+      "plural": "Befunde"
+    }
   },
   "survey": {
     "text": "Umfrage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Umfrage",
+      "plural": "Umfragen"
+    }
   },
   "assessment": {
     "text": "Bewertung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bewertung",
+      "plural": "Bewertungen"
+    }
   },
   "element": {
     "text": "Element",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Elementes",
+        "Elements"
+      ],
+      "plural": "Elemente"
+    }
   },
   "planet": {
     "text": "Planet",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Planeten",
+      "plural": "Planeten"
+    }
   },
   "universe": {
     "text": "Universum",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Universums",
+      "plural": null
+    }
   },
   "culture": {
     "text": "Kultur",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kultur",
+      "plural": "Kulturen"
+    }
   },
   "cultural": {
     "text": "kulturell"
@@ -7534,7 +12085,11 @@
   "tradition": {
     "text": "Tradition",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tradition",
+      "plural": "Traditionen"
+    }
   },
   "traditional": {
     "text": "traditionell"
@@ -7542,7 +12097,11 @@
   "religion": {
     "text": "Religion",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Religion",
+      "plural": "Religionen"
+    }
   },
   "religious": {
     "text": "religiös"
@@ -7550,17 +12109,32 @@
   "faith": {
     "text": "Glaube",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Glaubens",
+      "plural": null
+    }
   },
   "belief": {
     "text": "Überzeugung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Überzeugung",
+      "plural": "Überzeugungen"
+    }
   },
   "spirit": {
     "text": "Geist",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Geistes",
+        "Geists"
+      ],
+      "plural": "Geister"
+    }
   },
   "holy": {
     "text": "heilig"
@@ -7577,7 +12151,11 @@
   "christmas": {
     "text": "Weihnachten",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Weihnachten",
+      "plural": null
+    }
   },
   "clearly": {
     "text": "deutlich"
@@ -7624,78 +12202,271 @@
   "marriage": {
     "text": "Ehe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ehe",
+      "plural": "Ehen"
+    }
   },
   "bond": {
     "text": "Bindung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bindung",
+      "plural": "Bindungen"
+    }
   },
   "to_hurt": {
-    "text": "wehtun"
+    "text": "wehtun",
+    "forms": {
+      "present": {
+        "sg1": "tue weh",
+        "sg2": "tust weh",
+        "sg3": "tut weh",
+        "pl1": "tun weh",
+        "pl2": "tut weh",
+        "pl3": "tun weh"
+      }
+    }
   },
   "to_force": {
-    "text": "zwingen"
+    "text": "zwingen",
+    "forms": {
+      "present": {
+        "sg1": "zwinge",
+        "sg2": "zwingst",
+        "sg3": "zwingt",
+        "pl1": "zwingen",
+        "pl2": "zwingt",
+        "pl3": "zwingen"
+      }
+    }
   },
   "to_attack": {
-    "text": "angreifen"
+    "text": "angreifen",
+    "forms": {
+      "present": {
+        "sg1": "greife an",
+        "sg2": "greifst an",
+        "sg3": "greift an",
+        "pl1": "greifen an",
+        "pl2": "greift an",
+        "pl3": "greifen an"
+      }
+    }
   },
   "to_defend": {
-    "text": "verteidigen"
+    "text": "verteidigen",
+    "forms": {
+      "present": {
+        "sg1": "verteidige",
+        "sg2": "verteidigst",
+        "sg3": "verteidigt",
+        "pl1": "verteidigen",
+        "pl2": "verteidigt",
+        "pl3": "verteidigen"
+      }
+    }
   },
   "to_destroy": {
-    "text": "zerstören"
+    "text": "zerstören",
+    "forms": {
+      "present": {
+        "sg1": "zerstöre",
+        "sg2": "zerstörst",
+        "sg3": "zerstört",
+        "pl1": "zerstören",
+        "pl2": "zerstört",
+        "pl3": "zerstören"
+      }
+    }
   },
   "to_threaten": {
-    "text": "drohen"
+    "text": "drohen",
+    "forms": {
+      "present": {
+        "sg1": "drohe",
+        "sg2": "drohst",
+        "sg3": "droht",
+        "pl1": "drohen",
+        "pl2": "droht",
+        "pl3": "drohen"
+      }
+    }
   },
   "to_steal": {
-    "text": "stehlen"
+    "text": "stehlen",
+    "forms": {
+      "present": {
+        "sg1": "stehle",
+        "sg2": "stiehlst",
+        "sg3": "stiehlt",
+        "pl1": "stehlen",
+        "pl2": "stehlt",
+        "pl3": "stehlen"
+      }
+    }
   },
   "to_arrest": {
-    "text": "verhaften"
+    "text": "verhaften",
+    "forms": {
+      "present": {
+        "sg1": "verhafte",
+        "sg2": "verhaftest",
+        "sg3": "verhaftet",
+        "pl1": "verhaften",
+        "pl2": "verhaftet",
+        "pl3": "verhaften"
+      }
+    }
   },
   "to_commit": {
-    "text": "begehen"
+    "text": "begehen",
+    "forms": {
+      "present": {
+        "sg1": "begehe",
+        "sg2": "begehst",
+        "sg3": "begeht",
+        "pl1": "begehen",
+        "pl2": "begeht",
+        "pl3": "begehen"
+      }
+    }
   },
   "to_suffer": {
-    "text": "leiden"
+    "text": "leiden",
+    "forms": {
+      "present": {
+        "sg1": "leide",
+        "sg2": "leidest",
+        "sg3": "leidet",
+        "pl1": "leiden",
+        "pl2": "leidet",
+        "pl3": "leiden"
+      }
+    }
   },
   "to_survive": {
-    "text": "überleben"
+    "text": "überleben",
+    "forms": {
+      "present": {
+        "sg1": "überlebe",
+        "sg2": "überlebst",
+        "sg3": "überlebt",
+        "pl1": "überleben",
+        "pl2": "überlebt",
+        "pl3": "überleben"
+      }
+    }
   },
   "to_struggle": {
-    "text": "ringen"
+    "text": "ringen",
+    "forms": {
+      "present": {
+        "sg1": "ringe",
+        "sg2": "ringst",
+        "sg3": "ringt",
+        "pl1": "ringen",
+        "pl2": "ringt",
+        "pl3": "ringen"
+      }
+    }
   },
   "to_prevent": {
-    "text": "verhindern"
+    "text": "verhindern",
+    "forms": {
+      "present": {
+        "sg1": "verhindere",
+        "sg2": "verhinderst",
+        "sg3": "verhindert",
+        "pl1": "verhindern",
+        "pl2": "verhindert",
+        "pl3": "verhindern"
+      }
+    }
   },
   "to_fail": {
-    "text": "scheitern"
+    "text": "scheitern",
+    "forms": {
+      "present": {
+        "sg1": "scheitere",
+        "sg2": "scheiterst",
+        "sg3": "scheitert",
+        "pl1": "scheitern",
+        "pl2": "scheitert",
+        "pl3": "scheitern"
+      }
+    }
   },
   "to_challenge": {
-    "text": "herausfordern"
+    "text": "herausfordern",
+    "forms": {
+      "present": {
+        "sg1": "fordere heraus",
+        "sg2": "forderst heraus",
+        "sg3": "fordert heraus",
+        "pl1": "fordern heraus",
+        "pl2": "fordert heraus",
+        "pl3": "fordern heraus"
+      }
+    }
   },
   "to_judge": {
-    "text": "urteilen"
+    "text": "urteilen",
+    "forms": {
+      "present": {
+        "sg1": "urteile",
+        "sg2": "urteilst",
+        "sg3": "urteilt",
+        "pl1": "urteilen",
+        "pl2": "urteilt",
+        "pl3": "urteilen"
+      }
+    }
   },
   "to_vote": {
-    "text": "abstimmen"
+    "text": "abstimmen",
+    "forms": {
+      "present": {
+        "sg1": "stimme ab",
+        "sg2": "stimmst ab",
+        "sg3": "stimmt ab",
+        "pl1": "stimmen ab",
+        "pl2": "stimmt ab",
+        "pl3": "stimmen ab"
+      }
+    }
   },
   "state": {
     "text": "Staat",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Staates",
+        "Staats"
+      ],
+      "plural": "Staaten"
+    }
   },
   "government": {
     "text": "Regierung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Regierung",
+      "plural": "Regierungen"
+    }
   },
   "nation": {
     "text": "Nation",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Nation",
+      "plural": "Nationen"
+    }
   },
   "national": {
     "text": "national"
@@ -7706,37 +12477,65 @@
   "politics": {
     "text": "Politik",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Politik",
+      "plural": null
+    }
   },
   "policy": {
     "text": "Richtlinie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Richtlinie",
+      "plural": "Richtlinien"
+    }
   },
   "election": {
     "text": "Wahl",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Wahl",
+      "plural": "Wahlen"
+    }
   },
   "campaign": {
     "text": "Kampagne",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kampagne",
+      "plural": "Kampagnen"
+    }
   },
   "vote": {
     "text": "Stimme",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Stimme",
+      "plural": "Stimmen"
+    }
   },
   "poll": {
     "text": "Meinungsumfrage",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Meinungsumfrage",
+      "plural": "Meinungsumfragen"
+    }
   },
   "democracy": {
     "text": "Demokratie",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Demokratie",
+      "plural": "Demokratien"
+    }
   },
   "liberal": {
     "text": "liberal"
@@ -7747,57 +12546,107 @@
   "reform": {
     "text": "Reform",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Reform",
+      "plural": "Reformen"
+    }
   },
   "movement": {
     "text": "Bewegung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bewegung",
+      "plural": "Bewegungen"
+    }
   },
   "administration": {
     "text": "Verwaltung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Verwaltung",
+      "plural": "Verwaltungen"
+    }
   },
   "agency": {
     "text": "Behörde",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Behörde",
+      "plural": "Behörden"
+    }
   },
   "committee": {
     "text": "Ausschuss",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Ausschusses",
+      "plural": "Ausschüsse"
+    }
   },
   "commission": {
     "text": "Kommission",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kommission",
+      "plural": "Kommissionen"
+    }
   },
   "council": {
     "text": "Rat",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Rates",
+        "Rats"
+      ],
+      "plural": "Räte"
+    }
   },
   "institution": {
     "text": "Institution",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Institution",
+      "plural": "Institutionen"
+    }
   },
   "union": {
     "text": "Gewerkschaft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gewerkschaft",
+      "plural": "Gewerkschaften"
+    }
   },
   "authority": {
     "text": "Autorität",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Autorität",
+      "plural": "Autoritäten"
+    }
   },
   "district": {
     "text": "Bezirk",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Bezirkes",
+        "Bezirks"
+      ],
+      "plural": "Bezirke"
+    }
   },
   "civil": {
     "text": "zivil"
@@ -7805,62 +12654,122 @@
   "regulation": {
     "text": "Vorschrift",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Vorschrift",
+      "plural": "Vorschriften"
+    }
   },
   "convention": {
     "text": "Tagung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Tagung",
+      "plural": "Tagungen"
+    }
   },
   "investigation": {
     "text": "Ermittlung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Ermittlung",
+      "plural": "Ermittlungen"
+    }
   },
   "intervention": {
     "text": "Eingriff",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Eingriffes",
+        "Eingriffs"
+      ],
+      "plural": "Eingriffe"
+    }
   },
   "abuse": {
     "text": "Missbrauch",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Missbrauches",
+        "Missbrauchs"
+      ],
+      "plural": "Missbräuche"
+    }
   },
   "incident": {
     "text": "Vorfall",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Vorfalles",
+        "Vorfalls"
+      ],
+      "plural": "Vorfälle"
+    }
   },
   "protection": {
     "text": "Schutz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schutzes",
+      "plural": null
+    }
   },
   "safety": {
     "text": "Sicherheit",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Sicherheit",
+      "plural": null
+    }
   },
   "duty": {
     "text": "Pflicht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Pflicht",
+      "plural": "Pflichten"
+    }
   },
   "board": {
     "text": "Vorstand",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Vorstandes",
+        "Vorstands"
+      ],
+      "plural": "Vorstände"
+    }
   },
   "jury": {
-    "text": "Geschworene",
+    "text": "Jury",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Jury",
+      "plural": "Jurys"
+    }
   },
   "hearing": {
     "text": "Anhörung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Anhörung",
+      "plural": "Anhörungen"
+    }
   },
   "criminal": {
     "text": "kriminell"
@@ -7874,17 +12783,35 @@
   "right_n": {
     "text": "Recht",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": [
+        "Rechtes",
+        "Rechts"
+      ],
+      "plural": "Rechte"
+    }
   },
   "prison": {
     "text": "Gefängnis",
     "gender": "n",
-    "article": "das"
+    "article": "das",
+    "forms": {
+      "genitive": "Gefängnisses",
+      "plural": "Gefängnisse"
+    }
   },
   "murder": {
     "text": "Mord",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Mordes",
+        "Mords"
+      ],
+      "plural": "Morde"
+    }
   },
   "military": {
     "text": "militärisch"
@@ -7892,67 +12819,128 @@
   "army": {
     "text": "Armee",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Armee",
+      "plural": "Armeen"
+    }
   },
   "weapon": {
     "text": "Waffe",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Waffe",
+      "plural": "Waffen"
+    }
   },
   "gun": {
     "text": "Pistole",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Pistole",
+      "plural": "Pistolen"
+    }
   },
   "shot": {
     "text": "Schuss",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Schusses",
+      "plural": "Schüsse"
+    }
   },
   "defense": {
     "text": "Verteidigung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Verteidigung",
+      "plural": null
+    }
   },
   "attack": {
     "text": "Angriff",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Angriffes",
+        "Angriffs"
+      ],
+      "plural": "Angriffe"
+    }
   },
   "battle": {
     "text": "Schlacht",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Schlacht",
+      "plural": "Schlachten"
+    }
   },
   "conflict": {
     "text": "Konflikt",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Konfliktes",
+        "Konflikts"
+      ],
+      "plural": "Konflikte"
+    }
   },
   "crisis": {
     "text": "Krise",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Krise",
+      "plural": "Krisen"
+    }
   },
   "threat": {
     "text": "Bedrohung",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Bedrohung",
+      "plural": "Bedrohungen"
+    }
   },
   "violence": {
     "text": "Gewalt",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Gewalt",
+      "plural": null
+    }
   },
   "security": {
     "text": "Sicherheitsdienst",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": [
+        "Sicherheitsdienstes",
+        "Sicherheitsdiensts"
+      ],
+      "plural": "Sicherheitsdienste"
+    }
   },
   "force": {
     "text": "Kraft",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Kraft",
+      "plural": "Kräfte"
+    }
   },
   "nuclear": {
     "text": "nuklear"
@@ -7960,12 +12948,20 @@
   "mission": {
     "text": "Mission",
     "gender": "f",
-    "article": "die"
+    "article": "die",
+    "forms": {
+      "genitive": "Mission",
+      "plural": "Missionen"
+    }
   },
   "operation": {
     "text": "Einsatz",
     "gender": "m",
-    "article": "der"
+    "article": "der",
+    "forms": {
+      "genitive": "Einsatzes",
+      "plural": "Einsätze"
+    }
   },
   "broken": {
     "text": "kaputt"

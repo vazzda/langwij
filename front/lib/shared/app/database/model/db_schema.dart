@@ -11,6 +11,7 @@ abstract final class DbSchema {
   static const String colNativeLang          = 'native_lang';
   static const String appSettingsKeyLevelFoldOverridesPrefix = 'level_fold_overrides_';
   static const String appSettingsKeySkipsCorrectAnswerCard = 'skips_correct_answer_card';
+  static const String appSettingsKeyAsksPerfectiveVerbOfPair = 'asks_perfective_verb_of_pair';
 
   static const String colDeckId  = 'deck_id';
   static const String colDate    = 'date';

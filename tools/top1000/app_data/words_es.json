@@ -3178,525 +3178,1089 @@
     }
   },
   "to_yell": {
-    "text": "chillar"
+    "text": "chillar",
+    "forms": {
+      "present": {
+        "sg1": "chillo",
+        "sg2": "chillas",
+        "sg3": "chilla",
+        "pl1": "chillamos",
+        "pl2": "chilláis",
+        "pl3": "chillan"
+      }
+    }
   },
   "to_whisper": {
-    "text": "susurrar"
+    "text": "susurrar",
+    "forms": {
+      "present": {
+        "sg1": "susurro",
+        "sg2": "susurras",
+        "sg3": "susurra",
+        "pl1": "susurramos",
+        "pl2": "susurráis",
+        "pl3": "susurran"
+      }
+    }
   },
   "to_scream": {
-    "text": "dar alaridos"
+    "text": "dar alaridos",
+    "forms": {
+      "present": {
+        "sg1": "doy alaridos",
+        "sg2": "das alaridos",
+        "sg3": "da alaridos",
+        "pl1": "damos alaridos",
+        "pl2": "dais alaridos",
+        "pl3": "dan alaridos"
+      }
+    }
   },
   "to_greet": {
-    "text": "saludar"
+    "text": "saludar",
+    "forms": {
+      "present": {
+        "sg1": "saludo",
+        "sg2": "saludas",
+        "sg3": "saluda",
+        "pl1": "saludamos",
+        "pl2": "saludáis",
+        "pl3": "saludan"
+      }
+    }
   },
   "to_apologize": {
-    "text": "disculparse"
+    "text": "disculparse",
+    "forms": {
+      "present": {
+        "sg1": "me disculpo",
+        "sg2": "te disculpas",
+        "sg3": "se disculpa",
+        "pl1": "nos disculpamos",
+        "pl2": "os disculpáis",
+        "pl3": "se disculpan"
+      }
+    }
   },
   "to_forgive": {
-    "text": "perdonar"
+    "text": "perdonar",
+    "forms": {
+      "present": {
+        "sg1": "perdono",
+        "sg2": "perdonas",
+        "sg3": "perdona",
+        "pl1": "perdonamos",
+        "pl2": "perdonáis",
+        "pl3": "perdonan"
+      }
+    }
   },
   "beach": {
     "text": "playa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "playas"
+    }
   },
   "lip": {
     "text": "labio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "labios"
+    }
   },
   "throat": {
     "text": "garganta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "gargantas"
+    }
   },
   "to_fix": {
-    "text": "arreglar"
+    "text": "arreglar",
+    "forms": {
+      "present": {
+        "sg1": "arreglo",
+        "sg2": "arreglas",
+        "sg3": "arregla",
+        "pl1": "arreglamos",
+        "pl2": "arregláis",
+        "pl3": "arreglan"
+      }
+    }
   },
   "to_repair": {
-    "text": "reparar"
+    "text": "reparar",
+    "forms": {
+      "present": {
+        "sg1": "reparo",
+        "sg2": "reparas",
+        "sg3": "repara",
+        "pl1": "reparamos",
+        "pl2": "reparáis",
+        "pl3": "reparan"
+      }
+    }
   },
   "to_lock": {
-    "text": "cerrar con llave"
+    "text": "cerrar con llave",
+    "forms": {
+      "present": {
+        "sg1": "cierro con llave",
+        "sg2": "cierras con llave",
+        "sg3": "cierra con llave",
+        "pl1": "cerramos con llave",
+        "pl2": "cerráis con llave",
+        "pl3": "cierran con llave"
+      }
+    }
   },
   "closet": {
     "text": "armario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "armarios"
+    }
   },
   "curtain": {
     "text": "cortina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cortinas"
+    }
   },
   "carpet": {
     "text": "alfombra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "alfombras"
+    }
   },
   "mattress": {
     "text": "colchón",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "colchones"
+    }
   },
   "sofa": {
     "text": "diván",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "divanes"
+    }
   },
   "pocket": {
     "text": "bolsillo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bolsillos"
+    }
   },
   "watch": {
     "text": "reloj de pulsera",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "relojes de pulsera"
+    }
   },
   "belt": {
     "text": "cinturón",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cinturones"
+    }
   },
   "shorts": {
     "text": "pantalones cortos",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "underwear": {
     "text": "ropa interior",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "backpack": {
     "text": "mochila",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mochilas"
+    }
   },
   "tie": {
     "text": "corbata",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "corbatas"
+    }
   },
   "uniform": {
     "text": "uniforme",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "uniformes"
+    }
   },
   "button": {
     "text": "botón",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "botones"
+    }
   },
   "cap": {
     "text": "gorra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "gorras"
+    }
   },
   "sneaker": {
     "text": "zapatilla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "zapatillas"
+    }
   },
   "sandal": {
     "text": "sandalia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sandalias"
+    }
   },
   "swimsuit": {
     "text": "traje de baño",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "trajes de baño"
+    }
   },
   "sunglasses": {
     "text": "gafas de sol",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "clothes": {
     "text": "ropa",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "suit": {
     "text": "traje",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "trajes"
+    }
   },
   "laundry": {
     "text": "colada",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "bucket": {
     "text": "cubo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cubos"
+    }
   },
   "trash": {
     "text": "desperdicios",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "heater": {
     "text": "calefactor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "calefactores"
+    }
   },
   "bathtub": {
     "text": "bañera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bañeras"
+    }
   },
   "ceiling": {
     "text": "techo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "techos"
+    }
   },
   "fence": {
     "text": "valla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "vallas"
+    }
   },
   "gate": {
     "text": "portón",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "portones"
+    }
   },
   "to_sweep": {
-    "text": "barrer"
+    "text": "barrer",
+    "forms": {
+      "present": {
+        "sg1": "barro",
+        "sg2": "barres",
+        "sg3": "barre",
+        "pl1": "barremos",
+        "pl2": "barréis",
+        "pl3": "barren"
+      }
+    }
   },
   "to_fold": {
-    "text": "doblar"
+    "text": "doblar",
+    "forms": {
+      "present": {
+        "sg1": "doblo",
+        "sg2": "doblas",
+        "sg3": "dobla",
+        "pl1": "doblamos",
+        "pl2": "dobláis",
+        "pl3": "doblan"
+      }
+    }
   },
   "to_wrap": {
-    "text": "envolver"
+    "text": "envolver",
+    "forms": {
+      "present": {
+        "sg1": "envuelvo",
+        "sg2": "envuelves",
+        "sg3": "envuelve",
+        "pl1": "envolvemos",
+        "pl2": "envolvéis",
+        "pl3": "envuelven"
+      }
+    }
   },
   "recipe": {
     "text": "receta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "recetas"
+    }
   },
   "ingredient": {
     "text": "ingrediente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ingredientes"
+    }
   },
   "to_fry": {
-    "text": "freír"
+    "text": "freír",
+    "forms": {
+      "present": {
+        "sg1": "frío",
+        "sg2": "fríes",
+        "sg3": "fríe",
+        "pl1": "freímos",
+        "pl2": "freís",
+        "pl3": "fríen"
+      }
+    }
   },
   "to_chop": {
-    "text": "picar"
+    "text": "picar",
+    "forms": {
+      "present": {
+        "sg1": "pico",
+        "sg2": "picas",
+        "sg3": "pica",
+        "pl1": "picamos",
+        "pl2": "picáis",
+        "pl3": "pican"
+      }
+    }
   },
   "to_pour": {
-    "text": "verter"
+    "text": "verter",
+    "forms": {
+      "present": {
+        "sg1": "vierto",
+        "sg2": "viertes",
+        "sg3": "vierte",
+        "pl1": "vertemos",
+        "pl2": "vertéis",
+        "pl3": "vierten"
+      }
+    }
   },
   "to_stir": {
-    "text": "remover"
+    "text": "remover",
+    "forms": {
+      "present": {
+        "sg1": "remuevo",
+        "sg2": "remueves",
+        "sg3": "remueve",
+        "pl1": "removemos",
+        "pl2": "removéis",
+        "pl3": "remueven"
+      }
+    }
   },
   "to_boil": {
-    "text": "hervir"
+    "text": "hervir",
+    "forms": {
+      "present": {
+        "sg1": "hiervo",
+        "sg2": "hierves",
+        "sg3": "hierve",
+        "pl1": "hervimos",
+        "pl2": "hervís",
+        "pl3": "hierven"
+      }
+    }
   },
   "bean": {
     "text": "frijol",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "frijoles"
+    }
   },
   "corn": {
     "text": "maíz",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "nut": {
     "text": "nuez",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "nueces"
+    }
   },
   "grape": {
     "text": "uva",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "uvas"
+    }
   },
   "strawberry": {
     "text": "fresa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fresas"
+    }
   },
   "cucumber": {
     "text": "pepino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pepinos"
+    }
   },
   "cabbage": {
     "text": "col",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "coles"
+    }
   },
   "yogurt": {
     "text": "yogur",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "yogures"
+    }
   },
   "steak": {
     "text": "filete",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "filetes"
+    }
   },
   "burger": {
     "text": "hamburguesa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "hamburguesas"
+    }
   },
   "pie": {
     "text": "tarta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tartas"
+    }
   },
   "cookie": {
     "text": "galleta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "galletas"
+    }
   },
   "candy": {
     "text": "caramelo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "caramelos"
+    }
   },
   "keyboard": {
     "text": "teclado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "teclados"
+    }
   },
   "signal": {
     "text": "señal",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "señales"
+    }
   },
   "to_click": {
-    "text": "hacer clic"
+    "text": "hacer clic",
+    "forms": {
+      "present": {
+        "sg1": "hago clic",
+        "sg2": "haces clic",
+        "sg3": "hace clic",
+        "pl1": "hacemos clic",
+        "pl2": "hacéis clic",
+        "pl3": "hacen clic"
+      }
+    }
   },
   "to_print": {
-    "text": "imprimir"
+    "text": "imprimir",
+    "forms": {
+      "present": {
+        "sg1": "imprimo",
+        "sg2": "imprimes",
+        "sg3": "imprime",
+        "pl1": "imprimimos",
+        "pl2": "imprimís",
+        "pl3": "imprimen"
+      }
+    }
   },
   "to_delete": {
-    "text": "borrar"
+    "text": "borrar",
+    "forms": {
+      "present": {
+        "sg1": "borro",
+        "sg2": "borras",
+        "sg3": "borra",
+        "pl1": "borramos",
+        "pl2": "borráis",
+        "pl3": "borran"
+      }
+    }
   },
   "to_install": {
-    "text": "instalar"
+    "text": "instalar",
+    "forms": {
+      "present": {
+        "sg1": "instalo",
+        "sg2": "instalas",
+        "sg3": "instala",
+        "pl1": "instalamos",
+        "pl2": "instaláis",
+        "pl3": "instalan"
+      }
+    }
   },
   "printer": {
     "text": "impresora",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "impresoras"
+    }
   },
   "headphones": {
     "text": "auriculares",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "employer": {
     "text": "empleador",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "empleadores"
+    }
   },
   "profession": {
     "text": "profesión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "profesiones"
+    }
   },
   "to_quit": {
-    "text": "dejar el trabajo"
+    "text": "dejar el trabajo",
+    "forms": {
+      "present": {
+        "sg1": "dejo el trabajo",
+        "sg2": "dejas el trabajo",
+        "sg3": "deja el trabajo",
+        "pl1": "dejamos el trabajo",
+        "pl2": "dejáis el trabajo",
+        "pl3": "dejan el trabajo"
+      }
+    }
   },
   "conference": {
     "text": "conferencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "conferencias"
+    }
   },
   "task": {
     "text": "tarea",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tareas"
+    }
   },
   "responsibility": {
     "text": "responsabilidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "responsabilidades"
+    }
   },
   "to_shave": {
-    "text": "afeitarse"
+    "text": "afeitarse",
+    "forms": {
+      "present": {
+        "sg1": "me afeito",
+        "sg2": "te afeitas",
+        "sg3": "se afeita",
+        "pl1": "nos afeitamos",
+        "pl2": "os afeitáis",
+        "pl3": "se afeitan"
+      }
+    }
   },
   "cancer": {
     "text": "cáncer",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "disease": {
     "text": "enfermedad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "enfermedades"
+    }
   },
   "treatment": {
     "text": "tratamiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tratamientos"
+    }
   },
   "patient": {
     "text": "paciente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pacientes"
+    }
   },
   "drug": {
     "text": "droga",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "drogas"
+    }
   },
   "care": {
     "text": "cuidado",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "vaccine": {
     "text": "vacuna",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "vacunas"
+    }
   },
   "vitamin": {
     "text": "vitamina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "vitaminas"
+    }
   },
   "mask": {
     "text": "mascarilla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mascarillas"
+    }
   },
   "diet": {
     "text": "dieta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "dietas"
+    }
   },
   "to_bleed": {
-    "text": "sangrar"
+    "text": "sangrar",
+    "forms": {
+      "present": {
+        "sg1": "sangro",
+        "sg2": "sangras",
+        "sg3": "sangra",
+        "pl1": "sangramos",
+        "pl2": "sangráis",
+        "pl3": "sangran"
+      }
+    }
   },
   "to_sneeze": {
-    "text": "estornudar"
+    "text": "estornudar",
+    "forms": {
+      "present": {
+        "sg1": "estornudo",
+        "sg2": "estornudas",
+        "sg3": "estornuda",
+        "pl1": "estornudamos",
+        "pl2": "estornudáis",
+        "pl3": "estornudan"
+      }
+    }
   },
   "abortion": {
     "text": "aborto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "abortos"
+    }
   },
   "elbow": {
     "text": "codo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "codos"
+    }
   },
   "wrist": {
     "text": "muñeca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "muñecas"
+    }
   },
   "ankle": {
     "text": "tobillo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tobillos"
+    }
   },
   "thumb": {
     "text": "pulgar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pulgares"
+    }
   },
   "cheek": {
     "text": "mejilla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mejillas"
+    }
   },
   "chin": {
     "text": "barbilla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "barbillas"
+    }
   },
   "forehead": {
     "text": "frente",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "frentes"
+    }
   },
   "breast": {
     "text": "seno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "senos"
+    }
   },
   "breath": {
     "text": "aliento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "sleep": {
     "text": "sueño",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "gas": {
     "text": "gasolina",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "vocabulary": {
     "text": "vocabulario",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "pencil": {
     "text": "lápiz",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lápices"
+    }
   },
   "notebook": {
     "text": "cuaderno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cuadernos"
+    }
   },
   "dictionary": {
     "text": "diccionario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "diccionarios"
+    }
   },
   "grammar": {
     "text": "gramática",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "gramáticas"
+    }
   },
   "to_practice": {
-    "text": "practicar"
+    "text": "practicar",
+    "forms": {
+      "present": {
+        "sg1": "practico",
+        "sg2": "practicas",
+        "sg3": "practica",
+        "pl1": "practicamos",
+        "pl2": "practicáis",
+        "pl3": "practican"
+      }
+    }
   },
   "to_graduate": {
-    "text": "graduarse"
+    "text": "graduarse",
+    "forms": {
+      "present": {
+        "sg1": "me gradúo",
+        "sg2": "te gradúas",
+        "sg3": "se gradúa",
+        "pl1": "nos graduamos",
+        "pl2": "os graduáis",
+        "pl3": "se gradúan"
+      }
+    }
   },
   "guy": {
     "text": "tipo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tipos"
+    }
   },
   "lady": {
     "text": "dama",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "damas"
+    }
   },
   "sir": {
     "text": "señor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "señores"
+    }
   },
   "member": {
     "text": "miembro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "miembros"
+    }
   },
   "fan": {
     "text": "aficionado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "aficionados"
+    }
   },
   "user": {
     "text": "usuario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "usuarios"
+    }
   },
   "owner": {
     "text": "dueño",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dueños"
+    }
   },
   "reader": {
     "text": "lector",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lectores"
+    }
   },
   "consumer": {
     "text": "consumidor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "consumidores"
+    }
   },
   "citizen": {
     "text": "ciudadano",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ciudadanos"
+    }
   },
   "resident": {
     "text": "residente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "residentes"
+    }
   },
   "voter": {
     "text": "votante",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "votantes"
+    }
   },
   "participant": {
     "text": "participante",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "participantes"
+    }
   },
   "winner": {
     "text": "ganador",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ganadores"
+    }
   },
   "speaker": {
     "text": "orador",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "oradores"
+    }
   },
   "investor": {
     "text": "inversor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "inversores"
+    }
   },
   "miss": {
     "text": "señorita",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "señoritas"
+    }
   },
   "host": {
     "text": "anfitrión",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "anfitriones"
+    }
   },
   "university": {
     "text": "universidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "universidades"
+    }
   },
   "college": {
     "text": "colegio universitario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "colegios universitarios"
+    }
   },
   "education": {
     "text": "educación",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "class": {
     "text": "clase",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "clases"
+    }
   },
   "study": {
     "text": "estudio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estudios"
+    }
   },
   "learning": {
     "text": "aprendizaje",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "teaching": {
     "text": "enseñanza",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "reading": {
     "text": "lectura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "lecturas"
+    }
   },
   "writing": {
     "text": "escritura",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "educational": {
     "m": "educativo",
@@ -3708,23 +4272,38 @@
   },
   "subject": {
     "text": "asignatura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "asignaturas"
+    }
   },
   "career": {
     "text": "carrera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "carreras"
+    }
   },
   "position": {
     "text": "puesto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "puestos"
+    }
   },
   "opportunity": {
     "text": "oportunidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "oportunidades"
+    }
   },
   "skill": {
     "text": "habilidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "habilidades"
+    }
   },
   "professional": {
     "m": "profesional",
@@ -3732,91 +4311,147 @@
   },
   "plan": {
     "text": "plan",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "planes"
+    }
   },
   "purpose": {
     "text": "propósito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "propósitos"
+    }
   },
   "effort": {
     "text": "esfuerzo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "esfuerzos"
+    }
   },
   "practice": {
     "text": "práctica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "prácticas"
+    }
   },
   "target": {
     "text": "objetivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "objetivos"
+    }
   },
   "living": {
     "text": "sustento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "business": {
     "text": "negocio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "negocios"
+    }
   },
   "firm": {
     "text": "sociedad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sociedades"
+    }
   },
   "corporation": {
     "text": "corporación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "corporaciones"
+    }
   },
   "industry": {
     "text": "industria",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "industrias"
+    }
   },
   "organization": {
     "text": "organización",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "organizaciones"
+    }
   },
   "management": {
     "text": "gestión",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "sector": {
     "text": "sector",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sectores"
+    }
   },
   "program": {
     "text": "programa",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "programas"
+    }
   },
   "system": {
     "text": "sistema",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sistemas"
+    }
   },
   "service": {
     "text": "servicio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "servicios"
+    }
   },
   "product": {
     "text": "producto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "productos"
+    }
   },
   "production": {
     "text": "producción",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "construction": {
     "text": "construcción",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "percent": {
     "text": "por ciento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "percentage": {
     "text": "porcentaje",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "porcentajes"
+    }
   },
   "amount": {
     "text": "cantidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cantidades"
+    }
   },
   "average": {
     "m": "medio",
@@ -3827,103 +4462,166 @@
   },
   "rate": {
     "text": "tasa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tasas"
+    }
   },
   "value": {
     "text": "valor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "valores"
+    }
   },
   "cost": {
     "text": "costo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "costos"
+    }
   },
   "dollar": {
     "text": "dólar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dólares"
+    }
   },
   "pound": {
     "text": "libra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "libras"
+    }
   },
   "increase": {
     "text": "aumento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "aumentos"
+    }
   },
   "growth": {
     "text": "crecimiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "risk": {
     "text": "riesgo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "riesgos"
+    }
   },
   "benefit": {
     "text": "beneficio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "beneficios"
+    }
   },
   "deal": {
     "text": "trato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tratos"
+    }
   },
   "mile": {
     "text": "milla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "millas"
+    }
   },
   "inch": {
     "text": "pulgada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pulgadas"
+    }
   },
   "mean": {
     "text": "media",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "medias"
+    }
   },
   "result": {
     "text": "resultado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "resultados"
+    }
   },
   "development": {
     "text": "desarrollo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "improvement": {
     "text": "mejora",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mejoras"
+    }
   },
   "progress": {
     "text": "progreso",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "performance": {
     "text": "rendimiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "advantage": {
     "text": "ventaja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ventajas"
+    }
   },
   "demand": {
     "text": "demanda",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "supply": {
     "text": "suministro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "suministros"
+    }
   },
   "resource": {
     "text": "recurso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "recursos"
+    }
   },
   "standard": {
     "text": "estándar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estándares"
+    }
   },
   "quality": {
     "text": "calidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "status": {
     "text": "estatus",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estatus"
+    }
   },
   "potential": {
     "m": "potencial",
@@ -3931,49 +4629,159 @@
   },
   "requirement": {
     "text": "requisito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "requisitos"
+    }
   },
   "commitment": {
     "text": "compromiso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "compromisos"
+    }
   },
   "contribution": {
     "text": "contribución",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "contribuciones"
+    }
   },
   "to_operate": {
-    "text": "operar"
+    "text": "operar",
+    "forms": {
+      "present": {
+        "sg1": "opero",
+        "sg2": "operas",
+        "sg3": "opera",
+        "pl1": "operamos",
+        "pl2": "operáis",
+        "pl3": "operan"
+      }
+    }
   },
   "to_organize": {
-    "text": "organizar"
+    "text": "organizar",
+    "forms": {
+      "present": {
+        "sg1": "organizo",
+        "sg2": "organizas",
+        "sg3": "organiza",
+        "pl1": "organizamos",
+        "pl2": "organizáis",
+        "pl3": "organizan"
+      }
+    }
   },
   "to_perform": {
-    "text": "interpretar"
+    "text": "interpretar",
+    "forms": {
+      "present": {
+        "sg1": "interpreto",
+        "sg2": "interpretas",
+        "sg3": "interpreta",
+        "pl1": "interpretamos",
+        "pl2": "interpretáis",
+        "pl3": "interpretan"
+      }
+    }
   },
   "to_complete": {
-    "text": "completar"
+    "text": "completar",
+    "forms": {
+      "present": {
+        "sg1": "completo",
+        "sg2": "completas",
+        "sg3": "completa",
+        "pl1": "completamos",
+        "pl2": "completáis",
+        "pl3": "completan"
+      }
+    }
   },
   "to_achieve": {
-    "text": "lograr"
+    "text": "lograr",
+    "forms": {
+      "present": {
+        "sg1": "logro",
+        "sg2": "logras",
+        "sg3": "logra",
+        "pl1": "logramos",
+        "pl2": "lográis",
+        "pl3": "logran"
+      }
+    }
   },
   "to_attend": {
-    "text": "asistir"
+    "text": "asistir",
+    "forms": {
+      "present": {
+        "sg1": "asisto",
+        "sg2": "asistes",
+        "sg3": "asiste",
+        "pl1": "asistimos",
+        "pl2": "asistís",
+        "pl3": "asisten"
+      }
+    }
   },
   "to_fire": {
-    "text": "despedir"
+    "text": "despedir",
+    "forms": {
+      "present": {
+        "sg1": "despido",
+        "sg2": "despides",
+        "sg3": "despide",
+        "pl1": "despedimos",
+        "pl2": "despedís",
+        "pl3": "despiden"
+      }
+    }
   },
   "to_establish": {
-    "text": "establecer"
+    "text": "establecer",
+    "forms": {
+      "present": {
+        "sg1": "establezco",
+        "sg2": "estableces",
+        "sg3": "establece",
+        "pl1": "establecemos",
+        "pl2": "establecéis",
+        "pl3": "establecen"
+      }
+    }
   },
   "to_maintain": {
-    "text": "mantener"
+    "text": "mantener",
+    "forms": {
+      "present": {
+        "sg1": "mantengo",
+        "sg2": "mantienes",
+        "sg3": "mantiene",
+        "pl1": "mantenemos",
+        "pl2": "mantenéis",
+        "pl3": "mantienen"
+      }
+    }
   },
   "to_launch": {
-    "text": "lanzar"
+    "text": "lanzar",
+    "forms": {
+      "present": {
+        "sg1": "lanzo",
+        "sg2": "lanzas",
+        "sg3": "lanza",
+        "pl1": "lanzamos",
+        "pl2": "lanzáis",
+        "pl3": "lanzan"
+      }
+    }
   },
   "economy": {
     "text": "economía",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "economic": {
     "m": "económico",
@@ -3985,83 +4793,131 @@
   },
   "trade": {
     "text": "comercio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "stock": {
     "text": "acción",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "acciones"
+    }
   },
   "credit": {
     "text": "crédito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "créditos"
+    }
   },
   "income": {
     "text": "ingresos",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "investment": {
     "text": "inversión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "inversiones"
+    }
   },
   "debt": {
     "text": "deuda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "deudas"
+    }
   },
   "sales": {
     "text": "ventas",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "revenue": {
     "text": "facturación",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "fund": {
     "text": "fondo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fondos"
+    }
   },
   "capital": {
     "text": "capital",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "share": {
     "text": "participación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "participaciones"
+    }
   },
   "property": {
     "text": "propiedad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "propiedades"
+    }
   },
   "estate": {
     "text": "finca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fincas"
+    }
   },
   "application": {
     "text": "solicitud",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "solicitudes"
+    }
   },
   "request": {
     "text": "petición",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "peticiones"
+    }
   },
   "offer": {
     "text": "oferta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ofertas"
+    }
   },
   "package": {
     "text": "paquete",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "paquetes"
+    }
   },
   "item": {
     "text": "artículo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "artículos"
+    }
   },
   "sample": {
     "text": "muestra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "muestras"
+    }
   },
   "labor": {
     "text": "mano de obra",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "successful": {
     "m": "exitoso",
@@ -4081,35 +4937,57 @@
   },
   "relative": {
     "text": "pariente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "parientes"
+    }
   },
   "twin": {
     "text": "gemelo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "gemelos"
+    }
   },
   "nephew": {
     "text": "sobrino",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sobrinos"
+    }
   },
   "niece": {
     "text": "sobrina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sobrinas"
+    }
   },
   "teenager": {
     "text": "adolescente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "adolescentes"
+    }
   },
   "immigrant": {
     "text": "inmigrante",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "inmigrantes"
+    }
   },
   "youth": {
     "text": "juventud",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "individual": {
     "text": "individuo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "individuos"
+    }
   },
   "human": {
     "m": "humano",
@@ -4117,543 +4995,1005 @@
   },
   "self": {
     "text": "yo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "being": {
     "text": "ser",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "seres"
+    }
   },
   "daddy": {
     "text": "papi",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "papis"
+    }
   },
   "writer": {
     "text": "escritor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "escritores"
+    }
   },
   "author": {
     "text": "autor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "autores"
+    }
   },
   "editor": {
     "text": "editor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "editores"
+    }
   },
   "reporter": {
     "text": "reportero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "reporteros"
+    }
   },
   "scientist": {
     "text": "científico",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "científicos"
+    }
   },
   "researcher": {
     "text": "investigador",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "investigadores"
+    }
   },
   "expert": {
     "text": "experto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "expertos"
+    }
   },
   "agent": {
     "text": "agente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "agentes"
+    }
   },
   "cop": {
     "text": "poli",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "polis"
+    }
   },
   "guard": {
     "text": "guardia",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "guardias"
+    }
   },
   "critic": {
     "text": "crítico",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "críticos"
+    }
   },
   "master": {
     "text": "maestro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "maestros"
+    }
   },
   "president": {
     "text": "presidente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "presidentes"
+    }
   },
   "leader": {
     "text": "líder",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "líderes"
+    }
   },
   "director": {
     "text": "director",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "directores"
+    }
   },
   "official": {
     "text": "funcionario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "funcionarios"
+    }
   },
   "officer": {
     "text": "oficial",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "oficiales"
+    }
   },
   "chief": {
     "text": "jefe",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "jefes"
+    }
   },
   "captain": {
     "text": "capitán",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "capitanes"
+    }
   },
   "minister": {
     "text": "ministro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ministros"
+    }
   },
   "mayor": {
     "text": "alcalde",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "alcaldes"
+    }
   },
   "chairman": {
     "text": "presidente de la junta",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "presidentes de la junta"
+    }
   },
   "executive": {
     "text": "ejecutivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ejecutivos"
+    }
   },
   "secretary": {
     "text": "secretario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "secretarios"
+    }
   },
   "candidate": {
     "text": "candidato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "candidatos"
+    }
   },
   "politician": {
     "text": "político",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "políticos"
+    }
   },
   "king": {
     "text": "rey",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "reyes"
+    }
   },
   "lord": {
     "text": "lord",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lores"
+    }
   },
   "general_n": {
     "text": "general",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "generales"
+    }
   },
   "to_insist": {
-    "text": "insistir"
+    "text": "insistir",
+    "forms": {
+      "present": {
+        "sg1": "insisto",
+        "sg2": "insistes",
+        "sg3": "insiste",
+        "pl1": "insistimos",
+        "pl2": "insistís",
+        "pl3": "insisten"
+      }
+    }
   },
   "to_express": {
-    "text": "expresar"
+    "text": "expresar",
+    "forms": {
+      "present": {
+        "sg1": "expreso",
+        "sg2": "expresas",
+        "sg3": "expresa",
+        "pl1": "expresamos",
+        "pl2": "expresáis",
+        "pl3": "expresan"
+      }
+    }
   },
   "to_declare": {
-    "text": "declarar"
+    "text": "declarar",
+    "forms": {
+      "present": {
+        "sg1": "declaro",
+        "sg2": "declaras",
+        "sg3": "declara",
+        "pl1": "declaramos",
+        "pl2": "declaráis",
+        "pl3": "declaran"
+      }
+    }
   },
   "to_propose": {
-    "text": "proponer"
+    "text": "proponer",
+    "forms": {
+      "present": {
+        "sg1": "propongo",
+        "sg2": "propones",
+        "sg3": "propone",
+        "pl1": "proponemos",
+        "pl2": "proponéis",
+        "pl3": "proponen"
+      }
+    }
   },
   "to_recommend": {
-    "text": "recomendar"
+    "text": "recomendar",
+    "forms": {
+      "present": {
+        "sg1": "recomiendo",
+        "sg2": "recomiendas",
+        "sg3": "recomienda",
+        "pl1": "recomendamos",
+        "pl2": "recomendáis",
+        "pl3": "recomiendan"
+      }
+    }
   },
   "to_excuse": {
-    "text": "excusar"
+    "text": "excusar",
+    "forms": {
+      "present": {
+        "sg1": "excuso",
+        "sg2": "excusas",
+        "sg3": "excusa",
+        "pl1": "excusamos",
+        "pl2": "excusáis",
+        "pl3": "excusan"
+      }
+    }
   },
   "to_blame": {
-    "text": "culpar"
+    "text": "culpar",
+    "forms": {
+      "present": {
+        "sg1": "culpo",
+        "sg2": "culpas",
+        "sg3": "culpa",
+        "pl1": "culpamos",
+        "pl2": "culpáis",
+        "pl3": "culpan"
+      }
+    }
   },
   "to_accuse": {
-    "text": "acusar"
+    "text": "acusar",
+    "forms": {
+      "present": {
+        "sg1": "acuso",
+        "sg2": "acusas",
+        "sg3": "acusa",
+        "pl1": "acusamos",
+        "pl2": "acusáis",
+        "pl3": "acusan"
+      }
+    }
   },
   "to_convince": {
-    "text": "convencer"
+    "text": "convencer",
+    "forms": {
+      "present": {
+        "sg1": "convenzo",
+        "sg2": "convences",
+        "sg3": "convence",
+        "pl1": "convencemos",
+        "pl2": "convencéis",
+        "pl3": "convencen"
+      }
+    }
   },
   "to_comment": {
-    "text": "comentar"
+    "text": "comentar",
+    "forms": {
+      "present": {
+        "sg1": "comento",
+        "sg2": "comentas",
+        "sg3": "comenta",
+        "pl1": "comentamos",
+        "pl2": "comentáis",
+        "pl3": "comentan"
+      }
+    }
   },
   "to_question": {
-    "text": "cuestionar"
+    "text": "cuestionar",
+    "forms": {
+      "present": {
+        "sg1": "cuestiono",
+        "sg2": "cuestionas",
+        "sg3": "cuestiona",
+        "pl1": "cuestionamos",
+        "pl2": "cuestionáis",
+        "pl3": "cuestionan"
+      }
+    }
   },
   "to_cite": {
-    "text": "citar"
+    "text": "citar",
+    "forms": {
+      "present": {
+        "sg1": "cito",
+        "sg2": "citas",
+        "sg3": "cita",
+        "pl1": "citamos",
+        "pl2": "citáis",
+        "pl3": "citan"
+      }
+    }
   },
   "generation": {
     "text": "generación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "generaciones"
+    }
   },
   "crowd": {
     "text": "multitud",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "multitudes"
+    }
   },
   "troop": {
     "text": "tropa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tropas"
+    }
   },
   "crew": {
     "text": "tripulación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tripulaciones"
+    }
   },
   "staff": {
     "text": "personal",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "minority": {
     "text": "minoría",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "minorías"
+    }
   },
   "majority": {
     "text": "mayoría",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "population": {
     "text": "población",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "community": {
     "text": "comunidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "comunidades"
+    }
   },
   "society": {
     "text": "sociedad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sociedades"
+    }
   },
   "public_n": {
     "text": "público",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "folk": {
     "text": "pueblo llano",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "enemy": {
     "text": "enemigo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "enemigos"
+    }
   },
   "hero": {
     "text": "héroe",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "héroes"
+    }
   },
   "association": {
     "text": "asociación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "asociaciones"
+    }
   },
   "panel": {
     "text": "panel",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "paneles"
+    }
   },
   "call": {
     "text": "llamada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "llamadas"
+    }
   },
   "talk": {
     "text": "charla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "charlas"
+    }
   },
   "conversation": {
     "text": "conversación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "conversaciones"
+    }
   },
   "discussion": {
     "text": "discusión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "discusiones"
+    }
   },
   "debate": {
     "text": "debate",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "debates"
+    }
   },
   "statement": {
     "text": "declaración",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "declaraciones"
+    }
   },
   "expression": {
     "text": "expresión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "expresiones"
+    }
   },
   "explanation": {
     "text": "explicación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "explicaciones"
+    }
   },
   "instruction": {
     "text": "instrucción",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "instrucciones"
+    }
   },
   "advice": {
     "text": "consejo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "consejos"
+    }
   },
   "promise": {
     "text": "promesa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "promesas"
+    }
   },
   "claim": {
     "text": "reclamación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "reclamaciones"
+    }
   },
   "agreement": {
     "text": "acuerdo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "acuerdos"
+    }
   },
   "joke": {
     "text": "chiste",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "chistes"
+    }
   },
   "note": {
     "text": "nota",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "notas"
+    }
   },
   "contact": {
     "text": "contacto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "contactos"
+    }
   },
   "connection": {
     "text": "conexión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "conexiones"
+    }
   },
   "communication": {
     "text": "comunicación",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "relation": {
     "text": "relación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "relaciones"
+    }
   },
   "interaction": {
     "text": "interacción",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "interacciones"
+    }
   },
   "access": {
     "text": "acceso",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "support": {
     "text": "apoyo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "help": {
     "text": "ayuda",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "report": {
     "text": "informe",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "informes"
+    }
   },
   "record": {
     "text": "registro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "registros"
+    }
   },
   "list": {
     "text": "lista",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "listas"
+    }
   },
   "sign": {
     "text": "signo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "signos"
+    }
   },
   "sound": {
     "text": "sonido",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sonidos"
+    }
   },
   "reference": {
     "text": "referencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "referencias"
+    }
   },
   "coverage": {
     "text": "cobertura",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "aid": {
     "text": "asistencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "photograph": {
     "text": "fotografía",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fotografías"
+    }
   },
   "tv": {
     "text": "televisión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "televisiones"
+    }
   },
   "episode": {
     "text": "episodio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "episodios"
+    }
   },
   "scene": {
     "text": "escena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "escenas"
+    }
   },
   "stage": {
     "text": "escenario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "escenarios"
+    }
   },
   "play": {
     "text": "obra de teatro",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "obras de teatro"
+    }
   },
   "studio": {
     "text": "estudio de grabación",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estudios de grabación"
+    }
   },
   "media": {
     "text": "medios",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "press": {
     "text": "prensa",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "newspaper": {
     "text": "periódico",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "periódicos"
+    }
   },
   "magazine": {
     "text": "revista",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "revistas"
+    }
   },
   "journal": {
     "text": "revista científica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "revistas científicas"
+    }
   },
   "article": {
     "text": "artículo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "artículos"
+    }
   },
   "page": {
     "text": "página",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "páginas"
+    }
   },
   "text": {
     "text": "texto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "textos"
+    }
   },
   "title": {
     "text": "título",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "títulos"
+    }
   },
   "chapter": {
     "text": "capítulo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "capítulos"
+    }
   },
   "novel": {
     "text": "novela",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "novelas"
+    }
   },
   "literature": {
     "text": "literatura",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "blog": {
     "text": "blog",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "blogs"
+    }
   },
   "post": {
     "text": "publicación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "publicaciones"
+    }
   },
   "comment": {
     "text": "comentario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "comentarios"
+    }
   },
   "image": {
     "text": "imagen",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "imágenes"
+    }
   },
   "album": {
     "text": "álbum",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "álbumes"
+    }
   },
   "review": {
     "text": "reseña",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "reseñas"
+    }
   },
   "content": {
     "text": "contenido",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "contenidos"
+    }
   },
   "ad": {
     "text": "anuncio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "anuncios"
+    }
   },
   "center": {
     "text": "centro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "centros"
+    }
   },
   "site": {
     "text": "sitio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sitios"
+    }
   },
   "space": {
     "text": "espacio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "espacios"
+    }
   },
   "ground": {
     "text": "suelo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "location": {
     "text": "ubicación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ubicaciones"
+    }
   },
   "camp": {
     "text": "campamento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "campamentos"
+    }
   },
   "farm": {
     "text": "granja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "granjas"
+    }
   },
   "yard": {
     "text": "patio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "patios"
+    }
   },
   "spot": {
     "text": "rincón",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "rincones"
+    }
   },
   "setting": {
     "text": "entorno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "entornos"
+    }
   },
   "zone": {
     "text": "zona",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "zonas"
+    }
   },
   "band": {
     "text": "banda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bandas"
+    }
   },
   "dance": {
     "text": "baile",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bailes"
+    }
   },
   "art": {
     "text": "arte",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "artes"
+    }
   },
   "painting": {
     "text": "pintura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pinturas"
+    }
   },
   "design": {
     "text": "diseño",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "diseños"
+    }
   },
   "style": {
     "text": "estilo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estilos"
+    }
   },
   "fashion": {
     "text": "moda",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "technology": {
     "text": "tecnología",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tecnologías"
+    }
   },
   "web": {
     "text": "web",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "digital": {
     "m": "digital",
@@ -4661,193 +6001,431 @@
   },
   "link": {
     "text": "enlace",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "enlaces"
+    }
   },
   "file": {
     "text": "archivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "archivos"
+    }
   },
   "device": {
     "text": "dispositivo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "dispositivos"
+    }
   },
   "machine": {
     "text": "máquina",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "máquinas"
+    }
   },
   "tool": {
     "text": "herramienta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "herramientas"
+    }
   },
   "information": {
     "text": "información",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "source": {
     "text": "fuente",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fuentes"
+    }
   },
   "to_publish": {
-    "text": "publicar"
+    "text": "publicar",
+    "forms": {
+      "present": {
+        "sg1": "publico",
+        "sg2": "publicas",
+        "sg3": "publica",
+        "pl1": "publicamos",
+        "pl2": "publicáis",
+        "pl3": "publican"
+      }
+    }
   },
   "to_post": {
-    "text": "postear"
+    "text": "postear",
+    "forms": {
+      "present": {
+        "sg1": "posteo",
+        "sg2": "posteas",
+        "sg3": "postea",
+        "pl1": "posteamos",
+        "pl2": "posteáis",
+        "pl3": "postean"
+      }
+    }
   },
   "to_release": {
-    "text": "liberar"
+    "text": "liberar",
+    "forms": {
+      "present": {
+        "sg1": "libero",
+        "sg2": "liberas",
+        "sg3": "libera",
+        "pl1": "liberamos",
+        "pl2": "liberáis",
+        "pl3": "liberan"
+      }
+    }
   },
   "to_record": {
-    "text": "grabar"
+    "text": "grabar",
+    "forms": {
+      "present": {
+        "sg1": "grabo",
+        "sg2": "grabas",
+        "sg3": "graba",
+        "pl1": "grabamos",
+        "pl2": "grabáis",
+        "pl3": "graban"
+      }
+    }
   },
   "to_capture": {
-    "text": "capturar"
+    "text": "capturar",
+    "forms": {
+      "present": {
+        "sg1": "capturo",
+        "sg2": "capturas",
+        "sg3": "captura",
+        "pl1": "capturamos",
+        "pl2": "capturáis",
+        "pl3": "capturan"
+      }
+    }
   },
   "to_file": {
-    "text": "archivar"
+    "text": "archivar",
+    "forms": {
+      "present": {
+        "sg1": "archivo",
+        "sg2": "archivas",
+        "sg3": "archiva",
+        "pl1": "archivamos",
+        "pl2": "archiváis",
+        "pl3": "archivan"
+      }
+    }
   },
   "to_link": {
-    "text": "enlazar"
+    "text": "enlazar",
+    "forms": {
+      "present": {
+        "sg1": "enlazo",
+        "sg2": "enlazas",
+        "sg3": "enlaza",
+        "pl1": "enlazamos",
+        "pl2": "enlazáis",
+        "pl3": "enlazan"
+      }
+    }
   },
   "to_connect": {
-    "text": "conectar"
+    "text": "conectar",
+    "forms": {
+      "present": {
+        "sg1": "conecto",
+        "sg2": "conectas",
+        "sg3": "conecta",
+        "pl1": "conectamos",
+        "pl2": "conectáis",
+        "pl3": "conectan"
+      }
+    }
   },
   "to_direct": {
-    "text": "dirigir"
+    "text": "dirigir",
+    "forms": {
+      "present": {
+        "sg1": "dirijo",
+        "sg2": "diriges",
+        "sg3": "dirige",
+        "pl1": "dirigimos",
+        "pl2": "dirigís",
+        "pl3": "dirigen"
+      }
+    }
   },
   "to_issue": {
-    "text": "emitir"
+    "text": "emitir",
+    "forms": {
+      "present": {
+        "sg1": "emito",
+        "sg2": "emites",
+        "sg3": "emite",
+        "pl1": "emitimos",
+        "pl2": "emitís",
+        "pl3": "emiten"
+      }
+    }
   },
   "to_feature": {
-    "text": "destacar"
+    "text": "destacar",
+    "forms": {
+      "present": {
+        "sg1": "destaco",
+        "sg2": "destacas",
+        "sg3": "destaca",
+        "pl1": "destacamos",
+        "pl2": "destacáis",
+        "pl3": "destacan"
+      }
+    }
   },
   "to_mark": {
-    "text": "marcar"
+    "text": "marcar",
+    "forms": {
+      "present": {
+        "sg1": "marco",
+        "sg2": "marcas",
+        "sg3": "marca",
+        "pl1": "marcamos",
+        "pl2": "marcáis",
+        "pl3": "marcan"
+      }
+    }
   },
   "to_list": {
-    "text": "enumerar"
+    "text": "enumerar",
+    "forms": {
+      "present": {
+        "sg1": "enumero",
+        "sg2": "enumeras",
+        "sg3": "enumera",
+        "pl1": "enumeramos",
+        "pl2": "enumeráis",
+        "pl3": "enumeran"
+      }
+    }
   },
   "to_paint": {
-    "text": "pintar"
+    "text": "pintar",
+    "forms": {
+      "present": {
+        "sg1": "pinto",
+        "sg2": "pintas",
+        "sg3": "pinta",
+        "pl1": "pintamos",
+        "pl2": "pintáis",
+        "pl3": "pintan"
+      }
+    }
   },
   "sport": {
     "text": "deporte",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "deportes"
+    }
   },
   "club": {
     "text": "club",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": [
+        "clubes",
+        "clubs"
+      ]
+    }
   },
   "football": {
     "text": "fútbol",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "baseball": {
     "text": "béisbol",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "award": {
     "text": "premio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "premios"
+    }
   },
   "competition": {
     "text": "competición",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "competiciones"
+    }
   },
   "event": {
     "text": "evento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "eventos"
+    }
   },
   "activity": {
     "text": "actividad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "actividades"
+    }
   },
   "party": {
     "text": "fiesta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fiestas"
+    }
   },
   "tour": {
     "text": "gira",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "giras"
+    }
   },
   "visit": {
     "text": "visita",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "visitas"
+    }
   },
   "travel": {
     "text": "viajes",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "ride": {
     "text": "paseo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "paseos"
+    }
   },
   "drive": {
     "text": "conducción",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "sight": {
     "text": "vista",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "vistas"
+    }
   },
   "stuff": {
     "text": "cosas",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "card": {
     "text": "tarjeta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tarjetas"
+    }
   },
   "ring": {
     "text": "anillo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "anillos"
+    }
   },
   "chain": {
     "text": "cadena",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cadenas"
+    }
   },
   "sheet": {
     "text": "sábana",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sábanas"
+    }
   },
   "copy": {
     "text": "copia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "copias"
+    }
   },
   "check": {
     "text": "cheque",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cheques"
+    }
   },
   "cover": {
     "text": "tapa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tapas"
+    }
   },
   "desk": {
     "text": "escritorio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "escritorios"
+    }
   },
   "equipment": {
     "text": "equipo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "bunch": {
     "text": "montón",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "montones"
+    }
   },
   "pair": {
     "text": "par",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pares"
+    }
   },
   "collection": {
     "text": "colección",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "colecciones"
+    }
   },
   "bay": {
     "text": "bahía",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bahías"
+    }
   },
   "nature": {
     "text": "naturaleza",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "natural": {
     "m": "natural",
@@ -4855,7 +6433,8 @@
   },
   "environment": {
     "text": "medio ambiente",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "environmental": {
     "m": "ambiental",
@@ -4863,55 +6442,94 @@
   },
   "clinic": {
     "text": "clínica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "clínicas"
+    }
   },
   "stadium": {
     "text": "estadio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estadios"
+    }
   },
   "tower": {
     "text": "torre",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "torres"
+    }
   },
   "castle": {
     "text": "castillo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "castillos"
+    }
   },
   "temple": {
     "text": "templo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "templos"
+    }
   },
   "sidewalk": {
     "text": "acera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "aceras"
+    }
   },
   "tunnel": {
     "text": "túnel",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "túneles"
+    }
   },
   "zoo": {
     "text": "zoológico",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "zoológicos"
+    }
   },
   "hairdresser": {
     "text": "peluquero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "peluqueros"
+    }
   },
   "bar": {
     "text": "bar",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bares"
+    }
   },
   "top": {
     "text": "cima",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cimas"
+    }
   },
   "bottom": {
     "text": "fondo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fondos"
+    }
   },
   "side": {
     "text": "lado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lados"
+    }
   },
   "middle": {
     "m": "intermedio",
@@ -4923,131 +6541,215 @@
   },
   "direction": {
     "text": "dirección",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "direcciones"
+    }
   },
   "path": {
     "text": "sendero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "senderos"
+    }
   },
   "track": {
     "text": "pista",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pistas"
+    }
   },
   "trail": {
     "text": "rastro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "rastros"
+    }
   },
   "section": {
     "text": "sección",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "secciones"
+    }
   },
   "division": {
     "text": "división",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "divisiones"
+    }
   },
   "quarter": {
     "text": "cuarto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cuartos"
+    }
   },
   "base": {
     "text": "base",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "bases"
+    }
   },
   "hall": {
     "text": "sala",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "salas"
+    }
   },
   "facility": {
     "text": "instalación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "instalaciones"
+    }
   },
   "institute": {
     "text": "instituto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "institutos"
+    }
   },
   "sand": {
     "text": "arena",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "dust": {
     "text": "polvo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "smoke": {
     "text": "humo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "seed": {
     "text": "semilla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "semillas"
+    }
   },
   "branch": {
     "text": "rama",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ramas"
+    }
   },
   "rose": {
     "text": "rosa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "rosas"
+    }
   },
   "flood": {
     "text": "inundación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "inundaciones"
+    }
   },
   "fog": {
     "text": "niebla",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "rock": {
     "text": "roca",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "rocas"
+    }
   },
   "plant": {
     "text": "planta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "plantas"
+    }
   },
   "leaf": {
     "text": "hoja",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "hojas"
+    }
   },
   "root": {
     "text": "raíz",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "raíces"
+    }
   },
   "wing": {
     "text": "ala",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "alas"
+    }
   },
   "wave": {
     "text": "ola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "olas"
+    }
   },
   "shadow": {
     "text": "sombra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sombras"
+    }
   },
   "air": {
     "text": "aire",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "light_n": {
     "text": "luz",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "duck": {
     "text": "pato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "patos"
+    }
   },
   "tiger": {
     "text": "tigre",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tigres"
+    }
   },
   "pet": {
     "text": "mascota",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mascotas"
+    }
   },
   "tail": {
     "text": "cola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "colas"
+    }
   },
   "strange": {
     "m": "extraño",
@@ -5162,43 +6864,173 @@
     "f": "cuidadosa"
   },
   "to_beat": {
-    "text": "derrotar"
+    "text": "derrotar",
+    "forms": {
+      "present": {
+        "sg1": "derroto",
+        "sg2": "derrotas",
+        "sg3": "derrota",
+        "pl1": "derrotamos",
+        "pl2": "derrotáis",
+        "pl3": "derrotan"
+      }
+    }
   },
   "to_kick": {
-    "text": "patear"
+    "text": "patear",
+    "forms": {
+      "present": {
+        "sg1": "pateo",
+        "sg2": "pateas",
+        "sg3": "patea",
+        "pl1": "pateamos",
+        "pl2": "pateáis",
+        "pl3": "patean"
+      }
+    }
   },
   "to_strike": {
-    "text": "asestar"
+    "text": "asestar",
+    "forms": {
+      "present": {
+        "sg1": "asesto",
+        "sg2": "asestas",
+        "sg3": "asesta",
+        "pl1": "asestamos",
+        "pl2": "asestáis",
+        "pl3": "asestan"
+      }
+    }
   },
   "to_blow": {
-    "text": "soplar"
+    "text": "soplar",
+    "forms": {
+      "present": {
+        "sg1": "soplo",
+        "sg2": "soplas",
+        "sg3": "sopla",
+        "pl1": "soplamos",
+        "pl2": "sopláis",
+        "pl3": "soplan"
+      }
+    }
   },
   "to_roll": {
-    "text": "rodar"
+    "text": "rodar",
+    "forms": {
+      "present": {
+        "sg1": "ruedo",
+        "sg2": "ruedas",
+        "sg3": "rueda",
+        "pl1": "rodamos",
+        "pl2": "rodáis",
+        "pl3": "ruedan"
+      }
+    }
   },
   "to_lift": {
-    "text": "levantar"
+    "text": "levantar",
+    "forms": {
+      "present": {
+        "sg1": "levanto",
+        "sg2": "levantas",
+        "sg3": "levanta",
+        "pl1": "levantamos",
+        "pl2": "levantáis",
+        "pl3": "levantan"
+      }
+    }
   },
   "to_press": {
-    "text": "presionar"
+    "text": "presionar",
+    "forms": {
+      "present": {
+        "sg1": "presiono",
+        "sg2": "presionas",
+        "sg3": "presiona",
+        "pl1": "presionamos",
+        "pl2": "presionáis",
+        "pl3": "presionan"
+      }
+    }
   },
   "to_knock": {
-    "text": "llamar a la puerta"
+    "text": "llamar a la puerta",
+    "forms": {
+      "present": {
+        "sg1": "llamo a la puerta",
+        "sg2": "llamas a la puerta",
+        "sg3": "llama a la puerta",
+        "pl1": "llamamos a la puerta",
+        "pl2": "llamáis a la puerta",
+        "pl3": "llaman a la puerta"
+      }
+    }
   },
   "to_grab": {
-    "text": "agarrar"
+    "text": "agarrar",
+    "forms": {
+      "present": {
+        "sg1": "agarro",
+        "sg2": "agarras",
+        "sg3": "agarra",
+        "pl1": "agarramos",
+        "pl2": "agarráis",
+        "pl3": "agarran"
+      }
+    }
   },
   "to_stick": {
-    "text": "pegar"
+    "text": "pegar",
+    "forms": {
+      "present": {
+        "sg1": "pego",
+        "sg2": "pegas",
+        "sg3": "pega",
+        "pl1": "pegamos",
+        "pl2": "pegáis",
+        "pl3": "pegan"
+      }
+    }
   },
   "to_ring": {
-    "text": "sonar"
+    "text": "sonar",
+    "forms": {
+      "present": {
+        "sg1": "sueno",
+        "sg2": "suenas",
+        "sg3": "suena",
+        "pl1": "sonamos",
+        "pl2": "sonáis",
+        "pl3": "suenan"
+      }
+    }
   },
   "to_bite": {
-    "text": "morder"
+    "text": "morder",
+    "forms": {
+      "present": {
+        "sg1": "muerdo",
+        "sg2": "muerdes",
+        "sg3": "muerde",
+        "pl1": "mordemos",
+        "pl2": "mordéis",
+        "pl3": "muerden"
+      }
+    }
   },
   "to_swallow": {
-    "text": "tragar"
+    "text": "tragar",
+    "forms": {
+      "present": {
+        "sg1": "trago",
+        "sg2": "tragas",
+        "sg3": "traga",
+        "pl1": "tragamos",
+        "pl2": "tragáis",
+        "pl3": "tragan"
+      }
+    }
   },
   "willing": {
     "m": "dispuesto",
@@ -5270,7 +7102,10 @@
   },
   "fat": {
     "text": "grasa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "grasas"
+    }
   },
   "narrow": {
     "m": "estrecho",
@@ -5378,7 +7213,10 @@
   },
   "gender": {
     "text": "género",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "géneros"
+    }
   },
   "major": {
     "m": "mayor",
@@ -5486,115 +7324,175 @@
   },
   "feeling": {
     "text": "sentimiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sentimientos"
+    }
   },
   "surprise": {
     "text": "sorpresa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sorpresas"
+    }
   },
   "smile": {
     "text": "sonrisa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "sonrisas"
+    }
   },
   "tear": {
     "text": "lágrima",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "lágrimas"
+    }
   },
   "confidence": {
     "text": "confianza",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "doubt": {
     "text": "duda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "dudas"
+    }
   },
   "respect": {
     "text": "respeto",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "honor": {
     "text": "honor",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "luck": {
     "text": "suerte",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "attention": {
     "text": "atención",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "interest": {
     "text": "interés",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "intereses"
+    }
   },
   "concern": {
     "text": "preocupación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "preocupaciones"
+    }
   },
   "beauty": {
     "text": "belleza",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "expectation": {
     "text": "expectativa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "expectativas"
+    }
   },
   "ability": {
     "text": "aptitud",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "aptitudes"
+    }
   },
   "intelligence": {
     "text": "inteligencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "identity": {
     "text": "identidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "identidades"
+    }
   },
   "character": {
     "text": "carácter",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "caracteres"
+    }
   },
   "behavior": {
     "text": "comportamiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "manner": {
     "text": "manera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "maneras"
+    }
   },
   "appearance": {
     "text": "apariencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "leadership": {
     "text": "liderazgo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "presence": {
     "text": "presencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "talent": {
     "text": "talento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "talentos"
+    }
   },
   "strength": {
     "text": "fuerza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fuerzas"
+    }
   },
   "role": {
     "text": "papel",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "papeles"
+    }
   },
   "will": {
     "text": "voluntad",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "background": {
     "text": "origen",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "orígenes"
+    }
   },
   "supposed": {
     "m": "supuesto",
@@ -5637,806 +7535,2224 @@
     "f": "pública"
   },
   "to_tie": {
-    "text": "atar"
+    "text": "atar",
+    "forms": {
+      "present": {
+        "sg1": "ato",
+        "sg2": "atas",
+        "sg3": "ata",
+        "pl1": "atamos",
+        "pl2": "atáis",
+        "pl3": "atan"
+      }
+    }
   },
   "to_shut": {
-    "text": "cerrar de golpe"
+    "text": "cerrar de golpe",
+    "forms": {
+      "present": {
+        "sg1": "cierro de golpe",
+        "sg2": "cierras de golpe",
+        "sg3": "cierra de golpe",
+        "pl1": "cerramos de golpe",
+        "pl2": "cerráis de golpe",
+        "pl3": "cierran de golpe"
+      }
+    }
   },
   "to_hide": {
-    "text": "esconder"
+    "text": "esconder",
+    "forms": {
+      "present": {
+        "sg1": "escondo",
+        "sg2": "escondes",
+        "sg3": "esconde",
+        "pl1": "escondemos",
+        "pl2": "escondéis",
+        "pl3": "esconden"
+      }
+    }
   },
   "to_seek": {
-    "text": "ir en busca"
+    "text": "ir en busca",
+    "forms": {
+      "present": {
+        "sg1": "voy en busca",
+        "sg2": "vas en busca",
+        "sg3": "va en busca",
+        "pl1": "vamos en busca",
+        "pl2": "vais en busca",
+        "pl3": "van en busca"
+      }
+    }
   },
   "to_step": {
-    "text": "dar un paso"
+    "text": "dar un paso",
+    "forms": {
+      "present": {
+        "sg1": "doy un paso",
+        "sg2": "das un paso",
+        "sg3": "da un paso",
+        "pl1": "damos un paso",
+        "pl2": "dais un paso",
+        "pl3": "dan un paso"
+      }
+    }
   },
   "to_lean": {
-    "text": "inclinarse"
+    "text": "inclinarse",
+    "forms": {
+      "present": {
+        "sg1": "me inclino",
+        "sg2": "te inclinas",
+        "sg3": "se inclina",
+        "pl1": "nos inclinamos",
+        "pl2": "os inclináis",
+        "pl3": "se inclinan"
+      }
+    }
   },
   "to_stare": {
-    "text": "mirar fijamente"
+    "text": "mirar fijamente",
+    "forms": {
+      "present": {
+        "sg1": "miro fijamente",
+        "sg2": "miras fijamente",
+        "sg3": "mira fijamente",
+        "pl1": "miramos fijamente",
+        "pl2": "miráis fijamente",
+        "pl3": "miran fijamente"
+      }
+    }
   },
   "to_nod": {
-    "text": "asentir"
+    "text": "asentir",
+    "forms": {
+      "present": {
+        "sg1": "asiento",
+        "sg2": "asientes",
+        "sg3": "asiente",
+        "pl1": "asentimos",
+        "pl2": "asentís",
+        "pl3": "asienten"
+      }
+    }
   },
   "to_point": {
-    "text": "señalar"
+    "text": "señalar",
+    "forms": {
+      "present": {
+        "sg1": "señalo",
+        "sg2": "señalas",
+        "sg3": "señala",
+        "pl1": "señalamos",
+        "pl2": "señaláis",
+        "pl3": "señalan"
+      }
+    }
   },
   "to_head": {
-    "text": "dirigirse"
+    "text": "dirigirse",
+    "forms": {
+      "present": {
+        "sg1": "me dirijo",
+        "sg2": "te diriges",
+        "sg3": "se dirige",
+        "pl1": "nos dirigimos",
+        "pl2": "os dirigís",
+        "pl3": "se dirigen"
+      }
+    }
   },
   "to_escape": {
-    "text": "escapar"
+    "text": "escapar",
+    "forms": {
+      "present": {
+        "sg1": "escapo",
+        "sg2": "escapas",
+        "sg3": "escapa",
+        "pl1": "escapamos",
+        "pl2": "escapáis",
+        "pl3": "escapan"
+      }
+    }
   },
   "to_disappear": {
-    "text": "desaparecer"
+    "text": "desaparecer",
+    "forms": {
+      "present": {
+        "sg1": "desaparezco",
+        "sg2": "desapareces",
+        "sg3": "desaparece",
+        "pl1": "desaparecemos",
+        "pl2": "desaparecéis",
+        "pl3": "desaparecen"
+      }
+    }
   },
   "to_emerge": {
-    "text": "emerger"
+    "text": "emerger",
+    "forms": {
+      "present": {
+        "sg1": "emerjo",
+        "sg2": "emerges",
+        "sg3": "emerge",
+        "pl1": "emergemos",
+        "pl2": "emergéis",
+        "pl3": "emergen"
+      }
+    }
   },
   "to_own": {
-    "text": "poseer"
+    "text": "poseer",
+    "forms": {
+      "present": {
+        "sg1": "poseo",
+        "sg2": "posees",
+        "sg3": "posee",
+        "pl1": "poseemos",
+        "pl2": "poseéis",
+        "pl3": "poseen"
+      }
+    }
   },
   "to_belong": {
-    "text": "pertenecer"
+    "text": "pertenecer",
+    "forms": {
+      "present": {
+        "sg1": "pertenezco",
+        "sg2": "perteneces",
+        "sg3": "pertenece",
+        "pl1": "pertenecemos",
+        "pl2": "pertenecéis",
+        "pl3": "pertenecen"
+      }
+    }
   },
   "to_obtain": {
-    "text": "obtener"
+    "text": "obtener",
+    "forms": {
+      "present": {
+        "sg1": "obtengo",
+        "sg2": "obtienes",
+        "sg3": "obtiene",
+        "pl1": "obtenemos",
+        "pl2": "obtenéis",
+        "pl3": "obtienen"
+      }
+    }
   },
   "to_afford": {
-    "text": "permitirse"
+    "text": "permitirse",
+    "forms": {
+      "present": {
+        "sg1": "me permito",
+        "sg2": "te permites",
+        "sg3": "se permite",
+        "pl1": "nos permitimos",
+        "pl2": "os permitís",
+        "pl3": "se permiten"
+      }
+    }
   },
   "to_purchase": {
-    "text": "adquirir"
+    "text": "adquirir",
+    "forms": {
+      "present": {
+        "sg1": "adquiero",
+        "sg2": "adquieres",
+        "sg3": "adquiere",
+        "pl1": "adquirimos",
+        "pl2": "adquirís",
+        "pl3": "adquieren"
+      }
+    }
   },
   "to_invest": {
-    "text": "invertir"
+    "text": "invertir",
+    "forms": {
+      "present": {
+        "sg1": "invierto",
+        "sg2": "inviertes",
+        "sg3": "invierte",
+        "pl1": "invertimos",
+        "pl2": "invertís",
+        "pl3": "invierten"
+      }
+    }
   },
   "to_collect": {
-    "text": "coleccionar"
+    "text": "coleccionar",
+    "forms": {
+      "present": {
+        "sg1": "colecciono",
+        "sg2": "coleccionas",
+        "sg3": "colecciona",
+        "pl1": "coleccionamos",
+        "pl2": "coleccionáis",
+        "pl3": "coleccionan"
+      }
+    }
   },
   "to_gather": {
-    "text": "reunir"
+    "text": "reunir",
+    "forms": {
+      "present": {
+        "sg1": "reúno",
+        "sg2": "reúnes",
+        "sg3": "reúne",
+        "pl1": "reunimos",
+        "pl2": "reunís",
+        "pl3": "reúnen"
+      }
+    }
   },
   "to_select": {
-    "text": "seleccionar"
+    "text": "seleccionar",
+    "forms": {
+      "present": {
+        "sg1": "selecciono",
+        "sg2": "seleccionas",
+        "sg3": "selecciona",
+        "pl1": "seleccionamos",
+        "pl2": "seleccionáis",
+        "pl3": "seleccionan"
+      }
+    }
   },
   "to_adopt": {
-    "text": "adoptar"
+    "text": "adoptar",
+    "forms": {
+      "present": {
+        "sg1": "adopto",
+        "sg2": "adoptas",
+        "sg3": "adopta",
+        "pl1": "adoptamos",
+        "pl2": "adoptáis",
+        "pl3": "adoptan"
+      }
+    }
   },
   "to_grant": {
-    "text": "conceder"
+    "text": "conceder",
+    "forms": {
+      "present": {
+        "sg1": "concedo",
+        "sg2": "concedes",
+        "sg3": "concede",
+        "pl1": "concedemos",
+        "pl2": "concedéis",
+        "pl3": "conceden"
+      }
+    }
   },
   "to_contribute": {
-    "text": "contribuir"
+    "text": "contribuir",
+    "forms": {
+      "present": {
+        "sg1": "contribuyo",
+        "sg2": "contribuyes",
+        "sg3": "contribuye",
+        "pl1": "contribuimos",
+        "pl2": "contribuís",
+        "pl3": "contribuyen"
+      }
+    }
   },
   "to_participate": {
-    "text": "participar"
+    "text": "participar",
+    "forms": {
+      "present": {
+        "sg1": "participo",
+        "sg2": "participas",
+        "sg3": "participa",
+        "pl1": "participamos",
+        "pl2": "participáis",
+        "pl3": "participan"
+      }
+    }
   },
   "to_engage": {
-    "text": "involucrar"
+    "text": "involucrar",
+    "forms": {
+      "present": {
+        "sg1": "involucro",
+        "sg2": "involucras",
+        "sg3": "involucra",
+        "pl1": "involucramos",
+        "pl2": "involucráis",
+        "pl3": "involucran"
+      }
+    }
   },
   "to_exist": {
-    "text": "existir"
+    "text": "existir",
+    "forms": {
+      "present": {
+        "sg1": "existo",
+        "sg2": "existes",
+        "sg3": "existe",
+        "pl1": "existimos",
+        "pl2": "existís",
+        "pl3": "existen"
+      }
+    }
   },
   "to_occur": {
-    "text": "ocurrir"
+    "text": "ocurrir",
+    "forms": {
+      "present": {
+        "sg1": "ocurro",
+        "sg2": "ocurres",
+        "sg3": "ocurre",
+        "pl1": "ocurrimos",
+        "pl2": "ocurrís",
+        "pl3": "ocurren"
+      }
+    }
   },
   "to_affect": {
-    "text": "afectar"
+    "text": "afectar",
+    "forms": {
+      "present": {
+        "sg1": "afecto",
+        "sg2": "afectas",
+        "sg3": "afecta",
+        "pl1": "afectamos",
+        "pl2": "afectáis",
+        "pl3": "afectan"
+      }
+    }
   },
   "to_influence": {
-    "text": "influir"
+    "text": "influir",
+    "forms": {
+      "present": {
+        "sg1": "influyo",
+        "sg2": "influyes",
+        "sg3": "influye",
+        "pl1": "influimos",
+        "pl2": "influís",
+        "pl3": "influyen"
+      }
+    }
   },
   "to_involve": {
-    "text": "implicar"
+    "text": "implicar",
+    "forms": {
+      "present": {
+        "sg1": "implico",
+        "sg2": "implicas",
+        "sg3": "implica",
+        "pl1": "implicamos",
+        "pl2": "implicáis",
+        "pl3": "implican"
+      }
+    }
   },
   "to_matter": {
-    "text": "tener importancia"
+    "text": "tener importancia",
+    "forms": {
+      "present": {
+        "sg1": "tengo importancia",
+        "sg2": "tienes importancia",
+        "sg3": "tiene importancia",
+        "pl1": "tenemos importancia",
+        "pl2": "tenéis importancia",
+        "pl3": "tienen importancia"
+      }
+    }
   },
   "to_tend": {
-    "text": "soler"
+    "text": "soler",
+    "forms": {
+      "present": {
+        "sg1": "suelo",
+        "sg2": "sueles",
+        "sg3": "suele",
+        "pl1": "solemos",
+        "pl2": "soléis",
+        "pl3": "suelen"
+      }
+    }
   },
   "to_last": {
-    "text": "durar"
+    "text": "durar",
+    "forms": {
+      "present": {
+        "sg1": "duro",
+        "sg2": "duras",
+        "sg3": "dura",
+        "pl1": "duramos",
+        "pl2": "duráis",
+        "pl3": "duran"
+      }
+    }
   },
   "to_be_born": {
-    "text": "nacer"
+    "text": "nacer",
+    "forms": {
+      "present": {
+        "sg1": "nazco",
+        "sg2": "naces",
+        "sg3": "nace",
+        "pl1": "nacemos",
+        "pl2": "nacéis",
+        "pl3": "nacen"
+      }
+    }
   },
   "to_experience": {
-    "text": "experimentar"
+    "text": "experimentar",
+    "forms": {
+      "present": {
+        "sg1": "experimento",
+        "sg2": "experimentas",
+        "sg3": "experimenta",
+        "pl1": "experimentamos",
+        "pl2": "experimentáis",
+        "pl3": "experimentan"
+      }
+    }
   },
   "to_face": {
-    "text": "afrontar"
+    "text": "afrontar",
+    "forms": {
+      "present": {
+        "sg1": "afronto",
+        "sg2": "afrontas",
+        "sg3": "afronta",
+        "pl1": "afrontamos",
+        "pl2": "afrontáis",
+        "pl3": "afrontan"
+      }
+    }
   },
   "to_surround": {
-    "text": "rodear"
+    "text": "rodear",
+    "forms": {
+      "present": {
+        "sg1": "rodeo",
+        "sg2": "rodeas",
+        "sg3": "rodea",
+        "pl1": "rodeamos",
+        "pl2": "rodeáis",
+        "pl3": "rodean"
+      }
+    }
   },
   "to_identify": {
-    "text": "identificar"
+    "text": "identificar",
+    "forms": {
+      "present": {
+        "sg1": "identifico",
+        "sg2": "identificas",
+        "sg3": "identifica",
+        "pl1": "identificamos",
+        "pl2": "identificáis",
+        "pl3": "identifican"
+      }
+    }
   },
   "to_determine": {
-    "text": "determinar"
+    "text": "determinar",
+    "forms": {
+      "present": {
+        "sg1": "determino",
+        "sg2": "determinas",
+        "sg3": "determina",
+        "pl1": "determinamos",
+        "pl2": "determináis",
+        "pl3": "determinan"
+      }
+    }
   },
   "to_prove": {
-    "text": "probar"
+    "text": "probar",
+    "forms": {
+      "present": {
+        "sg1": "pruebo",
+        "sg2": "pruebas",
+        "sg3": "prueba",
+        "pl1": "probamos",
+        "pl2": "probáis",
+        "pl3": "prueban"
+      }
+    }
   },
   "to_indicate": {
-    "text": "indicar"
+    "text": "indicar",
+    "forms": {
+      "present": {
+        "sg1": "indico",
+        "sg2": "indicas",
+        "sg3": "indica",
+        "pl1": "indicamos",
+        "pl2": "indicáis",
+        "pl3": "indican"
+      }
+    }
   },
   "to_figure": {
-    "text": "calcular"
+    "text": "calcular",
+    "forms": {
+      "present": {
+        "sg1": "calculo",
+        "sg2": "calculas",
+        "sg3": "calcula",
+        "pl1": "calculamos",
+        "pl2": "calculáis",
+        "pl3": "calculan"
+      }
+    }
   },
   "to_discover": {
-    "text": "descubrir"
+    "text": "descubrir",
+    "forms": {
+      "present": {
+        "sg1": "descubro",
+        "sg2": "descubres",
+        "sg3": "descubre",
+        "pl1": "descubrimos",
+        "pl2": "descubrís",
+        "pl3": "descubren"
+      }
+    }
   },
   "to_reveal": {
-    "text": "revelar"
+    "text": "revelar",
+    "forms": {
+      "present": {
+        "sg1": "revelo",
+        "sg2": "revelas",
+        "sg3": "revela",
+        "pl1": "revelamos",
+        "pl2": "reveláis",
+        "pl3": "revelan"
+      }
+    }
   },
   "to_examine": {
-    "text": "examinar"
+    "text": "examinar",
+    "forms": {
+      "present": {
+        "sg1": "examino",
+        "sg2": "examinas",
+        "sg3": "examina",
+        "pl1": "examinamos",
+        "pl2": "examináis",
+        "pl3": "examinan"
+      }
+    }
   },
   "to_test": {
-    "text": "poner a prueba"
+    "text": "poner a prueba",
+    "forms": {
+      "present": {
+        "sg1": "pongo a prueba",
+        "sg2": "pones a prueba",
+        "sg3": "pone a prueba",
+        "pl1": "ponemos a prueba",
+        "pl2": "ponéis a prueba",
+        "pl3": "ponen a prueba"
+      }
+    }
   },
   "to_observe": {
-    "text": "observar"
+    "text": "observar",
+    "forms": {
+      "present": {
+        "sg1": "observo",
+        "sg2": "observas",
+        "sg3": "observa",
+        "pl1": "observamos",
+        "pl2": "observáis",
+        "pl3": "observan"
+      }
+    }
   },
   "to_investigate": {
-    "text": "investigar"
+    "text": "investigar",
+    "forms": {
+      "present": {
+        "sg1": "investigo",
+        "sg2": "investigas",
+        "sg3": "investiga",
+        "pl1": "investigamos",
+        "pl2": "investigáis",
+        "pl3": "investigan"
+      }
+    }
   },
   "to_explore": {
-    "text": "explorar"
+    "text": "explorar",
+    "forms": {
+      "present": {
+        "sg1": "exploro",
+        "sg2": "exploras",
+        "sg3": "explora",
+        "pl1": "exploramos",
+        "pl2": "exploráis",
+        "pl3": "exploran"
+      }
+    }
   },
   "size": {
     "text": "tamaño",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tamaños"
+    }
   },
   "length": {
     "text": "longitud",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "longitudes"
+    }
   },
   "weight": {
     "text": "peso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pesos"
+    }
   },
   "volume": {
     "text": "volumen",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "volúmenes"
+    }
   },
   "distance": {
     "text": "distancia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "distancias"
+    }
   },
   "range": {
     "text": "rango",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "rangos"
+    }
   },
   "scale": {
     "text": "escala",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "escalas"
+    }
   },
   "unit": {
     "text": "unidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "unidades"
+    }
   },
   "shape": {
     "text": "forma",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "formas"
+    }
   },
   "circle": {
     "text": "círculo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "círculos"
+    }
   },
   "edge": {
     "text": "borde",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bordes"
+    }
   },
   "surface": {
     "text": "superficie",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "superficies"
+    }
   },
   "hole": {
     "text": "agujero",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "agujeros"
+    }
   },
   "block": {
     "text": "bloque",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "bloques"
+    }
   },
   "object": {
     "text": "objeto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "objetos"
+    }
   },
   "piece": {
     "text": "pedazo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pedazos"
+    }
   },
   "material": {
     "text": "material",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "materiales"
+    }
   },
   "capacity": {
     "text": "capacidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "capacidades"
+    }
   },
   "to_increase": {
-    "text": "aumentar"
+    "text": "aumentar",
+    "forms": {
+      "present": {
+        "sg1": "aumento",
+        "sg2": "aumentas",
+        "sg3": "aumenta",
+        "pl1": "aumentamos",
+        "pl2": "aumentáis",
+        "pl3": "aumentan"
+      }
+    }
   },
   "to_reduce": {
-    "text": "reducir"
+    "text": "reducir",
+    "forms": {
+      "present": {
+        "sg1": "reduzco",
+        "sg2": "reduces",
+        "sg3": "reduce",
+        "pl1": "reducimos",
+        "pl2": "reducís",
+        "pl3": "reducen"
+      }
+    }
   },
   "to_rise": {
-    "text": "subir"
+    "text": "subir",
+    "forms": {
+      "present": {
+        "sg1": "subo",
+        "sg2": "subes",
+        "sg3": "sube",
+        "pl1": "subimos",
+        "pl2": "subís",
+        "pl3": "suben"
+      }
+    }
   },
   "to_improve": {
-    "text": "mejorar"
+    "text": "mejorar",
+    "forms": {
+      "present": {
+        "sg1": "mejoro",
+        "sg2": "mejoras",
+        "sg3": "mejora",
+        "pl1": "mejoramos",
+        "pl2": "mejoráis",
+        "pl3": "mejoran"
+      }
+    }
   },
   "to_expand": {
-    "text": "expandir"
+    "text": "expandir",
+    "forms": {
+      "present": {
+        "sg1": "expando",
+        "sg2": "expandes",
+        "sg3": "expande",
+        "pl1": "expandimos",
+        "pl2": "expandís",
+        "pl3": "expanden"
+      }
+    }
   },
   "to_extend": {
-    "text": "extender"
+    "text": "extender",
+    "forms": {
+      "present": {
+        "sg1": "extiendo",
+        "sg2": "extiendes",
+        "sg3": "extiende",
+        "pl1": "extendemos",
+        "pl2": "extendéis",
+        "pl3": "extienden"
+      }
+    }
   },
   "to_spread": {
-    "text": "difundir"
+    "text": "difundir",
+    "forms": {
+      "present": {
+        "sg1": "difundo",
+        "sg2": "difundes",
+        "sg3": "difunde",
+        "pl1": "difundimos",
+        "pl2": "difundís",
+        "pl3": "difunden"
+      }
+    }
   },
   "to_gain": {
-    "text": "cobrar"
+    "text": "cobrar",
+    "forms": {
+      "present": {
+        "sg1": "cobro",
+        "sg2": "cobras",
+        "sg3": "cobra",
+        "pl1": "cobramos",
+        "pl2": "cobráis",
+        "pl3": "cobran"
+      }
+    }
   },
   "to_limit": {
-    "text": "limitar"
+    "text": "limitar",
+    "forms": {
+      "present": {
+        "sg1": "limito",
+        "sg2": "limitas",
+        "sg3": "limita",
+        "pl1": "limitamos",
+        "pl2": "limitáis",
+        "pl3": "limitan"
+      }
+    }
   },
   "to_shift": {
-    "text": "desplazar"
+    "text": "desplazar",
+    "forms": {
+      "present": {
+        "sg1": "desplazo",
+        "sg2": "desplazas",
+        "sg3": "desplaza",
+        "pl1": "desplazamos",
+        "pl2": "desplazáis",
+        "pl3": "desplazan"
+      }
+    }
   },
   "to_measure": {
-    "text": "medir"
+    "text": "medir",
+    "forms": {
+      "present": {
+        "sg1": "mido",
+        "sg2": "mides",
+        "sg3": "mide",
+        "pl1": "medimos",
+        "pl2": "medís",
+        "pl3": "miden"
+      }
+    }
   },
   "to_compare": {
-    "text": "comparar"
+    "text": "comparar",
+    "forms": {
+      "present": {
+        "sg1": "comparo",
+        "sg2": "comparas",
+        "sg3": "compara",
+        "pl1": "comparamos",
+        "pl2": "comparáis",
+        "pl3": "comparan"
+      }
+    }
   },
   "to_estimate": {
-    "text": "estimar"
+    "text": "estimar",
+    "forms": {
+      "present": {
+        "sg1": "estimo",
+        "sg2": "estimas",
+        "sg3": "estima",
+        "pl1": "estimamos",
+        "pl2": "estimáis",
+        "pl3": "estiman"
+      }
+    }
   },
   "to_cost": {
-    "text": "costar"
+    "text": "costar",
+    "forms": {
+      "present": {
+        "sg1": "cuesto",
+        "sg2": "cuestas",
+        "sg3": "cuesta",
+        "pl1": "costamos",
+        "pl2": "costáis",
+        "pl3": "cuestan"
+      }
+    }
   },
   "to_contain": {
-    "text": "contener"
+    "text": "contener",
+    "forms": {
+      "present": {
+        "sg1": "contengo",
+        "sg2": "contienes",
+        "sg3": "contiene",
+        "pl1": "contenemos",
+        "pl2": "contenéis",
+        "pl3": "contienen"
+      }
+    }
   },
   "to_combine": {
-    "text": "combinar"
+    "text": "combinar",
+    "forms": {
+      "present": {
+        "sg1": "combino",
+        "sg2": "combinas",
+        "sg3": "combina",
+        "pl1": "combinamos",
+        "pl2": "combináis",
+        "pl3": "combinan"
+      }
+    }
   },
   "to_replace": {
-    "text": "reemplazar"
+    "text": "reemplazar",
+    "forms": {
+      "present": {
+        "sg1": "reemplazo",
+        "sg2": "reemplazas",
+        "sg3": "reemplaza",
+        "pl1": "reemplazamos",
+        "pl2": "reemplazáis",
+        "pl3": "reemplazan"
+      }
+    }
   },
   "to_generate": {
-    "text": "generar"
+    "text": "generar",
+    "forms": {
+      "present": {
+        "sg1": "genero",
+        "sg2": "generas",
+        "sg3": "genera",
+        "pl1": "generamos",
+        "pl2": "generáis",
+        "pl3": "generan"
+      }
+    }
   },
   "to_result": {
-    "text": "resultar"
+    "text": "resultar",
+    "forms": {
+      "present": {
+        "sg1": "resulto",
+        "sg2": "resultas",
+        "sg3": "resulta",
+        "pl1": "resultamos",
+        "pl2": "resultáis",
+        "pl3": "resultan"
+      }
+    }
   },
   "to_depend": {
-    "text": "depender"
+    "text": "depender",
+    "forms": {
+      "present": {
+        "sg1": "dependo",
+        "sg2": "dependes",
+        "sg3": "depende",
+        "pl1": "dependemos",
+        "pl2": "dependéis",
+        "pl3": "dependen"
+      }
+    }
   },
   "to_predict": {
-    "text": "predecir"
+    "text": "predecir",
+    "forms": {
+      "present": {
+        "sg1": "predigo",
+        "sg2": "predices",
+        "sg3": "predice",
+        "pl1": "predecimos",
+        "pl2": "predecís",
+        "pl3": "predicen"
+      }
+    }
   },
   "to_define": {
-    "text": "definir"
+    "text": "definir",
+    "forms": {
+      "present": {
+        "sg1": "defino",
+        "sg2": "defines",
+        "sg3": "define",
+        "pl1": "definimos",
+        "pl2": "definís",
+        "pl3": "definen"
+      }
+    }
   },
   "to_review": {
-    "text": "revisar"
+    "text": "revisar",
+    "forms": {
+      "present": {
+        "sg1": "reviso",
+        "sg2": "revisas",
+        "sg3": "revisa",
+        "pl1": "revisamos",
+        "pl2": "revisáis",
+        "pl3": "revisan"
+      }
+    }
   },
   "to_demonstrate": {
-    "text": "demostrar"
+    "text": "demostrar",
+    "forms": {
+      "present": {
+        "sg1": "demuestro",
+        "sg2": "demuestras",
+        "sg3": "demuestra",
+        "pl1": "demostramos",
+        "pl2": "demostráis",
+        "pl3": "demuestran"
+      }
+    }
   },
   "to_solve": {
-    "text": "resolver"
+    "text": "resolver",
+    "forms": {
+      "present": {
+        "sg1": "resuelvo",
+        "sg2": "resuelves",
+        "sg3": "resuelve",
+        "pl1": "resolvemos",
+        "pl2": "resolvéis",
+        "pl3": "resuelven"
+      }
+    }
   },
   "to_locate": {
-    "text": "localizar"
+    "text": "localizar",
+    "forms": {
+      "present": {
+        "sg1": "localizo",
+        "sg2": "localizas",
+        "sg3": "localiza",
+        "pl1": "localizamos",
+        "pl2": "localizáis",
+        "pl3": "localizan"
+      }
+    }
   },
   "to_refer": {
-    "text": "referirse"
+    "text": "referirse",
+    "forms": {
+      "present": {
+        "sg1": "me refiero",
+        "sg2": "te refieres",
+        "sg3": "se refiere",
+        "pl1": "nos referimos",
+        "pl2": "os referís",
+        "pl3": "se refieren"
+      }
+    }
   },
   "to_relate": {
-    "text": "relacionar"
+    "text": "relacionar",
+    "forms": {
+      "present": {
+        "sg1": "relaciono",
+        "sg2": "relacionas",
+        "sg3": "relaciona",
+        "pl1": "relacionamos",
+        "pl2": "relacionáis",
+        "pl3": "relacionan"
+      }
+    }
   },
   "to_associate": {
-    "text": "asociar"
+    "text": "asociar",
+    "forms": {
+      "present": {
+        "sg1": "asocio",
+        "sg2": "asocias",
+        "sg3": "asocia",
+        "pl1": "asociamos",
+        "pl2": "asociáis",
+        "pl3": "asocian"
+      }
+    }
   },
   "to_conclude": {
-    "text": "concluir"
+    "text": "concluir",
+    "forms": {
+      "present": {
+        "sg1": "concluyo",
+        "sg2": "concluyes",
+        "sg3": "concluye",
+        "pl1": "concluimos",
+        "pl2": "concluís",
+        "pl3": "concluyen"
+      }
+    }
   },
   "to_reflect": {
-    "text": "reflejar"
+    "text": "reflejar",
+    "forms": {
+      "present": {
+        "sg1": "reflejo",
+        "sg2": "reflejas",
+        "sg3": "refleja",
+        "pl1": "reflejamos",
+        "pl2": "reflejáis",
+        "pl3": "reflejan"
+      }
+    }
   },
   "to_view": {
-    "text": "visualizar"
+    "text": "visualizar",
+    "forms": {
+      "present": {
+        "sg1": "visualizo",
+        "sg2": "visualizas",
+        "sg3": "visualiza",
+        "pl1": "visualizamos",
+        "pl2": "visualizáis",
+        "pl3": "visualizan"
+      }
+    }
   },
   "to_demand": {
-    "text": "exigir"
+    "text": "exigir",
+    "forms": {
+      "present": {
+        "sg1": "exijo",
+        "sg2": "exiges",
+        "sg3": "exige",
+        "pl1": "exigimos",
+        "pl2": "exigís",
+        "pl3": "exigen"
+      }
+    }
   },
   "to_attempt": {
-    "text": "intentar"
+    "text": "intentar",
+    "forms": {
+      "present": {
+        "sg1": "intento",
+        "sg2": "intentas",
+        "sg3": "intenta",
+        "pl1": "intentamos",
+        "pl2": "intentáis",
+        "pl3": "intentan"
+      }
+    }
   },
   "to_pursue": {
-    "text": "perseguir"
+    "text": "perseguir",
+    "forms": {
+      "present": {
+        "sg1": "persigo",
+        "sg2": "persigues",
+        "sg3": "persigue",
+        "pl1": "perseguimos",
+        "pl2": "perseguís",
+        "pl3": "persiguen"
+      }
+    }
   },
   "to_expose": {
-    "text": "desenmascarar"
+    "text": "desenmascarar",
+    "forms": {
+      "present": {
+        "sg1": "desenmascaro",
+        "sg2": "desenmascaras",
+        "sg3": "desenmascara",
+        "pl1": "desenmascaramos",
+        "pl2": "desenmascaráis",
+        "pl3": "desenmascaran"
+      }
+    }
   },
   "to_acknowledge": {
-    "text": "acusar recibo"
+    "text": "acusar recibo",
+    "forms": {
+      "present": {
+        "sg1": "acuso recibo",
+        "sg2": "acusas recibo",
+        "sg3": "acusa recibo",
+        "pl1": "acusamos recibo",
+        "pl2": "acusáis recibo",
+        "pl3": "acusan recibo"
+      }
+    }
   },
   "to_rely": {
-    "text": "contar con"
+    "text": "contar con",
+    "forms": {
+      "present": {
+        "sg1": "cuento con",
+        "sg2": "cuentas con",
+        "sg3": "cuenta con",
+        "pl1": "contamos con",
+        "pl2": "contáis con",
+        "pl3": "cuentan con"
+      }
+    }
   },
   "to_ensure": {
-    "text": "asegurar"
+    "text": "asegurar",
+    "forms": {
+      "present": {
+        "sg1": "aseguro",
+        "sg2": "aseguras",
+        "sg3": "asegura",
+        "pl1": "aseguramos",
+        "pl2": "aseguráis",
+        "pl3": "aseguran"
+      }
+    }
   },
   "to_encourage": {
-    "text": "animar"
+    "text": "animar",
+    "forms": {
+      "present": {
+        "sg1": "animo",
+        "sg2": "animas",
+        "sg3": "anima",
+        "pl1": "animamos",
+        "pl2": "animáis",
+        "pl3": "animan"
+      }
+    }
   },
   "to_ignore": {
-    "text": "ignorar"
+    "text": "ignorar",
+    "forms": {
+      "present": {
+        "sg1": "ignoro",
+        "sg2": "ignoras",
+        "sg3": "ignora",
+        "pl1": "ignoramos",
+        "pl2": "ignoráis",
+        "pl3": "ignoran"
+      }
+    }
   },
   "to_approach": {
-    "text": "acercarse"
+    "text": "acercarse",
+    "forms": {
+      "present": {
+        "sg1": "me acerco",
+        "sg2": "te acercas",
+        "sg3": "se acerca",
+        "pl1": "nos acercamos",
+        "pl2": "os acercáis",
+        "pl3": "se acercan"
+      }
+    }
   },
   "to_address": {
-    "text": "abordar"
+    "text": "abordar",
+    "forms": {
+      "present": {
+        "sg1": "abordo",
+        "sg2": "abordas",
+        "sg3": "aborda",
+        "pl1": "abordamos",
+        "pl2": "abordáis",
+        "pl3": "abordan"
+      }
+    }
   },
   "to_form": {
-    "text": "formar"
+    "text": "formar",
+    "forms": {
+      "present": {
+        "sg1": "formo",
+        "sg2": "formas",
+        "sg3": "forma",
+        "pl1": "formamos",
+        "pl2": "formáis",
+        "pl3": "forman"
+      }
+    }
   },
   "to_base": {
-    "text": "basar"
+    "text": "basar",
+    "forms": {
+      "present": {
+        "sg1": "baso",
+        "sg2": "basas",
+        "sg3": "basa",
+        "pl1": "basamos",
+        "pl2": "basáis",
+        "pl3": "basan"
+      }
+    }
   },
   "to_produce": {
-    "text": "producir"
+    "text": "producir",
+    "forms": {
+      "present": {
+        "sg1": "produzco",
+        "sg2": "produces",
+        "sg3": "produce",
+        "pl1": "producimos",
+        "pl2": "producís",
+        "pl3": "producen"
+      }
+    }
   },
   "to_treat": {
-    "text": "tratar"
+    "text": "tratar",
+    "forms": {
+      "present": {
+        "sg1": "trato",
+        "sg2": "tratas",
+        "sg3": "trata",
+        "pl1": "tratamos",
+        "pl2": "tratáis",
+        "pl3": "tratan"
+      }
+    }
   },
   "to_name": {
-    "text": "nombrar"
+    "text": "nombrar",
+    "forms": {
+      "present": {
+        "sg1": "nombro",
+        "sg2": "nombras",
+        "sg3": "nombra",
+        "pl1": "nombramos",
+        "pl2": "nombráis",
+        "pl3": "nombran"
+      }
+    }
   },
   "to_sound": {
-    "text": "resonar"
+    "text": "resonar",
+    "forms": {
+      "present": {
+        "sg1": "resueno",
+        "sg2": "resuenas",
+        "sg3": "resuena",
+        "pl1": "resonamos",
+        "pl2": "resonáis",
+        "pl3": "resuenan"
+      }
+    }
   },
   "to_fit": {
-    "text": "quedar bien"
+    "text": "quedar bien",
+    "forms": {
+      "present": {
+        "sg1": "quedo bien",
+        "sg2": "quedas bien",
+        "sg3": "queda bien",
+        "pl1": "quedamos bien",
+        "pl2": "quedáis bien",
+        "pl3": "quedan bien"
+      }
+    }
   },
   "to_dress": {
-    "text": "vestirse"
+    "text": "vestirse",
+    "forms": {
+      "present": {
+        "sg1": "me visto",
+        "sg2": "te vistes",
+        "sg3": "se viste",
+        "pl1": "nos vestimos",
+        "pl2": "os vestís",
+        "pl3": "se visten"
+      }
+    }
   },
   "to_match": {
-    "text": "hacer juego"
+    "text": "hacer juego",
+    "forms": {
+      "present": {
+        "sg1": "hago juego",
+        "sg2": "haces juego",
+        "sg3": "hace juego",
+        "pl1": "hacemos juego",
+        "pl2": "hacéis juego",
+        "pl3": "hacen juego"
+      }
+    }
   },
   "to_bet": {
-    "text": "apostar"
+    "text": "apostar",
+    "forms": {
+      "present": {
+        "sg1": "apuesto",
+        "sg2": "apuestas",
+        "sg3": "apuesta",
+        "pl1": "apostamos",
+        "pl2": "apostáis",
+        "pl3": "apuestan"
+      }
+    }
   },
   "to_fuck": {
-    "text": "follar"
+    "text": "follar",
+    "forms": {
+      "present": {
+        "sg1": "follo",
+        "sg2": "follas",
+        "sg3": "folla",
+        "pl1": "follamos",
+        "pl2": "folláis",
+        "pl3": "follan"
+      }
+    }
   },
   "to_bear": {
-    "text": "soportar"
+    "text": "soportar",
+    "forms": {
+      "present": {
+        "sg1": "soporto",
+        "sg2": "soportas",
+        "sg3": "soporta",
+        "pl1": "soportamos",
+        "pl2": "soportáis",
+        "pl3": "soportan"
+      }
+    }
   },
   "to_clear": {
-    "text": "despejar"
+    "text": "despejar",
+    "forms": {
+      "present": {
+        "sg1": "despejo",
+        "sg2": "despejas",
+        "sg3": "despeja",
+        "pl1": "despejamos",
+        "pl2": "despejáis",
+        "pl3": "despejan"
+      }
+    }
   },
   "to_score": {
-    "text": "marcar un gol"
+    "text": "marcar un gol",
+    "forms": {
+      "present": {
+        "sg1": "marco un gol",
+        "sg2": "marcas un gol",
+        "sg3": "marca un gol",
+        "pl1": "marcamos un gol",
+        "pl2": "marcáis un gol",
+        "pl3": "marcan un gol"
+      }
+    }
   },
   "to_celebrate": {
-    "text": "celebrar"
+    "text": "celebrar",
+    "forms": {
+      "present": {
+        "sg1": "celebro",
+        "sg2": "celebras",
+        "sg3": "celebra",
+        "pl1": "celebramos",
+        "pl2": "celebráis",
+        "pl3": "celebran"
+      }
+    }
   },
   "to_settle": {
-    "text": "establecerse"
+    "text": "establecerse",
+    "forms": {
+      "present": {
+        "sg1": "me establezco",
+        "sg2": "te estableces",
+        "sg3": "se establece",
+        "pl1": "nos establecemos",
+        "pl2": "os establecéis",
+        "pl3": "se establecen"
+      }
+    }
   },
   "hell": {
     "text": "infierno",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "shit": {
     "text": "mierda",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "ass": {
     "text": "culo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "culos"
+    }
   },
   "case": {
     "text": "caso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "casos"
+    }
   },
   "matter": {
     "text": "asunto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "asuntos"
+    }
   },
   "issue": {
     "text": "cuestión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cuestiones"
+    }
   },
   "situation": {
     "text": "situación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "situaciones"
+    }
   },
   "condition": {
     "text": "condición",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "condiciones"
+    }
   },
   "circumstance": {
     "text": "circunstancia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "circunstancias"
+    }
   },
   "context": {
     "text": "contexto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "contextos"
+    }
   },
   "possibility": {
     "text": "posibilidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "posibilidades"
+    }
   },
   "option": {
     "text": "opción",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "opciones"
+    }
   },
   "choice": {
     "text": "elección",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "trouble": {
     "text": "apuro",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "apuros"
+    }
   },
   "difficulty": {
     "text": "dificultad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "dificultades"
+    }
   },
   "challenge": {
     "text": "desafío",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "desafíos"
+    }
   },
   "error": {
     "text": "fallo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fallos"
+    }
   },
   "lack": {
     "text": "falta",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "damage": {
     "text": "daño",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "daños"
+    }
   },
   "stress": {
     "text": "estrés",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "type": {
     "text": "tipo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "tipos"
+    }
   },
   "sort": {
     "text": "especie",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "especies"
+    }
   },
   "form": {
     "text": "formulario",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "formularios"
+    }
   },
   "model": {
     "text": "modelo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "modelos"
+    }
   },
   "version": {
     "text": "versión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "versiones"
+    }
   },
   "variety": {
     "text": "variedad",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "category": {
     "text": "categoría",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "categorías"
+    }
   },
   "aspect": {
     "text": "aspecto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "aspectos"
+    }
   },
   "component": {
     "text": "componente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "componentes"
+    }
   },
   "core": {
     "text": "núcleo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "núcleos"
+    }
   },
   "basis": {
     "text": "fundamento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "fundamentos"
+    }
   },
   "foundation": {
     "text": "fundación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "fundaciones"
+    }
   },
   "structure": {
     "text": "estructura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "estructuras"
+    }
   },
   "function": {
     "text": "función",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "funciones"
+    }
   },
   "feature": {
     "text": "característica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "características"
+    }
   },
   "cause": {
     "text": "causa",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "causas"
+    }
   },
   "effect": {
     "text": "efecto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "efectos"
+    }
   },
   "impact": {
     "text": "impacto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "impactos"
+    }
   },
   "influence": {
     "text": "influencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "influencias"
+    }
   },
   "consequence": {
     "text": "consecuencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "consecuencias"
+    }
   },
   "outcome": {
     "text": "desenlace",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "desenlaces"
+    }
   },
   "response": {
     "text": "réplica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "réplicas"
+    }
   },
   "process": {
     "text": "proceso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "procesos"
+    }
   },
   "procedure": {
     "text": "procedimiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "procedimientos"
+    }
   },
   "technique": {
     "text": "técnica",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "técnicas"
+    }
   },
   "approach": {
     "text": "enfoque",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "enfoques"
+    }
   },
   "solution": {
     "text": "solución",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "soluciones"
+    }
   },
   "change": {
     "text": "cambio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cambios"
+    }
   },
   "difference": {
     "text": "diferencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "diferencias"
+    }
   },
   "factor": {
     "text": "factor",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "factores"
+    }
   },
   "variable": {
     "text": "variable",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "variables"
+    }
   },
   "concept": {
     "text": "concepto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "conceptos"
+    }
   },
   "principle": {
     "text": "principio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "principios"
+    }
   },
   "definition": {
     "text": "definición",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "definiciones"
+    }
   },
   "knowledge": {
     "text": "conocimiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "conocimientos"
+    }
   },
   "notion": {
     "text": "noción",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "nociones"
+    }
   },
   "perspective": {
     "text": "perspectiva",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "perspectivas"
+    }
   },
   "vision": {
     "text": "visión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "visiones"
+    }
   },
   "view": {
     "text": "punto de vista",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "puntos de vista"
+    }
   },
   "sense": {
     "text": "sentido",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sentidos"
+    }
   },
   "mind": {
     "text": "mente",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "mentes"
+    }
   },
   "thought": {
     "text": "pensamiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "pensamientos"
+    }
   },
   "understanding": {
     "text": "comprensión",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "opinion": {
     "text": "opinión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "opiniones"
+    }
   },
   "attitude": {
     "text": "actitud",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "actitudes"
+    }
   },
   "extent": {
     "text": "alcance",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "importance": {
     "text": "importancia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "conclusion": {
     "text": "conclusión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "conclusiones"
+    }
   },
   "thinking": {
     "text": "razonamiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "rule": {
     "text": "regla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "reglas"
+    }
   },
   "order": {
     "text": "orden",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "control": {
     "text": "control",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "action": {
     "text": "acción",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "acciones"
+    }
   },
   "decision": {
     "text": "decisión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "decisiones"
+    }
   },
   "act": {
     "text": "acto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "actos"
+    }
   },
   "test": {
     "text": "prueba",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pruebas"
+    }
   },
   "limit": {
     "text": "límite",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "límites"
+    }
   },
   "balance": {
     "text": "equilibrio",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "focus": {
     "text": "foco",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "use": {
     "text": "uso",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "need": {
     "text": "necesidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "necesidades"
+    }
   },
   "trend": {
     "text": "tendencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tendencias"
+    }
   },
   "theme": {
     "text": "tema",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "temas"
+    }
   },
   "topic": {
-    "text": "tópico",
-    "gender": "m"
+    "text": "tema de conversación",
+    "gender": "m",
+    "forms": {
+      "plural": "temas de conversación"
+    }
   },
   "detail": {
     "text": "detalle",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "detalles"
+    }
   },
   "measure": {
     "text": "medida",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "medidas"
+    }
   },
   "move": {
     "text": "jugada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "jugadas"
+    }
   },
   "run": {
     "text": "carrera",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "carreras"
+    }
   },
   "cut": {
     "text": "corte",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "cortes"
+    }
   },
   "lead": {
     "text": "delantera",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "return": {
     "text": "regreso",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "search": {
     "text": "búsqueda",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "búsquedas"
+    }
   },
   "fight": {
     "text": "pelea",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "peleas"
+    }
   },
   "release": {
     "text": "lanzamiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "lanzamientos"
+    }
   },
   "look": {
     "text": "mirada",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "miradas"
+    }
   },
   "rest": {
     "text": "descanso",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "set": {
     "text": "juego",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "juegos"
+    }
   },
   "figure": {
     "text": "cifra",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "cifras"
+    }
   },
   "fall": {
     "text": "caída",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "caídas"
+    }
   },
   "attempt": {
     "text": "intento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "intentos"
+    }
   },
   "thus": {
     "text": "así"
@@ -6488,7 +9804,10 @@
   },
   "science": {
     "text": "ciencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "ciencias"
+    }
   },
   "scientific": {
     "m": "científico",
@@ -6496,39 +9815,64 @@
   },
   "method": {
     "text": "método",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "métodos"
+    }
   },
   "analysis": {
     "text": "análisis",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "análisis"
+    }
   },
   "finding": {
     "text": "hallazgo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "hallazgos"
+    }
   },
   "survey": {
     "text": "encuesta",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "encuestas"
+    }
   },
   "assessment": {
     "text": "evaluación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "evaluaciones"
+    }
   },
   "element": {
     "text": "elemento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "elementos"
+    }
   },
   "planet": {
     "text": "planeta",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "planetas"
+    }
   },
   "universe": {
     "text": "universo",
-    "gender": "m"
+    "gender": "m",
+    "forms": null
   },
   "culture": {
     "text": "cultura",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "culturas"
+    }
   },
   "cultural": {
     "m": "cultural",
@@ -6536,7 +9880,10 @@
   },
   "tradition": {
     "text": "tradición",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "tradiciones"
+    }
   },
   "traditional": {
     "m": "tradicional",
@@ -6544,7 +9891,10 @@
   },
   "religion": {
     "text": "religión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "religiones"
+    }
   },
   "religious": {
     "m": "religioso",
@@ -6552,15 +9902,22 @@
   },
   "faith": {
     "text": "fe",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "belief": {
     "text": "creencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "creencias"
+    }
   },
   "spirit": {
     "text": "espíritu",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "espíritus"
+    }
   },
   "holy": {
     "m": "santo",
@@ -6580,7 +9937,8 @@
   },
   "christmas": {
     "text": "Navidad",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "clearly": {
     "text": "claramente"
@@ -6626,74 +9984,259 @@
   },
   "marriage": {
     "text": "matrimonio",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "matrimonios"
+    }
   },
   "bond": {
     "text": "vínculo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "vínculos"
+    }
   },
   "to_hurt": {
-    "text": "doler"
+    "text": "doler",
+    "forms": {
+      "present": {
+        "sg1": "duelo",
+        "sg2": "dueles",
+        "sg3": "duele",
+        "pl1": "dolemos",
+        "pl2": "doléis",
+        "pl3": "duelen"
+      }
+    }
   },
   "to_force": {
-    "text": "obligar"
+    "text": "obligar",
+    "forms": {
+      "present": {
+        "sg1": "obligo",
+        "sg2": "obligas",
+        "sg3": "obliga",
+        "pl1": "obligamos",
+        "pl2": "obligáis",
+        "pl3": "obligan"
+      }
+    }
   },
   "to_attack": {
-    "text": "atacar"
+    "text": "atacar",
+    "forms": {
+      "present": {
+        "sg1": "ataco",
+        "sg2": "atacas",
+        "sg3": "ataca",
+        "pl1": "atacamos",
+        "pl2": "atacáis",
+        "pl3": "atacan"
+      }
+    }
   },
   "to_defend": {
-    "text": "defender"
+    "text": "defender",
+    "forms": {
+      "present": {
+        "sg1": "defiendo",
+        "sg2": "defiendes",
+        "sg3": "defiende",
+        "pl1": "defendemos",
+        "pl2": "defendéis",
+        "pl3": "defienden"
+      }
+    }
   },
   "to_destroy": {
-    "text": "destruir"
+    "text": "destruir",
+    "forms": {
+      "present": {
+        "sg1": "destruyo",
+        "sg2": "destruyes",
+        "sg3": "destruye",
+        "pl1": "destruimos",
+        "pl2": "destruís",
+        "pl3": "destruyen"
+      }
+    }
   },
   "to_threaten": {
-    "text": "amenazar"
+    "text": "amenazar",
+    "forms": {
+      "present": {
+        "sg1": "amenazo",
+        "sg2": "amenazas",
+        "sg3": "amenaza",
+        "pl1": "amenazamos",
+        "pl2": "amenazáis",
+        "pl3": "amenazan"
+      }
+    }
   },
   "to_steal": {
-    "text": "robar"
+    "text": "robar",
+    "forms": {
+      "present": {
+        "sg1": "robo",
+        "sg2": "robas",
+        "sg3": "roba",
+        "pl1": "robamos",
+        "pl2": "robáis",
+        "pl3": "roban"
+      }
+    }
   },
   "to_arrest": {
-    "text": "arrestar"
+    "text": "arrestar",
+    "forms": {
+      "present": {
+        "sg1": "arresto",
+        "sg2": "arrestas",
+        "sg3": "arresta",
+        "pl1": "arrestamos",
+        "pl2": "arrestáis",
+        "pl3": "arrestan"
+      }
+    }
   },
   "to_commit": {
-    "text": "cometer"
+    "text": "cometer",
+    "forms": {
+      "present": {
+        "sg1": "cometo",
+        "sg2": "cometes",
+        "sg3": "comete",
+        "pl1": "cometemos",
+        "pl2": "cometéis",
+        "pl3": "cometen"
+      }
+    }
   },
   "to_suffer": {
-    "text": "sufrir"
+    "text": "sufrir",
+    "forms": {
+      "present": {
+        "sg1": "sufro",
+        "sg2": "sufres",
+        "sg3": "sufre",
+        "pl1": "sufrimos",
+        "pl2": "sufrís",
+        "pl3": "sufren"
+      }
+    }
   },
   "to_survive": {
-    "text": "sobrevivir"
+    "text": "sobrevivir",
+    "forms": {
+      "present": {
+        "sg1": "sobrevivo",
+        "sg2": "sobrevives",
+        "sg3": "sobrevive",
+        "pl1": "sobrevivimos",
+        "pl2": "sobrevivís",
+        "pl3": "sobreviven"
+      }
+    }
   },
   "to_struggle": {
-    "text": "luchar"
+    "text": "luchar",
+    "forms": {
+      "present": {
+        "sg1": "lucho",
+        "sg2": "luchas",
+        "sg3": "lucha",
+        "pl1": "luchamos",
+        "pl2": "lucháis",
+        "pl3": "luchan"
+      }
+    }
   },
   "to_prevent": {
-    "text": "prevenir"
+    "text": "prevenir",
+    "forms": {
+      "present": {
+        "sg1": "prevengo",
+        "sg2": "previenes",
+        "sg3": "previene",
+        "pl1": "prevenimos",
+        "pl2": "prevenís",
+        "pl3": "previenen"
+      }
+    }
   },
   "to_fail": {
-    "text": "fracasar"
+    "text": "fracasar",
+    "forms": {
+      "present": {
+        "sg1": "fracaso",
+        "sg2": "fracasas",
+        "sg3": "fracasa",
+        "pl1": "fracasamos",
+        "pl2": "fracasáis",
+        "pl3": "fracasan"
+      }
+    }
   },
   "to_challenge": {
-    "text": "desafiar"
+    "text": "desafiar",
+    "forms": {
+      "present": {
+        "sg1": "desafío",
+        "sg2": "desafías",
+        "sg3": "desafía",
+        "pl1": "desafiamos",
+        "pl2": "desafiáis",
+        "pl3": "desafían"
+      }
+    }
   },
   "to_judge": {
-    "text": "juzgar"
+    "text": "juzgar",
+    "forms": {
+      "present": {
+        "sg1": "juzgo",
+        "sg2": "juzgas",
+        "sg3": "juzga",
+        "pl1": "juzgamos",
+        "pl2": "juzgáis",
+        "pl3": "juzgan"
+      }
+    }
   },
   "to_vote": {
-    "text": "votar"
+    "text": "votar",
+    "forms": {
+      "present": {
+        "sg1": "voto",
+        "sg2": "votas",
+        "sg3": "vota",
+        "pl1": "votamos",
+        "pl2": "votáis",
+        "pl3": "votan"
+      }
+    }
   },
   "state": {
     "text": "estado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "estados"
+    }
   },
   "government": {
     "text": "gobierno",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "gobiernos"
+    }
   },
   "nation": {
     "text": "nación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "naciones"
+    }
   },
   "national": {
     "m": "nacional",
@@ -6705,31 +10248,50 @@
   },
   "politics": {
     "text": "política",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "policy": {
     "text": "directriz",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "directrices"
+    }
   },
   "election": {
     "text": "elección",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "elecciones"
+    }
   },
   "campaign": {
     "text": "campaña",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "campañas"
+    }
   },
   "vote": {
     "text": "voto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "votos"
+    }
   },
   "poll": {
     "text": "sondeo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sondeos"
+    }
   },
   "democracy": {
     "text": "democracia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "democracias"
+    }
   },
   "liberal": {
     "m": "liberal",
@@ -6741,47 +10303,80 @@
   },
   "reform": {
     "text": "reforma",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "reformas"
+    }
   },
   "movement": {
     "text": "movimiento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "movimientos"
+    }
   },
   "administration": {
     "text": "administración",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "administraciones"
+    }
   },
   "agency": {
     "text": "agencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "agencias"
+    }
   },
   "committee": {
     "text": "comité",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "comités"
+    }
   },
   "commission": {
     "text": "comisión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "comisiones"
+    }
   },
   "council": {
     "text": "consejo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "consejos"
+    }
   },
   "institution": {
     "text": "institución",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "instituciones"
+    }
   },
   "union": {
     "text": "sindicato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "sindicatos"
+    }
   },
   "authority": {
     "text": "autoridad",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "autoridades"
+    }
   },
   "district": {
     "text": "distrito",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "distritos"
+    }
   },
   "civil": {
     "m": "civil",
@@ -6789,51 +10384,83 @@
   },
   "regulation": {
     "text": "reglamento",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "reglamentos"
+    }
   },
   "convention": {
     "text": "convención",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "convenciones"
+    }
   },
   "investigation": {
     "text": "investigación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "investigaciones"
+    }
   },
   "intervention": {
     "text": "intervención",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "intervenciones"
+    }
   },
   "abuse": {
     "text": "abuso",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "abusos"
+    }
   },
   "incident": {
     "text": "incidente",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "incidentes"
+    }
   },
   "protection": {
     "text": "protección",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "safety": {
     "text": "seguridad",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "duty": {
     "text": "deber",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "deberes"
+    }
   },
   "board": {
     "text": "junta directiva",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "juntas directivas"
+    }
   },
   "jury": {
     "text": "jurado",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "jurados"
+    }
   },
   "hearing": {
     "text": "audiencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "audiencias"
+    }
   },
   "criminal": {
     "m": "criminal",
@@ -6849,15 +10476,24 @@
   },
   "right_n": {
     "text": "derecho",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "derechos"
+    }
   },
   "prison": {
     "text": "prisión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "prisiones"
+    }
   },
   "murder": {
     "text": "asesinato",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "asesinatos"
+    }
   },
   "military": {
     "m": "militar",
@@ -6865,55 +10501,86 @@
   },
   "army": {
     "text": "ejército",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ejércitos"
+    }
   },
   "weapon": {
     "text": "arma",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "armas"
+    }
   },
   "gun": {
     "text": "pistola",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "pistolas"
+    }
   },
   "shot": {
     "text": "disparo",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "disparos"
+    }
   },
   "defense": {
     "text": "defensa",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "attack": {
     "text": "ataque",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "ataques"
+    }
   },
   "battle": {
     "text": "batalla",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "batallas"
+    }
   },
   "conflict": {
     "text": "conflicto",
-    "gender": "m"
+    "gender": "m",
+    "forms": {
+      "plural": "conflictos"
+    }
   },
   "crisis": {
     "text": "crisis",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "crisis"
+    }
   },
   "threat": {
     "text": "amenaza",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "amenazas"
+    }
   },
   "violence": {
     "text": "violencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "security": {
     "text": "vigilancia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "force": {
     "text": "potencia",
-    "gender": "f"
+    "gender": "f",
+    "forms": null
   },
   "nuclear": {
     "m": "nuclear",
@@ -6921,11 +10588,17 @@
   },
   "mission": {
     "text": "misión",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "misiones"
+    }
   },
   "operation": {
     "text": "operación",
-    "gender": "f"
+    "gender": "f",
+    "forms": {
+      "plural": "operaciones"
+    }
   },
   "broken": {
     "m": "roto",
