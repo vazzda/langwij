@@ -551,16 +551,17 @@ class AppLocalizationsSr extends AppLocalizations {
   String get bugReport_title => 'Prijavi problem';
 
   @override
-  String get bugReport_typeBadTranslation => 'Loš prevod';
-
-  @override
-  String get bugReport_typeUiBug => 'Greška u interfejsu';
-
-  @override
   String get bugReport_messagePlaceholder => 'Opiši problem...';
 
   @override
   String get bugReport_submit => 'Pošalji';
+
+  @override
+  String get bugReport_sent => 'Prijava je poslata';
+
+  @override
+  String get bugReport_sendFailed =>
+      'Prijava nije poslata. Proveri vezu i pokušaj ponovo.';
 
   @override
   String get settings_validateConfigs => 'Proveri sve konfiguracije';

@@ -313,10 +313,10 @@
   },
 
   "bugReport_title": "Report Issue",
-  "bugReport_typeBadTranslation": "Bad translation",
-  "bugReport_typeUiBug": "UI bug",
   "bugReport_messagePlaceholder": "Describe the issue...",
   "bugReport_submit": "Submit",
+  "bugReport_sent": "Report sent",
+  "bugReport_sendFailed": "The report was not sent. Check the connection and try again.",
 
   "settings_validateConfigs": "Validate All Configs",
   "settings_validateSuccess": "All configs valid",

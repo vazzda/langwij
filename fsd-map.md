@@ -218,10 +218,12 @@ lib/
 │   │   │       └── drill_level_card.dart               LangwijDrillLevelCard widget
 │   │   └── drill.dart                               slice barrel (re-exports group_card)
 │   ├── term/                                      term display widgets
+│   │   ├── service/
+│   │   │   └── term_bug_report_subject_builder_service.dart  TermBugReportSubjectBuilderService (builds what a report says about the term of a card, from the card and the pair of languages: a term of the dictionary is filed under its id and the pair, with word, meaning, examples and id; a card of a drill of the tools under its word and meaning, with those two alone)
 │   │   └── ui/
 │   │       ├── term_actions_sheet.dart              showLangwijTermActionsSheet (the sheet of one term: saves it to the learner's own deck or removes it from there, and reports a fault in it)
 │   │       ├── term_bug_report_button.dart          LangwijTermBugReportButton widget (the fault report button in two forms: for a screen of terms it opens the term picker, then the report sheet for the picked term; for one term it opens the report sheet at once)
-│   │       ├── term_bug_report_sheet.dart           showLangwijTermBugReportSheet (opens the report sheet for one term; the one way to it from the button and from the sheet of a term)
+│   │       ├── term_bug_report_sheet.dart           showLangwijTermBugReportSheet (opens the report sheet for one term, with the report form of that term once the pair of languages is read; the one way to it from the button and from the sheet of a term)
 │   │       ├── term_picker_sheet.dart               showLangwijTermPickerSheet (a modal with a scrolling list of term rows in their form for picking; gives the tapped term)
 │   │       └── term_row.dart                        LangwijTermRow widget (the row of a term on every screen that lists terms: word and meaning or the typed answer, the studied percent with its thin bar where given, the gap between rows as a margin under the row that the list turns on; in two forms: the row of a list of terms, always with three dots at the end side that open the sheet of the term, and the row a term is picked by, without dots, whose whole takes the tap)
 │   └── vocab/                                     vocabulary display widgets (subslices)
@@ -316,12 +318,25 @@ lib/
 │   │   │
 │   │   └── app.dart                                   barrel (re-exports all subslice barrels)
 │   │
-│   ├── bug_report/                                bug report sheet
+│   ├── bug_report/                                reports of faults, sent from the app to a list of a Trello board; nothing is stored in the app
 │   │   ├── model/
-│   │   │   └── bug_report_type.dart                 BugReportType enum
+│   │   │   ├── bug_report_detail.dart               BugReportDetail (one labelled line of a report; a line may be marked as read exactly as written)
+│   │   │   ├── bug_report_subject.dart              BugReportSubject (what a report is about: the title it is filed under, the line the form shows, the labelled lines)
+│   │   │   └── trello_report_access.dart            TrelloReportAccess (the key, the token and the list id of the Trello list, as the access file holds them; a value the file lacks is empty)
+│   │   ├── repository/
+│   │   │   ├── app_version_repository.dart          AppVersionRepository (the version of the installed app with its build number)
+│   │   │   ├── bug_report_repository.dart           BugReportRepository interface (files one report by title and text)
+│   │   │   ├── trello_bug_report_repository.dart    TrelloBugReportRepository (files a report as a card through Trello's API)
+│   │   │   └── trello_report_access_repository.dart TrelloReportAccessRepository (reads the access from assets/data/trello_report_access.json, a bundled file git ignores; throws in an app built without it)
+│   │   ├── services/
+│   │   │   ├── bug_report_description_builder_service.dart  BugReportDescriptionBuilderService (the text of a report: comment, labelled lines, app version)
+│   │   │   ├── bug_report_internal_service.dart     internal providers (the repositories)
+│   │   │   └── bug_report_service.dart              BugReportService (sends a report; true when filed, false when not)
 │   │   ├── ui/
-│   │   │   └── bug_report_sheet.dart                bug report bottom sheet
-│   │   └── bug_report.dart                          barrel
+│   │   │   ├── bug_report_form.dart                 LangwijBugReportForm widget (the content of the report sheet: what is reported, the comment, cancel and send; disabled while sending, closes the sheet when sent, stays open with the failure note when not)
+│   │   │   ├── bug_report_send_failure_note.dart    LangwijBugReportSendFailureNote widget (the note of a report that could not be sent)
+│   │   │   └── bug_report_sheet.dart                showLangwijBugReportSheet (opens the report sheet with the form its opener builds; says so after a report was sent)
+│   │   └── bug_report.dart                          barrel (exports the two subject models and BugReportService)
 │   │
 │   ├── date_format/                               date formatting utilities
 │   │   ├── model/

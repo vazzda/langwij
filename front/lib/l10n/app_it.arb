@@ -169,10 +169,10 @@
   "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Segnala un problema",
-  "bugReport_typeBadTranslation": "Traduzione errata",
-  "bugReport_typeUiBug": "Bug dell'interfaccia",
   "bugReport_messagePlaceholder": "Descrivi il problema...",
   "bugReport_submit": "Invia",
+  "bugReport_sent": "Segnalazione inviata",
+  "bugReport_sendFailed": "La segnalazione non è stata inviata. Controlla la connessione e riprova.",
 
   "settings_validateConfigs": "Convalida tutte le configurazioni",
   "settings_validateSuccess": "Tutte le configurazioni sono valide",

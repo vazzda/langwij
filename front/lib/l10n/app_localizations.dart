@@ -1058,18 +1058,6 @@ abstract class AppLocalizations {
   /// **'Report Issue'**
   String get bugReport_title;
 
-  /// No description provided for @bugReport_typeBadTranslation.
-  ///
-  /// In en, this message translates to:
-  /// **'Bad translation'**
-  String get bugReport_typeBadTranslation;
-
-  /// No description provided for @bugReport_typeUiBug.
-  ///
-  /// In en, this message translates to:
-  /// **'UI bug'**
-  String get bugReport_typeUiBug;
-
   /// No description provided for @bugReport_messagePlaceholder.
   ///
   /// In en, this message translates to:
@@ -1081,6 +1069,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Submit'**
   String get bugReport_submit;
+
+  /// No description provided for @bugReport_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get bugReport_sent;
+
+  /// No description provided for @bugReport_sendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was not sent. Check the connection and try again.'**
+  String get bugReport_sendFailed;
 
   /// No description provided for @settings_validateConfigs.
   ///

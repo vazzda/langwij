@@ -169,10 +169,10 @@
   "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Prijavi problem",
-  "bugReport_typeBadTranslation": "Loš prevod",
-  "bugReport_typeUiBug": "Greška u interfejsu",
   "bugReport_messagePlaceholder": "Opiši problem...",
   "bugReport_submit": "Pošalji",
+  "bugReport_sent": "Prijava je poslata",
+  "bugReport_sendFailed": "Prijava nije poslata. Proveri vezu i pokušaj ponovo.",
 
   "settings_validateConfigs": "Proveri sve konfiguracije",
   "settings_validateSuccess": "Sve konfiguracije su ispravne",

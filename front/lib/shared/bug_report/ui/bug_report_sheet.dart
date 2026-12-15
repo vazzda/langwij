@@ -2,105 +2,25 @@ import 'package:flessel/flessel.dart';
 import 'package:flutter/material.dart';
 
 import 'package:langwij/l10n/app_localizations.dart';
-import '../model/bug_report_type.dart';
 
+/// Opens the report sheet, whose content is the report form that
+/// [reportFormBuilder] builds: a `LangwijBugReportForm` with the subject of
+/// the report. The opener that knows what is reported builds the form, since
+/// the subject may have to wait for what the opener reads.
+///
+/// After a report was sent the sheet is closed and a message says so. A
+/// sheet closed with nothing sent shows no message.
 Future<void> showLangwijBugReportSheet(
   BuildContext context, {
-  required String targetText,
-  required String nativeText,
-}) {
-  return showFlesselBottomSheet<void>(
+  required WidgetBuilder reportFormBuilder,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final isReportSent = await showFlesselBottomSheet<bool>(
     context: context,
-    title: AppLocalizations.of(context)!.bugReport_title,
-    builder: (_) => _LangwijBugReportForm(
-      targetText: targetText,
-      nativeText: nativeText,
-    ),
+    title: l10n.bugReport_title,
+    builder: reportFormBuilder,
   );
-}
+  if (isReportSent != true || !context.mounted) return;
 
-class _LangwijBugReportForm extends StatefulWidget {
-  const _LangwijBugReportForm({
-    required this.targetText,
-    required this.nativeText,
-  });
-
-  final String targetText;
-  final String nativeText;
-
-  @override
-  State<_LangwijBugReportForm> createState() => _LangwijBugReportFormState();
-}
-
-class _LangwijBugReportFormState extends State<_LangwijBugReportForm> {
-  BugReportType _selectedType = BugReportType.badTranslation;
-  final _messageController = TextEditingController();
-
-  @override
-  void dispose() {
-    _messageController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = FlesselThemes.of(context);
-    final l10n = AppLocalizations.of(context)!;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          '${widget.targetText} → ${widget.nativeText}',
-          style: FlesselFonts.contentBodyAccent.copyWith(color: t.fg),
-        ),
-        const FlesselGap.m(),
-        FlesselDropdown<BugReportType>(
-          value: _selectedType,
-          onChanged: (v) => setState(() => _selectedType = v),
-          expanded: true,
-          items: [
-            FlesselDropdownItem(
-              value: BugReportType.badTranslation,
-              label: l10n.bugReport_typeBadTranslation,
-            ),
-            FlesselDropdownItem(
-              value: BugReportType.uiBug,
-              label: l10n.bugReport_typeUiBug,
-            ),
-          ],
-        ),
-        const FlesselGap.m(),
-        FlesselTextInput(
-          controller: _messageController,
-          hint: l10n.bugReport_messagePlaceholder,
-          maxLines: 4,
-          minLines: 3,
-          keyboardType: TextInputType.multiline,
-        ),
-        const FlesselGap.l(),
-        Row(
-          children: [
-            Expanded(
-              child: FlesselButton(
-                label: l10n.cancel,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ),
-            const FlesselGap.m(),
-            Expanded(
-              child: FlesselButton(
-                variant: FlesselVariant.accent,
-                label: l10n.bugReport_submit,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+  FlesselSnackBar.show(context, l10n.bugReport_sent);
 }

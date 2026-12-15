@@ -5,6 +5,7 @@
 - Persistence: SQLite via sqflite (structured data), SharedPreferences (lightweight key-value flags)
 - Error reporting: Cresset (cressetRecordError) — not yet integrated, pending adoption
 - Navigation: GoRouter (go_router)
+- Network: http (the one outgoing request of the app: the sending of a report, see "Reports of faults")
 - Localization: Flutter gen-l10n (AppLocalizations)
 - UI library: Flessel (internal design system)
 - Static analysis: `flutter analyze`, not `dart analyze`
@@ -53,4 +54,12 @@ The studied value of a term, 0 to 100, is the one stored source of what is studi
 ## Rounds
 
 A round is described once, when it starts, and its shared code obeys the description. `RoundKind` (sealed) names the kinds: `DeckTrainingRound`, `DeckTestRound`, `TrainingOverDecksRound`, `ConjugationRound`, `AgreementRound`. Each kind states its rules (`asksWrongCardAgain`, `showsAnswerCards`) and carries the data only it needs. `RoundState` holds the kind, the title, the mode and the queue; `QuizRoundStateNotifierService` has a starter for each kind and two answer methods for all of them. Nothing in the round asks which kind it runs: the notifier and `RoundPage` read the rules by name, and `QuizService.persistRound` stores the result through one exhaustive `switch` over the kinds, so a new kind does not compile until its storing is written. The mode decides only how an answer is given: `RoundPage` shows `RoundTypedAnswerArea` or `RoundPickAnswerArea`; each judges its answer and hands the page one `AnswerFeedback`, and the page alone decides whether its card is shown before it is recorded. Changing how one kind of round behaves is an edit to that kind's description.
+
+## Reports of faults
+
+A report of a fault in a term is sent from the app and stored nowhere in it. `BugReportService.sendBugReport` files it as a card in a list of a Trello board through Trello's API and answers true or false. The filing stands behind the `BugReportRepository` interface, with `TrelloBugReportRepository` as its one class, so another way of filing replaces that class alone. A report that could not be sent is not kept: the sheet stays open with the comment and a failure note, and the report can be sent again.
+
+The slice `shared/bug_report` knows nothing of terms. Whatever reports builds a `BugReportSubject`: the title the report is filed under, the line the form shows, and labelled lines. For a term that is done by `TermBugReportSubjectBuilderService` in `widgets/term`. The service adds the comment and the app version. The labels are English, since they are read on Trello and not in the app.
+
+Access. The key and the token of the Trello account and the id of the list (`TrelloReportAccess`) lie in `front/assets/data/trello_report_access.json`, which git ignores and which holds `TRELLO_REPORT_API_KEY`, `TRELLO_REPORT_API_TOKEN` and `TRELLO_REPORT_LIST_ID`. The file is bundled with the app as every file of `assets/data/` is, and `TrelloReportAccessRepository` reads it when a report is sent, so the app is run and built by the usual commands with nothing added. An app built on a machine without the file runs, and its reports fail with the failure note. The values travel inside the app, so such a build is for the makers of the app and their team only.
 

@@ -554,16 +554,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bugReport_title => 'Сообщить о проблеме';
 
   @override
-  String get bugReport_typeBadTranslation => 'Плохой перевод';
-
-  @override
-  String get bugReport_typeUiBug => 'Ошибка интерфейса';
-
-  @override
   String get bugReport_messagePlaceholder => 'Опиши проблему...';
 
   @override
   String get bugReport_submit => 'Отправить';
+
+  @override
+  String get bugReport_sent => 'Сообщение отправлено';
+
+  @override
+  String get bugReport_sendFailed =>
+      'Сообщение не отправлено. Проверь соединение и попробуй ещё раз.';
 
   @override
   String get settings_validateConfigs => 'Проверить все конфигурации';

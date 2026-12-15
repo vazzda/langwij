@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required to send a report of a fault in a term (the bug report sheet). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="langwij"
         android:name="${applicationName}"

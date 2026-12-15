@@ -551,16 +551,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bugReport_title => 'Problem melden';
 
   @override
-  String get bugReport_typeBadTranslation => 'Schlechte Übersetzung';
-
-  @override
-  String get bugReport_typeUiBug => 'UI-Fehler';
-
-  @override
   String get bugReport_messagePlaceholder => 'Beschreibe das Problem...';
 
   @override
   String get bugReport_submit => 'Senden';
+
+  @override
+  String get bugReport_sent => 'Meldung gesendet';
+
+  @override
+  String get bugReport_sendFailed =>
+      'Die Meldung wurde nicht gesendet. Prüfe die Verbindung und versuche es erneut.';
 
   @override
   String get settings_validateConfigs => 'Alle Konfigurationen prüfen';

@@ -169,10 +169,10 @@
   "result_deckProgressGain": "+{percent}%",
 
   "bugReport_title": "Сообщить о проблеме",
-  "bugReport_typeBadTranslation": "Плохой перевод",
-  "bugReport_typeUiBug": "Ошибка интерфейса",
   "bugReport_messagePlaceholder": "Опиши проблему...",
   "bugReport_submit": "Отправить",
+  "bugReport_sent": "Сообщение отправлено",
+  "bugReport_sendFailed": "Сообщение не отправлено. Проверь соединение и попробуй ещё раз.",
 
   "settings_validateConfigs": "Проверить все конфигурации",
   "settings_validateSuccess": "Все конфигурации в порядке",

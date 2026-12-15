@@ -1,1 +1,0 @@
-enum BugReportType { badTranslation, uiBug }
