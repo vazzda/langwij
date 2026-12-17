@@ -10,7 +10,6 @@ import 'package:langwij/entities/saved_term/saved_term.dart';
 import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
-import 'package:langwij/widgets/term/ui/term_bug_report_button.dart';
 import 'package:langwij/widgets/term/ui/term_row.dart';
 
 /// The terms of one deck, each with how far it is studied: the screen the
@@ -18,9 +17,8 @@ import 'package:langwij/widgets/term/ui/term_row.dart';
 /// dictionary and for the deck of the terms the learner saved. The terms
 /// are those a round of the deck can ask, in the deck's own order, and all
 /// of them stand in one card. Over the card stands a title: the name of
-/// the deck, the count of the terms and the button that reports a fault in
-/// one of them. The deck of saved terms, where it holds none, shows in the
-/// card what the deck is.
+/// the deck and the count of the terms. The deck of saved terms, where it
+/// holds none, shows in the card what the deck is.
 class DeckTermsPage extends ConsumerWidget {
   const DeckTermsPage({super.key, required this.args});
 
@@ -129,11 +127,11 @@ class DeckTermsPage extends ConsumerWidget {
         bottom: screenPadding.bottom + LangwijScaffold.navbarSpacer(context),
       ),
       children: [
-        _buildTitleWithBugReportButton(
+        _buildTitleWithTermCount(
           context,
           title: listedDeck.title,
           l10n: l10n,
-          cardsOfDeck: cardsOfDeck,
+          termCount: cardsOfDeck.length,
         ),
         const FlesselGap.m(),
         FlesselCard(
@@ -161,37 +159,26 @@ class DeckTermsPage extends ConsumerWidget {
   }
 
   /// The title over the list: the name of the deck and, under it, the
-  /// count of the listed terms; at the end side, the button that reports a
-  /// fault in one of those terms.
-  Widget _buildTitleWithBugReportButton(
+  /// count of the listed terms.
+  Widget _buildTitleWithTermCount(
     BuildContext context, {
     required String title,
     required AppLocalizations l10n,
-    required List<VocabCard> cardsOfDeck,
+    required int termCount,
   }) {
     final t = FlesselThemes.of(context);
 
-    return Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                title,
-                style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
-              ),
-              Text(
-                l10n.vocab_termsCount(cardsOfDeck.length),
-                style: FlesselFonts.contentSAccent.copyWith(color: t.fg),
-              ),
-            ],
-          ),
+        Text(
+          title,
+          style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
         ),
-        LangwijTermBugReportButton(
-          cards: cardsOfDeck,
-          size: FlesselSize.s,
+        Text(
+          l10n.vocab_termsCount(termCount),
+          style: FlesselFonts.contentSAccent.copyWith(color: t.fg),
         ),
       ],
     );

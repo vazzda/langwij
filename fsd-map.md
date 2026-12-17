@@ -122,7 +122,7 @@ lib/
 │       │   ├── missed_entry.dart                    MissedEntry (card + user typed answer)
 │       │   ├── mode_selection.dart                  ModeSelection (mode + isTest)
 │       │   ├── round_kind.dart                      RoundKind, sealed: DeckTrainingRound, DeckTestRound, TrainingOverDecksRound, SavedTermsRound, ConjugationRound, AgreementRound (the rules a round goes by and the data of its kind)
-│       │   ├── round_state.dart                     RoundState (kind, title, mode, queue, scores, origin route, the cards answered so far)
+│       │   ├── round_state.dart                     RoundState (kind, title, mode, queue, scores, origin route)
 │       │   ├── vocab_card.dart                      VocabCard extends CardModel
 │       │   └── word_form_line.dart                  WordFormLine + ShownFormGroup (the forms of a word as a line of up to six words, as groups for tables and as accepted answers)
 │       ├── services/
@@ -144,7 +144,7 @@ lib/
 ├── pages/                                       — screen-level slices
 │   ├── deck_terms/                                the terms of one deck
 │   │   └── ui/
-│   │       └── deck_terms_page.dart                 DeckTermsPage (the one list of terms, for a deck of the dictionary and for the deck of saved terms: a title with the deck's name, the count of terms and the fault report button; under it the terms of the deck in one card, each with how far it is studied; what the deck of saved terms is where it holds none; opened by the list button of the deck's sheet)
+│   │       └── deck_terms_page.dart                 DeckTermsPage (the one list of terms, for a deck of the dictionary and for the deck of saved terms: a title with the deck's name and the count of terms; under it the terms of the deck in one card, each with how far it is studied; what the deck of saved terms is where it holds none; opened by the list button of the deck's sheet)
 │   │
 │   ├── language/                                  language management (subslices)
 │   │   ├── language/                                language settings subslice
@@ -222,10 +222,8 @@ lib/
 │   │   │   └── term_bug_report_subject_builder_service.dart  TermBugReportSubjectBuilderService (builds what a report says about the term of a card, from the card and the pair of languages: a term of the dictionary is filed under its id and the pair, with word, meaning, examples and id; a card of a drill of the tools under its word and meaning, with those two alone)
 │   │   └── ui/
 │   │       ├── term_actions_sheet.dart              showLangwijTermActionsSheet (the sheet of one term: saves it to the learner's own deck or removes it from there, and reports a fault in it)
-│   │       ├── term_bug_report_button.dart          LangwijTermBugReportButton widget (the fault report button in two forms: for a screen of terms it opens the term picker, then the report sheet for the picked term; for one term it opens the report sheet at once)
-│   │       ├── term_bug_report_sheet.dart           showLangwijTermBugReportSheet (opens the report sheet for one term, with the report form of that term once the pair of languages is read; the one way to it from the button and from the sheet of a term)
-│   │       ├── term_picker_sheet.dart               showLangwijTermPickerSheet (a modal with a scrolling list of term rows in their form for picking; gives the tapped term)
-│   │       └── term_row.dart                        LangwijTermRow widget (the row of a term on every screen that lists terms: word and meaning or the typed answer, the studied percent with its thin bar where given, the gap between rows as a margin under the row that the list turns on; in two forms: the row of a list of terms, always with three dots at the end side that open the sheet of the term, and the row a term is picked by, without dots, whose whole takes the tap)
+│   │       ├── term_bug_report_sheet.dart           showLangwijTermBugReportSheet (opens the report sheet for one term, with the report form of that term once the pair of languages is read; opened from the sheet of a term)
+│   │       └── term_row.dart                        LangwijTermRow widget (the row of a term on every screen that lists terms: word and meaning or the typed answer, the studied percent with its thin bar where given, the gap between rows as a margin under the row that the list turns on; always with three dots at the end side that open the sheet of the term)
 │   └── vocab/                                     vocabulary display widgets (subslices)
 │       ├── daily_activity_card/                     activity card subslice
 │       │   └── ui/

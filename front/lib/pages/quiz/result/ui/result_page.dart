@@ -9,7 +9,6 @@ import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
-import 'package:langwij/widgets/term/ui/term_bug_report_button.dart';
 import 'package:langwij/widgets/term/ui/term_row.dart';
 
 import 'result_cards_limit_note.dart';
@@ -76,11 +75,8 @@ class ResultPage extends ConsumerWidget {
               const ResultCardsLimitNote(),
             const FlesselGap.xl(),
             Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                // Reports a fault in a term of the round: it lists the
-                // terms of the two lists below, each once.
-                LangwijTermBugReportButton(cards: round.answeredCards),
-                const Spacer(),
                 FlesselButton(
                   label: l10n.back,
                   onPressed: () {

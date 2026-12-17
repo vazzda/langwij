@@ -10,7 +10,6 @@ import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
-import 'package:langwij/widgets/term/ui/term_bug_report_button.dart';
 
 import 'answer_feedback_card.dart';
 import 'round_pick_answer_area.dart';
@@ -175,11 +174,7 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                                 appSettings.asksPerfectiveVerbOfPair,
                           ),
                     const FlesselGap.xs(),
-                    _buildButtonsUnderQuestion(
-                      round,
-                      cardOfAnswerOnScreen:
-                          answerOnScreen == null ? null : cardOnScreen,
-                    ),
+                    _buildButtonsUnderQuestion(round),
                   ],
                 ),
               ),
@@ -200,25 +195,18 @@ class _RoundPageState extends ConsumerState<RoundPage> {
   /// The small buttons under the question. At the start side, in a round
   /// that shows answer cards, the back button: an accented arrow that steps
   /// back to the answer given before the one on screen, and is disabled
-  /// where there is none. At the end side, while the card of an answer is
-  /// on screen, the button that reports a fault in the term of that answer,
-  /// [cardOfAnswerOnScreen]: a tap reports that term at once. While a
-  /// question is being answered that card is null, and the button is not
-  /// there. Then, at the very end, the button that opens the settings a
-  /// learner can change within the round: an accented gear. Whether the
-  /// card of a correct answer is skipped is offered in a round that shows
-  /// answer cards; a round that shows none has nothing to skip. Whether the
-  /// perfective verb of a pair is asked too is offered in a round whose
-  /// answers are typed.
+  /// where there is none. At the end side, the button that opens the
+  /// settings a learner can change within the round: an accented gear.
+  /// Whether the card of a correct answer is skipped is offered in a round
+  /// that shows answer cards; a round that shows none has nothing to skip.
+  /// Whether the perfective verb of a pair is asked too is offered in a
+  /// round whose answers are typed.
   ///
   /// The row stands in a card of its own, with a card's ground and border.
   /// The card has no padding or margin of its own; the paddings are given
   /// inside it: at the left and right sides the one a card gives its
   /// content by default, above and below a smaller one.
-  Widget _buildButtonsUnderQuestion(
-    RoundState round, {
-    required CardModel? cardOfAnswerOnScreen,
-  }) {
+  Widget _buildButtonsUnderQuestion(RoundState round) {
     return FlesselCard(
       padding: FlesselSize.none,
       margin: FlesselSize.none,
@@ -239,13 +227,6 @@ class _RoundPageState extends ConsumerState<RoundPage> {
                 onPressed: _canStepBack ? _stepBackToEarlierAnswer : null,
               ),
             const Spacer(),
-            if (cardOfAnswerOnScreen != null) ...[
-              LangwijTermBugReportButton.ofTerm(
-                card: cardOfAnswerOnScreen,
-                size: FlesselSize.s,
-              ),
-              const FlesselGap.s(),
-            ],
             FlesselButton(
               variant: FlesselVariant.accent,
               icon: PhosphorIconsBold.gear,

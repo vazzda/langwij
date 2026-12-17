@@ -15,31 +15,17 @@ import 'term_actions_sheet.dart';
 /// the list's card gives it. The gap between the rows of a list is the
 /// row's own margin, under it, which the list turns on.
 ///
-/// The row has two forms. The row of a list of terms shows three dots at
-/// its end side, an icon whose tap opens the sheet of what can be done
-/// with the term; the row opens it itself, so every list of terms has it.
-/// The row of a list a term is picked from has no dots, and a tap anywhere
-/// on it picks its term.
+/// The row shows three dots at its end side, an icon whose tap opens the
+/// sheet of what can be done with the term; the row opens it itself, so
+/// every list of terms has it.
 class LangwijTermRow extends StatelessWidget {
-  /// The row of a list of terms, with the three dots.
   const LangwijTermRow({
     super.key,
     required this.card,
     this.typedAnswer,
     this.studiedPercent,
     this.hasMarginUnder = false,
-  }) : _onPick = null;
-
-  /// The row of a list a term is picked from: a tap anywhere on it calls
-  /// [onPick].
-  const LangwijTermRow.forPicking({
-    super.key,
-    required this.card,
-    this.hasMarginUnder = false,
-    required VoidCallback onPick,
-  })  : typedAnswer = null,
-        studiedPercent = null,
-        _onPick = onPick;
+  });
 
   static const double _fullPercent = 100.0;
 
@@ -76,17 +62,12 @@ class LangwijTermRow extends StatelessWidget {
   /// list turns it on for every row but its last.
   final bool hasMarginUnder;
 
-  /// Called on a tap anywhere on the row of a list a term is picked from;
-  /// null for the row of a list of terms.
-  final VoidCallback? _onPick;
-
   @override
   Widget build(BuildContext context) {
     final t = FlesselThemes.of(context);
     final l10n = AppLocalizations.of(context)!;
     final typedAnswer = this.typedAnswer;
     final studiedPercent = this.studiedPercent;
-    final onPick = _onPick;
 
     final texts = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -104,42 +85,27 @@ class LangwijTermRow extends StatelessWidget {
     );
     // The three dots stand in a strip at the end side, as high as the
     // texts, which they leave room for. The strip lies over the row and
-    // adds nothing to its height. The row a term is picked by has none.
-    final Widget textsOfForm = onPick != null
-        ? texts
-        : Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  end: _widthOfMoreArea,
-                ),
-                child: texts,
-              ),
-              PositionedDirectional(
-                top: 0,
-                bottom: 0,
-                end: 0,
-                width: _widthOfMoreArea,
-                child: _buildMoreIcon(context, t),
-              ),
-            ],
-          );
-    final Widget row = hasMarginUnder
-        ? Padding(
-            padding: EdgeInsets.only(
-              bottom: FlesselLayout.gapValue(_marginUnder),
-            ),
-            child: textsOfForm,
-          )
-        : textsOfForm;
-    if (onPick == null) return row;
+    // adds nothing to its height.
+    final textsWithMoreIcon = Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: _widthOfMoreArea),
+          child: texts,
+        ),
+        PositionedDirectional(
+          top: 0,
+          bottom: 0,
+          end: 0,
+          width: _widthOfMoreArea,
+          child: _buildMoreIcon(context, t),
+        ),
+      ],
+    );
+    if (!hasMarginUnder) return textsWithMoreIcon;
 
-    // The margin under the row takes the tap too, so a list of rows has no
-    // strip between them that takes none.
-    return GestureDetector(
-      onTap: onPick,
-      behavior: HitTestBehavior.opaque,
-      child: row,
+    return Padding(
+      padding: EdgeInsets.only(bottom: FlesselLayout.gapValue(_marginUnder)),
+      child: textsWithMoreIcon,
     );
   }
 

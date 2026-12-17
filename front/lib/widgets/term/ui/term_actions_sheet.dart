@@ -31,8 +31,9 @@ Future<void> showLangwijTermActionsSheet(
   await showLangwijTermBugReportSheet(context, card: card);
 }
 
-/// The buttons of the sheet, one under the other. The sheet closes with
-/// true where the report is wanted, with false after a save or a removal.
+/// The buttons of the sheet, one under the other from the start side, each
+/// as wide as its icon and label. The sheet closes with true where the
+/// report is wanted, with false after a save or a removal.
 class _TermActions extends ConsumerWidget {
   const _TermActions({required this.card});
 
@@ -45,7 +46,7 @@ class _TermActions extends ConsumerWidget {
 
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (card is VocabCard) ...[
           _buildSaveOrRemoveButton(context, ref, l10n, termId: card.termId),

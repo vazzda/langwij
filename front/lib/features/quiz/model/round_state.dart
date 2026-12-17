@@ -55,14 +55,6 @@ class RoundState {
   bool get isFinished => queue.isEmpty;
   int get roundTermCount => roundWordIds.length;
 
-  /// The cards answered so far in the round, each once: those answered
-  /// wrong at least once first, then those answered right at the first
-  /// try, the order the result of the round lists them in.
-  List<CardModel> get answeredCards => <CardModel>{
-        for (final entry in missedEntries) entry.card,
-        ...correctEntries,
-      }.toList();
-
   RoundState copyWith({
     List<CardModel>? queue,
     int? correctCount,
