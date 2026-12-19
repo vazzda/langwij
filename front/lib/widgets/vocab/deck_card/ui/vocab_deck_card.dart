@@ -18,10 +18,13 @@ class LangwijVocabDeckCard extends StatelessWidget {
     required this.l10n,
     required this.onTap,
     this.transparent = true,
-    this.infoInPlaceOfNames,
+    this.hasMarginUnder = false,
   });
 
   static const double _fullPercent = 100.0;
+
+  /// The size of the margin under a deck that has one.
+  static const FlesselSize _marginUnder = FlesselSize.m;
 
   /// How many lines the info in place of the names takes at most: as many
   /// as the preview of the names stands on, so the card keeps its height.
@@ -41,10 +44,14 @@ class LangwijVocabDeckCard extends StatelessWidget {
   /// that is not transparent paints the card surface itself.
   final bool transparent;
 
-  /// A text that stands where the term count and the names stand: what an
-  /// empty deck of the learner's own says of itself. Given, the card takes
-  /// a tap whatever its count.
-  final String? infoInPlaceOfNames;
+  /// Whether the deck has the gap between decks under it, as its margin. A
+  /// list turns it on for every deck but its last.
+  final bool hasMarginUnder;
+
+  /// A deck takes a tap when it holds terms, and also when it carries a
+  /// text in place of its names: an empty deck of the learner's own, whose
+  /// tap tells what the deck is.
+  bool get _takesTap => item.cardCount > 0 || item.infoInPlaceOfNames != null;
 
   /// Practice and its finished rounds start counting once the deck is fully
   /// studied; the mastery stars and the practice share of the progress bar
@@ -63,8 +70,8 @@ class LangwijVocabDeckCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return FlesselCard(
       variant: transparent ? FlesselCardVariant.transparent : FlesselCardVariant.regular,
-      margin: transparent ? FlesselSize.m : FlesselSize.none,
-      onTap: item.cardCount > 0 || infoInPlaceOfNames != null ? onTap : null,
+      margin: hasMarginUnder ? _marginUnder : FlesselSize.none,
+      onTap: _takesTap ? onTap : null,
       // The row measures its own height first and gives it to every part,
       // so that the chevron can stand at the middle of it. The icon column
       // and the column of title and details fill from their top, so they
@@ -186,7 +193,7 @@ class LangwijVocabDeckCard extends StatelessWidget {
   /// when it was last trained.
   Widget _buildTitleWithDetails(BuildContext context) {
     final lastRoundDate = item.progress?.lastRoundDate;
-    final infoInPlaceOfNames = this.infoInPlaceOfNames;
+    final infoInPlaceOfNames = item.infoInPlaceOfNames;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -16113,6 +16113,14 @@
     "text": "broken",
     "note": "This chair is *broken*."
   },
+  "on_adv": {
+    "text": "on",
+    "note": "The heating is *on*."
+  },
+  "worst": {
+    "text": "worst",
+    "note": "This is the *worst* hotel in town."
+  },
   "meta": {
     "decks": {
       "first_contact": {

@@ -316,6 +316,10 @@
     "text": "best",
     "note": "This is the *best* restaurant in town."
   },
+  "worst": {
+    "text": "worst",
+    "note": "This is the *worst* hotel in town."
+  },
   "date": {
     "text": "date",
     "forms": {
@@ -462,6 +466,10 @@
   "out": {
     "text": "out",
     "note": "The dog wants to go *out*."
+  },
+  "on_adv": {
+    "text": "on",
+    "note": "The heating is *on*."
   },
   "off": {
     "text": "off",

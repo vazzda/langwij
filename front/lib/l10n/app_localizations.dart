@@ -896,11 +896,17 @@ abstract class AppLocalizations {
   /// **'In progress'**
   String get vocab_inProgress;
 
-  /// No description provided for @vocab_notStudied.
+  /// No description provided for @vocab_available.
   ///
   /// In en, this message translates to:
-  /// **'Not studied'**
-  String get vocab_notStudied;
+  /// **'Available'**
+  String get vocab_available;
+
+  /// No description provided for @vocab_myDecks.
+  ///
+  /// In en, this message translates to:
+  /// **'My decks'**
+  String get vocab_myDecks;
 
   /// No description provided for @vocab_lastTrained.
   ///

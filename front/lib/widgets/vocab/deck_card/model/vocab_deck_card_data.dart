@@ -16,6 +16,7 @@ class VocabDeckCardData {
     this.icon,
     this.coverage,
     this.progress,
+    this.infoInPlaceOfNames,
   });
 
   final VocabDeckModel deck;
@@ -33,6 +34,11 @@ class VocabDeckCardData {
   final double practice;
   final int mastery;
   final VocabDeckStudyPhase studyPhase;
+
+  /// A text that stands where the term count and the names stand: what an
+  /// empty deck of the learner's own says of itself. A deck that carries it
+  /// takes a tap whatever its count. Null for every other deck.
+  final String? infoInPlaceOfNames;
 
   /// The deck name, led by the deck's running number when it has one:
   /// "36. Plugged In".

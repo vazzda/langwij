@@ -445,7 +445,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get vocab_inProgress => 'Em curso';
 
   @override
-  String get vocab_notStudied => 'Não estudado';
+  String get vocab_available => 'Disponível';
+
+  @override
+  String get vocab_myDecks => 'Os meus baralhos';
 
   @override
   String get vocab_lastTrained => 'último treino:';

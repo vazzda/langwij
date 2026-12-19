@@ -293,31 +293,19 @@
     "note": "Moram da *legnem*."
   },
   "to_arrive": {
-    "imperfective": "dolaziti",
-    "perfective": "stići",
+    "text": "dolaziti",
+    "aspect": "imperfective",
     "forms": {
-      "imperfective": {
-        "present": {
-          "sg1": "dolazim",
-          "sg2": "dolaziš",
-          "sg3": "dolazi",
-          "pl1": "dolazimo",
-          "pl2": "dolazite",
-          "pl3": "dolaze"
-        }
-      },
-      "perfective": {
-        "present": {
-          "sg1": "stignem",
-          "sg2": "stigneš",
-          "sg3": "stigne",
-          "pl1": "stignemo",
-          "pl2": "stignete",
-          "pl3": "stignu"
-        }
+      "present": {
+        "sg1": "dolazim",
+        "sg2": "dolaziš",
+        "sg3": "dolazi",
+        "pl1": "dolazimo",
+        "pl2": "dolazite",
+        "pl3": "dolaze"
       }
     },
-    "note": "Voz *stiže* u podne."
+    "note": "Voz *dolazi* u podne."
   },
   "to_buy": {
     "imperfective": "kupovati",
@@ -37654,6 +37642,16 @@
     "f": "slomljena",
     "n": "slomljeno",
     "note": "Ova stolica je *slomljena*."
+  },
+  "on_adv": {
+    "text": "uključeno",
+    "note": "Grejanje je *uključeno*."
+  },
+  "worst": {
+    "m": "najgori",
+    "f": "najgora",
+    "n": "najgore",
+    "note": "Ovo je *najgori* hotel u gradu."
   },
   "meta": {
     "decks": {

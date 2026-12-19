@@ -32,6 +32,7 @@ class VocabDeckCardDataBuilderService {
           nativePack: nativePack,
           deckProgress: deckProgressByDeckId[deckId],
           deckNumber: deckNumberByDeckId[deckId],
+          infoOfEmptyDeck: null,
         ),
       );
     }
@@ -41,10 +42,12 @@ class VocabDeckCardDataBuilderService {
   /// The display data of the deck of the learner's saved terms, [deck],
   /// shown under [name]. No progress is stored for that deck: it shows as
   /// a deck not started, with no studied share, no practice and no last
-  /// round.
+  /// round. While it holds no term, it carries [infoOfEmptyDeck], what the
+  /// deck says of itself, in place of its names.
   static VocabDeckCardData buildVocabDeckCardDataOfSavedTerms({
     required VocabDeckModel deck,
     required String name,
+    required String infoOfEmptyDeck,
     required LanguagePack targetPack,
     required LanguagePack nativePack,
   }) {
@@ -55,6 +58,7 @@ class VocabDeckCardDataBuilderService {
       nativePack: nativePack,
       deckProgress: null,
       deckNumber: null,
+      infoOfEmptyDeck: infoOfEmptyDeck,
     );
   }
 
@@ -73,6 +77,8 @@ class VocabDeckCardDataBuilderService {
         .length;
   }
 
+  /// [infoOfEmptyDeck] is carried by the data only while the deck holds no
+  /// term that makes a card; a deck with terms shows its names.
   static VocabDeckCardData _buildVocabDeckCardData({
     required VocabDeckModel deck,
     required String name,
@@ -80,26 +86,29 @@ class VocabDeckCardDataBuilderService {
     required LanguagePack nativePack,
     required DeckProgress? deckProgress,
     required int? deckNumber,
+    required String? infoOfEmptyDeck,
   }) {
     final studiedPercent = _studiedPercentOrNullWhenNotStarted(deckProgress);
     final practicePercent = deckProgress?.practice ?? 0.0;
     final mastery = deckProgress?.mastery ?? 0;
+    final cardCount = countTermsTranslatedInBothLanguagePacks(
+      deck: deck,
+      targetPack: targetPack,
+      nativePack: nativePack,
+    );
     return VocabDeckCardData(
       deck: deck,
       name: name,
       deckNumber: deckNumber,
       icon: deck.icon,
-      cardCount: countTermsTranslatedInBothLanguagePacks(
-        deck: deck,
-        targetPack: targetPack,
-        nativePack: nativePack,
-      ),
+      cardCount: cardCount,
       words: _collectPreviewWordsOfDeck(deck, targetPack),
       coverage: studiedPercent,
       progress: deckProgress,
       practice: practicePercent,
       mastery: mastery,
       studyPhase: _resolveStudyPhase(studiedPercent),
+      infoInPlaceOfNames: cardCount > 0 ? null : infoOfEmptyDeck,
     );
   }
 

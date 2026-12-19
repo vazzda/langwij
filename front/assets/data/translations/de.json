@@ -25012,6 +25012,14 @@
     "text": "kaputt",
     "note": "Dieser Stuhl ist *kaputt*."
   },
+  "on_adv": {
+    "text": "an",
+    "note": "Die Heizung ist *an*."
+  },
+  "worst": {
+    "text": "schlechteste",
+    "note": "Das ist das *schlechteste* Hotel der Stadt."
+  },
   "meta": {
     "decks": {
       "first_contact": {

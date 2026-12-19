@@ -448,7 +448,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get vocab_inProgress => 'В процессе';
 
   @override
-  String get vocab_notStudied => 'Не изучено';
+  String get vocab_available => 'Доступно';
+
+  @override
+  String get vocab_myDecks => 'Мои колоды';
 
   @override
   String get vocab_lastTrained => 'последняя тренировка:';

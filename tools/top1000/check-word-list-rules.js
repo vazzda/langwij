@@ -71,12 +71,19 @@ function collectTermIdsOfWordList(wordListRecords) {
 
 // ------------------------------------------------------------ shape of segments
 
+// The first segment holds exactly the step the segments are named by; a later
+// segment holds a count of cards within its range.
 function checkCardCountOfEverySegment(wordListRecords, generalSegmentIds) {
   const failureMessages = [];
+  const firstSegmentId = generalSegmentIds[0];
   const recordsBySegment = groupRecordsByColumn(wordListRecords, ListColumn.segment);
   for (const segmentId of generalSegmentIds) {
     const segmentCardCount = (recordsBySegment.get(segmentId) || []).length;
-    if (segmentCardCount !== join.SEGMENT_WORD_COUNT) {
+    const holdsAllowedCardCount =
+      segmentId === firstSegmentId
+        ? segmentCardCount === join.NOMINAL_SEGMENT_WORD_COUNT
+        : isWithinRange(segmentCardCount, join.LATER_SEGMENT_WORD_COUNT_RANGE);
+    if (!holdsAllowedCardCount) {
       failureMessages.push(`${segmentId} holds ${segmentCardCount} cards`);
     }
   }
@@ -322,7 +329,8 @@ function checkWordListRules(earlierAppDirectory, listsDirectory) {
 
   const report = new RuleCheckReport();
   report.recordRuleResult(
-    `every segment holds ${join.SEGMENT_WORD_COUNT} cards`,
+    `Top 100 holds ${join.NOMINAL_SEGMENT_WORD_COUNT} cards; every other segment holds ` +
+      `${join.LATER_SEGMENT_WORD_COUNT_RANGE.min}-${join.LATER_SEGMENT_WORD_COUNT_RANGE.max}`,
     checkCardCountOfEverySegment(wordListRecords, generalSegmentIds),
   );
   report.recordRuleResult(

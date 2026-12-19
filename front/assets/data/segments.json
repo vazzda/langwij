@@ -554,8 +554,11 @@
         "time",
         "hour",
         "minute",
+        "second_n",
         "week",
-        "weekend"
+        "weekend",
+        "month",
+        "year"
       ]
     },
     {
@@ -575,7 +578,9 @@
         "apple",
         "potato",
         "salt",
-        "sugar"
+        "sugar",
+        "pasta",
+        "salad"
       ]
     },
     {
@@ -591,7 +596,9 @@
         "white",
         "brown",
         "orange",
-        "grey"
+        "grey",
+        "purple",
+        "pink"
       ]
     },
     {
@@ -634,6 +641,7 @@
         "to_begin",
         "to_finish",
         "out",
+        "on_adv",
         "off",
         "away",
         "back",
@@ -703,6 +711,7 @@
         "bad",
         "better",
         "best",
+        "worst",
         "correct",
         "wrong",
         "big",
@@ -1078,8 +1087,6 @@
         "october",
         "november",
         "december",
-        "month",
-        "year",
         "spring",
         "summer",
         "autumn",
@@ -1092,11 +1099,9 @@
       "terms": [
         "beef",
         "pork",
-        "pasta",
         "pizza",
         "sandwich",
         "soup",
-        "salad",
         "tomato",
         "onion",
         "carrot",
@@ -1523,8 +1528,7 @@
         "turn",
         "step",
         "session",
-        "term",
-        "second_n"
+        "term"
       ]
     },
     {
@@ -3130,8 +3134,6 @@
       "terms": [
         "gold",
         "silver",
-        "pink",
-        "purple",
         "bright",
         "colorful",
         "pale",

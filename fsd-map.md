@@ -191,11 +191,11 @@ lib/
 │   ├── tools/                                     tools — the deck of saved terms + drill levels for conjugations + agreement
 │   │   └── home/                                    tools page subslice
 │   │       └── ui/
-│   │           └── tools_page.dart                     tools page: the deck of saved terms first (its way into a round, or what the deck is while it is empty), then the foldable drill levels
+│   │           └── tools_page.dart                     tools page: the foldable drill levels
 │   │
 │   ├── specialized/                               specialized vocabulary
 │   │   └── ui/
-│   │       └── specialized_vocab_page.dart            specialized vocab deck screen
+│   │       └── specialized_vocab_page.dart            the special page: groups of decks, each one card of two grounds with the name of the group on the promo ground and its decks as a list on the card ground; "My decks" first (the deck of saved terms: its way into a round, or what the deck is while it is empty), then the Specialized decks "In progress", then those "Available"
 │   │
 │   └── vocab/                                     main vocabulary screen
 │       ├── model/
@@ -232,14 +232,14 @@ lib/
 │       │       └── vocab_daily_activity_card.dart      daily activity card widget
 │       ├── deck_card/                               deck card subslice
 │       │   ├── model/
-│       │   │   ├── vocab_deck_card_data.dart            VocabDeckCardData
+│       │   │   ├── vocab_deck_card_data.dart            VocabDeckCardData (the display data of a deck; for an empty deck of the learner's own, the text that stands in place of its names)
 │       │   │   └── vocab_deck_study_phase.dart          VocabDeckStudyPhase enum (not started, studying, training)
 │       │   ├── service/
-│       │   │   └── vocab_deck_card_data_builder_service.dart VocabDeckCardDataBuilderService (display data of the decks of a segment; the display data of the deck of saved terms)
+│       │   │   └── vocab_deck_card_data_builder_service.dart VocabDeckCardDataBuilderService (display data of the decks of a segment; the display data of the deck of saved terms, with what the deck says of itself while it is empty)
 │       │   ├── ui/
-│       │   │   ├── vocab_deck_card.dart                 LangwijVocabDeckCard widget
+│       │   │   ├── vocab_deck_card.dart                 LangwijVocabDeckCard widget (one deck: icon, title, the count of terms with their names or the text its data carries in their place, progress, last round)
 │       │   │   ├── vocab_deck_icon.dart                 LangwijVocabDeckIcon widget (deck glyph in a box on the controls surface)
-│       │   │   └── vocab_deck_list.dart                 LangwijVocabDeckList widget (decks one under the other on a shared ground, as a segment joins them)
+│       │   │   └── vocab_deck_list.dart                 LangwijVocabDeckList widget (decks one under the other on a shared ground, as a segment joins them, with the gap between decks and none after the last)
 │       │   └── deck_card.dart                         barrel (exports model/ + service/)
 │       ├── elements/                                elements shared by the vocab widgets
 │       │   └── ui/

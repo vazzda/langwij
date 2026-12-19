@@ -365,6 +365,11 @@
     "f": "a melhor",
     "note": "É *o melhor* restaurante da cidade."
   },
+  "worst": {
+    "m": "o pior",
+    "f": "a pior",
+    "note": "É *o pior* hotel da cidade."
+  },
   "date": {
     "text": "data",
     "gender": "f",
@@ -516,6 +521,10 @@
   "out": {
     "text": "para fora",
     "note": "O cachorro quer ir *para fora*."
+  },
+  "on_adv": {
+    "text": "ligado",
+    "note": "O aquecimento está *ligado*."
   },
   "off": {
     "text": "desligado",

@@ -362,6 +362,11 @@
     "f": "la meilleure",
     "note": "C'est *le meilleur* restaurant de la ville."
   },
+  "worst": {
+    "m": "le pire",
+    "f": "la pire",
+    "note": "C'est *le pire* hôtel de la ville."
+  },
   "date": {
     "text": "date",
     "gender": "f",
@@ -513,6 +518,10 @@
   "out": {
     "text": "dehors",
     "note": "Le chien veut aller *dehors*."
+  },
+  "on_adv": {
+    "text": "allumé",
+    "note": "Le chauffage est *allumé*."
   },
   "off": {
     "text": "éteint",

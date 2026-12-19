@@ -10077,6 +10077,12 @@
     "broken": {
       "pos": "adjective",
       "coca": 2743
+    },
+    "on_adv": {
+      "pos": "adverb"
+    },
+    "worst": {
+      "pos": "adjective"
     }
   }
 }

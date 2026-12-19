@@ -369,9 +369,10 @@ class _OptionTileGrid extends StatelessWidget {
 class _OptionTile extends StatelessWidget {
   const _OptionTile({required this.data});
 
-  /// Every option tile stands on the promo surface in its success variant.
-  static const FlesselSurface _surface = FlesselSurface.s21;
-  static const FlesselVariant _variant = FlesselVariant.success;
+  /// Every option tile stands on the controls surface in its regular
+  /// variant, the ground a regular button has.
+  static const FlesselSurface _surface = FlesselSurface.s12;
+  static const FlesselVariant _variant = FlesselVariant.regular;
 
   static const FlesselSize _paddingAroundContent = FlesselSize.s;
   static const double _arrowToAnswerSize = FlesselLayout.iconL;

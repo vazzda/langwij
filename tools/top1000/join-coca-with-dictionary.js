@@ -55,13 +55,20 @@ const ADDITIONS_LIST_FILE_NAME = 'additions.csv';
 const OUTSIDE_LIST_FILE_NAME = 'coca_words_outside_app.csv';
 const ENGLISH_LANGUAGE_CODE = 'en';
 
-const SEGMENT_WORD_COUNT = 100;
+// The step the general segments are named by: top100, top200 and so on. The
+// first segment holds exactly this many cards. A later segment keeps its name
+// whatever it holds: its decks may list any count of cards within the range
+// below, and a word no deck lists is seated in it only while it holds fewer
+// cards than the step.
+const NOMINAL_SEGMENT_WORD_COUNT = 100;
+const LATER_SEGMENT_WORD_COUNT_RANGE = Object.freeze({ min: 90, max: 110 });
 // How many general segments the word list holds, one after another.
 const GENERAL_SEGMENT_COUNT = 25;
 const GENERAL_SEGMENT_ID_PREFIX = 'top';
 const MAX_REPEATS_PER_WORD = 1;
-// The outside list looks at as many frequency rows as the word list has cards.
-const OUTSIDE_LIST_RANK_LIMIT = SEGMENT_WORD_COUNT * GENERAL_SEGMENT_COUNT;
+// The outside list looks at as many frequency rows as the names of the
+// segments count cards.
+const OUTSIDE_LIST_RANK_LIMIT = NOMINAL_SEGMENT_WORD_COUNT * GENERAL_SEGMENT_COUNT;
 
 const RowMark = Object.freeze({
   card: 'card',
@@ -249,7 +256,7 @@ function readCsvRecords(filePath) {
 function buildGeneralSegmentIds() {
   return Array.from(
     { length: GENERAL_SEGMENT_COUNT },
-    (_, segmentIndex) => `${GENERAL_SEGMENT_ID_PREFIX}${(segmentIndex + 1) * SEGMENT_WORD_COUNT}`,
+    (_, segmentIndex) => `${GENERAL_SEGMENT_ID_PREFIX}${(segmentIndex + 1) * NOMINAL_SEGMENT_WORD_COUNT}`,
   );
 }
 
@@ -776,27 +783,39 @@ function buildAdditionEntries(additionRecords, sources, cardLineByTermId) {
 
 // ------------------------------------------------------------------ placement
 
-// Counts the seats still free in each general segment.
+// Counts the cards of each general segment as its words are seated. The first
+// segment takes no more cards than the step the segments are named by; a later
+// segment takes as many as the largest count of its range.
 class SegmentSeats {
-  #freeSeatCountBySegmentId;
+  #cardCountBySegmentId;
+  #largestCardCountBySegmentId;
 
   constructor(generalSegmentIds) {
-    this.#freeSeatCountBySegmentId = new Map(
-      generalSegmentIds.map((segmentId) => [segmentId, SEGMENT_WORD_COUNT]),
+    const firstSegmentId = generalSegmentIds[0];
+    this.#cardCountBySegmentId = new Map(generalSegmentIds.map((segmentId) => [segmentId, 0]));
+    this.#largestCardCountBySegmentId = new Map(
+      generalSegmentIds.map((segmentId) => [
+        segmentId,
+        segmentId === firstSegmentId ? NOMINAL_SEGMENT_WORD_COUNT : LATER_SEGMENT_WORD_COUNT_RANGE.max,
+      ]),
     );
   }
 
-  hasFreeSeatInSegment(segmentId) {
-    return this.#freeSeatCountBySegmentId.get(segmentId) > 0;
+  // A word no deck lists is seated in a segment only while the segment holds
+  // fewer cards than the step it is named by.
+  hasFreeSeatForUnlistedWord(segmentId) {
+    return this.#cardCountBySegmentId.get(segmentId) < NOMINAL_SEGMENT_WORD_COUNT;
   }
 
   takeSeatInSegment(segmentId, termId) {
-    if (!this.hasFreeSeatInSegment(segmentId)) {
+    const largestCardCount = this.#largestCardCountBySegmentId.get(segmentId);
+    const cardCount = this.#cardCountBySegmentId.get(segmentId);
+    if (cardCount >= largestCardCount) {
       throw new Error(
-        `segment ${segmentId}: no seat is left for "${termId}"; its decks list more than ${SEGMENT_WORD_COUNT} cards`,
+        `segment ${segmentId}: no seat is left for "${termId}"; its decks list more than ${largestCardCount} cards`,
       );
     }
-    this.#freeSeatCountBySegmentId.set(segmentId, this.#freeSeatCountBySegmentId.get(segmentId) - 1);
+    this.#cardCountBySegmentId.set(segmentId, cardCount + 1);
   }
 }
 
@@ -811,11 +830,15 @@ function splitDeckPlacesOfWord(termId, handDeckLayout, firstSegmentId) {
   };
 }
 
-// The words no deck lists yet fill the seats the decks leave, segment after segment, in source order.
+// The words no deck lists yet fill the seats the decks leave below the step the
+// segments are named by, segment after segment, in source order.
 function fillFreeSeatsInSourceOrder(unlistedEntries, generalSegmentIds, segmentSeats, segmentIdByTermId) {
   let segmentIndex = 0;
   for (const entry of unlistedEntries) {
-    while (segmentIndex < generalSegmentIds.length && !segmentSeats.hasFreeSeatInSegment(generalSegmentIds[segmentIndex])) {
+    while (
+      segmentIndex < generalSegmentIds.length &&
+      !segmentSeats.hasFreeSeatForUnlistedWord(generalSegmentIds[segmentIndex])
+    ) {
       segmentIndex += 1;
     }
     if (segmentIndex === generalSegmentIds.length) {
@@ -1289,7 +1312,8 @@ module.exports = {
   RANKING_LIST_FILE_NAME,
   WORD_LIST_FILE_NAME,
   ADDITIONS_LIST_FILE_NAME,
-  SEGMENT_WORD_COUNT,
+  NOMINAL_SEGMENT_WORD_COUNT,
+  LATER_SEGMENT_WORD_COUNT_RANGE,
   MAX_REPEATS_PER_WORD,
   DEFAULT_LISTS_DIRECTORY,
   DEFAULT_EARLIER_APP_DIRECTORY,

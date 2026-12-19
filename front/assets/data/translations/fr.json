@@ -20907,6 +20907,15 @@
     "f": "cassée",
     "note": "Cette chaise est *cassée*."
   },
+  "on_adv": {
+    "text": "allumé",
+    "note": "Le chauffage est *allumé*."
+  },
+  "worst": {
+    "m": "le pire",
+    "f": "la pire",
+    "note": "C'est *le pire* hôtel de la ville."
+  },
   "meta": {
     "decks": {
       "first_contact": {

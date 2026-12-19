@@ -20803,6 +20803,15 @@
     "f": "rota",
     "note": "Esta silla está *rota*."
   },
+  "on_adv": {
+    "text": "encendido",
+    "note": "La calefacción está *encendida*."
+  },
+  "worst": {
+    "m": "el peor",
+    "f": "la peor",
+    "note": "Es *el peor* hotel de la ciudad."
+  },
   "meta": {
     "decks": {
       "first_contact": {

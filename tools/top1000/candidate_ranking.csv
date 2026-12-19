@@ -66,7 +66,7 @@ rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 61,come,v,card,rule,,to_come,to come,verb,kept,top100
 62,people,n,card,rule,,people,people,noun,new,top200
 63,take,v,card,rule,,to_take,to take,verb,kept,top100
-64,year,n,card,rule,,year,year,noun,kept,top600
+64,year,n,card,rule,,year,year,noun,kept,top200
 65,him,p,merged,hand,he,,,,,
 66,them,p,merged,hand,they,,,,,
 67,some,d,card,rule,,some,some,pronoun,new,top400
@@ -265,7 +265,7 @@ rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 246,nothing,p,card,rule,,nothing,nothing,pronoun,new,top500
 247,sure,j,card,rule,,sure,sure,adjective,new,top500
 248,small,j,card,rule,,small,small / little,adjective,kept,top100
-249,month,n,card,rule,,month,month,noun,kept,top600
+249,month,n,card,rule,,month,month,noun,kept,top200
 250,program,n,card,rule,,program,program,noun,new,top1500
 251,maybe,r,card,rule,,maybe,maybe,adverb,new,top500
 252,right,j,merged,rule,right,,,,,
@@ -693,7 +693,7 @@ rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 656,less,d,merged,rule,less,,,,,
 657,shoot,v,card,rule,,to_shoot,to shoot,verb,kept,top2400
 658,industry,n,card,rule,,industry,industry,noun,new,top1500
-659,second,n,card,rule,,second_n,second,noun,new,top900
+659,second,n,card,rule,,second_n,second,noun,new,top200
 660,list,n,card,rule,,list,list,noun,new,top1700
 661,general,j,card,rule,,general,general,adjective,new,top2000
 662,stuff,n,card,rule,,stuff,stuff,noun,new,top1800
@@ -2687,7 +2687,7 @@ rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 2631,math,n,card,rule,,math,math,noun,new,
 2632,slide,v,card,rule,,to_slide,to slide,verb,new,
 2633,favor,n,card,rule,,favor,favor,noun,new,
-2634,pink,j,card,rule,,pink,pink,adjective,kept,top2100
+2634,pink,j,card,rule,,pink,pink,adjective,kept,top200
 2635,dust,n,card,rule,,dust,dust,noun,new,top1900
 2636,aunt,n,card,rule,,aunt,aunt,noun,new,top200
 2637,lost,j,card,rule,,lost,lost,adjective,new,top800
@@ -3321,7 +3321,7 @@ rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 3265,paint,n,card,rule,,paint,paint,noun,new,
 3266,pitch,n,card,rule,,pitch,pitch,noun,new,
 3267,extensive,j,card,rule,,extensive,extensive,adjective,new,
-3268,salad,n,card,rule,,salad,salad,noun,kept,top600
+3268,salad,n,card,rule,,salad,salad,noun,kept,top200
 3269,stair,n,card,rule,,stairs,stairs,noun,kept,top700
 3270,notice,n,card,rule,,notice,notice,noun,new,
 3271,grace,n,card,rule,,grace,grace,noun,new,
@@ -4348,7 +4348,7 @@ rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 4289,medium,j,card,rule,,medium_a,medium,adjective,new,
 4290,thereby,r,card,rule,,thereby,thereby,adverb,new,
 4291,bush,n,card,rule,,bush,bush,noun,new,
-4292,purple,j,card,rule,,purple,purple,adjective,kept,top2100
+4292,purple,j,card,rule,,purple,purple,adjective,kept,top200
 4293,peer,v,card,rule,,to_peer,to peer,verb,new,
 4294,electrical,j,card,rule,,electrical,electrical,adjective,new,
 4295,outfit,n,card,rule,,outfit,outfit,noun,new,

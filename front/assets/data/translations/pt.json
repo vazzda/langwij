@@ -21251,6 +21251,15 @@
     "f": "quebrada",
     "note": "Esta cadeira está *quebrada*."
   },
+  "on_adv": {
+    "text": "ligado",
+    "note": "O aquecimento está *ligado*."
+  },
+  "worst": {
+    "m": "o pior",
+    "f": "a pior",
+    "note": "É *o pior* hotel da cidade."
+  },
   "meta": {
     "decks": {
       "first_contact": {

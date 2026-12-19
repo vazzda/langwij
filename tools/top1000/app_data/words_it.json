@@ -363,6 +363,11 @@
     "f": "ottima",
     "note": "È un *ottimo* ristorante."
   },
+  "worst": {
+    "m": "pessimo",
+    "f": "pessima",
+    "note": "È un *pessimo* hotel."
+  },
   "date": {
     "text": "data",
     "gender": "f",
@@ -514,6 +519,10 @@
   "out": {
     "text": "fuori",
     "note": "Il cane vuole andare *fuori*."
+  },
+  "on_adv": {
+    "text": "acceso",
+    "note": "Il riscaldamento è *acceso*."
   },
   "off": {
     "text": "spento",

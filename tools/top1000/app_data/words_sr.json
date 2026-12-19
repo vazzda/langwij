@@ -652,6 +652,12 @@
     "n": "najbolje",
     "note": "Ovo je *najbolji* restoran u gradu."
   },
+  "worst": {
+    "m": "najgori",
+    "f": "najgora",
+    "n": "najgore",
+    "note": "Ovo je *najgori* hotel u gradu."
+  },
   "date": {
     "text": "datum",
     "gender": "m",
@@ -855,6 +861,10 @@
   "out": {
     "text": "napolje",
     "note": "Pas hoće *napolje*."
+  },
+  "on_adv": {
+    "text": "uključeno",
+    "note": "Grejanje je *uključeno*."
   },
   "off": {
     "text": "isključeno",

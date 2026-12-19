@@ -6,10 +6,10 @@
       "labelKey": "lang_serbian",
       "nativeNoteTitle": "Hvala na gostoprimstvu!",
       "nativeNote": "Svako ko govori srpski i uči novi jezik dobija sve jezike besplatno — pretplata nije potrebna.",
-      "humanVerified": 42
+      "humanVerified": 41
     },
-    { "code": "ru", "labelKey": "lang_russian", "humanVerified": 12 },
-    { "code": "it", "labelKey": "lang_italian", "humanVerified": 25 },
+    { "code": "ru", "labelKey": "lang_russian", "humanVerified": 11 },
+    { "code": "it", "labelKey": "lang_italian", "humanVerified": 24 },
     { "code": "fr", "labelKey": "lang_french", "humanVerified": 0, "aiGenerated": true },
     { "code": "es", "labelKey": "lang_spanish", "humanVerified": 0, "aiGenerated": true },
     { "code": "pt", "labelKey": "lang_portuguese", "humanVerified": 0, "aiGenerated": true },

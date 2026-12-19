@@ -6,9 +6,9 @@ import '../model/vocab_deck_card_data.dart';
 import 'vocab_deck_card.dart';
 
 /// A list of vocabulary decks that share the ground they are placed on:
-/// each deck is drawn without a ground of its own, one under the other. The
-/// decks sit indented from the left, to read as nested in what stands above
-/// them.
+/// each deck is drawn without a ground of its own, one under the other,
+/// with the gap between decks under every deck but the last. The decks sit
+/// indented from the left, to read as nested in what stands above them.
 class LangwijVocabDeckList extends StatelessWidget {
   const LangwijVocabDeckList({
     super.key,
@@ -28,11 +28,12 @@ class LangwijVocabDeckList extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final deckCard in decks)
+          for (final (deckIndex, deckCard) in decks.indexed)
             LangwijVocabDeckCard(
               item: deckCard,
               l10n: l10n,
               onTap: () => onDeckTap(deckCard),
+              hasMarginUnder: deckIndex < decks.length - 1,
             ),
         ],
       ),

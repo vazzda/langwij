@@ -7,15 +7,21 @@ import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/l10n/app_localizations_ext.dart';
 import 'package:langwij/entities/dictionary/dictionary.dart';
 import 'package:langwij/entities/progress/progress.dart';
+import 'package:langwij/entities/saved_term/saved_term.dart';
 import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
+import 'package:langwij/shared/promo_headed_card/ui/promo_headed_card.dart';
 import 'package:langwij/features/quiz/ui/mode_selection_sheet.dart';
-import 'package:langwij/widgets/vocab/deck_card/ui/vocab_deck_card.dart';
 import 'package:langwij/widgets/vocab/deck_card/ui/vocab_deck_list.dart';
+import 'package:langwij/widgets/vocab/training_summary/ui/vocab_saved_terms_summary.dart';
 import 'package:langwij/widgets/vocab/training_summary/ui/vocab_training_summary.dart';
 import 'package:langwij/widgets/vocab/vocab.dart';
 
+/// The special page: groups of decks, each a card of two grounds with the
+/// name of the group on the promo ground and its decks on the card ground.
+/// The learner's own decks stand first, then the Specialized decks that are
+/// begun, then those still to begin.
 class SpecializedVocabPage extends ConsumerStatefulWidget {
   const SpecializedVocabPage({super.key});
 
@@ -66,6 +72,7 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
     final asyncTarget = ref.watch(DictionaryService.targetPack);
     final asyncNative = ref.watch(DictionaryService.nativePack);
     final asyncProgress = ref.watch(ProgressService.allDeckProgress);
+    final savedDeck = ref.watch(SavedTermService.savedDeck).valueOrNull;
 
     if (asyncDict.hasValue &&
         _pendingScrollOffset != null &&
@@ -107,17 +114,14 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
       deckProgressByDeckId: allProgress,
       deckNumberByDeckId: const {},
     );
-    final studiedDecks = [
+    final decksInProgress = [
       for (final deck in decks)
         if (deck.studyPhase != VocabDeckStudyPhase.notStarted) deck,
     ];
-    final notStudiedDecks = [
+    final availableDecks = [
       for (final deck in decks)
         if (deck.studyPhase == VocabDeckStudyPhase.notStarted) deck,
     ];
-    final showsGroupHeadings =
-        studiedDecks.isNotEmpty && notStudiedDecks.isNotEmpty;
-    final t = FlesselThemes.of(context);
 
     return LangwijScaffold(
       title: title,
@@ -127,81 +131,203 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
           bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
         ),
         children: [
-          if (showsGroupHeadings) ...[
-            _buildGroupHeading(l10n.vocab_inProgress, t),
-            const FlesselGap.s(),
-          ],
-          if (studiedDecks.isNotEmpty)
-            FlesselCard(
-              margin: FlesselSize.none,
-              child: LangwijVocabDeckList(
-                decks: studiedDecks,
-                l10n: l10n,
-                onDeckTap: (deck) => _onDeckTap(
-                  context,
-                  deck,
-                  dictionary,
-                  targetPack,
-                  nativePack,
-                  l10n,
+          // The learner's own decks stand first, once the deck of saved
+          // terms is read.
+          if (savedDeck != null)
+            _buildDeckSection(
+              context,
+              title: l10n.vocab_myDecks,
+              decks: [
+                _buildSavedDeckCardData(
+                  savedDeck,
+                  targetPack: targetPack,
+                  nativePack: nativePack,
+                  l10n: l10n,
                 ),
+              ],
+              l10n: l10n,
+              onDeckTap: (_) => _onSavedDeckTap(
+                context,
+                dictionary: dictionary,
+                targetPack: targetPack,
+                nativePack: nativePack,
+                l10n: l10n,
               ),
             ),
-          if (showsGroupHeadings) ...[
-            const FlesselGap.xl(),
-            _buildGroupHeading(l10n.vocab_notStudied, t),
-            const FlesselGap.s(),
-          ],
-          ..._buildDeckCards(
-            context,
-            decks: notStudiedDecks,
-            dictionary: dictionary,
-            targetPack: targetPack,
-            nativePack: nativePack,
-            l10n: l10n,
-          ),
+          if (decksInProgress.isNotEmpty)
+            _buildDeckSection(
+              context,
+              title: l10n.vocab_inProgress,
+              decks: decksInProgress,
+              l10n: l10n,
+              onDeckTap: (deck) => _onDeckTap(
+                context,
+                deck,
+                dictionary,
+                targetPack,
+                nativePack,
+                l10n,
+              ),
+            ),
+          if (availableDecks.isNotEmpty)
+            _buildDeckSection(
+              context,
+              title: l10n.vocab_available,
+              decks: availableDecks,
+              l10n: l10n,
+              onDeckTap: (deck) => _onDeckTap(
+                context,
+                deck,
+                dictionary,
+                targetPack,
+                nativePack,
+                l10n,
+              ),
+            ),
         ],
       ),
     );
   }
 
-  /// The heading of a group of decks, in capitals. Both headings are built
-  /// here, so that their look cannot drift apart.
-  static Widget _buildGroupHeading(String title, FlesselThemeData t) {
-    return Text(
-      title.toUpperCase(),
-      style: FlesselFonts.contentTitle.copyWith(color: t.fg),
+  /// One group of decks as a card of two grounds: the name of the group in
+  /// capitals on the promo ground, and its decks as one list on the card
+  /// ground. Every group is built here, so that their look cannot drift
+  /// apart.
+  static Widget _buildDeckSection(
+    BuildContext context, {
+    required String title,
+    required List<VocabDeckCardData> decks,
+    required AppLocalizations l10n,
+    required void Function(VocabDeckCardData deckCard) onDeckTap,
+  }) {
+    final t = FlesselThemes.of(context);
+
+    return LangwijPromoHeadedCard(
+      contentOnPromoGround: Text(
+        title.toUpperCase(),
+        style: FlesselFonts.displayL.copyWith(color: t.fg),
+      ),
+      contentOnCardGround: LangwijVocabDeckList(
+        decks: decks,
+        l10n: l10n,
+        onDeckTap: onDeckTap,
+      ),
     );
   }
 
-  /// The cards of one group of decks, in the group's order, with a gap
-  /// between each two.
-  List<Widget> _buildDeckCards(
-    BuildContext context, {
-    required List<VocabDeckCardData> decks,
-    required Dictionary dictionary,
+  /// The display data of the deck of the learner's saved terms: its title,
+  /// the count of its terms with their names, and no progress. While the
+  /// deck holds no term it shows, in place of them, what the deck is.
+  static VocabDeckCardData _buildSavedDeckCardData(
+    VocabDeckModel savedDeck, {
     required LanguagePack targetPack,
     required LanguagePack nativePack,
     required AppLocalizations l10n,
   }) {
-    return [
-      for (final (deckIndex, deck) in decks.indexed) ...[
-        if (deckIndex > 0) const FlesselGap.m(),
-        LangwijVocabDeckCard(
-          item: deck,
+    return VocabDeckCardDataBuilderService.buildVocabDeckCardDataOfSavedTerms(
+      deck: savedDeck,
+      name: l10n.savedTerms_title,
+      infoOfEmptyDeck: l10n.savedTerms_emptyInfo,
+      targetPack: targetPack,
+      nativePack: nativePack,
+    );
+  }
+
+  /// A tap on the deck of saved terms. A deck with no terms opens a sheet
+  /// that says what the deck is. A deck with terms goes the way of a usual
+  /// deck: the mode sheet, the question count, the round. No test is
+  /// offered, since no progress is stored for the deck.
+  ///
+  /// The saved terms are read anew after the mode sheet: the list it opens
+  /// can remove terms, and the round asks those that are left.
+  Future<void> _onSavedDeckTap(
+    BuildContext context, {
+    required Dictionary dictionary,
+    required LanguagePack targetPack,
+    required LanguagePack nativePack,
+    required AppLocalizations l10n,
+  }) async {
+    VocabDeckCardData buildCardDataOf(VocabDeckModel savedDeck) =>
+        _buildSavedDeckCardData(
+          savedDeck,
+          targetPack: targetPack,
+          nativePack: nativePack,
           l10n: l10n,
-          transparent: false,
-          onTap: () => _onDeckTap(
-            context,
-            deck,
-            dictionary,
-            targetPack,
-            nativePack,
-            l10n,
+        );
+
+    final savedDeckOnTap = await ref.read(SavedTermService.savedDeck.future);
+    if (!context.mounted) return;
+
+    if (buildCardDataOf(savedDeckOnTap).cardCount <= 0) {
+      await showFlesselBottomSheet<void>(
+        context: context,
+        title: l10n.savedTerms_title,
+        builder: (sheetContext) => Text(
+          l10n.savedTerms_emptyInfo,
+          style: FlesselFonts.contentM.copyWith(
+            color: FlesselThemes.of(sheetContext).fg,
           ),
         ),
-      ],
-    ];
+      );
+      return;
+    }
+
+    final selection = await showLangwijModeSelectionSheet(
+      context,
+      l10n,
+      enableTest: false,
+      targetLangCode: targetPack.code,
+      nativeLangCode: nativePack.code,
+      nativeLangName: l10n.langLabel(nativePack.labelKey),
+      targetLangName: l10n.langLabel(targetPack.labelKey),
+      onTermListRequested: () => context.push<void>(
+        AppRoutes.deckTerms,
+        extra: const SavedDeckTermsRouteArgs(),
+      ),
+      // The summary reads the saved terms itself, so it shows them as they
+      // are once the learner comes back from their list.
+      summaryBuilder: (_, onTermListTap) => Consumer(
+        builder: (_, summaryRef, _) => LangwijVocabSavedTermsSummary(
+          l10n: l10n,
+          deck: buildCardDataOf(
+            summaryRef.watch(SavedTermService.savedDeck).valueOrNull ??
+                savedDeckOnTap,
+          ),
+          onListTap: onTermListTap,
+        ),
+      ),
+    );
+    if (selection == null || !context.mounted) return;
+
+    final savedDeck = await ref.read(SavedTermService.savedDeck.future);
+    if (!context.mounted) return;
+
+    final termCount = buildCardDataOf(savedDeck).cardCount;
+    if (termCount <= 0) return;
+
+    final questionCount = await showLangwijQuestionCountSheet(
+      context,
+      l10n,
+      totalCount: termCount,
+    );
+    if (questionCount == null || !context.mounted) return;
+
+    final scrollOffset = _scrollController.hasClients
+        ? _scrollController.offset
+        : 0.0;
+
+    ref.read(QuizService.round.notifier).startSavedTermsTraining(
+          deck: savedDeck,
+          targetPack: targetPack,
+          nativePack: nativePack,
+          mode: selection.mode,
+          questionCount: questionCount,
+          roundName: l10n.savedTerms_title,
+          originRoute: AppRoutes.specialized,
+          originScrollOffset: scrollOffset,
+          terms: dictionary.terms,
+        );
+    if (context.mounted) context.go(AppRoutes.round);
   }
 
   Future<void> _onDeckTap(

@@ -426,6 +426,10 @@
     "text": "beste",
     "note": "Das ist das *beste* Restaurant der Stadt."
   },
+  "worst": {
+    "text": "schlechteste",
+    "note": "Das ist das *schlechteste* Hotel der Stadt."
+  },
   "date": {
     "text": "Datum",
     "gender": "n",
@@ -627,6 +631,10 @@
   "out": {
     "text": "hinaus",
     "note": "Der Hund will *hinaus*."
+  },
+  "on_adv": {
+    "text": "an",
+    "note": "Die Heizung ist *an*."
   },
   "off": {
     "text": "aus",

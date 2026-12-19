@@ -20866,6 +20866,15 @@
     "f": "rotta",
     "note": "Questa sedia è *rotta*."
   },
+  "on_adv": {
+    "text": "acceso",
+    "note": "Il riscaldamento è *acceso*."
+  },
+  "worst": {
+    "m": "pessimo",
+    "f": "pessima",
+    "note": "È un *pessimo* hotel."
+  },
   "meta": {
     "decks": {
       "first_contact": {

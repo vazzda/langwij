@@ -446,7 +446,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String get vocab_inProgress => 'U toku';
 
   @override
-  String get vocab_notStudied => 'Nije naučeno';
+  String get vocab_available => 'Dostupno';
+
+  @override
+  String get vocab_myDecks => 'Moji špilovi';
 
   @override
   String get vocab_lastTrained => 'poslednji trening:';
