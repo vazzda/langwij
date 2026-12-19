@@ -89,6 +89,7 @@
   "relativeDateMonths": "pre {count} mes.",
   "relativeDateYears": "pre {count} god.",
   "questionsAll": "SVE ({count})",
+  "questionsLeftToStudy": "OSTALO ({count})",
   "settingsTitle": "Podešavanja",
   "navLanguage": "Jezik",
   "navProgress": "Napredak",

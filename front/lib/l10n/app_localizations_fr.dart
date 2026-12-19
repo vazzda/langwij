@@ -317,6 +317,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String questionsLeftToStudy(int count) {
+    return 'RESTE ($count)';
+  }
+
+  @override
   String get settingsTitle => 'Paramètres';
 
   @override

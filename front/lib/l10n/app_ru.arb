@@ -89,6 +89,7 @@
   "relativeDateMonths": "{count} мес. назад",
   "relativeDateYears": "{count} г. назад",
   "questionsAll": "ВСЕ ({count})",
+  "questionsLeftToStudy": "ОСТАТОК ({count})",
   "settingsTitle": "Настройки",
   "navLanguage": "Язык",
   "navProgress": "Прогресс",

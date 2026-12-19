@@ -30,7 +30,7 @@ class ResultTermList extends StatelessWidget {
       children: [
         Text(
           title,
-          style: FlesselFonts.contentXxxlAccent.copyWith(color: t.fg),
+          style: FlesselFonts.displayL.copyWith(color: t.fg),
         ),
         const FlesselGap.m(),
         FlesselCard(

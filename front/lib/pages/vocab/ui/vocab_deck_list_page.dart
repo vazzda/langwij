@@ -401,10 +401,21 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
             terms: dictionary.terms,
           );
     } else {
+      final notFullyStudiedTermCount = await ref
+          .read(QuizService.instance)
+          .countTermsOfDeckNotFullyStudied(
+            deck: deck,
+            targetPack: targetPack,
+            nativePack: nativePack,
+            terms: dictionary.terms,
+          );
+      if (!context.mounted) return;
+
       final questionCount = await showLangwijQuestionCountSheet(
         context,
         l10n,
         totalCount: cardCount,
+        notFullyStudiedTermCount: notFullyStudiedTermCount,
       );
       if (questionCount == null || !context.mounted) return;
 

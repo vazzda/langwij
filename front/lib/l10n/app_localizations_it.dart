@@ -311,6 +311,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String questionsLeftToStudy(int count) {
+    return 'RESTO ($count)';
+  }
+
+  @override
   String get settingsTitle => 'Impostazioni';
 
   @override

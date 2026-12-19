@@ -89,6 +89,7 @@
   "relativeDateMonths": "há {count} m",
   "relativeDateYears": "há {count} a",
   "questionsAll": "TUDO ({count})",
+  "questionsLeftToStudy": "RESTO ({count})",
   "settingsTitle": "Definições",
   "navLanguage": "Idioma",
   "navProgress": "Progresso",

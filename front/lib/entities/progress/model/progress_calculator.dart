@@ -98,6 +98,20 @@ class ProgressCalculator {
     return studiedValueSum / termIdsOfDeck.length;
   }
 
+  /// How many of the terms [termIds] are not studied to the full yet: each
+  /// term whose studied value stands below the full one. A term without a
+  /// value counts as not studied at all.
+  static int countTermsNotFullyStudied({
+    required Iterable<String> termIds,
+    required Map<String, double> studiedValueByTermId,
+  }) {
+    return termIds.where((termId) {
+      final studiedValue = studiedValueByTermId[termId] ??
+          ProgressConstants.studiedValueOfTermNeverAsked;
+      return studiedValue < ProgressConstants.coverageMax;
+    }).length;
+  }
+
   /// How much a round raises the practice of a fully studied deck: the
   /// points of every term of the deck that the round asked, each counted
   /// [ProgressConstants.practiceGainPerTermPoint] times, over the number of

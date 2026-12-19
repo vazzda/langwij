@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:langwij/entities/activity/activity.dart';
+import 'package:langwij/entities/dictionary/dictionary.dart';
 import 'package:langwij/entities/group/group.dart';
 import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
@@ -10,6 +11,7 @@ import '../model/deck_progress_gain.dart';
 import '../model/round_kind.dart';
 import '../model/round_state.dart';
 import '../model/vocab_card.dart';
+import 'card_generation_service.dart';
 import 'deck_progress_gain_builder_service.dart';
 import 'quiz_round_state_notifier_service.dart';
 
@@ -100,6 +102,32 @@ class QuizService {
 
   void clearScrollOffset() {
     _ref.read(scrollOffsetToRestore.notifier).state = null;
+  }
+
+  /// How many of the terms a training on [deck] can ask are not studied to
+  /// the full yet. A training on a deck that is being studied asks its
+  /// least studied terms first, so a round of this many terms asks exactly
+  /// these.
+  Future<int> countTermsOfDeckNotFullyStudied({
+    required VocabDeckModel deck,
+    required LanguagePack targetPack,
+    required LanguagePack nativePack,
+    required Map<String, Term> terms,
+  }) async {
+    final cardsOfDeck = CardGenerationService().buildCards(
+      deck: deck,
+      targetPack: targetPack,
+      nativePack: nativePack,
+      terms: terms,
+    );
+    final studiedValueByTermId = await _ref
+        .read(ProgressService.instance)
+        .readStudiedValueByTermIdOfDeck(deck.id);
+
+    return ProgressCalculator.countTermsNotFullyStudied(
+      termIds: cardsOfDeck.map((card) => card.termId),
+      studiedValueByTermId: studiedValueByTermId,
+    );
   }
 
   /// Stores the finished round in the way of its kind: its answers in the

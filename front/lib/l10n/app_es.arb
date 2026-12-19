@@ -89,6 +89,7 @@
   "relativeDateMonths": "hace {count} m",
   "relativeDateYears": "hace {count} a",
   "questionsAll": "TODO ({count})",
+  "questionsLeftToStudy": "RESTO ({count})",
   "settingsTitle": "Ajustes",
   "navLanguage": "Idioma",
   "navProgress": "Progreso",

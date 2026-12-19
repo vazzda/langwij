@@ -8,8 +8,9 @@ import 'package:langwij/features/quiz/ui/display_english.dart';
 import 'term_actions_sheet.dart';
 
 /// One term in a list of terms, the same row on every screen that lists
-/// terms: the learned word and its meaning, or, where a typed answer is
-/// given, what was typed and the right answer; under them, where it is
+/// terms: the learned word and its meaning, or, where typed answers are
+/// given, what was typed, on one line, and the right answer; under them,
+/// where it is
 /// given, how far the term is studied, as a percent with the thin bar of
 /// the studied share at its end side. The row has no ground of its own:
 /// the list's card gives it. The gap between the rows of a list is the
@@ -22,7 +23,7 @@ class LangwijTermRow extends StatelessWidget {
   const LangwijTermRow({
     super.key,
     required this.card,
-    this.typedAnswer,
+    this.typedAnswers = const [],
     this.studiedPercent,
     this.hasMarginUnder = false,
   });
@@ -47,12 +48,20 @@ class LangwijTermRow extends StatelessWidget {
   /// typed answer.
   static const String _separatorOfRightAnswerAndMeaning = ' → ';
 
+  /// What stands between two typed answers on their line.
+  static const String _separatorOfTypedAnswers = ', ';
+
+  /// How many lines the typed answers take at most; what does not fit is
+  /// cut with three dots.
+  static const int _lineCountOfTypedAnswers = 1;
+
   /// The card of the term: its learned word and its meaning.
   final CardModel card;
 
-  /// What the learner typed for the term. Given, the row shows it with the
-  /// right answer, in place of the line of word and meaning.
-  final String? typedAnswer;
+  /// Every answer the learner typed wrong for the term, in the order typed.
+  /// Given, the row shows them on one line with the right answer under it,
+  /// in place of the line of word and meaning.
+  final List<String> typedAnswers;
 
   /// How far the term is studied, 0 to 100. Given, the row shows the
   /// percent and the bar under its texts.
@@ -66,15 +75,14 @@ class LangwijTermRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = FlesselThemes.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final typedAnswer = this.typedAnswer;
     final studiedPercent = this.studiedPercent;
 
     final texts = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (typedAnswer != null)
-          _buildTypedAnswerWithRightAnswer(l10n, t, typedAnswer)
+        if (typedAnswers.isNotEmpty)
+          _buildTypedAnswersWithRightAnswer(l10n, t)
         else
           _buildWordWithMeaning(l10n, t),
         if (studiedPercent != null) ...[
@@ -149,20 +157,21 @@ class LangwijTermRow extends StatelessWidget {
     );
   }
 
-  /// What the learner typed, and under it the right answer with its
-  /// meaning.
-  Widget _buildTypedAnswerWithRightAnswer(
+  /// What the learner typed, on one line, and under it the right answer
+  /// with its meaning.
+  Widget _buildTypedAnswersWithRightAnswer(
     AppLocalizations l10n,
     FlesselThemeData t,
-    String typedAnswer,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '${l10n.youWrote} ${typedAnswer.isEmpty ? l10n.emptyAnswer : typedAnswer}',
+          '${l10n.youWrote} ${_joinTypedAnswers(l10n)}',
           style: FlesselFonts.contentL.copyWith(color: t.fg),
+          maxLines: _lineCountOfTypedAnswers,
+          overflow: TextOverflow.ellipsis,
         ),
         const FlesselGap.xs(),
         Text(
@@ -173,6 +182,17 @@ class LangwijTermRow extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// The typed answers one after another, with the separator between them;
+  /// an answer typed as nothing reads as the empty answer.
+  String _joinTypedAnswers(AppLocalizations l10n) {
+    return typedAnswers
+        .map(
+          (typedAnswer) =>
+              typedAnswer.isEmpty ? l10n.emptyAnswer : typedAnswer,
+        )
+        .join(_separatorOfTypedAnswers);
   }
 
   /// The percent of the studied value and, at its end side, the thin bar

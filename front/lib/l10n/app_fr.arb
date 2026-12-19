@@ -89,6 +89,7 @@
   "relativeDateMonths": "il y a {count} mois",
   "relativeDateYears": "{count, plural, one{il y a {count} an} other{il y a {count} ans}}",
   "questionsAll": "TOUT ({count})",
+  "questionsLeftToStudy": "RESTE ({count})",
   "settingsTitle": "Paramètres",
   "navLanguage": "Langue",
   "navProgress": "Progression",

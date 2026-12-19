@@ -3,14 +3,18 @@ import 'package:flessel/flessel.dart';
 
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/features/quiz/quiz.dart';
+import 'package:langwij/shared/promo_headed_card/ui/promo_headed_card.dart';
 
 import 'result_deck_progress_gain_block.dart';
 
-/// The score of the round, on the promo surface: one line with the count of
-/// right answers and, where there were any, the count of wrong ones; under
-/// it, one card that holds how far each deck of the round moved forward, a
-/// block for each deck whose share is shown. A round without such decks
-/// shows the line alone.
+/// The score of the round, as one card of two parts. On the promo ground,
+/// one row with the count of right answers at its start and, where there
+/// were any, the count of wrong ones at its end. Under it, on the card
+/// ground, how far each deck of
+/// the round moved forward, a block for each deck whose share is shown. A
+/// round without such decks shows the promo part alone.
+///
+/// The page sets the gap under the card, so it has no margin of its own.
 class ResultScoreCard extends StatelessWidget {
   const ResultScoreCard({
     super.key,
@@ -18,13 +22,6 @@ class ResultScoreCard extends StatelessWidget {
     required this.wrongCount,
     required this.deckProgressGains,
   });
-
-  /// The space between the two counts along their line.
-  static const FlesselSize _gapBetweenCounts = FlesselSize.m;
-
-  /// The space between the two counts where a narrow screen breaks them
-  /// into two lines.
-  static const FlesselSize _gapBetweenLinesOfCounts = FlesselSize.s;
 
   /// How many answers of the round were right.
   final int correctCount;
@@ -40,50 +37,51 @@ class ResultScoreCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final t = FlesselThemes.of(context);
 
-    return FlesselCard(
-      surface: FlesselSurface.s21,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: FlesselLayout.gapValue(_gapBetweenCounts),
-            runSpacing: FlesselLayout.gapValue(_gapBetweenLinesOfCounts),
-            children: [
-              Text(
-                l10n.correctCount(correctCount),
-                style: FlesselFonts.contentTitle.copyWith(
-                  color: t.accentColor,
-                ),
-              ),
-              if (wrongCount > 0)
-                Text(
-                  l10n.wrongCount(wrongCount),
-                  style: FlesselFonts.contentTitle.copyWith(
-                    color: t.dangerColor,
-                  ),
-                ),
-            ],
+    return LangwijPromoHeadedCard(
+      marginBelowCard: FlesselSize.none,
+      contentOnPromoGround: _buildCountsOfAnswers(l10n, t),
+      contentOnCardGround: deckProgressGains.isEmpty
+          ? null
+          : _buildGainsOfDecks(),
+    );
+  }
+
+  /// The count of right answers from the start of the row and, where there
+  /// were any, the count of wrong ones at its end. On a row too narrow for
+  /// both, the count of right answers goes on to a further line and the
+  /// count of wrong ones keeps its place.
+  Widget _buildCountsOfAnswers(AppLocalizations l10n, FlesselThemeData t) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            l10n.correctCount(correctCount),
+            style: FlesselFonts.displayL.copyWith(color: t.accentColor),
           ),
-          if (deckProgressGains.isNotEmpty) ...[
-            const FlesselGap.m(),
-            FlesselCard(
-              margin: FlesselSize.none,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (gainIndex, gain)
-                      in deckProgressGains.indexed) ...[
-                    if (gainIndex > 0) const FlesselGap.m(),
-                    ResultDeckProgressGainBlock(gain: gain),
-                  ],
-                ],
-              ),
-            ),
-          ],
+        ),
+        if (wrongCount > 0) ...[
+          const FlesselGap.m(),
+          Text(
+            l10n.wrongCount(wrongCount),
+            style: FlesselFonts.displayL.copyWith(color: t.dangerColor),
+          ),
         ],
-      ),
+      ],
+    );
+  }
+
+  /// A block for each deck of the round whose share is shown, one under
+  /// the other.
+  Widget _buildGainsOfDecks() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (gainIndex, gain) in deckProgressGains.indexed) ...[
+          if (gainIndex > 0) const FlesselGap.m(),
+          ResultDeckProgressGainBlock(gain: gain),
+        ],
+      ],
     );
   }
 }

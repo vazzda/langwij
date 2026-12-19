@@ -76,7 +76,7 @@ lib/
 │   ├── progress/                                  per-deck progress + retention tracking
 │   │   ├── model/
 │   │   │   ├── deck_progress.dart                   DeckProgress data class
-│   │   │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; the practice raise of a round (the terms' points counted by the practice factor)
+│   │   │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; how many of given terms are not studied to the full yet; the practice raise of a round (the terms' points counted by the practice factor)
 │   │   │   ├── progress_constants.dart              term points by mode, how much practice a term point gives, the share of a wrong answer, caps, thresholds, the studied value of a term never asked, base contribution
 │   │   │   ├── quiz_mode.dart                       QuizMode enum (targetShown, nativeShown, write)
 │   │   │   ├── retention_level.dart                 RetentionLevel enum
@@ -129,14 +129,14 @@ lib/
 │       │   ├── deck_progress_gain_builder_service.dart DeckProgressGainBuilderService (a deck's gain from its progress before a round and after it)
 │       │   ├── quiz_options_service.dart             QuizOptionsService (multiple choice options)
 │       │   ├── quiz_round_state_notifier_service.dart QuizRoundStateNotifierService (round state Notifier: a starter for each kind of round, the two answer methods, restart)
-│       │   ├── quiz_service.dart                     QuizService (round provider, persist by the round's kind, the last round's deck progress gains, the stored studied values of the round's terms, whether the last round was a test not passed, end, nav state)
+│       │   ├── quiz_service.dart                     QuizService (round provider, persist by the round's kind, the last round's deck progress gains, the stored studied values of the round's terms, how many of the terms a deck's training can ask are not studied to the full yet, whether the last round was a test not passed, end, nav state)
 │       │   ├── quiz_utils_service.dart               QuizUtilsService (answer normalization/comparison, typed answers with word forms)
 │       │   └── word_form_line_builder_service.dart   WordFormLineBuilderService (a word's line and groups of forms from its forms and its type's scheme)
 │       ├── ui/
 │       │   ├── answer_grid.dart                     LangwijAnswerGrid (the offered answers in two columns on one shared ground)
 │       │   ├── answer_tile.dart                     LangwijAnswerTile (one answer, painting its part of the shared ground)
 │       │   ├── display_english.dart                  English text display widget
-│       │   └── mode_selection_sheet.dart             quiz mode picker bottom sheet
+│       │   └── mode_selection_sheet.dart             quiz mode picker bottom sheet; showLangwijQuestionCountSheet (the sheet of how many terms a round takes: the fixed counts, then the whole round, which is every term or, for a deck studied in part, only the terms left to study)
 │       └── quiz.dart                                barrel
 │
 ├── pages/                                       — screen-level slices
@@ -160,11 +160,15 @@ lib/
 │   │
 │   ├── quiz/                                      quiz screens (subslices)
 │   │   ├── result/                                  quiz result subslice
+│   │   │   ├── model/
+│   │   │   │   └── result_missed_card.dart             ResultMissedCard (a card of the round answered wrong at least once, with every answer typed wrong for it)
+│   │   │   ├── service/
+│   │   │   │   └── result_missed_card_builder_service.dart ResultMissedCardBuilderService (the missed cards of a round, each once, in the order of their first wrong answer)
 │   │   │   └── ui/
 │   │   │       ├── result_cards_limit_note.dart        ResultCardsLimitNote widget (the danger note under a deck that cards can take no further)
 │   │   │       ├── result_deck_progress_gain_block.dart ResultDeckProgressGainBlock widget (inside the score card: a deck's title with its practice box, the share's end state as a percent and as a bar, and the points gained)
 │   │   │       ├── result_page.dart                    quiz result screen
-│   │   │       ├── result_score_card.dart              ResultScoreCard widget (the counts of right and wrong answers on one line, and the progress of every deck of the round)
+│   │   │       ├── result_score_card.dart              ResultScoreCard widget (one card of two grounds: the counts of right and wrong answers on one line on the promo ground, and the progress of every deck of the round on the card ground)
 │   │   │       └── result_term_list.dart               ResultTermList widget (a title and one card with a row for every term)
 │   │   └── round/                                   quiz round subslice
 │   │       └── ui/
@@ -221,7 +225,7 @@ lib/
 │   │   └── ui/
 │   │       ├── term_actions_sheet.dart              showLangwijTermActionsSheet (the sheet of one term: saves it to the learner's own deck or removes it from there, and reports a fault in it)
 │   │       ├── term_bug_report_sheet.dart           showLangwijTermBugReportSheet (opens the report sheet for one term, with the report form of that term once the pair of languages is read; opened from the sheet of a term)
-│   │       └── term_row.dart                        LangwijTermRow widget (the row of a term on every screen that lists terms: word and meaning or the typed answer, the studied percent with its thin bar where given, the gap between rows as a margin under the row that the list turns on; always with three dots at the end side that open the sheet of the term)
+│   │       └── term_row.dart                        LangwijTermRow widget (the row of a term on every screen that lists terms: word and meaning or every typed answer of the term on one line with the right answer, the studied percent with its thin bar where given, the gap between rows as a margin under the row that the list turns on; always with three dots at the end side that open the sheet of the term)
 │   └── vocab/                                     vocabulary display widgets (subslices)
 │       ├── daily_activity_card/                     activity card subslice
 │       │   └── ui/

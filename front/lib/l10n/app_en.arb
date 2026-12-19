@@ -166,6 +166,14 @@
       }
     }
   },
+  "questionsLeftToStudy": "LEFT ({count})",
+  "@questionsLeftToStudy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsTitle": "Settings",
   "navLanguage": "Language",
   "navProgress": "Progress",

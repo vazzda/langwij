@@ -644,6 +644,12 @@ abstract class AppLocalizations {
   /// **'ALL ({count})'**
   String questionsAll(int count);
 
+  /// No description provided for @questionsLeftToStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'LEFT ({count})'**
+  String questionsLeftToStudy(int count);
+
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:

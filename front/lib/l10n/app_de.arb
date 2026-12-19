@@ -89,6 +89,7 @@
   "relativeDateMonths": "vor {count} Mon.",
   "relativeDateYears": "vor {count} J.",
   "questionsAll": "ALLE ({count})",
+  "questionsLeftToStudy": "REST ({count})",
   "settingsTitle": "Einstellungen",
   "navLanguage": "Sprache",
   "navProgress": "Fortschritt",

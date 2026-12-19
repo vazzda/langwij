@@ -11,6 +11,7 @@ import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_header.dart';
 import 'package:langwij/widgets/term/ui/term_row.dart';
 
+import '../service/result_missed_card_builder_service.dart';
 import 'result_cards_limit_note.dart';
 import 'result_score_card.dart';
 import 'result_term_list.dart';
@@ -52,6 +53,9 @@ class ResultPage extends ConsumerWidget {
     final studiedValueByTermId = asyncStudiedValueByTermId.hasError
         ? null
         : asyncStudiedValueByTermId.valueOrNull;
+    final missedCards = ResultMissedCardBuilderService.buildMissedCardsOfRound(
+      round.missedEntries,
+    );
 
     return FlesselScaffold(
       topBar: LangwijHeader.withTitleAlone(title: l10n.resultTitle),
@@ -71,9 +75,11 @@ class ResultPage extends ConsumerWidget {
             // stands still and what moves it on.
             if (deckProgressGains.any(
               (gain) => gain is StudiedShareHeldAtPickLimit,
-            ))
+            )) ...[
+              const FlesselGap.l(),
               const ResultCardsLimitNote(),
-            const FlesselGap.xl(),
+            ],
+            const FlesselGap.s(),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -112,27 +118,27 @@ class ResultPage extends ConsumerWidget {
               const FlesselGap.l(),
               FlesselNote(text: l10n.result_techWork),
             ],
-            if (!areStudiedValuesBeingRead &&
-                round.missedEntries.isNotEmpty) ...[
+            if (!areStudiedValuesBeingRead && missedCards.isNotEmpty) ...[
               const FlesselGap.xl(),
               ResultTermList(
                 title: l10n.reviewWrongTitle,
-                // What was typed shows for a round of typed answers only.
-                // Every row but the last has the gap between rows under it.
+                // A missed card has one row, whatever the count of its
+                // wrong answers. What was typed shows for a round of typed
+                // answers only. Every row but the last has the gap between
+                // rows under it.
                 termRows: [
-                  for (final (entryIndex, entry)
-                      in round.missedEntries.indexed)
+                  for (final (missedCardIndex, missedCard)
+                      in missedCards.indexed)
                     LangwijTermRow(
-                      card: entry.card,
-                      typedAnswer: round.mode == QuizMode.write
-                          ? entry.userTypedAnswer
-                          : null,
+                      card: missedCard.card,
+                      typedAnswers: round.mode == QuizMode.write
+                          ? missedCard.typedAnswers
+                          : const [],
                       studiedPercent: _findStudiedPercentOf(
-                        entry.card,
+                        missedCard.card,
                         studiedValueByTermId,
                       ),
-                      hasMarginUnder:
-                          entryIndex < round.missedEntries.length - 1,
+                      hasMarginUnder: missedCardIndex < missedCards.length - 1,
                     ),
                 ],
               ),

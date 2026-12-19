@@ -115,40 +115,50 @@ Future<ModeSelection?> showLangwijModeSelectionSheet(
   );
 }
 
+/// The fixed counts of terms the count sheet offers.
+const int _questionCountOfSmallRound = 5;
+const int _questionCountOfMediumRound = 10;
+const int _questionCountOfLargeRound = 20;
+
+/// One option of the count sheet: how many terms it stands for, with the
+/// label and the icon of its tile.
+typedef _QuestionCountOption = ({int count, String label, IconData icon});
+
+/// Asks how many of [totalCount] terms a round takes, and answers with the
+/// count picked; null when nothing was picked or there are no terms.
+///
+/// The sheet offers the fixed counts and, where [showAll] is set, the
+/// whole round after them: every term, or, for a deck studied in part,
+/// only the terms left to study. [notFullyStudiedTermCount] says how many
+/// of the terms are not studied to the full yet; a caller whose round
+/// knows no such terms leaves it out. Where the whole round is offered and
+/// is no longer than the smallest fixed count, no sheet shows and the
+/// whole round is taken.
 Future<int?> showLangwijQuestionCountSheet(
   BuildContext context,
   AppLocalizations l10n, {
   required int totalCount,
   bool showAll = true,
+  int? notFullyStudiedTermCount,
 }) async {
   if (totalCount <= 0) return null;
-  if (totalCount <= 5 && showAll) return totalCount;
 
-  final counts = <int>[];
-  final labels = <String>[];
-  final icons = <IconData>[];
-
-  counts.add(5);
-  labels.add(l10n.questions5);
-  icons.add(PhosphorIconsRegular.chartPieSlice);
-
-  if (totalCount > 10) {
-    counts.add(10);
-    labels.add(l10n.questions10);
-    icons.add(PhosphorIconsRegular.chartPie);
+  final wholeRoundOption = showAll
+      ? _buildWholeRoundOption(
+          l10n,
+          totalCount: totalCount,
+          notFullyStudiedTermCount: notFullyStudiedTermCount,
+        )
+      : null;
+  if (wholeRoundOption != null && totalCount <= _questionCountOfSmallRound) {
+    return wholeRoundOption.count;
   }
 
-  if (totalCount > 20) {
-    counts.add(20);
-    labels.add(l10n.questions20);
-    icons.add(PhosphorIconsFill.chartPie);
-  }
-
-  if (showAll) {
-    counts.add(totalCount);
-    labels.add(l10n.questionsAll(totalCount));
-    icons.add(PhosphorIconsFill.chartPolar);
-  }
+  final options = _buildQuestionCountOptions(
+    l10n,
+    totalCount: totalCount,
+    wholeRoundOption: wholeRoundOption,
+  );
 
   return showFlesselBottomSheet<int>(
     context: context,
@@ -163,12 +173,12 @@ Future<int?> showLangwijQuestionCountSheet(
         children: [
           _OptionTileGrid(
             tiles: [
-              for (var index = 0; index < counts.length; index++)
+              for (final option in options)
                 _OptionTileData(
-                  icon: icons[index],
-                  title: labels[index],
+                  icon: option.icon,
+                  title: option.label,
                   parts: const [],
-                  onTap: () => Navigator.of(context).pop(counts[index]),
+                  onTap: () => Navigator.of(context).pop(option.count),
                 ),
             ],
           ),
@@ -185,6 +195,61 @@ Future<int?> showLangwijQuestionCountSheet(
         ],
       ),
     ),
+  );
+}
+
+/// The options of the count sheet, in the order of their tiles: the
+/// smallest fixed count always, each further fixed count that lies below
+/// [totalCount], then [wholeRoundOption] where there is one.
+List<_QuestionCountOption> _buildQuestionCountOptions(
+  AppLocalizations l10n, {
+  required int totalCount,
+  required _QuestionCountOption? wholeRoundOption,
+}) {
+  return [
+    (
+      count: _questionCountOfSmallRound,
+      label: l10n.questions5,
+      icon: PhosphorIconsRegular.chartPieSlice,
+    ),
+    if (totalCount > _questionCountOfMediumRound)
+      (
+        count: _questionCountOfMediumRound,
+        label: l10n.questions10,
+        icon: PhosphorIconsRegular.chartPie,
+      ),
+    if (totalCount > _questionCountOfLargeRound)
+      (
+        count: _questionCountOfLargeRound,
+        label: l10n.questions20,
+        icon: PhosphorIconsFill.chartPie,
+      ),
+    ?wholeRoundOption,
+  ];
+}
+
+/// The option of the whole round. Where some of the [totalCount] terms,
+/// but not all of them, are left to study, it stands for those terms
+/// alone; otherwise for every term.
+_QuestionCountOption _buildWholeRoundOption(
+  AppLocalizations l10n, {
+  required int totalCount,
+  required int? notFullyStudiedTermCount,
+}) {
+  if (notFullyStudiedTermCount != null &&
+      notFullyStudiedTermCount > 0 &&
+      notFullyStudiedTermCount < totalCount) {
+    return (
+      count: notFullyStudiedTermCount,
+      label: l10n.questionsLeftToStudy(notFullyStudiedTermCount),
+      icon: PhosphorIconsFill.chartDonut,
+    );
+  }
+
+  return (
+    count: totalCount,
+    label: l10n.questionsAll(totalCount),
+    icon: PhosphorIconsFill.chartPolar,
   );
 }
 
