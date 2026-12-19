@@ -3,7 +3,7 @@
 // Brings what was changed in the admin into the hand-kept lists, so that the
 // word list and the drafts agree with the app before they are written into it
 // again. Without this step write-app-data.js would overwrite the admin's work.
-//   the layout    the app's general levels, their decks and the words of each
+//   the layout    the app's general segments, their decks and the words of each
 //                 deck, in the app's order, written as a decks seed for
 //                 join-coca-with-dictionary.js (--decks-seed)
 //   the entries   an entry of a drafted word that the app holds differently
@@ -12,7 +12,7 @@
 // changes neither.
 //
 // Nothing is written when the app holds a deck the word list has no name for,
-// or other general levels than the word list. Whether the carried layout obeys
+// or other general segments than the word list. Whether the carried layout obeys
 // the rules of the list is judged afterwards, by the list tool and the checker.
 //
 // Usage: node carry-admin-edits-into-lists.js --seed-out <txt> [--data <dir>]
@@ -23,7 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const inventory = require('./print-level-inventory.js');
+const inventory = require('./print-segment-inventory.js');
 const join = require('./join-coca-with-dictionary.js');
 const writer = require('./write-app-data.js');
 
@@ -42,40 +42,40 @@ const OPTION_KEY_BY_FLAG = Object.freeze({
 
 // ------------------------------------------------------------------- reading
 
-// The general levels of the app, the decks of each and the words of each deck,
+// The general segments of the app, the decks of each and the words of each deck,
 // in the order the app holds them.
 function readLayoutOfApp(dataDirectory) {
-  const structure = inventory.loadLevelDeckStructure(dataDirectory);
-  const levels = structure.levels.filter((level) => level.id !== inventory.SPECIALIZED_LEVEL_ID);
+  const structure = inventory.loadSegmentDeckStructure(dataDirectory);
+  const segments = structure.segments;
   const termIdsByDeckId = new Map();
-  for (const level of levels) {
-    for (const deckId of level.deckIds) {
+  for (const segment of segments) {
+    for (const deckId of segment.deckIds) {
       termIdsByDeckId.set(deckId, structure.decksById.get(deckId).termIds);
     }
   }
-  return { levels, termIdsByDeckId };
+  return { segments, termIdsByDeckId };
 }
 
 // The same layout as the word list holds it, with what only the list knows:
 // the name of every deck and the words of every set.
 function readLayoutOfWordList(listsDirectory) {
-  const levels = [];
-  const levelById = new Map();
+  const segments = [];
+  const segmentById = new Map();
   const termIdsByDeckId = new Map();
   const deckNameByDeckId = new Map();
   const termIdsBySetName = new Map();
   for (const record of join.readCsvRecords(path.join(listsDirectory, join.WORD_LIST_FILE_NAME))) {
-    const levelId = record[ListColumn.level];
+    const segmentId = record[ListColumn.segment];
     const deckId = record[ListColumn.deckId];
     const setName = record[ListColumn.setName];
-    if (!levelById.has(levelId)) {
-      levelById.set(levelId, { id: levelId, deckIds: [] });
-      levels.push(levelById.get(levelId));
+    if (!segmentById.has(segmentId)) {
+      segmentById.set(segmentId, { id: segmentId, deckIds: [] });
+      segments.push(segmentById.get(segmentId));
     }
     if (!termIdsByDeckId.has(deckId)) {
       termIdsByDeckId.set(deckId, []);
       deckNameByDeckId.set(deckId, record[ListColumn.deckName]);
-      levelById.get(levelId).deckIds.push(deckId);
+      segmentById.get(segmentId).deckIds.push(deckId);
     }
     termIdsByDeckId.get(deckId).push(record[ListColumn.termId]);
     if (setName !== '') {
@@ -83,7 +83,7 @@ function readLayoutOfWordList(listsDirectory) {
       termIdsBySetName.get(setName).push(record[ListColumn.termId]);
     }
   }
-  return { levels, termIdsByDeckId, deckNameByDeckId, termIdsBySetName };
+  return { segments, termIdsByDeckId, deckNameByDeckId, termIdsBySetName };
 }
 
 // ----------------------------------------------------------------- comparing
@@ -112,26 +112,26 @@ function describeLayoutDifferences(appLayout, listLayout) {
     if (line !== null) differenceLines.push(line);
   };
 
-  const appLevelIds = appLayout.levels.map((level) => level.id);
-  const listLevelIds = listLayout.levels.map((level) => level.id);
-  if (describeSequenceDifference('levels', appLevelIds, listLevelIds) !== null) {
-    refusalLines.push(`the app's general levels are not those of the word list: ${appLevelIds.join(' ')}`);
+  const appSegmentIds = appLayout.segments.map((segment) => segment.id);
+  const listSegmentIds = listLayout.segments.map((segment) => segment.id);
+  if (describeSequenceDifference('segments', appSegmentIds, listSegmentIds) !== null) {
+    refusalLines.push(`the app's general segments are not those of the word list: ${appSegmentIds.join(' ')}`);
   }
 
-  const listLevelById = new Map(listLayout.levels.map((level) => [level.id, level]));
-  for (const appLevel of appLayout.levels) {
-    const listLevel = listLevelById.get(appLevel.id);
+  const listSegmentById = new Map(listLayout.segments.map((segment) => [segment.id, segment]));
+  for (const appSegment of appLayout.segments) {
+    const listSegment = listSegmentById.get(appSegment.id);
     recordDifference(
-      describeSequenceDifference(`${appLevel.id} decks`, appLevel.deckIds, listLevel === undefined ? [] : listLevel.deckIds),
+      describeSequenceDifference(`${appSegment.id} decks`, appSegment.deckIds, listSegment === undefined ? [] : listSegment.deckIds),
     );
-    for (const deckId of appLevel.deckIds) {
+    for (const deckId of appSegment.deckIds) {
       if (!listLayout.deckNameByDeckId.has(deckId)) {
         refusalLines.push(`deck "${deckId}" of the app has no name in the word list`);
         continue;
       }
       recordDifference(
         describeSequenceDifference(
-          `${appLevel.id} deck ${deckId} words`,
+          `${appSegment.id} deck ${deckId} words`,
           appLayout.termIdsByDeckId.get(deckId),
           listLayout.termIdsByDeckId.get(deckId),
         ),
@@ -154,11 +154,11 @@ function buildDecksSeedText(appLayout, listLayout) {
   for (const [setName, termIds] of listLayout.termIdsBySetName) {
     lines.push(joinFields([join.DECKS_SEED_SET_LINE_TAG, setName, joinTermIds(termIds)]));
   }
-  for (const level of appLayout.levels) {
-    for (const deckId of level.deckIds) {
+  for (const segment of appLayout.segments) {
+    for (const deckId of segment.deckIds) {
       lines.push(
         joinFields([
-          level.id,
+          segment.id,
           deckId,
           listLayout.deckNameByDeckId.get(deckId),
           joinTermIds(appLayout.termIdsByDeckId.get(deckId)),

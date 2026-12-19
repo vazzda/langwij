@@ -1,5 +1,5 @@
 {
-  "levels": [
+  "segments": [
     {
       "id": "top100",
       "decks": [
@@ -289,32 +289,32 @@
         "war_and_peace",
         "life_and_death"
       ]
-    },
-    {
-      "id": "specialized",
-      "decks": [
-        "medical_anatomy",
-        "extended_animals",
-        "extended_food",
-        "extended_colors_art",
-        "business",
-        "legal",
-        "tech_it",
-        "science",
-        "furniture_utensils",
-        "philosophy",
-        "sports_fitness",
-        "hygiene",
-        "entertainment",
-        "education",
-        "geography",
-        "automotive",
-        "tools_repair",
-        "relationships",
-        "romance_intimacy"
-      ]
     }
   ],
+  "specializedSegment": {
+    "id": "specialized",
+    "decks": [
+      "medical_anatomy",
+      "extended_animals",
+      "extended_food",
+      "extended_colors_art",
+      "business",
+      "legal",
+      "tech_it",
+      "science",
+      "furniture_utensils",
+      "philosophy",
+      "sports_fitness",
+      "hygiene",
+      "entertainment",
+      "education",
+      "geography",
+      "automotive",
+      "tools_repair",
+      "relationships",
+      "romance_intimacy"
+    ]
+  },
   "decks": [
     {
       "id": "first_contact",
@@ -4254,53 +4254,6 @@
         "libido",
         "virgin",
         "seduction"
-      ]
-    }
-  ],
-  "segments": [
-    {
-      "id": "survival",
-      "levels": [
-        "top100"
-      ]
-    },
-    {
-      "id": "baby",
-      "levels": [
-        "top200",
-        "top300",
-        "top400"
-      ]
-    },
-    {
-      "id": "kid",
-      "levels": [
-        "top500",
-        "top600",
-        "top700",
-        "top800",
-        "top900",
-        "top1000",
-        "top1100"
-      ]
-    },
-    {
-      "id": "adult",
-      "levels": [
-        "top1200",
-        "top1300",
-        "top1400",
-        "top1500",
-        "top1600",
-        "top1700",
-        "top1800",
-        "top1900",
-        "top2000",
-        "top2100",
-        "top2200",
-        "top2300",
-        "top2400",
-        "top2500"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 'use strict';
 
-// Builds the word list of the general levels from three sources only:
-//   the app's present general words   every one of them stays in the levels
+// Builds the word list of the general segments from three sources only:
+//   the app's present general words   every one of them stays in the segments
 //   additions.csv                     the new words, kept by hand; a row either
 //                                     enters the list or waits in the reserve
 //   the repeats                       Top 100 words shown a second time in the
@@ -19,14 +19,14 @@
 //                          row, "enter" or "reserve", note; a word without a
 //                          frequency row carries its English text and part of speech
 //   candidate_ranking.csv  the record of how each frequency row maps to a word
-//   word_list.csv          the cards, level by level and deck by deck
+//   word_list.csv          the cards, segment by segment and deck by deck
 //   coca_words_outside_app.csv
 //                          the words of the commonest frequency rows that hold
 //                          no card in the word list, each with the reason;
 //                          derived on every run, never read back
 //
-// Every deck is placed in its level by hand: a word listed in a deck sits in
-// that deck's level, in the order the deck lists it. A word no deck lists yet
+// Every deck is placed in its segment by hand: a word listed in a deck sits in
+// that deck's segment, in the order the deck lists it. A word no deck lists yet
 // fills a free seat in source order. A named set keeps its words in one deck;
 // its Top 100 members appear there a second time (status "repeat").
 //
@@ -35,7 +35,7 @@
 // list. A seed file replaces the hand columns in one batch.
 //
 // Decks seed, one line per deck or per set ("#" starts a comment):
-//   <level>|<deck id>|<deck name>|<term ids>
+//   <segment>|<deck id>|<deck name>|<term ids>
 //   set|<set name>|<term ids>
 //
 // Usage: node join-coca-with-dictionary.js [--data <dir>] [--before <dir>]
@@ -44,7 +44,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const inventory = require('./print-level-inventory.js');
+const inventory = require('./print-segment-inventory.js');
 
 const DEFAULT_LISTS_DIRECTORY = __dirname;
 // The stored copy of the app's data from before the list was written into it.
@@ -55,23 +55,13 @@ const ADDITIONS_LIST_FILE_NAME = 'additions.csv';
 const OUTSIDE_LIST_FILE_NAME = 'coca_words_outside_app.csv';
 const ENGLISH_LANGUAGE_CODE = 'en';
 
-const LEVEL_WORD_COUNT = 100;
-// The ladder of the learner's progress: each segment holds a run of levels,
-// in this order. The number of general levels is the sum of the ladder.
-const SEGMENT_LADDER = Object.freeze([
-  Object.freeze({ id: 'survival', levelCount: 1 }),
-  Object.freeze({ id: 'baby', levelCount: 3 }),
-  Object.freeze({ id: 'kid', levelCount: 7 }),
-  Object.freeze({ id: 'adult', levelCount: 14 }),
-]);
-const GENERAL_LEVEL_COUNT = SEGMENT_LADDER.reduce(
-  (levelCount, segment) => levelCount + segment.levelCount,
-  0,
-);
-const GENERAL_LEVEL_ID_PREFIX = 'top';
+const SEGMENT_WORD_COUNT = 100;
+// How many general segments the word list holds, one after another.
+const GENERAL_SEGMENT_COUNT = 25;
+const GENERAL_SEGMENT_ID_PREFIX = 'top';
 const MAX_REPEATS_PER_WORD = 1;
 // The outside list looks at as many frequency rows as the word list has cards.
-const OUTSIDE_LIST_RANK_LIMIT = LEVEL_WORD_COUNT * GENERAL_LEVEL_COUNT;
+const OUTSIDE_LIST_RANK_LIMIT = SEGMENT_WORD_COUNT * GENERAL_SEGMENT_COUNT;
 
 const RowMark = Object.freeze({
   card: 'card',
@@ -91,7 +81,7 @@ const OutsideReason = Object.freeze({
   withoutCardForm: 'no card form',
 });
 const PrintSection = Object.freeze({
-  levels: 'levels',
+  segments: 'segments',
   sets: 'sets',
   reserve: 'reserve',
 });
@@ -164,7 +154,6 @@ const ListColumn = Object.freeze({
   pos: 'pos',
   status: 'status',
   segment: 'segment',
-  level: 'level',
   deckId: 'deck_id',
   deckName: 'deck_name',
   source: 'source',
@@ -175,10 +164,10 @@ const ListColumn = Object.freeze({
 const RANKING_LIST_COLUMNS = Object.freeze([
   ListColumn.rank, ListColumn.lemma, ListColumn.posCode, ListColumn.mark, ListColumn.markBy,
   ListColumn.detail, ListColumn.termId, ListColumn.english, ListColumn.pos, ListColumn.status,
-  ListColumn.level,
+  ListColumn.segment,
 ]);
 const WORD_LIST_COLUMNS = Object.freeze([
-  ListColumn.segment, ListColumn.level, ListColumn.deckId, ListColumn.deckName, ListColumn.termId, ListColumn.english,
+  ListColumn.segment, ListColumn.deckId, ListColumn.deckName, ListColumn.termId, ListColumn.english,
   ListColumn.pos, ListColumn.rank, ListColumn.source, ListColumn.status, ListColumn.setName,
   ListColumn.note,
 ]);
@@ -255,31 +244,18 @@ function readCsvRecords(filePath) {
   });
 }
 
-// ------------------------------------------------------------ level helpers
+// ------------------------------------------------------------ segment helpers
 
-function buildGeneralLevelIds() {
+function buildGeneralSegmentIds() {
   return Array.from(
-    { length: GENERAL_LEVEL_COUNT },
-    (_, levelIndex) => `${GENERAL_LEVEL_ID_PREFIX}${(levelIndex + 1) * LEVEL_WORD_COUNT}`,
+    { length: GENERAL_SEGMENT_COUNT },
+    (_, segmentIndex) => `${GENERAL_SEGMENT_ID_PREFIX}${(segmentIndex + 1) * SEGMENT_WORD_COUNT}`,
   );
 }
 
-// The segment of every general level, read off the ladder.
-function buildSegmentIdByLevelId(generalLevelIds) {
-  const segmentIdByLevelId = new Map();
-  let levelIndex = 0;
-  for (const segment of SEGMENT_LADDER) {
-    for (let levelOfSegment = 0; levelOfSegment < segment.levelCount; levelOfSegment += 1) {
-      segmentIdByLevelId.set(generalLevelIds[levelIndex], segment.id);
-      levelIndex += 1;
-    }
-  }
-  return segmentIdByLevelId;
-}
-
-function resolveWordStatus(termId, levelTermMembership) {
-  if (levelTermMembership.generalDeckIdsByTermId.has(termId)) return WordStatus.kept;
-  if (levelTermMembership.specializedDeckIdsByTermId.has(termId)) return WordStatus.shared;
+function resolveWordStatus(termId, segmentTermMembership) {
+  if (segmentTermMembership.generalDeckIdsByTermId.has(termId)) return WordStatus.kept;
+  if (segmentTermMembership.specializedDeckIdsByTermId.has(termId)) return WordStatus.shared;
   return WordStatus.added;
 }
 
@@ -327,24 +303,24 @@ function collectHandTiedRanksByTermId(handLinesByRank, termsById) {
 
 // The decks and sets made by hand: which decks list which words, and which
 // words belong to a named set. A word sits in one deck; only a Top 100 word may
-// be listed a second time, in a deck of a later level, where it is repeated.
+// be listed a second time, in a deck of a later segment, where it is repeated.
 class HandDeckLayout {
-  #generalLevelIds;
+  #generalSegmentIds;
   #deckPlacesByTermId = new Map();
   #deckOrderByDeckId = new Map();
   #setNameByTermId = new Map();
   #listedWordCount = 0;
 
-  constructor(generalLevelIds) {
-    this.#generalLevelIds = generalLevelIds;
+  constructor(generalSegmentIds) {
+    this.#generalSegmentIds = generalSegmentIds;
   }
 
-  listWordInDeck(termId, levelId, deckId, deckName) {
-    if (!this.#generalLevelIds.includes(levelId)) {
-      throw new Error(`hand layout: deck "${deckId}" names the unknown level "${levelId}"`);
+  listWordInDeck(termId, segmentId, deckId, deckName) {
+    if (!this.#generalSegmentIds.includes(segmentId)) {
+      throw new Error(`hand layout: deck "${deckId}" names the unknown segment "${segmentId}"`);
     }
     const deckPlaces = this.#deckPlacesByTermId.get(termId) || [];
-    if (deckPlaces.length > 0 && !this.#isRepeatOfFirstLevelWord(deckPlaces, levelId)) {
+    if (deckPlaces.length > 0 && !this.#isRepeatOfFirstSegmentWord(deckPlaces, segmentId)) {
       const deckIds = [...deckPlaces.map((deckPlace) => deckPlace.deckId), deckId];
       throw new Error(`hand layout: "${termId}" sits in more decks than allowed (${deckIds.join(', ')})`);
     }
@@ -352,7 +328,7 @@ class HandDeckLayout {
       this.#deckOrderByDeckId.set(deckId, this.#deckOrderByDeckId.size);
     }
     deckPlaces.push({
-      levelId,
+      segmentId,
       deckId,
       deckName,
       deckOrder: this.#deckOrderByDeckId.get(deckId),
@@ -370,9 +346,9 @@ class HandDeckLayout {
     this.#setNameByTermId.set(termId, setName);
   }
 
-  findDeckPlaceInLevel(termId, levelId) {
+  findDeckPlaceInSegment(termId, segmentId) {
     return (this.#deckPlacesByTermId.get(termId) || []).find(
-      (deckPlace) => deckPlace.levelId === levelId,
+      (deckPlace) => deckPlace.segmentId === segmentId,
     );
   }
 
@@ -399,12 +375,12 @@ class HandDeckLayout {
     return new Set([...this.#deckPlacesByTermId.keys(), ...this.#setNameByTermId.keys()]);
   }
 
-  #isRepeatOfFirstLevelWord(deckPlaces, newLevelId) {
-    const levelIdsOfWord = [...deckPlaces.map((deckPlace) => deckPlace.levelId), newLevelId];
-    const firstLevelPlaceCount = levelIdsOfWord.filter(
-      (levelId) => levelId === this.#generalLevelIds[0],
+  #isRepeatOfFirstSegmentWord(deckPlaces, newSegmentId) {
+    const segmentIdsOfWord = [...deckPlaces.map((deckPlace) => deckPlace.segmentId), newSegmentId];
+    const firstSegmentPlaceCount = segmentIdsOfWord.filter(
+      (segmentId) => segmentId === this.#generalSegmentIds[0],
     ).length;
-    return firstLevelPlaceCount === 1 && levelIdsOfWord.length <= 1 + MAX_REPEATS_PER_WORD;
+    return firstSegmentPlaceCount === 1 && segmentIdsOfWord.length <= 1 + MAX_REPEATS_PER_WORD;
   }
 }
 
@@ -414,8 +390,8 @@ function readSeedTermIds(termIdsText) {
 
 // Reads the decks seed: a deck line lists the words of one deck, a set line
 // names the words of one set.
-function parseDecksSeedFile(decksSeedPath, generalLevelIds) {
-  const handDeckLayout = new HandDeckLayout(generalLevelIds);
+function parseDecksSeedFile(decksSeedPath, generalSegmentIds) {
+  const handDeckLayout = new HandDeckLayout(generalSegmentIds);
   const seedLines = fs
     .readFileSync(decksSeedPath, 'utf8')
     .split(/\r?\n/)
@@ -432,9 +408,9 @@ function parseDecksSeedFile(decksSeedPath, generalLevelIds) {
       const [, setName, termIdsText] = fields;
       for (const termId of readSeedTermIds(termIdsText)) handDeckLayout.nameSetOfWord(termId, setName);
     } else {
-      const [levelId, deckId, deckName, termIdsText] = fields;
+      const [segmentId, deckId, deckName, termIdsText] = fields;
       for (const termId of readSeedTermIds(termIdsText)) {
-        handDeckLayout.listWordInDeck(termId, levelId, deckId, deckName);
+        handDeckLayout.listWordInDeck(termId, segmentId, deckId, deckName);
       }
     }
   }
@@ -442,11 +418,11 @@ function parseDecksSeedFile(decksSeedPath, generalLevelIds) {
 }
 
 // The hand layout kept from the present word list, in the order its rows stand there.
-function loadKeptDeckLayout(wordListPath, generalLevelIds) {
-  const handDeckLayout = new HandDeckLayout(generalLevelIds);
+function loadKeptDeckLayout(wordListPath, generalSegmentIds) {
+  const handDeckLayout = new HandDeckLayout(generalSegmentIds);
   for (const record of readCsvRecords(wordListPath)) {
     if (record.deck_id !== '') {
-      handDeckLayout.listWordInDeck(record.term_id, record.level, record.deck_id, record.deck_name);
+      handDeckLayout.listWordInDeck(record.term_id, record.segment, record.deck_id, record.deck_name);
     }
     const setName = record.set || '';
     if (setName !== '') handDeckLayout.nameSetOfWord(record.term_id, setName);
@@ -571,7 +547,7 @@ class RankingListBuilder {
       termId: term.id,
       english: this.#sources.englishEntries[term.id].text,
       pos: term.pos,
-      status: resolveWordStatus(term.id, this.#sources.levelTermMembership),
+      status: resolveWordStatus(term.id, this.#sources.segmentTermMembership),
     });
   }
 
@@ -609,7 +585,7 @@ class RankingListBuilder {
         termId: presentTerm.id,
         english: this.#sources.englishEntries[presentTerm.id].text,
         pos: presentTerm.pos,
-        status: resolveWordStatus(presentTerm.id, this.#sources.levelTermMembership),
+        status: resolveWordStatus(presentTerm.id, this.#sources.segmentTermMembership),
       });
     }
     if (this.#newCardPosByTermId.has(handLine.termId)) {
@@ -655,7 +631,7 @@ class RankingListBuilder {
         termId: presentTerm.id,
         english: this.#sources.englishEntries[presentTerm.id].text,
         pos: presentTerm.pos,
-        status: resolveWordStatus(presentTerm.id, this.#sources.levelTermMembership),
+        status: resolveWordStatus(presentTerm.id, this.#sources.segmentTermMembership),
       });
     }
     return this.#buildLine(frequencyRow, {
@@ -704,14 +680,13 @@ function indexCardLinesByTermId(rankingLines) {
 }
 
 // One entry per present general word, in the order the app lists them. Every
-// one of them stays in the levels, with or without a frequency row.
+// one of them stays in the segments, with or without a frequency row.
 function collectPresentWordEntries(sources, cardLineByTermId) {
   const presentEntries = [];
   const knownTermIds = new Set();
-  for (const level of sources.levelDeckStructure.levels) {
-    if (level.id === inventory.SPECIALIZED_LEVEL_ID) continue;
-    for (const deckId of level.deckIds) {
-      for (const termId of sources.levelDeckStructure.decksById.get(deckId).termIds) {
+  for (const segment of sources.segmentDeckStructure.segments) {
+    for (const deckId of segment.deckIds) {
+      for (const termId of sources.segmentDeckStructure.decksById.get(deckId).termIds) {
         if (knownTermIds.has(termId)) continue;
         knownTermIds.add(termId);
         const cardLine = cardLineByTermId.get(termId);
@@ -720,7 +695,7 @@ function collectPresentWordEntries(sources, cardLineByTermId) {
           english: sources.englishEntries[termId].text,
           pos: sources.termsById.get(termId).pos,
           rank: cardLine === undefined ? '' : cardLine.rank,
-          source: level.id,
+          source: segment.id,
           status: WordStatus.kept,
           note: cardLine === undefined ? '' : cardLine.detail,
         });
@@ -779,7 +754,7 @@ function resolveTextAndPosOfAddition(additionRecord, sources, cardLine) {
 
 // One entry per row of the additions list, entering or waiting.
 function buildAdditionEntries(additionRecords, sources, cardLineByTermId) {
-  const presentGeneralTermIds = sources.levelTermMembership.generalDeckIdsByTermId;
+  const presentGeneralTermIds = sources.segmentTermMembership.generalDeckIdsByTermId;
   return additionRecords.map((additionRecord) => {
     if (presentGeneralTermIds.has(additionRecord.termId)) {
       throw new Error(`additions: "${additionRecord.termId}" is a present general word`);
@@ -792,7 +767,7 @@ function buildAdditionEntries(additionRecords, sources, cardLineByTermId) {
       pos: textAndPos.pos,
       rank: additionRecord.rank === null ? '' : additionRecord.rank,
       source: additionRecord.source,
-      status: resolveWordStatus(additionRecord.termId, sources.levelTermMembership),
+      status: resolveWordStatus(additionRecord.termId, sources.segmentTermMembership),
       note: additionRecord.note,
       decision: additionRecord.decision,
     };
@@ -801,53 +776,53 @@ function buildAdditionEntries(additionRecords, sources, cardLineByTermId) {
 
 // ------------------------------------------------------------------ placement
 
-// Counts the seats still free in each general level.
-class LevelSeats {
-  #freeSeatCountByLevelId;
+// Counts the seats still free in each general segment.
+class SegmentSeats {
+  #freeSeatCountBySegmentId;
 
-  constructor(generalLevelIds) {
-    this.#freeSeatCountByLevelId = new Map(
-      generalLevelIds.map((levelId) => [levelId, LEVEL_WORD_COUNT]),
+  constructor(generalSegmentIds) {
+    this.#freeSeatCountBySegmentId = new Map(
+      generalSegmentIds.map((segmentId) => [segmentId, SEGMENT_WORD_COUNT]),
     );
   }
 
-  hasFreeSeatInLevel(levelId) {
-    return this.#freeSeatCountByLevelId.get(levelId) > 0;
+  hasFreeSeatInSegment(segmentId) {
+    return this.#freeSeatCountBySegmentId.get(segmentId) > 0;
   }
 
-  takeSeatInLevel(levelId, termId) {
-    if (!this.hasFreeSeatInLevel(levelId)) {
+  takeSeatInSegment(segmentId, termId) {
+    if (!this.hasFreeSeatInSegment(segmentId)) {
       throw new Error(
-        `level ${levelId}: no seat is left for "${termId}"; its decks list more than ${LEVEL_WORD_COUNT} cards`,
+        `segment ${segmentId}: no seat is left for "${termId}"; its decks list more than ${SEGMENT_WORD_COUNT} cards`,
       );
     }
-    this.#freeSeatCountByLevelId.set(levelId, this.#freeSeatCountByLevelId.get(levelId) - 1);
+    this.#freeSeatCountBySegmentId.set(segmentId, this.#freeSeatCountBySegmentId.get(segmentId) - 1);
   }
 }
 
 // The deck a word sits in and, for a Top 100 word listed a second time, the
 // deck that repeats it.
-function splitDeckPlacesOfWord(termId, handDeckLayout, firstLevelId) {
+function splitDeckPlacesOfWord(termId, handDeckLayout, firstSegmentId) {
   const deckPlaces = handDeckLayout.findDeckPlacesOfWord(termId);
   if (deckPlaces.length <= 1) return { homeDeckPlace: deckPlaces[0], repeatDeckPlace: undefined };
   return {
-    homeDeckPlace: deckPlaces.find((deckPlace) => deckPlace.levelId === firstLevelId),
-    repeatDeckPlace: deckPlaces.find((deckPlace) => deckPlace.levelId !== firstLevelId),
+    homeDeckPlace: deckPlaces.find((deckPlace) => deckPlace.segmentId === firstSegmentId),
+    repeatDeckPlace: deckPlaces.find((deckPlace) => deckPlace.segmentId !== firstSegmentId),
   };
 }
 
-// The words no deck lists yet fill the seats the decks leave, level after level, in source order.
-function fillFreeSeatsInSourceOrder(unlistedEntries, generalLevelIds, levelSeats, levelIdByTermId) {
-  let levelIndex = 0;
+// The words no deck lists yet fill the seats the decks leave, segment after segment, in source order.
+function fillFreeSeatsInSourceOrder(unlistedEntries, generalSegmentIds, segmentSeats, segmentIdByTermId) {
+  let segmentIndex = 0;
   for (const entry of unlistedEntries) {
-    while (levelIndex < generalLevelIds.length && !levelSeats.hasFreeSeatInLevel(generalLevelIds[levelIndex])) {
-      levelIndex += 1;
+    while (segmentIndex < generalSegmentIds.length && !segmentSeats.hasFreeSeatInSegment(generalSegmentIds[segmentIndex])) {
+      segmentIndex += 1;
     }
-    if (levelIndex === generalLevelIds.length) {
-      throw new Error(`no level has a seat left for "${entry.termId}"`);
+    if (segmentIndex === generalSegmentIds.length) {
+      throw new Error(`no segment has a seat left for "${entry.termId}"`);
     }
-    levelSeats.takeSeatInLevel(generalLevelIds[levelIndex], entry.termId);
-    levelIdByTermId.set(entry.termId, generalLevelIds[levelIndex]);
+    segmentSeats.takeSeatInSegment(generalSegmentIds[segmentIndex], entry.termId);
+    segmentIdByTermId.set(entry.termId, generalSegmentIds[segmentIndex]);
   }
 }
 
@@ -863,43 +838,43 @@ function rejectLayoutIdsOutsideTheList(placedEntries, handDeckLayout) {
   }
 }
 
-// Gives every word of the list its level: a word listed in a deck sits in that
-// deck's level, and a word no deck lists fills a free seat. A Top 100 word
+// Gives every word of the list its segment: a word listed in a deck sits in that
+// deck's segment, and a word no deck lists fills a free seat. A Top 100 word
 // listed a second time, inside a set, is repeated in that deck. Returns the
-// level of every word and the deck places of the repeats.
-function placeWordsInLevels(placedEntries, handDeckLayout, generalLevelIds) {
+// segment of every word and the deck places of the repeats.
+function placeWordsInSegments(placedEntries, handDeckLayout, generalSegmentIds) {
   rejectLayoutIdsOutsideTheList(placedEntries, handDeckLayout);
-  const firstLevelId = generalLevelIds[0];
-  const levelSeats = new LevelSeats(generalLevelIds);
-  const levelIdByTermId = new Map();
+  const firstSegmentId = generalSegmentIds[0];
+  const segmentSeats = new SegmentSeats(generalSegmentIds);
+  const segmentIdByTermId = new Map();
   const repeatDeckPlaceByTermId = new Map();
   const unlistedEntries = [];
   for (const entry of placedEntries) {
     const { homeDeckPlace, repeatDeckPlace } = splitDeckPlacesOfWord(
       entry.termId,
       handDeckLayout,
-      firstLevelId,
+      firstSegmentId,
     );
     if (homeDeckPlace === undefined) {
       unlistedEntries.push(entry);
       continue;
     }
-    levelSeats.takeSeatInLevel(homeDeckPlace.levelId, entry.termId);
-    levelIdByTermId.set(entry.termId, homeDeckPlace.levelId);
+    segmentSeats.takeSeatInSegment(homeDeckPlace.segmentId, entry.termId);
+    segmentIdByTermId.set(entry.termId, homeDeckPlace.segmentId);
     if (repeatDeckPlace === undefined) continue;
     if (handDeckLayout.findSetNameOfWord(entry.termId) === '') {
       throw new Error(
         `hand layout: "${entry.termId}" is repeated in "${repeatDeckPlace.deckId}" without belonging to a set`,
       );
     }
-    levelSeats.takeSeatInLevel(repeatDeckPlace.levelId, entry.termId);
+    segmentSeats.takeSeatInSegment(repeatDeckPlace.segmentId, entry.termId);
     repeatDeckPlaceByTermId.set(entry.termId, repeatDeckPlace);
   }
-  fillFreeSeatsInSourceOrder(unlistedEntries, generalLevelIds, levelSeats, levelIdByTermId);
-  return { levelIdByTermId, repeatDeckPlaceByTermId };
+  fillFreeSeatsInSourceOrder(unlistedEntries, generalSegmentIds, segmentSeats, segmentIdByTermId);
+  return { segmentIdByTermId, repeatDeckPlaceByTermId };
 }
 
-function toRankingListRecord(line, levelIdByTermId) {
+function toRankingListRecord(line, segmentIdByTermId) {
   return {
     rank: line.rank,
     lemma: line.lemma,
@@ -911,25 +886,23 @@ function toRankingListRecord(line, levelIdByTermId) {
     english: line.english,
     pos: line.pos,
     status: line.status,
-    level: line.mark === RowMark.card ? levelIdByTermId.get(line.termId) || '' : '',
+    segment: line.mark === RowMark.card ? segmentIdByTermId.get(line.termId) || '' : '',
   };
 }
 
 // ------------------------------------------------------------------ word list
 
-// One row per card: every word in its level, and every repeated Top 100 word a
+// One row per card: every word in its segment, and every repeated Top 100 word a
 // second time in the deck of its set. The set name stands on the rows of the
-// later levels only. The rows of a deck keep the order the deck lists them.
-function buildWordListRecords(placedEntries, placement, handDeckLayout, generalLevelIds) {
-  const firstLevelId = generalLevelIds[0];
-  const segmentIdByLevelId = buildSegmentIdByLevelId(generalLevelIds);
+// later segments only. The rows of a deck keep the order the deck lists them.
+function buildWordListRecords(placedEntries, placement, handDeckLayout, generalSegmentIds) {
+  const firstSegmentId = generalSegmentIds[0];
   const records = [];
   placedEntries.forEach((entry, sourceOrder) => {
-    const buildRecordInLevel = (levelId, status, note) => {
-      const deckPlace = handDeckLayout.findDeckPlaceInLevel(entry.termId, levelId);
+    const buildRecordInSegment = (segmentId, status, note) => {
+      const deckPlace = handDeckLayout.findDeckPlaceInSegment(entry.termId, segmentId);
       return {
-        segment: segmentIdByLevelId.get(levelId),
-        level: levelId,
+        segment: segmentId,
         deck_id: deckPlace === undefined ? '' : deckPlace.deckId,
         deck_name: deckPlace === undefined ? '' : deckPlace.deckName,
         term_id: entry.termId,
@@ -938,21 +911,21 @@ function buildWordListRecords(placedEntries, placement, handDeckLayout, generalL
         rank: entry.rank,
         source: entry.source,
         status,
-        set: levelId === firstLevelId ? '' : handDeckLayout.findSetNameOfWord(entry.termId),
+        set: segmentId === firstSegmentId ? '' : handDeckLayout.findSetNameOfWord(entry.termId),
         note,
         deckOrder: deckPlace === undefined ? Number.MAX_SAFE_INTEGER : deckPlace.deckOrder,
         wordOrder: deckPlace === undefined ? sourceOrder : deckPlace.wordOrder,
       };
     };
-    records.push(buildRecordInLevel(placement.levelIdByTermId.get(entry.termId), entry.status, entry.note));
+    records.push(buildRecordInSegment(placement.segmentIdByTermId.get(entry.termId), entry.status, entry.note));
     const repeatDeckPlace = placement.repeatDeckPlaceByTermId.get(entry.termId);
     if (repeatDeckPlace !== undefined) {
-      records.push(buildRecordInLevel(repeatDeckPlace.levelId, WordStatus.repeated, ''));
+      records.push(buildRecordInSegment(repeatDeckPlace.segmentId, WordStatus.repeated, ''));
     }
   });
   return records.sort(
     (first, second) =>
-      generalLevelIds.indexOf(first.level) - generalLevelIds.indexOf(second.level) ||
+      generalSegmentIds.indexOf(first.segment) - generalSegmentIds.indexOf(second.segment) ||
       first.deckOrder - second.deckOrder ||
       first.wordOrder - second.wordOrder,
   );
@@ -964,9 +937,9 @@ function isEnteringAddition(additionEntry) {
   return additionEntry.decision === AdditionDecision.enter;
 }
 
-function resolveReasonOfWordOutsideList(termId, waitingEntryByTermId, levelTermMembership) {
+function resolveReasonOfWordOutsideList(termId, waitingEntryByTermId, segmentTermMembership) {
   if (waitingEntryByTermId.has(termId)) return OutsideReason.waiting;
-  if (levelTermMembership.specializedDeckIdsByTermId.has(termId)) return OutsideReason.specializedOnly;
+  if (segmentTermMembership.specializedDeckIdsByTermId.has(termId)) return OutsideReason.specializedOnly;
   return OutsideReason.inNeitherSource;
 }
 
@@ -1017,7 +990,7 @@ function buildOutsideListing(rankingLines, additionEntries, placement, sources) 
       continue;
     }
     metTermIds.add(termId);
-    if (placement.levelIdByTermId.has(termId)) {
+    if (placement.segmentIdByTermId.has(termId)) {
       rowAccount.listedWordCount += 1;
       continue;
     }
@@ -1028,7 +1001,7 @@ function buildOutsideListing(rankingLines, additionEntries, placement, sources) 
         termId,
         english: cardLine === undefined ? '' : cardLine.english,
         pos: cardLine === undefined ? '' : cardLine.pos,
-        reason: resolveReasonOfWordOutsideList(termId, waitingEntryByTermId, sources.levelTermMembership),
+        reason: resolveReasonOfWordOutsideList(termId, waitingEntryByTermId, sources.segmentTermMembership),
         note: waitingEntry === undefined ? '' : waitingEntry.note,
       }),
     );
@@ -1069,13 +1042,6 @@ function printAdditionCountsBySource(additionEntries) {
   printCompactItems(sourceLabels);
 }
 
-function printLadderOfSegments(generalLevelIds) {
-  const segmentLabels = SEGMENT_LADDER.map((segment) => `${segment.id} ${segment.levelCount}`);
-  console.log(
-    `levels: ${generalLevelIds.length} in ${SEGMENT_LADDER.length} segments (${segmentLabels.join(', ')})`,
-  );
-}
-
 // The rows down to the rank limit, split into the three kinds they were sorted
 // into, and the lines of the outside list counted by reason.
 function printOutsideListAccount(outsideListing) {
@@ -1102,7 +1068,7 @@ function printOutsideListAccount(outsideListing) {
 function printJoinSummary(joinResult) {
   const { rankingLines, presentEntries, additionEntries, wordListRecords, placement } = joinResult;
   const placedPresentCount = presentEntries.filter((entry) =>
-    placement.levelIdByTermId.has(entry.termId),
+    placement.segmentIdByTermId.has(entry.termId),
   ).length;
   const enteringCount = additionEntries.filter(isEnteringAddition).length;
   const statusLabels = [...countItemsByKey(wordListRecords, (record) => record.status)].map(
@@ -1117,7 +1083,7 @@ function printJoinSummary(joinResult) {
   );
 
   console.log(`frequency rows read: ${joinResult.sources.frequencyRows.length}`);
-  printLadderOfSegments(joinResult.generalLevelIds);
+  console.log(`segments: ${joinResult.generalSegmentIds.length}`);
   console.log(`present general words placed: ${placedPresentCount} of ${presentEntries.length}`);
   console.log(
     `additions: ${additionEntries.length} rows, ${enteringCount} enter, ` +
@@ -1136,16 +1102,16 @@ function printJoinSummary(joinResult) {
   }
 }
 
-// Every level deck by deck, the words in the order their deck lists them; a
+// Every segment deck by deck, the words in the order their deck lists them; a
 // repeated Top 100 word carries a star.
-function printLevelsSection(joinResult) {
+function printSegmentsSection(joinResult) {
   const REPEAT_LABEL_PREFIX = '*';
-  for (const levelId of joinResult.generalLevelIds) {
-    const levelRecords = joinResult.wordListRecords.filter((record) => record.level === levelId);
-    console.log(`== ${levelId} (${levelRecords.length})`);
-    const deckIds = [...new Set(levelRecords.map((record) => record.deck_id))];
+  for (const segmentId of joinResult.generalSegmentIds) {
+    const segmentRecords = joinResult.wordListRecords.filter((record) => record.segment === segmentId);
+    console.log(`== ${segmentId} (${segmentRecords.length})`);
+    const deckIds = [...new Set(segmentRecords.map((record) => record.deck_id))];
     for (const deckId of deckIds) {
-      const deckRecords = levelRecords.filter((record) => record.deck_id === deckId);
+      const deckRecords = segmentRecords.filter((record) => record.deck_id === deckId);
       const deckLabel = deckId === '' ? 'no deck' : `${deckId} "${deckRecords[0].deck_name}"`;
       console.log(`-- ${deckLabel} (${deckRecords.length})`);
       printCompactItems(
@@ -1160,15 +1126,15 @@ function printLevelsSection(joinResult) {
 // The deck a set gathers a word into: the deck that repeats a Top 100 word,
 // the word's own deck otherwise. A Top 100 word that is not repeated has none.
 function findSetDeckPlaceOfWord(termId, joinResult) {
-  const { placement, handDeckLayout, generalLevelIds } = joinResult;
+  const { placement, handDeckLayout, generalSegmentIds } = joinResult;
   const repeatDeckPlace = placement.repeatDeckPlaceByTermId.get(termId);
   if (repeatDeckPlace !== undefined) return repeatDeckPlace;
-  const levelId = placement.levelIdByTermId.get(termId);
-  return levelId === generalLevelIds[0] ? undefined : handDeckLayout.findDeckPlaceInLevel(termId, levelId);
+  const segmentId = placement.segmentIdByTermId.get(termId);
+  return segmentId === generalSegmentIds[0] ? undefined : handDeckLayout.findDeckPlaceInSegment(termId, segmentId);
 }
 
 // Every set with its deck and its words. A set is whole when all its words
-// sit in one deck of a later level.
+// sit in one deck of a later segment.
 function printSetsSection(joinResult) {
   const { placement, handDeckLayout } = joinResult;
   const termIdsBySetName = handDeckLayout.collectTermIdsBySetName();
@@ -1182,7 +1148,7 @@ function printSetsSection(joinResult) {
         hasMemberOutsideSetDeck = true;
         return `${termId}[${SET_MEMBER_LABEL_OUTSIDE_SET_DECK}]`;
       }
-      deckLabels.add(`${deckPlace.levelId}/${deckPlace.deckId}`);
+      deckLabels.add(`${deckPlace.segmentId}/${deckPlace.deckId}`);
       return placement.repeatDeckPlaceByTermId.has(termId) ? `${termId}[${WordStatus.repeated}]` : termId;
     });
     const isWholeSet = deckLabels.size === 1 && !hasMemberOutsideSetDeck;
@@ -1208,7 +1174,7 @@ function printReserveSection(joinResult) {
 }
 
 const SECTION_PRINTER_BY_NAME = Object.freeze({
-  [PrintSection.levels]: printLevelsSection,
+  [PrintSection.segments]: printSegmentsSection,
   [PrintSection.sets]: printSetsSection,
   [PrintSection.reserve]: printReserveSection,
 });
@@ -1251,14 +1217,14 @@ function parseCommandLineOptions(argumentList) {
   return options;
 }
 
-// The app's words, levels and decks come from the earlier app; the frequency
+// The app's words, segments and decks come from the earlier app; the frequency
 // file comes from the live data.
 function loadJoinSources(dataDirectory, earlierAppDirectory) {
-  const levelDeckStructure = inventory.loadLevelDeckStructure(earlierAppDirectory);
+  const segmentDeckStructure = inventory.loadSegmentDeckStructure(earlierAppDirectory);
   return {
     termsById: inventory.loadDictionaryTermsById(earlierAppDirectory),
-    levelDeckStructure,
-    levelTermMembership: inventory.collectLevelTermMembership(levelDeckStructure),
+    segmentDeckStructure,
+    segmentTermMembership: inventory.collectSegmentTermMembership(segmentDeckStructure),
     frequencyRows: inventory.loadFrequencyRowsInRankOrder(dataDirectory),
     englishEntries: inventory.loadTranslationEntriesByLanguage(earlierAppDirectory).get(ENGLISH_LANGUAGE_CODE),
   };
@@ -1268,7 +1234,7 @@ function refreshReviewLists(options) {
   const rankingListPath = path.join(options.listsDirectory, RANKING_LIST_FILE_NAME);
   const wordListPath = path.join(options.listsDirectory, WORD_LIST_FILE_NAME);
   const additionsListPath = path.join(options.listsDirectory, ADDITIONS_LIST_FILE_NAME);
-  const generalLevelIds = buildGeneralLevelIds();
+  const generalSegmentIds = buildGeneralSegmentIds();
   const sources = loadJoinSources(options.dataDirectory, options.earlierAppDirectory);
 
   const handLinesByRank = loadHandMarkLinesByRank(rankingListPath, options.marksSeedPath);
@@ -1282,15 +1248,15 @@ function refreshReviewLists(options) {
   );
   const placedEntries = [...presentEntries, ...additionEntries.filter(isEnteringAddition)];
   const handDeckLayout = options.decksSeedPath
-    ? parseDecksSeedFile(options.decksSeedPath, generalLevelIds)
-    : loadKeptDeckLayout(wordListPath, generalLevelIds);
-  const placement = placeWordsInLevels(placedEntries, handDeckLayout, generalLevelIds);
-  const wordListRecords = buildWordListRecords(placedEntries, placement, handDeckLayout, generalLevelIds);
+    ? parseDecksSeedFile(options.decksSeedPath, generalSegmentIds)
+    : loadKeptDeckLayout(wordListPath, generalSegmentIds);
+  const placement = placeWordsInSegments(placedEntries, handDeckLayout, generalSegmentIds);
+  const wordListRecords = buildWordListRecords(placedEntries, placement, handDeckLayout, generalSegmentIds);
 
   writeCsvRecords(
     rankingListPath,
     RANKING_LIST_COLUMNS,
-    rankingLines.map((line) => toRankingListRecord(line, placement.levelIdByTermId)),
+    rankingLines.map((line) => toRankingListRecord(line, placement.segmentIdByTermId)),
   );
   writeCsvRecords(wordListPath, WORD_LIST_COLUMNS, wordListRecords);
   const outsideListing = buildOutsideListing(rankingLines, additionEntries, placement, sources);
@@ -1309,7 +1275,7 @@ function refreshReviewLists(options) {
     outsideListing,
     placement,
     handDeckLayout,
-    generalLevelIds,
+    generalSegmentIds,
   };
   printJoinSummary(joinResult);
   printRequestedSection(options.printSection, joinResult);
@@ -1323,7 +1289,7 @@ module.exports = {
   RANKING_LIST_FILE_NAME,
   WORD_LIST_FILE_NAME,
   ADDITIONS_LIST_FILE_NAME,
-  LEVEL_WORD_COUNT,
+  SEGMENT_WORD_COUNT,
   MAX_REPEATS_PER_WORD,
   DEFAULT_LISTS_DIRECTORY,
   DEFAULT_EARLIER_APP_DIRECTORY,
@@ -1334,7 +1300,7 @@ module.exports = {
   RowMark,
   WordStatus,
   AdditionDecision,
-  buildGeneralLevelIds,
+  buildGeneralSegmentIds,
   readCsvRecords,
   loadAdditionRecords,
 };

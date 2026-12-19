@@ -149,7 +149,6 @@
   "vocab_decksCount": "{count, plural, one{{count} mazzo} other{{count} mazzi}}",
   "vocab_segmentTermsDone": "Termini {done}/{total}",
   "vocab_segmentDecksDone": "Mazzi {done}/{total}",
-  "vocab_segmentLevelsDone": "Livelli {done}/{total}",
   "vocab_studiedLabel": "Studiato:",
   "vocab_masteryLabel": "Padronanza:",
   "vocab_nextStarIn": "prossima stella tra {percent}%",

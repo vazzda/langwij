@@ -18,28 +18,28 @@ Not at use time. Not generic. At STARTUP.
 ```
 assets/data/dictionary.json
   └─ terms[term_id].pos — must be one of: verb, noun, adjective, other
-       ├─ term IDs referenced by: levels.json → decks[*].terms[*]
+       ├─ term IDs referenced by: segments.json → decks[*].terms[*]
        └─ term IDs referenced by: translations/*.json → top-level keys
 
-assets/data/levels.json
-  ├─ groups[*].id — unique group IDs
-  │    ├─ referenced by: levels.json → levels[*].groups[*]
-  │    └─ referenced by: translations/*.json → meta.groups[key]
-  └─ levels[*].id — unique level IDs
+assets/data/segments.json
+  ├─ decks[*].id — unique deck IDs
+  │    ├─ referenced by: segments.json → segments[*].decks[*], specializedSegment.decks[*]
+  │    └─ referenced by: translations/*.json → meta.decks[key]
+  └─ segments[*].id, specializedSegment.id — unique segment IDs
        ├─ referenced by: plan.json → courses[*].free[*]
-       └─ referenced by: translations/*.json → meta.levels[key]
+       └─ referenced by: translations/*.json → meta.segments[key]
 
 assets/data/translations/{code}.json (en, sr, ru, ...)
   ├─ top-level keys → must exist in dictionary.json terms
-  ├─ meta.levels[key] → key must exist in levels.json levels
-  └─ meta.groups[key] → key must exist in levels.json groups
+  ├─ meta.segments[key] → key must exist in segments.json segments
+  └─ meta.decks[key] → key must exist in segments.json decks
 
 assets/data/plan.json
   ├─ languages[*].code → must have matching assets/data/translations/{code}.json
   ├─ languages[*].labelKey → ARB key (lang_english, lang_serbian, lang_russian, ...)
   ├─ public_languages[*] → must exist in languages[*].code
   ├─ ui_languages[*] → must exist in languages[*].code
-  └─ courses[*].free[*] → must exist in levels.json levels[*].id
+  └─ courses[*].free[*] → must exist in segments.json segments[*].id
 ```
 
 ---
@@ -281,20 +281,20 @@ dictionary.json: term "eat_vrb" missing required field "pos"
 dictionary.json: term "buy" has invalid pos "vreb". Allowed: verb, noun, adjective, other
 ```
 
-#### levels.json validation
-- `groups` key exists and is a List
+#### segments.json validation
+- `decks` key exists and is a List
 - Each deck: `id` (string, non-duplicate), `terms` (list) — every ID must exist in termIds
-- `levels` key exists and is a List
-- Each level: `id` (string, non-duplicate), `groups` (list) — every ID must exist in groupIds
-- Outputs: `Set<String> deckIds`, `Set<String> levelIds`
+- `segments` key exists and is a List; `specializedSegment` key exists and is an object
+- Each segment: `id` (string, non-duplicate), `decks` (list) — every ID must exist in deckIds
+- Outputs: `Set<String> deckIds`, `Set<String> segmentIds`
 
 Error format examples:
 ```
-levels.json: missing required key "decks"
-levels.json: decks[3] missing required field "id"
-levels.json: duplicate deck id "daily_routines"
-levels.json: deck "daily_routines".terms[2] = "wak_up" does not exist in dictionary.json
-levels.json: level "foundation".decks[1] = "dailly_life" does not exist in decks
+segments.json: missing required key "decks"
+segments.json: decks[3] missing required field "id"
+segments.json: duplicate deck id "daily_routines"
+segments.json: deck "daily_routines".terms[2] = "wak_up" does not exist in dictionary.json
+segments.json: segment "top100".decks[1] = "dailly_life" does not exist in decks
 ```
 
 #### plan.json validation
@@ -303,7 +303,7 @@ levels.json: level "foundation".decks[1] = "dailly_life" does not exist in decks
 - `public_languages` exists — every code must be in declared language codes
 - `ui_languages` exists — every code must be in declared language codes
 - `courses` key exists and is a Map
-- Each course: `free` key exists and is a List — every level ID must exist in levelIds
+- Each course: `free` key exists and is a List — every segment ID must exist in segmentIds
 - NOTE: language code → translation file check happens in StartupValidator (file load step),
   not here. ConfigValidator only works with already-loaded maps.
 
@@ -314,7 +314,7 @@ plan.json: languages[2] missing required field "code"
 plan.json: public_languages[1] = "de" not declared in languages
 plan.json: ui_languages[0] = "fr" not declared in languages
 plan.json: courses."sr→en" missing required key "free"
-plan.json: courses."sr→en".free[0] = "surrvival" does not exist in levels.json
+plan.json: courses."sr→en".free[0] = "topp100" does not exist in segments.json
 ```
 
 #### Translation file validation (per language code)
@@ -323,8 +323,8 @@ plan.json: courses."sr→en".free[0] = "surrvival" does not exist in levels.json
   - Has `imperfective` or `perfective` → AspectPairEntry: both required
   - Has `m`, `f`, or `n` → AdjectiveEntry: all three required
   - Otherwise → SimpleEntry: `text` required
-- `meta.levels[key]`: key must exist in levelIds, entry must have `name` field
-- `meta.groups[key]`: key must exist in groupIds, entry must have `name` field
+- `meta.segments[key]`: key must exist in segmentIds, entry must have `name` field
+- `meta.decks[key]`: key must exist in deckIds, entry must have `name` field
 
 Error format examples:
 ```
@@ -333,8 +333,8 @@ translations/sr.json: "jesti" has "imperfective" but missing "perfective"
 translations/sr.json: "perective" key is unknown — did you mean "perfective"? (optional nice-to-have)
 translations/sr.json: "lep" (adjective) missing required field "f"
 translations/sr.json: "hello" (simple) missing required field "text"
-translations/sr.json: meta.levels["surrvival"] does not exist in levels.json
-translations/sr.json: meta.groups["daily_routins"] missing required field "name"
+translations/sr.json: meta.segments["topp100"] does not exist in segments.json
+translations/sr.json: meta.decks["daily_routins"] missing required field "name"
 ```
 
 ### StartupValidator
@@ -346,10 +346,10 @@ Execution order:
 2. Fail-fast: extract `languages[]` array — throw `ConfigValidationError` if missing
 3. Extract language codes from `languages[*].code`
 4. Load `assets/data/dictionary.json`
-5. Load `assets/data/levels.json`
+5. Load `assets/data/segments.json`
 6. For each language code: load `assets/data/translations/{code}.json`
    - If file not found: throw `ConfigValidationError('plan.json declares language "$code" but assets/data/translations/$code.json was not found')`
-7. Call `ConfigValidator.validateAll(planData, dictData, levelsData, translationsByCode)`
+7. Call `ConfigValidator.validateAll(planData, dictData, segmentsData, translationsByCode)`
 
 ### main.dart wiring
 
@@ -371,12 +371,12 @@ App never reaches any navigator or screen. Never silently broken.
 | Typo | Error shown |
 |------|-------------|
 | `"rus"` instead of `"ru"` in plan.json languages | `plan.json declares language "rus" but assets/data/translations/rus.json was not found` |
-| `"surrvival"` in plan.json courses.free | `plan.json: courses."sr→en".free[0] = "surrvival" does not exist in levels.json` |
+| `"topp100"` in plan.json courses.free | `plan.json: courses."sr→en".free[0] = "topp100" does not exist in segments.json` |
 | `"eat_vrb"` as key in sr.json | `translations/sr.json: key "eat_vrb" does not exist in dictionary.json` |
 | `"perective"` instead of `"perfective"` in sr.json | `translations/sr.json: "jesti" has "imperfective" but missing "perfective"` |
 | Missing `pos` in dictionary.json | `dictionary.json: term "buy" missing required field "pos"` |
 | `"vreb"` as pos value | `dictionary.json: term "buy" has invalid pos "vreb". Allowed: verb, noun, adjective, other` |
-| Level ID typo in meta | `translations/sr.json: meta.levels["surrvival"] does not exist in levels.json` |
+| Segment ID typo in meta | `translations/sr.json: meta.segments["topp100"] does not exist in segments.json` |
 
 ---
 

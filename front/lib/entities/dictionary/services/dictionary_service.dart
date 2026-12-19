@@ -4,8 +4,8 @@ import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/dev_section/dev_section.dart';
 import '../model/dictionary.dart';
 import '../model/language_pack.dart';
-import '../model/level_tier.dart';
 import '../model/plan_note.dart';
+import '../model/vocabulary_deck_segment_tier.dart';
 import 'dictionary_internal_service.dart';
 
 class DictionaryService {
@@ -66,13 +66,19 @@ class DictionaryService {
     return repo.loadPacks(entriesToLoad, publicCodes);
   });
 
-  static final levelTiers = FutureProvider<Map<String, LevelTier>>((ref) async {
+  /// The tier of every vocabulary deck segment, the Specialized one among
+  /// them, in the course of the chosen languages, by the segment's id.
+  static final vocabularyDeckSegmentTiers =
+      FutureProvider<Map<String, VocabularyDeckSegmentTier>>((ref) async {
     final repo = ref.watch(DictionaryInternalService.planRepository);
     final langSettings = await ref.watch(ConfigService.languageSettings.future);
     final dict = await ref.watch(dictionary.future);
     final courseId = '${langSettings.targetLang}→${langSettings.nativeLang}';
-    final levelIds = dict.levels.map((l) => l.id).toList();
-    return repo.getTiers(courseId, levelIds);
+    final segmentIds = [
+      for (final segment in dict.vocabularyDeckSegments) segment.id,
+      dict.specializedDeckSegment.id,
+    ];
+    return repo.getTiers(courseId, segmentIds);
   });
 
   /// The ids of the terms whose words the card of a chosen language shows,

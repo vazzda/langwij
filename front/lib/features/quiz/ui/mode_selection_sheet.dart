@@ -188,8 +188,7 @@ Future<int?> showLangwijQuestionCountSheet(
   );
 }
 
-/// The title of the section of modes, in the font and colour of a level
-/// name in the vocabulary list.
+/// The title of the section of modes.
 class _ModeSectionTitle extends StatelessWidget {
   const _ModeSectionTitle({required this.text});
 

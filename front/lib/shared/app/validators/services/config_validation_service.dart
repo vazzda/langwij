@@ -6,17 +6,17 @@ import '../model/core_validation_ids.dart';
 class ConfigValidationService {
   static const _allowedPos = {'verb', 'noun', 'adjective', 'adverb', 'pronoun', 'conjunction', 'preposition', 'numeral', 'phrase', 'interrogative'};
 
-  static const String _levelsMetaBlockKey = 'levels';
   static const String _decksMetaBlockKey = 'decks';
   static const String _segmentsMetaBlockKey = 'segments';
 
   static CoreValidationIds validateCore({
     required Map<String, dynamic> planData,
     required Map<String, dynamic> dictionaryData,
-    required Map<String, dynamic> levelsData,
+    required Map<String, dynamic> segmentsData,
   }) {
-    final coreIds = _validateDictionaryAndLevels(dictionaryData, levelsData);
-    _validatePlanStructure(planData, coreIds.levelIds, coreIds.termIds);
+    final coreIds =
+        _validateDictionaryAndSegments(dictionaryData, segmentsData);
+    _validatePlanStructure(planData, coreIds.segmentIds, coreIds.termIds);
     return coreIds;
   }
 
@@ -41,14 +41,15 @@ class ConfigValidationService {
   static void validateAll({
     required Map<String, dynamic> planData,
     required Map<String, dynamic> dictionaryData,
-    required Map<String, dynamic> levelsData,
+    required Map<String, dynamic> segmentsData,
     required Map<String, dynamic> formSchemesData,
     required Map<String, Map<String, dynamic>> translationsByCode,
   }) {
-    final coreIds = _validateDictionaryAndLevels(dictionaryData, levelsData);
+    final coreIds =
+        _validateDictionaryAndSegments(dictionaryData, segmentsData);
     _validatePlanFull(
       planData,
-      coreIds.levelIds,
+      coreIds.segmentIds,
       coreIds.termIds,
       translationsByCode.keys.toSet(),
     );
@@ -64,20 +65,18 @@ class ConfigValidationService {
     }
   }
 
-  static CoreValidationIds _validateDictionaryAndLevels(
+  static CoreValidationIds _validateDictionaryAndSegments(
     Map<String, dynamic> dictionaryData,
-    Map<String, dynamic> levelsData,
+    Map<String, dynamic> segmentsData,
   ) {
     final posByTermId = _validateDictionary(dictionaryData);
     final termIds = posByTermId.keys.toSet();
-    final deckIds = _validateDecks(levelsData, termIds);
-    final levelIds = _validateLevelsList(levelsData, deckIds);
-    final segmentIds = _validateSegmentsList(levelsData, levelIds);
+    final deckIds = _validateDecks(segmentsData, termIds);
+    final segmentIds = _validateSegments(segmentsData, deckIds);
     return CoreValidationIds(
       termIds: termIds,
       posByTermId: posByTermId,
       deckIds: deckIds,
-      levelIds: levelIds,
       segmentIds: segmentIds,
     );
   }
@@ -129,49 +128,49 @@ class ConfigValidationService {
   ) {
     final decksRaw = data['decks'];
     if (decksRaw == null) {
-      throw const ConfigValidationError('levels.json: missing required key "decks"');
+      throw const ConfigValidationError('segments.json:missing required key "decks"');
     }
     if (decksRaw is! List<dynamic>) {
-      throw const ConfigValidationError('levels.json: "decks" must be an array');
+      throw const ConfigValidationError('segments.json:"decks" must be an array');
     }
 
     final deckIds = <String>{};
     for (int i = 0; i < decksRaw.length; i++) {
       final deck = decksRaw[i];
       if (deck is! Map<String, dynamic>) {
-        throw ConfigValidationError('levels.json: decks[$i] must be an object');
+        throw ConfigValidationError('segments.json:decks[$i] must be an object');
       }
       final id = deck['id'];
       if (id == null) {
-        throw ConfigValidationError('levels.json: decks[$i] missing required field "id"');
+        throw ConfigValidationError('segments.json:decks[$i] missing required field "id"');
       }
       if (id is! String) {
-        throw ConfigValidationError('levels.json: decks[$i].id must be a string');
+        throw ConfigValidationError('segments.json:decks[$i].id must be a string');
       }
       if (deckIds.contains(id)) {
-        throw ConfigValidationError('levels.json: duplicate deck id "$id"');
+        throw ConfigValidationError('segments.json:duplicate deck id "$id"');
       }
       final terms = deck['terms'];
       if (terms == null) {
         throw ConfigValidationError(
-          'levels.json: deck "$id" missing required field "terms"',
+          'segments.json:deck "$id" missing required field "terms"',
         );
       }
       if (terms is! List<dynamic>) {
         throw ConfigValidationError(
-          'levels.json: deck "$id".terms must be an array',
+          'segments.json:deck "$id".terms must be an array',
         );
       }
       for (int j = 0; j < terms.length; j++) {
         final termId = terms[j];
         if (termId is! String) {
           throw ConfigValidationError(
-            'levels.json: deck "$id".terms[$j] must be a string',
+            'segments.json:deck "$id".terms[$j] must be a string',
           );
         }
         if (!termIds.contains(termId)) {
           throw ConfigValidationError(
-            'levels.json: deck "$id".terms[$j] = "$termId" does not exist in dictionary.json',
+            'segments.json:deck "$id".terms[$j] = "$termId" does not exist in dictionary.json',
           );
         }
       }
@@ -180,139 +179,104 @@ class ConfigValidationService {
     return deckIds;
   }
 
-  static Set<String> _validateLevelsList(
+  /// Checks the general segments and the Specialized one of segments.json
+  /// and gives the ids of them all.
+  static Set<String> _validateSegments(
     Map<String, dynamic> data,
     Set<String> deckIds,
   ) {
-    final levelsRaw = data['levels'];
-    if (levelsRaw == null) {
-      throw const ConfigValidationError('levels.json: missing required key "levels"');
-    }
-    if (levelsRaw is! List<dynamic>) {
-      throw const ConfigValidationError('levels.json: "levels" must be an array');
-    }
-
-    final levelIds = <String>{};
-    for (int i = 0; i < levelsRaw.length; i++) {
-      final level = levelsRaw[i];
-      if (level is! Map<String, dynamic>) {
-        throw ConfigValidationError('levels.json: levels[$i] must be an object');
-      }
-      final id = level['id'];
-      if (id == null) {
-        throw ConfigValidationError('levels.json: levels[$i] missing required field "id"');
-      }
-      if (id is! String) {
-        throw ConfigValidationError('levels.json: levels[$i].id must be a string');
-      }
-      if (levelIds.contains(id)) {
-        throw ConfigValidationError('levels.json: duplicate level id "$id"');
-      }
-      final decks = level['decks'];
-      if (decks == null) {
-        throw ConfigValidationError(
-          'levels.json: level "$id" missing required field "decks"',
-        );
-      }
-      if (decks is! List<dynamic>) {
-        throw ConfigValidationError('levels.json: level "$id".decks must be an array');
-      }
-      for (int j = 0; j < decks.length; j++) {
-        final deckId = decks[j];
-        if (deckId is! String) {
-          throw ConfigValidationError(
-            'levels.json: level "$id".decks[$j] must be a string',
-          );
-        }
-        if (!deckIds.contains(deckId)) {
-          throw ConfigValidationError(
-            'levels.json: level "$id".decks[$j] = "$deckId" does not exist in decks',
-          );
-        }
-      }
-      levelIds.add(id);
-    }
-    return levelIds;
-  }
-
-  static Set<String> _validateSegmentsList(
-    Map<String, dynamic> data,
-    Set<String> levelIds,
-  ) {
     final segmentsRaw = data['segments'];
     if (segmentsRaw == null) {
-      throw const ConfigValidationError('levels.json: missing required key "segments"');
+      throw const ConfigValidationError('segments.json: missing required key "segments"');
     }
     if (segmentsRaw is! List<dynamic>) {
-      throw const ConfigValidationError('levels.json: "segments" must be an array');
+      throw const ConfigValidationError('segments.json: "segments" must be an array');
     }
 
     final segmentIds = <String>{};
-    final segmentIdByLevelId = <String, String>{};
     for (int i = 0; i < segmentsRaw.length; i++) {
-      final segment = segmentsRaw[i];
-      if (segment is! Map<String, dynamic>) {
-        throw ConfigValidationError('levels.json: segments[$i] must be an object');
-      }
-      final id = segment['id'];
-      if (id == null) {
-        throw ConfigValidationError('levels.json: segments[$i] missing required field "id"');
-      }
-      if (id is! String) {
-        throw ConfigValidationError('levels.json: segments[$i].id must be a string');
-      }
-      if (segmentIds.contains(id)) {
-        throw ConfigValidationError('levels.json: duplicate segment id "$id"');
-      }
-      final levels = segment['levels'];
-      if (levels == null) {
+      segmentIds.add(
+        _validateSegment('segments[$i]', segmentsRaw[i], deckIds, segmentIds),
+      );
+    }
+
+    final specializedSegmentRaw = data['specializedSegment'];
+    if (specializedSegmentRaw == null) {
+      throw const ConfigValidationError(
+        'segments.json: missing required key "specializedSegment"',
+      );
+    }
+    segmentIds.add(
+      _validateSegment(
+        'specializedSegment',
+        specializedSegmentRaw,
+        deckIds,
+        segmentIds,
+      ),
+    );
+    return segmentIds;
+  }
+
+  /// Checks one segment, named [place] in the messages, and gives its id.
+  /// The id must differ from those of the segments checked before it.
+  static String _validateSegment(
+    String place,
+    Object? segment,
+    Set<String> deckIds,
+    Set<String> idsOfSegmentsCheckedBefore,
+  ) {
+    if (segment is! Map<String, dynamic>) {
+      throw ConfigValidationError('segments.json: $place must be an object');
+    }
+    final id = segment['id'];
+    if (id == null) {
+      throw ConfigValidationError('segments.json: $place missing required field "id"');
+    }
+    if (id is! String) {
+      throw ConfigValidationError('segments.json: $place.id must be a string');
+    }
+    if (idsOfSegmentsCheckedBefore.contains(id)) {
+      throw ConfigValidationError('segments.json: duplicate segment id "$id"');
+    }
+    final decks = segment['decks'];
+    if (decks == null) {
+      throw ConfigValidationError(
+        'segments.json: segment "$id" missing required field "decks"',
+      );
+    }
+    if (decks is! List<dynamic>) {
+      throw ConfigValidationError('segments.json: segment "$id".decks must be an array');
+    }
+    for (int j = 0; j < decks.length; j++) {
+      final deckId = decks[j];
+      if (deckId is! String) {
         throw ConfigValidationError(
-          'levels.json: segment "$id" missing required field "levels"',
+          'segments.json: segment "$id".decks[$j] must be a string',
         );
       }
-      if (levels is! List<dynamic>) {
-        throw ConfigValidationError('levels.json: segment "$id".levels must be an array');
+      if (!deckIds.contains(deckId)) {
+        throw ConfigValidationError(
+          'segments.json: segment "$id".decks[$j] = "$deckId" does not exist in decks',
+        );
       }
-      for (int j = 0; j < levels.length; j++) {
-        final levelId = levels[j];
-        if (levelId is! String) {
-          throw ConfigValidationError(
-            'levels.json: segment "$id".levels[$j] must be a string',
-          );
-        }
-        if (!levelIds.contains(levelId)) {
-          throw ConfigValidationError(
-            'levels.json: segment "$id".levels[$j] = "$levelId" does not exist in levels',
-          );
-        }
-        final segmentIdAlreadyListingLevel = segmentIdByLevelId[levelId];
-        if (segmentIdAlreadyListingLevel != null) {
-          throw ConfigValidationError(
-            'levels.json: segment "$id".levels[$j] = "$levelId" is already listed '
-            'in segment "$segmentIdAlreadyListingLevel"',
-          );
-        }
-        segmentIdByLevelId[levelId] = id;
-      }
-      segmentIds.add(id);
     }
-    return segmentIds;
+    return id;
   }
 
   static void _validatePlanStructure(
     Map<String, dynamic> data,
-    Set<String> levelIds,
+    Set<String> segmentIds,
     Set<String> termIds,
   ) {
     final declaredCodes = _validatePlanLanguageEntries(data);
     _validatePlanPublicLanguages(data, declaredCodes);
     _validatePlanLanguageCardTerms(data, termIds);
-    _validatePlanCourses(data, levelIds);
+    _validatePlanCourses(data, segmentIds);
   }
 
   static void _validatePlanFull(
     Map<String, dynamic> data,
-    Set<String> levelIds,
+    Set<String> segmentIds,
     Set<String> termIds,
     Set<String> loadedCodes,
   ) {
@@ -327,7 +291,7 @@ class ConfigValidationService {
     }
     _validatePlanPublicLanguages(data, declaredCodes);
     _validatePlanLanguageCardTerms(data, termIds);
-    _validatePlanCourses(data, levelIds);
+    _validatePlanCourses(data, segmentIds);
   }
 
   static Set<String> _validatePlanLanguageEntries(Map<String, dynamic> data) {
@@ -481,7 +445,7 @@ class ConfigValidationService {
 
   static void _validatePlanCourses(
     Map<String, dynamic> data,
-    Set<String> levelIds,
+    Set<String> segmentIds,
   ) {
     final coursesRaw = data['courses'];
     if (coursesRaw == null) {
@@ -526,15 +490,15 @@ class ConfigValidationService {
         );
       }
       for (int i = 0; i < free.length; i++) {
-        final levelId = free[i];
-        if (levelId is! String) {
+        final segmentId = free[i];
+        if (segmentId is! String) {
           throw ConfigValidationError(
             'plan.json: course "$courseId".free[$i] must be a string',
           );
         }
-        if (!levelIds.contains(levelId)) {
+        if (!segmentIds.contains(segmentId)) {
           throw ConfigValidationError(
-            'plan.json: course "$courseId".free[$i] = "$levelId" does not exist in levels.json',
+            'plan.json: course "$courseId".free[$i] = "$segmentId" does not exist in segments.json',
           );
         }
       }
@@ -589,31 +553,25 @@ class ConfigValidationService {
     _validateTranslationMetaBlock(
       langCode,
       meta,
-      metaBlockKey: _levelsMetaBlockKey,
-      idsDeclaredInLevelsFile: coreIds.levelIds,
-    );
-    _validateTranslationMetaBlock(
-      langCode,
-      meta,
       metaBlockKey: _decksMetaBlockKey,
-      idsDeclaredInLevelsFile: coreIds.deckIds,
+      idsDeclaredInSegmentsFile: coreIds.deckIds,
     );
     _validateTranslationMetaBlock(
       langCode,
       meta,
       metaBlockKey: _segmentsMetaBlockKey,
-      idsDeclaredInLevelsFile: coreIds.segmentIds,
+      idsDeclaredInSegmentsFile: coreIds.segmentIds,
     );
   }
 
-  /// Checks one optional block of `meta` (levels, decks or segments): every
-  /// key is an id declared in levels.json, every entry carries a name, and
-  /// an entry's intro, where it has one, is a text.
+  /// Checks one optional block of `meta` (decks or segments): every key is
+  /// an id declared in segments.json, every entry carries a name, and an
+  /// entry's intro, where it has one, is a text.
   static void _validateTranslationMetaBlock(
     String langCode,
     Map<String, dynamic> meta, {
     required String metaBlockKey,
-    required Set<String> idsDeclaredInLevelsFile,
+    required Set<String> idsDeclaredInSegmentsFile,
   }) {
     final metaBlockRaw = meta[metaBlockKey];
     if (metaBlockRaw == null) return;
@@ -624,9 +582,9 @@ class ConfigValidationService {
     }
     for (final metaBlockEntry in metaBlockRaw.entries) {
       final describedId = metaBlockEntry.key;
-      if (!idsDeclaredInLevelsFile.contains(describedId)) {
+      if (!idsDeclaredInSegmentsFile.contains(describedId)) {
         throw ConfigValidationError(
-          'translations/$langCode.json: meta.$metaBlockKey["$describedId"] does not exist in levels.json',
+          'translations/$langCode.json: meta.$metaBlockKey["$describedId"] does not exist in segments.json',
         );
       }
       final metaEntry = metaBlockEntry.value;

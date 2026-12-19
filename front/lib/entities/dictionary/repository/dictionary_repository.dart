@@ -8,20 +8,18 @@ import '../model/lang_entry.dart';
 import '../model/language_entry.dart';
 import '../model/language_pack.dart';
 import '../model/deck_meta.dart';
-import '../model/level_meta.dart';
 import '../model/part_of_speech.dart';
-import '../model/vocabulary_level_segment_meta.dart';
+import '../model/vocabulary_deck_segment_meta.dart';
 
 class DictionaryRepository {
   static const String _dictionaryPath = 'assets/data/dictionary.json';
-  static const String _levelsPath     = 'assets/data/levels.json';
+  static const String _segmentsPath   = 'assets/data/segments.json';
   static const String _formSchemesPath = 'assets/data/form_schemes.json';
   static const String _translationsDir = 'assets/data/translations';
 
   static const String _metaJsonKey = 'meta';
-  static const String _levelMetaJsonKey = 'levels';
   static const String _deckMetaJsonKey = 'decks';
-  static const String _vocabularyLevelSegmentMetaJsonKey = 'segments';
+  static const String _vocabularyDeckSegmentMetaJsonKey = 'segments';
   static const String _formSchemeLanguagesJsonKey = 'languages';
 
   Dictionary? _cachedDictionary;
@@ -30,9 +28,9 @@ class DictionaryRepository {
 
   Future<Dictionary> loadDictionary() async {
     if (_cachedDictionary != null) return _cachedDictionary!;
-    _cachedDictionary = Dictionary.fromDictionaryAndLevelsJson(
+    _cachedDictionary = Dictionary.fromDictionaryAndSegmentsJson(
       dictionaryJson: await _loadJsonAsset(_dictionaryPath),
-      levelsJson: await _loadJsonAsset(_levelsPath),
+      segmentsJson: await _loadJsonAsset(_segmentsPath),
     );
     return _cachedDictionary!;
   }
@@ -59,20 +57,15 @@ class DictionaryRepository {
       translations: _parseTranslationsByTermId(translationDocument),
       totalTerms: dictionary.terms.length,
       formSchemesByPos: await _loadFormSchemesByPos(langCode),
-      levelMeta: _parseMetaEntriesById(
-        metaJson,
-        _levelMetaJsonKey,
-        LevelMeta.fromJson,
-      ),
       deckMeta: _parseMetaEntriesById(
         metaJson,
         _deckMetaJsonKey,
         DeckMeta.fromJson,
       ),
-      vocabularyLevelSegmentMeta: _parseMetaEntriesById(
+      vocabularyDeckSegmentMeta: _parseMetaEntriesById(
         metaJson,
-        _vocabularyLevelSegmentMetaJsonKey,
-        VocabularyLevelSegmentMeta.fromJson,
+        _vocabularyDeckSegmentMetaJsonKey,
+        VocabularyDeckSegmentMeta.fromJson,
       ),
       nativeNote: languageEntry.nativeNote,
       humanVerified: languageEntry.humanVerified,
@@ -132,7 +125,7 @@ class DictionaryRepository {
     };
   }
 
-  /// Parses one block of the `meta` object (levels, decks or segments) into
+  /// Parses one block of the `meta` object (decks or segments) into
   /// entries keyed by the id they describe. A missing block gives no entries.
   static Map<String, MetaEntry> _parseMetaEntriesById<MetaEntry>(
     Map<String, dynamic> metaJson,

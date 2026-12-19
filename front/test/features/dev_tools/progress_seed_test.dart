@@ -6,7 +6,7 @@ import 'package:langwij/entities/dictionary/dictionary.dart';
 import 'package:langwij/features/dev_tools/model/progress_seed.dart';
 
 const String _dictionaryFilePath = 'assets/data/dictionary.json';
-const String _levelsFilePath = 'assets/data/levels.json';
+const String _segmentsFilePath = 'assets/data/segments.json';
 const String _fullSeedFilePath = 'assets/seeds/seed_full.json';
 
 const String _deckId = 'some_deck';
@@ -166,9 +166,9 @@ void main() {
   });
 
   test('the full seed fits the decks the app holds', () {
-    final dictionary = Dictionary.fromDictionaryAndLevelsJson(
+    final dictionary = Dictionary.fromDictionaryAndSegmentsJson(
       dictionaryJson: _readJsonFile(_dictionaryFilePath),
-      levelsJson: _readJsonFile(_levelsFilePath),
+      segmentsJson: _readJsonFile(_segmentsFilePath),
     );
     final seed = ProgressSeed.fromJson(_readJsonFile(_fullSeedFilePath));
 

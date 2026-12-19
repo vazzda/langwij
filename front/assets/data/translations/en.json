@@ -16114,86 +16114,6 @@
     "note": "This chair is *broken*."
   },
   "meta": {
-    "levels": {
-      "top100": {
-        "name": "Top 100"
-      },
-      "top200": {
-        "name": "Top 200"
-      },
-      "top300": {
-        "name": "Top 300"
-      },
-      "top400": {
-        "name": "Top 400"
-      },
-      "top500": {
-        "name": "Top 500"
-      },
-      "top600": {
-        "name": "Top 600"
-      },
-      "top700": {
-        "name": "Top 700"
-      },
-      "top800": {
-        "name": "Top 800"
-      },
-      "top900": {
-        "name": "Top 900"
-      },
-      "top1000": {
-        "name": "Top 1000"
-      },
-      "top1100": {
-        "name": "Top 1100"
-      },
-      "top1200": {
-        "name": "Top 1200"
-      },
-      "top1300": {
-        "name": "Top 1300"
-      },
-      "top1400": {
-        "name": "Top 1400"
-      },
-      "top1500": {
-        "name": "Top 1500"
-      },
-      "top1600": {
-        "name": "Top 1600"
-      },
-      "top1700": {
-        "name": "Top 1700"
-      },
-      "top1800": {
-        "name": "Top 1800"
-      },
-      "top1900": {
-        "name": "Top 1900"
-      },
-      "top2000": {
-        "name": "Top 2000"
-      },
-      "top2100": {
-        "name": "Top 2100"
-      },
-      "top2200": {
-        "name": "Top 2200"
-      },
-      "top2300": {
-        "name": "Top 2300"
-      },
-      "top2400": {
-        "name": "Top 2400"
-      },
-      "top2500": {
-        "name": "Top 2500"
-      },
-      "specialized": {
-        "name": "Specialized"
-      }
-    },
     "decks": {
       "first_contact": {
         "name": "First Contact"
@@ -16749,21 +16669,108 @@
       }
     },
     "segments": {
-      "survival": {
-        "name": "Survival",
+      "top100": {
+        "name": "Top 100",
         "intro": "I SPEAK. YOU UNDERSTAND."
       },
-      "baby": {
-        "name": "Baby",
+      "top200": {
+        "name": "Top 200",
+        "intro": "MOTHER MAKE DINNER. FAMILY EAT. BABY SLEEP."
+      },
+      "top300": {
+        "name": "Top 300",
+        "intro": "DOOR CLOSED. KEY WHERE? WINDOW OPEN."
+      },
+      "top400": {
+        "name": "Top 400",
         "intro": "HOW MUCH RED APPLE? VERY EXPENSIVE. DISCOUNT?"
       },
-      "kid": {
-        "name": "Kid",
+      "top500": {
+        "name": "Top 500",
+        "intro": "NEW DRESS? MAYBE. NEW SHOES? ALWAYS."
+      },
+      "top600": {
+        "name": "Top 600",
+        "intro": "BOSS SEND EMAIL. SUNDAY. NO WIFI. NO ANSWER."
+      },
+      "top700": {
+        "name": "Top 700",
+        "intro": "APARTMENT DARK. STAIRS DIRTY. LANDLORD RICH."
+      },
+      "top800": {
+        "name": "Top 800",
+        "intro": "RAIN. NO UMBRELLA. WET, TIRED, HUNGRY. HAPPY."
+      },
+      "top900": {
+        "name": "Top 900",
+        "intro": "REMEMBER FACE. FORGET NAME. SORRY."
+      },
+      "top1000": {
+        "name": "Top 1000",
+        "intro": "FERRY LATE. PASSENGER ANGRY. DRIVER RELAX."
+      },
+      "top1100": {
+        "name": "Top 1100",
         "intro": "LUGGAGE HEAVY. PASSPORT LOST. TOURIST CRY. VACATION PERFECT."
       },
-      "adult": {
-        "name": "Adult",
+      "top1200": {
+        "name": "Top 1200",
+        "intro": "CAT SEES MOUSE. MOUSE SEES CAT. MOUSE RUNS."
+      },
+      "top1300": {
+        "name": "Top 1300",
+        "intro": "RECIPE SAYS GARLIC. GRANDMOTHER SAYS MORE GARLIC."
+      },
+      "top1400": {
+        "name": "Top 1400",
+        "intro": "DOCTOR WRITES PRESCRIPTION. PATIENT READS NOTHING."
+      },
+      "top1500": {
+        "name": "Top 1500",
+        "intro": "BOSS HAS STRATEGY. EMPLOYEE HAS HAMMER."
+      },
+      "top1600": {
+        "name": "Top 1600",
+        "intro": "THE EXPERT RECOMMENDS. THE BUDGET DECIDES."
+      },
+      "top1700": {
+        "name": "Top 1700",
+        "intro": "THE MOVIE NEEDS A HERO. THE HERO NEEDS AN ENEMY."
+      },
+      "top1800": {
+        "name": "Top 1800",
+        "intro": "THE BAND PLAYS ONE SONG. THE CROWD KNOWS EVERY WORD."
+      },
+      "top1900": {
+        "name": "Top 1900",
+        "intro": "THE EAGLE IS PROUD. THE TURTLE IS CAREFUL. BOTH ARRIVE."
+      },
+      "top2000": {
+        "name": "Top 2000",
+        "intro": "TALENT OPENS THE DOOR. CHARACTER KEEPS IT OPEN."
+      },
+      "top2100": {
+        "name": "Top 2100",
+        "intro": "WHAT YOU OWN BELONGS TO YOU. WHAT YOU DISCOVER BELONGS TO EVERYONE."
+      },
+      "top2200": {
+        "name": "Top 2200",
+        "intro": "IGNORE THE PROBLEM AND IT GROWS. SOLVE IT AND IT DISAPPEARS."
+      },
+      "top2300": {
+        "name": "Top 2300",
+        "intro": "EVERY DECISION HAS A CONSEQUENCE, AND EVERY RULE HAS A REASON."
+      },
+      "top2400": {
+        "name": "Top 2400",
+        "intro": "SCIENCE ASKS FOR EVIDENCE, FAITH ASKS FOR TRUST, AND BOTH ASK FOR TIME."
+      },
+      "top2500": {
+        "name": "Top 2500",
         "intro": "A SMILE CONNECTS SOULS. CONVERSATION CONNECTS COMMUNITIES."
+      },
+      "specialized": {
+        "name": "Specialized"
       }
     }
   }

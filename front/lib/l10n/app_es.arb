@@ -149,7 +149,6 @@
   "vocab_decksCount": "{count, plural, one{{count} mazo} other{{count} mazos}}",
   "vocab_segmentTermsDone": "Términos {done}/{total}",
   "vocab_segmentDecksDone": "Mazos {done}/{total}",
-  "vocab_segmentLevelsDone": "Niveles {done}/{total}",
   "vocab_studiedLabel": "Estudiado:",
   "vocab_masteryLabel": "Dominio:",
   "vocab_nextStarIn": "siguiente estrella en {percent}%",

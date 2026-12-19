@@ -1,4 +1,4 @@
-rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,level
+rank,lemma,pos_code,mark,mark_by,detail,term_id,english,pos,status,segment
 1,the,a,skipped,hand,article,,,,,
 2,be,v,card,rule,,to_be,to be,verb,kept,top100
 3,and,c,card,rule,,and,and,conjunction,kept,top100

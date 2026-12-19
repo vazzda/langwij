@@ -37656,86 +37656,6 @@
     "note": "Ova stolica je *slomljena*."
   },
   "meta": {
-    "levels": {
-      "top100": {
-        "name": "Top 100"
-      },
-      "top200": {
-        "name": "Top 200"
-      },
-      "top300": {
-        "name": "Top 300"
-      },
-      "top400": {
-        "name": "Top 400"
-      },
-      "top500": {
-        "name": "Top 500"
-      },
-      "top600": {
-        "name": "Top 600"
-      },
-      "top700": {
-        "name": "Top 700"
-      },
-      "top800": {
-        "name": "Top 800"
-      },
-      "top900": {
-        "name": "Top 900"
-      },
-      "top1000": {
-        "name": "Top 1000"
-      },
-      "top1100": {
-        "name": "Top 1100"
-      },
-      "top1200": {
-        "name": "Top 1200"
-      },
-      "top1300": {
-        "name": "Top 1300"
-      },
-      "top1400": {
-        "name": "Top 1400"
-      },
-      "top1500": {
-        "name": "Top 1500"
-      },
-      "top1600": {
-        "name": "Top 1600"
-      },
-      "top1700": {
-        "name": "Top 1700"
-      },
-      "top1800": {
-        "name": "Top 1800"
-      },
-      "top1900": {
-        "name": "Top 1900"
-      },
-      "top2000": {
-        "name": "Top 2000"
-      },
-      "top2100": {
-        "name": "Top 2100"
-      },
-      "top2200": {
-        "name": "Top 2200"
-      },
-      "top2300": {
-        "name": "Top 2300"
-      },
-      "top2400": {
-        "name": "Top 2400"
-      },
-      "top2500": {
-        "name": "Top 2500"
-      },
-      "specialized": {
-        "name": "Specijalizovani"
-      }
-    },
     "decks": {
       "first_contact": {
         "name": "Prvi kontakt"
@@ -38291,21 +38211,108 @@
       }
     },
     "segments": {
-      "survival": {
-        "name": "Preživljavanje",
+      "top100": {
+        "name": "Top 100",
         "intro": "JA GOVORITI. TI RAZUMETI."
       },
-      "baby": {
-        "name": "Beba",
+      "top200": {
+        "name": "Top 200",
+        "intro": "MAJKA PRAVITI VEČERA. PORODICA JESTI. BEBA SPAVATI."
+      },
+      "top300": {
+        "name": "Top 300",
+        "intro": "VRATA ZATVOREN. KLJUČ GDE? PROZOR OTVOREN."
+      },
+      "top400": {
+        "name": "Top 400",
         "intro": "KOLIKO CRVEN JABUKA? VEOMA SKUP. POPUST?"
       },
-      "kid": {
-        "name": "Dete",
+      "top500": {
+        "name": "Top 500",
+        "intro": "NOV HALJINA? MOŽDA. NOV CIPELE? UVEK."
+      },
+      "top600": {
+        "name": "Top 600",
+        "intro": "ŠEF POSLATI IMEJL. NEDELJA. NE VAJ-FAJ. NE ODGOVOR."
+      },
+      "top700": {
+        "name": "Top 700",
+        "intro": "STAN TAMAN. STEPENICE PRLJAV. STANODAVAC BOGAT."
+      },
+      "top800": {
+        "name": "Top 800",
+        "intro": "KIŠA. NE KIŠOBRAN. MOKAR, UMORAN, GLADAN. SREĆAN."
+      },
+      "top900": {
+        "name": "Top 900",
+        "intro": "SETITI SE LICE. ZABORAVITI IME. IZVINI."
+      },
+      "top1000": {
+        "name": "Top 1000",
+        "intro": "TRAJEKT KASNI. PUTNIK LJUT. VOZAČ OPUŠTATI SE."
+      },
+      "top1100": {
+        "name": "Top 1100",
         "intro": "PRTLJAG TEŽAK. PASOŠ IZGUBLJEN. TURISTA PLAKATI. ODMOR SAVRŠEN."
       },
-      "adult": {
-        "name": "Odrasli",
+      "top1200": {
+        "name": "Top 1200",
+        "intro": "MAČKA VIDI MIŠA. MIŠ VIDI MAČKU. MIŠ TRČI."
+      },
+      "top1300": {
+        "name": "Top 1300",
+        "intro": "RECEPT KAŽE BELI LUK. BAKA KAŽE VIŠE BELOG LUKA."
+      },
+      "top1400": {
+        "name": "Top 1400",
+        "intro": "DOKTOR PIŠE RECEPT. PACIJENT NE ČITA NIŠTA."
+      },
+      "top1500": {
+        "name": "Top 1500",
+        "intro": "ŠEF IMA STRATEGIJU. ZAPOSLENI IMA ČEKIĆ."
+      },
+      "top1600": {
+        "name": "Top 1600",
+        "intro": "STRUČNJAK PREPORUČUJE. BUDŽET ODLUČUJE."
+      },
+      "top1700": {
+        "name": "Top 1700",
+        "intro": "FILMU TREBA HEROJ. HEROJU TREBA NEPRIJATELJ."
+      },
+      "top1800": {
+        "name": "Top 1800",
+        "intro": "BEND SVIRA JEDNU PESMU. GOMILA ZNA SVAKU REČ."
+      },
+      "top1900": {
+        "name": "Top 1900",
+        "intro": "ORAO JE PONOSAN. KORNJAČA JE PAŽLJIVA. OBOJE STIŽU."
+      },
+      "top2000": {
+        "name": "Top 2000",
+        "intro": "TALENAT OTVARA VRATA. KARAKTER IH DRŽI OTVORENIM."
+      },
+      "top2100": {
+        "name": "Top 2100",
+        "intro": "ONO ŠTO POSEDUJEŠ PRIPADA TEBI. ONO ŠTO OTKRIJEŠ PRIPADA SVIMA."
+      },
+      "top2200": {
+        "name": "Top 2200",
+        "intro": "IGNORIŠI PROBLEM I ON RASTE. REŠI GA I ON NESTAJE."
+      },
+      "top2300": {
+        "name": "Top 2300",
+        "intro": "SVAKA ODLUKA IMA POSLEDICU, I SVAKO PRAVILO IMA RAZLOG."
+      },
+      "top2400": {
+        "name": "Top 2400",
+        "intro": "NAUKA TRAŽI DOKAZE, VERA TRAŽI POVERENJE, I OBE TRAŽE VREME."
+      },
+      "top2500": {
+        "name": "Top 2500",
         "intro": "OSMEH SPAJA DUŠE. RAZGOVOR SPAJA ZAJEDNICE."
+      },
+      "specialized": {
+        "name": "Specijalizovani"
       }
     }
   }

@@ -489,11 +489,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String vocab_segmentLevelsDone(int done, int total) {
-    return 'Livelli $done/$total';
-  }
-
-  @override
   String get vocab_studiedLabel => 'Studiato:';
 
   @override

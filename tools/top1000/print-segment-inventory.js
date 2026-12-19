@@ -1,24 +1,23 @@
 'use strict';
 
-// Prints the present state of the vocabulary data: words per deck and level,
+// Prints the present state of the vocabulary data: words per deck and segment,
 // repeats, entry shapes per language, and each term's stored COCA rank beside
 // the lemma on that row of the frequency file. Reads only; writes nothing.
 //
-// Usage: node print-level-inventory.js [dataDirectory]
+// Usage: node print-segment-inventory.js [dataDirectory]
 
 const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_DATA_DIRECTORY = path.resolve(__dirname, '..', '..', 'front', 'assets', 'data');
 const DICTIONARY_FILE_NAME = 'dictionary.json';
-const LEVELS_FILE_NAME = 'levels.json';
+const SEGMENTS_FILE_NAME = 'segments.json';
 const FREQUENCY_FILE_NAME = 'coca_frequency.csv';
 const TRANSLATIONS_DIRECTORY_NAME = 'translations';
 const TRANSLATION_FILE_EXTENSION = '.json';
 const TRANSLATION_META_KEY = 'meta';
 const TRANSLATION_NOTE_KEY = 'note';
-const SPECIALIZED_LEVEL_ID = 'specialized';
-const FIRST_GENERAL_LEVEL_ID = 'top100';
+const FIRST_GENERAL_SEGMENT_ID = 'top100';
 const TERM_ID_TOKEN_SEPARATOR = '_';
 const FREQUENCY_FIELD_SEPARATOR = ',';
 const FREQUENCY_HEADER_LINE_COUNT = 1;
@@ -42,21 +41,24 @@ function loadDictionaryTermsById(dataDirectory) {
   return termsById;
 }
 
-function loadLevelDeckStructure(dataDirectory) {
-  const levelsData = readJsonFile(path.join(dataDirectory, LEVELS_FILE_NAME));
+// The general segments in their order, the Specialized segment apart from them,
+// and every deck by its id.
+function loadSegmentDeckStructure(dataDirectory) {
+  const segmentsData = readJsonFile(path.join(dataDirectory, SEGMENTS_FILE_NAME));
   const decksById = new Map();
-  for (const deckData of levelsData.decks) {
+  for (const deckData of segmentsData.decks) {
     decksById.set(deckData.id, {
       id: deckData.id,
       icon: deckData.icon === undefined ? null : deckData.icon,
       termIds: deckData.terms,
     });
   }
-  const levels = levelsData.levels.map((levelData) => ({
-    id: levelData.id,
-    deckIds: levelData.decks,
-  }));
-  return { levels, decksById };
+  const readSegment = (segmentData) => ({ id: segmentData.id, deckIds: segmentData.decks });
+  return {
+    segments: segmentsData.segments.map(readSegment),
+    specializedSegment: readSegment(segmentsData.specializedSegment),
+    decksById,
+  };
 }
 
 function loadFrequencyRowsInRankOrder(dataDirectory) {
@@ -85,38 +87,38 @@ function loadTranslationEntriesByLanguage(dataDirectory) {
   return entriesByLanguage;
 }
 
-// Which decks hold each term, split into the general levels and Specialized.
-function collectLevelTermMembership(levelDeckStructure) {
+// Which decks hold each term, split into the general segments and Specialized.
+function collectSegmentTermMembership(segmentDeckStructure) {
   const generalDeckIdsByTermId = new Map();
   const specializedDeckIdsByTermId = new Map();
-  const firstLevelTermIds = new Set();
-  for (const level of levelDeckStructure.levels) {
-    const deckIdsByTermId =
-      level.id === SPECIALIZED_LEVEL_ID ? specializedDeckIdsByTermId : generalDeckIdsByTermId;
-    for (const deckId of level.deckIds) {
-      for (const termId of levelDeckStructure.decksById.get(deckId).termIds) {
+  const firstSegmentTermIds = new Set();
+  const recordDecksOfSegment = (segment, deckIdsByTermId) => {
+    for (const deckId of segment.deckIds) {
+      for (const termId of segmentDeckStructure.decksById.get(deckId).termIds) {
         if (!deckIdsByTermId.has(termId)) deckIdsByTermId.set(termId, []);
         deckIdsByTermId.get(termId).push(deckId);
-        if (level.id === FIRST_GENERAL_LEVEL_ID) firstLevelTermIds.add(termId);
+        if (segment.id === FIRST_GENERAL_SEGMENT_ID) firstSegmentTermIds.add(termId);
       }
     }
-  }
-  return { generalDeckIdsByTermId, specializedDeckIdsByTermId, firstLevelTermIds };
+  };
+  for (const segment of segmentDeckStructure.segments) recordDecksOfSegment(segment, generalDeckIdsByTermId);
+  recordDecksOfSegment(segmentDeckStructure.specializedSegment, specializedDeckIdsByTermId);
+  return { generalDeckIdsByTermId, specializedDeckIdsByTermId, firstSegmentTermIds };
 }
 
-function printLevelDeckCounts(levelDeckStructure) {
-  console.log('LEVELS AND DECKS');
-  for (const level of levelDeckStructure.levels) {
-    const levelTermIds = [];
+function printSegmentDeckCounts(segmentDeckStructure) {
+  console.log('SEGMENTS AND DECKS');
+  for (const segment of [...segmentDeckStructure.segments, segmentDeckStructure.specializedSegment]) {
+    const segmentTermIds = [];
     const deckCountLabels = [];
-    for (const deckId of level.deckIds) {
-      const deckTermIds = levelDeckStructure.decksById.get(deckId).termIds;
-      levelTermIds.push(...deckTermIds);
+    for (const deckId of segment.deckIds) {
+      const deckTermIds = segmentDeckStructure.decksById.get(deckId).termIds;
+      segmentTermIds.push(...deckTermIds);
       deckCountLabels.push(`${deckId} ${deckTermIds.length}`);
     }
-    const distinctCount = new Set(levelTermIds).size;
+    const distinctCount = new Set(segmentTermIds).size;
     console.log(
-      `${level.id}: ${level.deckIds.length} decks, ${levelTermIds.length} slots, ${distinctCount} distinct`,
+      `${segment.id}: ${segment.deckIds.length} decks, ${segmentTermIds.length} slots, ${distinctCount} distinct`,
     );
     console.log(`  ${deckCountLabels.join(' | ')}`);
   }
@@ -128,8 +130,8 @@ function countDeckSlots(deckIdsByTermId) {
   return slotCount;
 }
 
-function printTermTotals(termsById, levelTermMembership) {
-  const { generalDeckIdsByTermId, specializedDeckIdsByTermId } = levelTermMembership;
+function printTermTotals(termsById, segmentTermMembership) {
+  const { generalDeckIdsByTermId, specializedDeckIdsByTermId } = segmentTermMembership;
   const generalSlotCount = countDeckSlots(generalDeckIdsByTermId);
   const specializedSlotCount = countDeckSlots(specializedDeckIdsByTermId);
   const termIdsInBothParts = [...generalDeckIdsByTermId.keys()].filter((termId) =>
@@ -220,29 +222,28 @@ function printRankRowComparison(termsById, frequencyRows) {
   for (const sharedRankLine of sharedRankLines) console.log(`  ${sharedRankLine}`);
 }
 
-function printLevelInventory(dataDirectory) {
+function printSegmentInventory(dataDirectory) {
   const termsById = loadDictionaryTermsById(dataDirectory);
-  const levelDeckStructure = loadLevelDeckStructure(dataDirectory);
-  const levelTermMembership = collectLevelTermMembership(levelDeckStructure);
-  printLevelDeckCounts(levelDeckStructure);
-  printTermTotals(termsById, levelTermMembership);
+  const segmentDeckStructure = loadSegmentDeckStructure(dataDirectory);
+  const segmentTermMembership = collectSegmentTermMembership(segmentDeckStructure);
+  printSegmentDeckCounts(segmentDeckStructure);
+  printTermTotals(termsById, segmentTermMembership);
   printEntryShapeCounts(termsById, loadTranslationEntriesByLanguage(dataDirectory));
   printRankRowComparison(termsById, loadFrequencyRowsInRankOrder(dataDirectory));
 }
 
 if (require.main === module) {
-  printLevelInventory(process.argv[2] || DEFAULT_DATA_DIRECTORY);
+  printSegmentInventory(process.argv[2] || DEFAULT_DATA_DIRECTORY);
 }
 
 module.exports = {
   DEFAULT_DATA_DIRECTORY,
-  SPECIALIZED_LEVEL_ID,
-  FIRST_GENERAL_LEVEL_ID,
+  FIRST_GENERAL_SEGMENT_ID,
   TERM_ID_TOKEN_SEPARATOR,
   TRANSLATION_META_KEY,
   loadDictionaryTermsById,
-  loadLevelDeckStructure,
+  loadSegmentDeckStructure,
   loadFrequencyRowsInRankOrder,
   loadTranslationEntriesByLanguage,
-  collectLevelTermMembership,
+  collectSegmentTermMembership,
 };

@@ -100,27 +100,6 @@ class ProgressService {
     return highestStudiedValueByTermId;
   });
 
-  static final levelProgress = Provider.family<double, String>((ref, levelId) {
-    final dict = ref.watch(DictionaryService.dictionary).valueOrNull;
-    if (dict == null) return 0.0;
-
-    Level? level;
-    for (final l in dict.levels) {
-      if (l.id == levelId) {
-        level = l;
-        break;
-      }
-    }
-    if (level == null || level.deckIds.isEmpty) return 0.0;
-
-    final allProgress = ref.watch(allDeckProgress).valueOrNull ?? {};
-    final total = level.deckIds.fold(
-      0.0,
-      (sum, gid) => sum + (allProgress[gid]?.totalProgress ?? 0.0),
-    );
-    return total / level.deckIds.length;
-  });
-
   /// How far each language with any studied term is studied, from 0.0 to
   /// 1.0, by the language's code: the mean studied share of the vocabulary
   /// decks, each share worked out from the deck's terms.

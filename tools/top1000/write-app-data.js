@@ -2,16 +2,16 @@
 
 // Writes the app's data files from the word list and the hand-kept drafts:
 //   front/assets/data/dictionary.json        every word of the list, old terms untouched
-//   front/assets/data/levels.json            levels, decks and segments of the list;
-//                                            the Specialized level and its decks stay
+//   front/assets/data/segments.json          segments and decks of the list; the
+//                                            Specialized segment and its decks stay
 //   front/assets/data/translations/*.json    the entries of the new words, and the
-//                                            names of levels, decks and segments
+//                                            names of segments and decks
 //   front/assets/data/plan.json              the share of human-verified entries
 //
-// The word list (word_list.csv) is the single source of levels, decks and
-// segments. The drafts live in app_data/ beside this script:
+// The word list (word_list.csv) is the single source of segments and decks.
+// The drafts live in app_data/ beside this script:
 //   words_<language>.json  the entry of every new word, in the app's shape
-//   meta_names.csv         kind,id and one name per language (kind: segment, level, deck);
+//   meta_names.csv         kind,id and one name per language (kind: segment, deck);
 //                          a deck's English name comes from the word list instead
 //   deck_icons.csv         deck_id,icon for every deck the app does not have yet
 //
@@ -25,7 +25,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const inventory = require('./print-level-inventory.js');
+const inventory = require('./print-segment-inventory.js');
 const join = require('./join-coca-with-dictionary.js');
 
 const DRAFTS_DIRECTORY_NAME = 'app_data';
@@ -34,7 +34,7 @@ const WORD_DRAFT_FILE_EXTENSION = '.json';
 const META_NAMES_FILE_NAME = 'meta_names.csv';
 const DECK_ICONS_FILE_NAME = 'deck_icons.csv';
 const DICTIONARY_FILE_NAME = 'dictionary.json';
-const LEVELS_FILE_NAME = 'levels.json';
+const SEGMENTS_FILE_NAME = 'segments.json';
 const PLAN_FILE_NAME = 'plan.json';
 const TRANSLATIONS_DIRECTORY_NAME = 'translations';
 const JSON_INDENT_WIDTH = 2;
@@ -42,10 +42,9 @@ const SOURCE_LANGUAGE_CODE = 'en';
 const FULL_VERIFIED_SHARE = 100;
 const MISSING_ITEMS_PRINT_LIMIT = 20;
 
-const MetaKind = Object.freeze({ segment: 'segment', level: 'level', deck: 'deck' });
+const MetaKind = Object.freeze({ segment: 'segment', deck: 'deck' });
 const META_SECTION_BY_KIND = Object.freeze({
   [MetaKind.segment]: 'segments',
-  [MetaKind.level]: 'levels',
   [MetaKind.deck]: 'decks',
 });
 const EntryKey = Object.freeze({
@@ -98,37 +97,30 @@ function writeJsonFileInAppLayout(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, JSON_INDENT_WIDTH) + (hadFinalNewline ? '\n' : ''), 'utf8');
 }
 
-// The levels, decks and segments of the word list, in the order the list gives them.
+// The segments and decks of the word list, in the order the list gives them.
 function readStructureOfWordList(listsDirectory) {
   const records = join.readCsvRecords(path.join(listsDirectory, join.WORD_LIST_FILE_NAME));
   const segments = [];
-  const levels = [];
   const decks = [];
   const wordsByTermId = new Map();
   const segmentById = new Map();
-  const levelById = new Map();
   const deckById = new Map();
   for (const record of records) {
     if (!segmentById.has(record.segment)) {
-      segmentById.set(record.segment, { id: record.segment, levelIds: [] });
+      segmentById.set(record.segment, { id: record.segment, deckIds: [] });
       segments.push(segmentById.get(record.segment));
-    }
-    if (!levelById.has(record.level)) {
-      levelById.set(record.level, { id: record.level, deckIds: [] });
-      levels.push(levelById.get(record.level));
-      segmentById.get(record.segment).levelIds.push(record.level);
     }
     if (!deckById.has(record.deck_id)) {
       deckById.set(record.deck_id, { id: record.deck_id, name: record.deck_name, termIds: [] });
       decks.push(deckById.get(record.deck_id));
-      levelById.get(record.level).deckIds.push(record.deck_id);
+      segmentById.get(record.segment).deckIds.push(record.deck_id);
     }
     deckById.get(record.deck_id).termIds.push(record.term_id);
     if (!wordsByTermId.has(record.term_id)) {
       wordsByTermId.set(record.term_id, { termId: record.term_id, pos: record.pos, rank: record.rank });
     }
   }
-  return { segments, levels, decks, wordsByTermId };
+  return { segments, decks, wordsByTermId };
 }
 
 function readAppData(dataDirectory) {
@@ -143,7 +135,7 @@ function readAppData(dataDirectory) {
   }
   return {
     dictionary: readJsonFile(path.join(dataDirectory, DICTIONARY_FILE_NAME)),
-    levels: readJsonFile(path.join(dataDirectory, LEVELS_FILE_NAME)),
+    segments: readJsonFile(path.join(dataDirectory, SEGMENTS_FILE_NAME)),
     planText: fs.readFileSync(path.join(dataDirectory, PLAN_FILE_NAME), 'utf8'),
     translationsByLanguage,
   };
@@ -273,7 +265,7 @@ function collectFindings(structure, appData, drafts) {
       .map(([termId, fault]) => `${termId}[${fault}]`));
     report(`${languageCode}: drafted entries for words outside the list`, Object.keys(draftEntries)
       .filter((termId) => !structure.wordsByTermId.has(termId)));
-    for (const [kind, items] of [[MetaKind.segment, structure.segments], [MetaKind.level, structure.levels], [MetaKind.deck, structure.decks]]) {
+    for (const [kind, items] of [[MetaKind.segment, structure.segments], [MetaKind.deck, structure.decks]]) {
       const appNames = (appEntries.meta && appEntries.meta[META_SECTION_BY_KIND[kind]]) || {};
       report(`${languageCode}: ${kind}s without a name`, items
         .filter((item) => !(item.id in appNames))
@@ -282,8 +274,8 @@ function collectFindings(structure, appData, drafts) {
     }
   }
 
-  const appDecksById = new Map(appData.levels.decks.map((deck) => [deck.id, deck]));
-  const knownIcons = new Set(appData.levels.decks.map((deck) => deck.icon));
+  const appDecksById = new Map(appData.segments.decks.map((deck) => [deck.id, deck]));
+  const knownIcons = new Set(appData.segments.decks.map((deck) => deck.icon));
   report('decks without an icon', structure.decks
     .filter((deck) => !drafts.iconByDeckId.has(deck.id) && !appDecksById.has(deck.id))
     .map((deck) => deck.id));
@@ -307,25 +299,27 @@ function buildDictionaryData(structure, appData, drafts) {
   return { ...appData.dictionary, terms };
 }
 
-function buildLevelsData(structure, appData, drafts) {
-  const appDecksById = new Map(appData.levels.decks.map((deck) => [deck.id, deck]));
-  const specializedLevels = appData.levels.levels.filter((level) => level.id === inventory.SPECIALIZED_LEVEL_ID);
-  const specializedDeckIds = new Set(specializedLevels.flatMap((level) => level.decks));
+// The general segments and their decks come from the word list; the Specialized
+// segment and its decks stay as the app holds them.
+function buildSegmentsData(structure, appData, drafts) {
+  const appDecksById = new Map(appData.segments.decks.map((deck) => [deck.id, deck]));
+  const specializedSegment = appData.segments.specializedSegment;
+  const specializedDeckIds = new Set(specializedSegment.decks);
   const listDecks = structure.decks.map((deck) => ({
     id: deck.id,
     icon: drafts.iconByDeckId.get(deck.id) || appDecksById.get(deck.id).icon,
     terms: deck.termIds,
   }));
   return {
-    levels: [...structure.levels.map((level) => ({ id: level.id, decks: level.deckIds })), ...specializedLevels],
-    decks: [...listDecks, ...appData.levels.decks.filter((deck) => specializedDeckIds.has(deck.id))],
-    segments: structure.segments.map((segment) => ({ id: segment.id, levels: segment.levelIds })),
+    segments: structure.segments.map((segment) => ({ id: segment.id, decks: segment.deckIds })),
+    specializedSegment,
+    decks: [...listDecks, ...appData.segments.decks.filter((deck) => specializedDeckIds.has(deck.id))],
   };
 }
 
-// The names of one kind (segments, levels or decks) for one language: the
+// The names of one kind (segments or decks) for one language: the
 // app's own name where it has one, the drafted name otherwise; names of items
-// the list no longer holds are dropped, those of the Specialized level stay.
+// the list no longer holds are dropped, those of the Specialized segment stay.
 function buildMetaSection(kind, items, appSection, drafts, languageCode, keptIds) {
   const section = {};
   for (const item of items) {
@@ -339,7 +333,7 @@ function buildMetaSection(kind, items, appSection, drafts, languageCode, keptIds
   return section;
 }
 
-function buildTranslationData(languageCode, structure, appData, drafts, levelsData) {
+function buildTranslationData(languageCode, structure, appData, drafts, segmentsData) {
   const appEntries = appData.translationsByLanguage.get(languageCode);
   const draftEntries = drafts.wordDraftsByLanguage.get(languageCode);
   const appMeta = appEntries.meta || {};
@@ -350,12 +344,11 @@ function buildTranslationData(languageCode, structure, appData, drafts, levelsDa
   for (const termId of structure.wordsByTermId.keys()) {
     if (termId in draftEntries) result[termId] = draftEntries[termId];
   }
-  const keptLevelIds = new Set([inventory.SPECIALIZED_LEVEL_ID]);
-  const keptDeckIds = new Set(levelsData.decks.map((deck) => deck.id));
+  const keptSegmentIds = new Set([segmentsData.specializedSegment.id]);
+  const keptDeckIds = new Set(segmentsData.decks.map((deck) => deck.id));
   result[inventory.TRANSLATION_META_KEY] = {
     ...appMeta,
-    [META_SECTION_BY_KIND[MetaKind.segment]]: buildMetaSection(MetaKind.segment, structure.segments, appMeta.segments || {}, drafts, languageCode, new Set()),
-    [META_SECTION_BY_KIND[MetaKind.level]]: buildMetaSection(MetaKind.level, structure.levels, appMeta.levels || {}, drafts, languageCode, keptLevelIds),
+    [META_SECTION_BY_KIND[MetaKind.segment]]: buildMetaSection(MetaKind.segment, structure.segments, appMeta.segments || {}, drafts, languageCode, keptSegmentIds),
     [META_SECTION_BY_KIND[MetaKind.deck]]: buildMetaSection(MetaKind.deck, structure.decks, appMeta.decks || {}, drafts, languageCode, keptDeckIds),
   };
   return result;
@@ -417,8 +410,8 @@ function writeAppDataFromWordList(options) {
   const { findings, newTermIds, languageCodes } = collectFindings(structure, appData, drafts);
 
   console.log(
-    `word list: ${structure.wordsByTermId.size} words, ${structure.levels.length} levels, ` +
-      `${structure.decks.length} decks, ${structure.segments.length} segments`,
+    `word list: ${structure.wordsByTermId.size} words, ${structure.segments.length} segments, ` +
+      `${structure.decks.length} decks`,
   );
   console.log(`words the dictionary lacks: ${newTermIds.length}`);
   if (findings.length > 0) {
@@ -435,10 +428,10 @@ function writeAppDataFromWordList(options) {
   }
 
   const dictionaryData = buildDictionaryData(structure, appData, drafts);
-  const levelsData = buildLevelsData(structure, appData, drafts);
+  const segmentsData = buildSegmentsData(structure, appData, drafts);
   const entryCountsByLanguage = new Map();
   for (const languageCode of languageCodes) {
-    const translationData = buildTranslationData(languageCode, structure, appData, drafts, levelsData);
+    const translationData = buildTranslationData(languageCode, structure, appData, drafts, segmentsData);
     entryCountsByLanguage.set(languageCode, {
       before: countWordEntries(appData.translationsByLanguage.get(languageCode)),
       after: countWordEntries(translationData),
@@ -450,15 +443,13 @@ function writeAppDataFromWordList(options) {
   }
   const plan = rewriteVerifiedSharesInPlan(appData.planText, entryCountsByLanguage);
   writeJsonFileInAppLayout(path.join(options.dataDirectory, DICTIONARY_FILE_NAME), dictionaryData);
-  writeJsonFileInAppLayout(path.join(options.dataDirectory, LEVELS_FILE_NAME), levelsData);
+  writeJsonFileInAppLayout(path.join(options.dataDirectory, SEGMENTS_FILE_NAME), segmentsData);
   fs.writeFileSync(path.join(options.dataDirectory, PLAN_FILE_NAME), plan.rewrittenText, 'utf8');
 
-  const generalLevelCount = levelsData.levels.filter((level) => level.id !== inventory.SPECIALIZED_LEVEL_ID).length;
   console.log(`dictionary terms: ${Object.keys(dictionaryData.terms).length}`);
   console.log(
-    `levels: ${generalLevelCount} and ${levelsData.levels.length - generalLevelCount} Specialized; ` +
-      `decks: ${structure.decks.length} and ${levelsData.decks.length - structure.decks.length} Specialized; ` +
-      `segments: ${levelsData.segments.length}`,
+    `segments: ${segmentsData.segments.length} and the Specialized one; ` +
+      `decks: ${structure.decks.length} and ${segmentsData.decks.length - structure.decks.length} Specialized`,
   );
   for (const [languageCode, counts] of entryCountsByLanguage) {
     const share = plan.shareByLanguage.get(languageCode);

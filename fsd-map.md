@@ -37,17 +37,15 @@ lib/
 │   │   │   ├── lang_entry.dart                      LangEntry
 │   │   │   ├── language_entry.dart                   LanguageEntry
 │   │   │   ├── language_pack.dart                    LanguagePack (per-language asset data)
-│   │   │   ├── level.dart                           Level data class
-│   │   │   ├── level_meta.dart                      LevelMeta
-│   │   │   ├── level_tier.dart                      LevelTier enum
 │   │   │   ├── part_of_speech.dart                  PartOfSpeech enum (type of a word)
 │   │   │   ├── plan_note.dart                       PlanNote (title and text of a note of plan.json)
 │   │   │   ├── term.dart                            Term data class
 │   │   │   ├── translation_entry.dart               TranslationEntry
 │   │   │   ├── verb_aspect.dart                     VerbAspect enum (aspect of a verb that stands alone)
 │   │   │   ├── vocab_deck_model.dart                VocabDeckModel
-│   │   │   ├── vocabulary_level_segment.dart        VocabularyLevelSegment (segment id + its level ids)
-│   │   │   ├── vocabulary_level_segment_meta.dart   VocabularyLevelSegmentMeta (segment name)
+│   │   │   ├── vocabulary_deck_segment.dart         VocabularyDeckSegment (segment id + its deck ids)
+│   │   │   ├── vocabulary_deck_segment_meta.dart    VocabularyDeckSegmentMeta (segment name + intro)
+│   │   │   ├── vocabulary_deck_segment_tier.dart    VocabularyDeckSegmentTier enum
 │   │   │   └── word_forms.dart                      WordForms + FormGroup (the forms a word holds beside itself, by group)
 │   │   ├── repository/
 │   │   │   ├── dictionary_repository.dart            JSON asset loading
@@ -197,12 +195,12 @@ lib/
 │   │
 │   └── vocab/                                     main vocabulary screen
 │       ├── model/
-│       │   └── vocab_fold_state.dart                VocabFoldState (unfolded segment + unfolded level)
+│       │   └── vocab_fold_state.dart                VocabFoldState (unfolded segment)
 │       ├── service/
 │       │   ├── vocab_fold_state_notifier_service.dart VocabFoldStateNotifierService (fold state for one app run, started from the training history)
 │       │   └── vocab_page_service.dart              VocabPageService (fold state provider, segment sections)
 │       └── ui/
-│           └── vocab_deck_list_page.dart             foldable segments with their level cards
+│           └── vocab_deck_list_page.dart             foldable segments with their decks
 │
 ├── widgets/                                     — reusable composed widgets
 │   ├── drill/                                     drill practice display widgets (subslices)
@@ -231,14 +229,13 @@ lib/
 │       ├── deck_card/                               deck card subslice
 │       │   ├── model/
 │       │   │   ├── vocab_deck_card_data.dart            VocabDeckCardData
-│       │   │   ├── vocab_deck_study_phase.dart          VocabDeckStudyPhase enum (not started, studying, training)
-│       │   │   └── vocab_level_data.dart                VocabLevelData
+│       │   │   └── vocab_deck_study_phase.dart          VocabDeckStudyPhase enum (not started, studying, training)
 │       │   ├── service/
-│       │   │   └── vocab_level_data_builder_service.dart VocabLevelDataBuilderService (level + deck display data; the display data of the deck of saved terms)
+│       │   │   └── vocab_deck_card_data_builder_service.dart VocabDeckCardDataBuilderService (display data of the decks of a segment; the display data of the deck of saved terms)
 │       │   ├── ui/
 │       │   │   ├── vocab_deck_card.dart                 LangwijVocabDeckCard widget
 │       │   │   ├── vocab_deck_icon.dart                 LangwijVocabDeckIcon widget (deck glyph in a box on the controls surface)
-│       │   │   └── vocab_deck_list.dart                 LangwijVocabDeckList widget (decks one under the other on a shared ground, as a level joins them)
+│       │   │   └── vocab_deck_list.dart                 LangwijVocabDeckList widget (decks one under the other on a shared ground, as a segment joins them)
 │       │   └── deck_card.dart                         barrel (exports model/ + service/)
 │       ├── elements/                                elements shared by the vocab widgets
 │       │   └── ui/
@@ -246,10 +243,6 @@ lib/
 │       │       ├── vocab_deck_title_with_mastery_stars.dart LangwijVocabDeckTitleWithMasteryStars widget (a deck's title with the practice box at the end of its line for a fully studied deck)
 │       │       ├── vocab_mastery_star.dart              LangwijVocabMasteryStar widget (one star of the practice box, by kind)
 │       │       └── vocab_mastery_stars.dart             LangwijVocabMasteryStars widget (practice box: finished practices as stars; collapsed or expanded)
-│       ├── level_accordion/                         level accordion subslice
-│       │   └── ui/
-│       │       ├── vocab_level_accordion.dart           LangwijVocabLevelAccordion widget (a segment's levels as one block)
-│       │       └── vocab_level_accordion_item.dart      LangwijVocabLevelAccordionItem widget (one level + its decks)
 │       ├── refresh_choice/                          refresh choice subslice
 │       │   ├── model/
 │       │   │   └── vocab_refresh_deck_order.dart        VocabRefreshDeckOrder + VocabRefreshSortDirection (what the offered decks are sorted by, and in which direction)
@@ -261,7 +254,7 @@ lib/
 │       │   ├── model/
 │       │   │   └── vocab_segment_section_data.dart      VocabSegmentSectionData
 │       │   ├── ui/
-│       │   │   └── vocab_segment_section.dart           LangwijVocabSegmentSection widget
+│       │   │   └── vocab_segment_section.dart           LangwijVocabSegmentSection widget (a segment as one card of two grounds: its header on the promo ground and, while unfolded, its decks on the card ground)
 │       │   └── segment_section.dart                   barrel (exports model/)
 │       ├── training_summary/                        training summary subslice
 │       │   └── ui/
@@ -369,6 +362,10 @@ lib/
 │   │       ├── langwij_header.dart                   LangwijHeader (the app's own top bar: back button, title, info icon of the main pages, end-side buttons; developer taps on settings)
 │   │       ├── langwij_scaffold.dart                 LangwijScaffold (app scaffold with shared navbar + the app's header)
 │   │       └── main_nav_bar.dart                    LangwijMainNavBar (navbar items + index resolver)
+│   │
+│   ├── promo_headed_card/                         one card of two parts, the promo ground over the card ground
+│   │   └── ui/
+│   │       └── promo_headed_card.dart               LangwijPromoHeadedCard widget (what is given for the promo ground on top, the smallest gap, what is given for the card ground under it, each part inside its own border and rounded only at the outer end of the card; the promo part alone when nothing is given for the card ground; brings the grounds, the borders, the radius, the shadow, the gap, the paddings and the margin, nothing else)
 │   │
 │   ├── promo_icon_card/                           promo card with icons behind its content
 │   │   └── ui/

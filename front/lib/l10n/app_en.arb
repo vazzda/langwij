@@ -261,13 +261,6 @@
       "total": { "type": "int" }
     }
   },
-  "vocab_segmentLevelsDone": "Levels {done}/{total}",
-  "@vocab_segmentLevelsDone": {
-    "placeholders": {
-      "done": { "type": "int" },
-      "total": { "type": "int" }
-    }
-  },
   "vocab_studiedLabel": "Studied:",
   "vocab_masteryLabel": "Mastery:",
   "vocab_nextStarIn": "next star in {percent}%",

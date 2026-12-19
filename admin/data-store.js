@@ -1,11 +1,11 @@
-// The key under which a change of levels.json is remembered until it is saved.
-const LEVELS_FILE_KEY = 'levels';
+// The key under which a change of segments.json is remembered until it is saved.
+const SEGMENTS_FILE_KEY = 'segments';
 
 class LanguageDataStore {
   #savedDirectoryHandleStorage = new SavedDirectoryHandleStorage();
   #directoryHandle = null;
   #dictionaryData = null;
-  #levelsData = null;
+  #segmentsData = null;
   #translationsByLanguage = {};
   #translationMetaByLanguage = {};
   #deckLookupMap = null;
@@ -37,7 +37,7 @@ class LanguageDataStore {
 
   async loadAllDataFiles() {
     this.#dictionaryData = await this.#readJsonFromHandle(this.#directoryHandle, 'dictionary.json');
-    this.#levelsData = await this.#readJsonFromHandle(this.#directoryHandle, 'levels.json');
+    this.#segmentsData = await this.#readJsonFromHandle(this.#directoryHandle, 'segments.json');
 
     const translationsDir = await this.#directoryHandle.getDirectoryHandle('translations');
     for await (const entry of translationsDir.values()) {
@@ -57,9 +57,9 @@ class LanguageDataStore {
   }
 
   async saveModifiedFiles() {
-    if (this.#modifiedFileKeys.has(LEVELS_FILE_KEY)) {
-      await this.#writeJsonToHandle(this.#directoryHandle, 'levels.json', this.#levelsData);
-      this.#modifiedFileKeys.delete(LEVELS_FILE_KEY);
+    if (this.#modifiedFileKeys.has(SEGMENTS_FILE_KEY)) {
+      await this.#writeJsonToHandle(this.#directoryHandle, 'segments.json', this.#segmentsData);
+      this.#modifiedFileKeys.delete(SEGMENTS_FILE_KEY);
     }
 
     const translationsDir = await this.#directoryHandle.getDirectoryHandle('translations');
@@ -86,23 +86,23 @@ class LanguageDataStore {
     return this.#dictionaryData.terms;
   }
 
-  get levelDefinitions() {
-    return this.#levelsData.levels;
+  // The general segments, in their order, each with the ids of its decks.
+  get segmentDefinitions() {
+    return this.#segmentsData.segments;
+  }
+
+  // The Specialized segment, which stands apart from the general ones.
+  get specializedSegmentDefinition() {
+    return this.#segmentsData.specializedSegment;
   }
 
   get availableLanguageCodes() {
     return Object.keys(this.#translationsByLanguage).sort();
   }
 
-  // The segments of the learner ladder, each with the ids of its levels; empty
-  // when levels.json names none.
-  get segmentDefinitions() {
-    return this.#levelsData.segments || [];
-  }
-
   get displayNames() {
     const meta = this.#translationMetaByLanguage.en || {};
-    return { segments: meta.segments || {}, levels: meta.levels || {}, decks: meta.decks || {} };
+    return { segments: meta.segments || {}, decks: meta.decks || {} };
   }
 
   get hasUnsavedChanges() {
@@ -153,7 +153,7 @@ class LanguageDataStore {
       this.#termDeckMembershipIndex.get(termId).add(targetDeckId);
     }
 
-    this.#modifiedFileKeys.add(LEVELS_FILE_KEY);
+    this.#modifiedFileKeys.add(SEGMENTS_FILE_KEY);
   }
 
   reorderTermWithinDeck(deckId, termId, newIndex) {
@@ -163,19 +163,20 @@ class LanguageDataStore {
     if (currentIndex === -1) return;
     deck.terms.splice(currentIndex, 1);
     deck.terms.splice(newIndex, 0, termId);
-    this.#modifiedFileKeys.add(LEVELS_FILE_KEY);
+    this.#modifiedFileKeys.add(SEGMENTS_FILE_KEY);
   }
 
-  // Moves a deck to a new place among the decks of its level; the index counts
-  // the level's decks without the moved one.
-  reorderDeckWithinLevel(levelId, deckId, newIndex) {
-    const levelDefinition = this.#levelsData.levels.find(level => level.id === levelId);
-    if (!levelDefinition) return;
-    const currentIndex = levelDefinition.decks.indexOf(deckId);
+  // Moves a deck to a new place among the decks of its segment; the index counts
+  // the segment's decks without the moved one. The segment may be the Specialized one.
+  reorderDeckWithinSegment(segmentId, deckId, newIndex) {
+    const segmentDefinition = [...this.segmentDefinitions, this.specializedSegmentDefinition]
+      .find(segment => segment.id === segmentId);
+    if (!segmentDefinition) return;
+    const currentIndex = segmentDefinition.decks.indexOf(deckId);
     if (currentIndex === -1) return;
-    levelDefinition.decks.splice(currentIndex, 1);
-    levelDefinition.decks.splice(newIndex, 0, deckId);
-    this.#modifiedFileKeys.add(LEVELS_FILE_KEY);
+    segmentDefinition.decks.splice(currentIndex, 1);
+    segmentDefinition.decks.splice(newIndex, 0, deckId);
+    this.#modifiedFileKeys.add(SEGMENTS_FILE_KEY);
   }
 
   updateTranslationText(languageCode, termId, value) {
@@ -203,14 +204,14 @@ class LanguageDataStore {
 
   #buildDeckLookupMap() {
     this.#deckLookupMap = new Map();
-    for (const deck of this.#levelsData.decks) {
+    for (const deck of this.#segmentsData.decks) {
       this.#deckLookupMap.set(deck.id, deck);
     }
   }
 
   #buildTermDeckMembershipIndex() {
     this.#termDeckMembershipIndex = new Map();
-    for (const deck of this.#levelsData.decks) {
+    for (const deck of this.#segmentsData.decks) {
       for (const termId of deck.terms) {
         if (!this.#termDeckMembershipIndex.has(termId)) {
           this.#termDeckMembershipIndex.set(termId, new Set());

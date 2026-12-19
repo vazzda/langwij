@@ -24,33 +24,9 @@ function computeIndexAfterRemoval(movedIndex, targetIndex, isPlacedAfterTarget) 
   return movedIndex < insertionIndex ? insertionIndex - 1 : insertionIndex;
 }
 
-// The level whose decks stand in a grid under the columns of the general levels.
-const SPECIALIZED_LEVEL_ID = 'specialized';
-// The CSS property that tells a segment marker how many level columns it spans.
-const SEGMENT_COLUMN_COUNT_PROPERTY = '--segment-column-count';
-
-// Groups the level columns, in their order, into runs of neighbours that belong
-// to the same segment. A run of levels outside every segment has a null segmentId.
-function groupLevelIdsIntoSegmentRuns(levelIds, segmentDefinitions) {
-  const segmentIdByLevelId = new Map();
-  for (const segmentDefinition of segmentDefinitions) {
-    for (const levelId of segmentDefinition.levels) {
-      segmentIdByLevelId.set(levelId, segmentDefinition.id);
-    }
-  }
-
-  const segmentRuns = [];
-  for (const levelId of levelIds) {
-    const segmentId = segmentIdByLevelId.has(levelId) ? segmentIdByLevelId.get(levelId) : null;
-    const lastRun = segmentRuns[segmentRuns.length - 1];
-    if (lastRun && lastRun.segmentId === segmentId) {
-      lastRun.columnCount += 1;
-    } else {
-      segmentRuns.push({ segmentId, columnCount: 1 });
-    }
-  }
-  return segmentRuns;
-}
+// The class that lays the decks of a segment out in a grid, as the decks of the
+// Specialized segment stand under the columns of the general segments.
+const SEGMENT_WITH_DECK_GRID_CLASS = 'columned';
 
 class DraggableTermChip {
   #termId;
@@ -303,7 +279,7 @@ class DeckAccordionPanel {
     return section;
   }
 
-  // The deck itself is dragged by its header, to a new place inside its level.
+  // The deck itself is dragged by its header, to a new place inside its segment.
   #handleDeckDragStart(event) {
     event.dataTransfer.setData(DragPayloadType.deck, JSON.stringify({ deckId: this.#deckId }));
     event.dataTransfer.effectAllowed = 'move';
@@ -316,7 +292,7 @@ class DeckAccordionPanel {
     this.#sectionElement.classList.remove(DRAGGED_ITEM_CLASS);
   }
 
-  // The deck is a drop zone for terms only; a dragged deck passes through to its level.
+  // The deck is a drop zone for terms only; a dragged deck passes through to its segment.
   #setupDropZoneListeners() {
     this.#bodyElement.addEventListener('dragenter', (e) => this.#handleDragEnter(e));
     this.#bodyElement.addEventListener('dragleave', (e) => this.#handleDragLeave(e));
@@ -408,8 +384,8 @@ class DeckAccordionPanel {
 }
 
 
-class LevelAccordionPanel {
-  #levelId;
+class SegmentAccordionPanel {
+  #segmentId;
   #displayName;
   #sectionElement;
   #bodyElement;
@@ -419,8 +395,8 @@ class LevelAccordionPanel {
   #isExpanded = false;
   #onDeckReorderedCallback;
 
-  constructor(levelId, displayName, onDeckReorderedCallback) {
-    this.#levelId = levelId;
+  constructor(segmentId, displayName, onDeckReorderedCallback) {
+    this.#segmentId = segmentId;
     this.#displayName = displayName;
     this.#onDeckReorderedCallback = onDeckReorderedCallback;
     this.#sectionElement = this.#buildSectionElement();
@@ -428,11 +404,11 @@ class LevelAccordionPanel {
   }
 
   get element() { return this.#sectionElement; }
-  get levelId() { return this.#levelId; }
+  get segmentId() { return this.#segmentId; }
   get deckPanels() { return this.#deckPanels; }
 
-  // The level is a drop zone for its own decks only: a deck dragged here from
-  // another level is not accepted.
+  // The segment is a drop zone for its own decks only: a deck dragged here from
+  // another segment is not accepted.
   #setupDeckDropZoneListeners() {
     this.#bodyElement.addEventListener('dragover', (e) => this.#handleDeckDragOver(e));
     this.#bodyElement.addEventListener('dragleave', (e) => this.#handleDeckDragLeave(e));
@@ -446,7 +422,7 @@ class LevelAccordionPanel {
   }
 
   // The deck under the pointer and the half of it the pointer is in. Over an
-  // empty spot of the level the place is after the last deck.
+  // empty spot of the segment the place is after the last deck.
   #findDeckPlacementFromPointer(event) {
     const targetIndex = this.#deckPanels.findIndex(deckPanel => deckPanel.element.contains(event.target));
     if (targetIndex === -1) {
@@ -486,7 +462,7 @@ class LevelAccordionPanel {
     const newIndex = computeIndexAfterRemoval(movedIndex, placement.targetIndex, placement.isPlacedAfterTarget);
     if (newIndex === movedIndex) return;
     this.#moveDeckPanelToIndex(movedDeckPanel, newIndex);
-    this.#onDeckReorderedCallback(this.#levelId, movedDeckPanel.deckId, newIndex);
+    this.#onDeckReorderedCallback(this.#segmentId, movedDeckPanel.deckId, newIndex);
   }
 
   #moveDeckPanelToIndex(deckPanel, newIndex) {
@@ -531,21 +507,21 @@ class LevelAccordionPanel {
 
   #buildSectionElement() {
     const section = document.createElement('div');
-    section.className = 'level-section';
+    section.className = 'segment-section';
 
     const header = document.createElement('div');
-    header.className = 'level-header';
+    header.className = 'segment-header';
 
     this.#collapseIconElement = document.createElement('span');
     this.#collapseIconElement.className = 'collapse-icon';
     this.#collapseIconElement.textContent = '▸';
 
     const nameSpan = document.createElement('span');
-    nameSpan.className = 'level-name';
+    nameSpan.className = 'segment-name';
     nameSpan.textContent = this.#displayName;
 
     this.#termCountElement = document.createElement('span');
-    this.#termCountElement.className = 'level-count';
+    this.#termCountElement.className = 'segment-count';
     this.#termCountElement.textContent = '0 terms';
 
     header.appendChild(this.#collapseIconElement);
@@ -554,7 +530,7 @@ class LevelAccordionPanel {
     header.addEventListener('click', () => this.toggleExpanded());
 
     this.#bodyElement = document.createElement('div');
-    this.#bodyElement.className = 'level-body';
+    this.#bodyElement.className = 'segment-body';
 
     section.appendChild(header);
     section.appendChild(this.#bodyElement);
@@ -568,7 +544,7 @@ class StructureEditorPage {
   #containerElement;
   #isRendered = false;
   #currentFilterValue = '';
-  #levelPanels = [];
+  #segmentPanels = [];
   #unassignedSectionElement = null;
   #unassignedBodyElement = null;
   #unassignedCountElement = null;
@@ -593,67 +569,36 @@ class StructureEditorPage {
     const names = this.#dataStore.displayNames;
 
     const mainRow = document.createElement('div');
-    mainRow.className = 'level-columns-container';
+    mainRow.className = 'segment-columns-container';
 
     const secondaryRow = document.createElement('div');
-    secondaryRow.className = 'level-columns-container';
+    secondaryRow.className = 'segment-columns-container';
 
-    const levelIdsOfMainRow = [];
-    for (const levelDef of this.#dataStore.levelDefinitions) {
-      const levelPanel = this.#buildLevelPanel(levelDef, names);
-      levelPanel.setExpanded(true);
-      this.#levelPanels.push(levelPanel);
-
-      if (levelDef.id === SPECIALIZED_LEVEL_ID) {
-        levelPanel.element.classList.add('columned');
-        secondaryRow.appendChild(levelPanel.element);
-      } else {
-        mainRow.appendChild(levelPanel.element);
-        levelIdsOfMainRow.push(levelDef.id);
-      }
+    for (const segmentDef of this.#dataStore.segmentDefinitions) {
+      mainRow.appendChild(this.#buildExpandedSegmentPanel(segmentDef, names).element);
     }
+
+    const specializedSegmentPanel =
+      this.#buildExpandedSegmentPanel(this.#dataStore.specializedSegmentDefinition, names);
+    specializedSegmentPanel.element.classList.add(SEGMENT_WITH_DECK_GRID_CLASS);
+    secondaryRow.appendChild(specializedSegmentPanel.element);
 
     this.#buildUnassignedSection();
     secondaryRow.insertBefore(this.#unassignedSectionElement, secondaryRow.firstChild);
 
     const wrapper = document.createElement('div');
-    wrapper.className = 'level-rows-wrapper';
-    const segmentMarkerRow = this.#buildSegmentMarkerRow(levelIdsOfMainRow, names);
-    if (segmentMarkerRow) wrapper.appendChild(segmentMarkerRow);
+    wrapper.className = 'segment-rows-wrapper';
     wrapper.appendChild(mainRow);
     wrapper.appendChild(secondaryRow);
     this.#containerElement.appendChild(wrapper);
   }
 
-  // One named line per segment above the level columns, as wide as the
-  // segment's columns. Returns null when the data names no segments.
-  #buildSegmentMarkerRow(levelIdsOfMainRow, names) {
-    const segmentDefinitions = this.#dataStore.segmentDefinitions;
-    if (segmentDefinitions.length === 0) return null;
-
-    const markerRow = document.createElement('div');
-    markerRow.className = 'segment-marker-row';
-    for (const segmentRun of groupLevelIdsIntoSegmentRuns(levelIdsOfMainRow, segmentDefinitions)) {
-      markerRow.appendChild(this.#buildSegmentMarker(segmentRun, names));
-    }
-    return markerRow;
-  }
-
-  // A run of levels outside every segment gets an empty spot of the same
-  // width, so the lines after it still stand over their own columns.
-  #buildSegmentMarker(segmentRun, names) {
-    const marker = document.createElement('div');
-    marker.className = 'segment-marker';
-    marker.style.setProperty(SEGMENT_COLUMN_COUNT_PROPERTY, String(segmentRun.columnCount));
-
-    if (segmentRun.segmentId === null) {
-      marker.classList.add('without-segment');
-      return marker;
-    }
-
-    const segmentNames = names.segments[segmentRun.segmentId];
-    marker.textContent = (segmentNames && segmentNames.name) || segmentRun.segmentId;
-    return marker;
+  // The panel of one segment, unfolded and remembered among the panels of the page.
+  #buildExpandedSegmentPanel(segmentDef, names) {
+    const segmentPanel = this.#buildSegmentPanel(segmentDef, names);
+    segmentPanel.setExpanded(true);
+    this.#segmentPanels.push(segmentPanel);
+    return segmentPanel;
   }
 
   #wireHeaderControls() {
@@ -668,39 +613,39 @@ class StructureEditorPage {
     });
 
     document.getElementById('fold-all-btn').addEventListener('click', () => {
-      for (const levelPanel of this.#levelPanels) {
-        for (const deckPanel of levelPanel.deckPanels) {
+      for (const segmentPanel of this.#segmentPanels) {
+        for (const deckPanel of segmentPanel.deckPanels) {
           deckPanel.setExpanded(false);
         }
       }
     });
 
     document.getElementById('unfold-all-btn').addEventListener('click', () => {
-      for (const levelPanel of this.#levelPanels) {
-        for (const deckPanel of levelPanel.deckPanels) {
+      for (const segmentPanel of this.#segmentPanels) {
+        for (const deckPanel of segmentPanel.deckPanels) {
           deckPanel.setExpanded(true);
         }
       }
     });
   }
 
-  #buildLevelPanel(levelDef, names) {
-    const levelDisplayName =
-      (names.levels[levelDef.id] && names.levels[levelDef.id].name) || levelDef.id;
-    const levelPanel = new LevelAccordionPanel(
-      levelDef.id,
-      levelDisplayName,
-      (levelId, deckId, newIndex) => this.#handleDeckReordered(levelId, deckId, newIndex)
+  #buildSegmentPanel(segmentDef, names) {
+    const segmentDisplayName =
+      (names.segments[segmentDef.id] && names.segments[segmentDef.id].name) || segmentDef.id;
+    const segmentPanel = new SegmentAccordionPanel(
+      segmentDef.id,
+      segmentDisplayName,
+      (segmentId, deckId, newIndex) => this.#handleDeckReordered(segmentId, deckId, newIndex)
     );
 
-    for (const deckId of levelDef.decks) {
+    for (const deckId of segmentDef.decks) {
       const deckDef = this.#dataStore.getDeckDefinition(deckId);
       if (!deckDef) continue;
       const deckPanel = this.#buildDeckPanel(deckDef, names);
-      levelPanel.appendDeckPanel(deckPanel);
+      segmentPanel.appendDeckPanel(deckPanel);
     }
 
-    return levelPanel;
+    return segmentPanel;
   }
 
   #buildDeckPanel(deckDef, names) {
@@ -726,21 +671,21 @@ class StructureEditorPage {
     const unassignedTermIds = this.#dataStore.getUnassignedTermIds();
 
     this.#unassignedSectionElement = document.createElement('div');
-    this.#unassignedSectionElement.className = 'level-section unassigned-section';
+    this.#unassignedSectionElement.className = 'segment-section unassigned-section';
 
     const header = document.createElement('div');
-    header.className = 'level-header unassigned-header';
+    header.className = 'segment-header unassigned-header';
 
     const collapseIcon = document.createElement('span');
     collapseIcon.className = 'collapse-icon';
     collapseIcon.textContent = '▾';
 
     const nameSpan = document.createElement('span');
-    nameSpan.className = 'level-name';
+    nameSpan.className = 'segment-name';
     nameSpan.textContent = 'Unassigned';
 
     this.#unassignedCountElement = document.createElement('span');
-    this.#unassignedCountElement.className = 'level-count';
+    this.#unassignedCountElement.className = 'segment-count';
     this.#unassignedCountElement.textContent = unassignedTermIds.length + ' terms';
 
     header.appendChild(collapseIcon);
@@ -748,7 +693,7 @@ class StructureEditorPage {
     header.appendChild(this.#unassignedCountElement);
 
     const body = document.createElement('div');
-    body.className = 'level-body expanded';
+    body.className = 'segment-body expanded';
 
     this.#unassignedBodyElement = document.createElement('div');
     this.#unassignedBodyElement.className = 'deck-body expanded';
@@ -904,8 +849,8 @@ class StructureEditorPage {
     this.#announceUnsavedChange();
   }
 
-  #handleDeckReordered(levelId, deckId, newIndex) {
-    this.#dataStore.reorderDeckWithinLevel(levelId, deckId, newIndex);
+  #handleDeckReordered(segmentId, deckId, newIndex) {
+    this.#dataStore.reorderDeckWithinSegment(segmentId, deckId, newIndex);
     this.#announceUnsavedChange();
   }
 
@@ -925,8 +870,8 @@ class StructureEditorPage {
       }
     }
 
-    for (const levelPanel of this.#levelPanels) {
-      for (const deckPanel of levelPanel.deckPanels) {
+    for (const segmentPanel of this.#segmentPanels) {
+      for (const deckPanel of segmentPanel.deckPanels) {
         const hasVisible = deckPanel.hasVisibleChips();
         if (filterValue) deckPanel.setExpanded(hasVisible);
       }
@@ -943,9 +888,9 @@ class StructureEditorPage {
   #updateCountsAfterMove(sourceDeckId, targetDeckId) {
     if (sourceDeckId) {
       this.#deckPanelsByDeckId.get(sourceDeckId).updateTermCountDisplay();
-      for (const levelPanel of this.#levelPanels) {
-        if (levelPanel.deckPanels.some(dp => dp.deckId === sourceDeckId)) {
-          levelPanel.updateTermCountDisplay();
+      for (const segmentPanel of this.#segmentPanels) {
+        if (segmentPanel.deckPanels.some(dp => dp.deckId === sourceDeckId)) {
+          segmentPanel.updateTermCountDisplay();
           break;
         }
       }
@@ -955,9 +900,9 @@ class StructureEditorPage {
 
     if (targetDeckId) {
       this.#deckPanelsByDeckId.get(targetDeckId).updateTermCountDisplay();
-      for (const levelPanel of this.#levelPanels) {
-        if (levelPanel.deckPanels.some(dp => dp.deckId === targetDeckId)) {
-          levelPanel.updateTermCountDisplay();
+      for (const segmentPanel of this.#segmentPanels) {
+        if (segmentPanel.deckPanels.some(dp => dp.deckId === targetDeckId)) {
+          segmentPanel.updateTermCountDisplay();
           break;
         }
       }

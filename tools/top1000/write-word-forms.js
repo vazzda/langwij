@@ -16,14 +16,14 @@
 // drop the forms on its next run.
 //
 // Usage: node write-word-forms.js --scheme
-//        node write-word-forms.js --report [--language <code>] [--level <id>]
-//        node write-word-forms.js --todo <count> --language <code> [--level <id>]
+//        node write-word-forms.js --report [--language <code>] [--segment <id>]
+//        node write-word-forms.js --todo <count> --language <code> [--segment <id>]
 //        node write-word-forms.js --language <code> --batch <file> [--check-only]
 //        every form takes [--data <dir>] [--lists <dir>]
 
 const fs = require('fs');
 const path = require('path');
-const inventory = require('./print-level-inventory.js');
+const inventory = require('./print-segment-inventory.js');
 const join = require('./join-coca-with-dictionary.js');
 const writer = require('./write-app-data.js');
 
@@ -34,7 +34,7 @@ const FORM_SCHEMES_FILE_NAME = 'form_schemes.json';
 const DICTIONARY_FILE_NAME = 'dictionary.json';
 const TRANSLATIONS_DIRECTORY_NAME = 'translations';
 const TRANSLATION_FILE_EXTENSION = '.json';
-const LEVEL_LABEL_OUTSIDE_LIST = '(outside the word list)';
+const SEGMENT_LABEL_OUTSIDE_LIST = '(outside the word list)';
 const LACKING_WORDS_PRINT_LIMIT = 20;
 const REFUSED_EXIT_CODE = 1;
 const MIN_SHAPES_OF_ONE_FORM = 2;
@@ -95,7 +95,7 @@ function readFormSchemes(dataDirectory) {
   return groupsByPosByLanguage;
 }
 
-// Every word of the dictionary with its type and its level: the words of the
+// Every word of the dictionary with its type and its segment: the words of the
 // word list first, in the list's order, then the terms the list does not hold.
 function readWordsInListOrder(dataDirectory, listsDirectory) {
   const terms = writer.readJsonFile(path.join(dataDirectory, DICTIONARY_FILE_NAME)).terms;
@@ -105,10 +105,10 @@ function readWordsInListOrder(dataDirectory, listsDirectory) {
     const termId = record[ListColumn.termId];
     if (seenTermIds.has(termId) || !(termId in terms)) continue;
     seenTermIds.add(termId);
-    words.push({ termId, pos: terms[termId].pos, level: record[ListColumn.level] });
+    words.push({ termId, pos: terms[termId].pos, segment: record[ListColumn.segment] });
   }
   for (const [termId, term] of Object.entries(terms)) {
-    if (!seenTermIds.has(termId)) words.push({ termId, pos: term.pos, level: LEVEL_LABEL_OUTSIDE_LIST });
+    if (!seenTermIds.has(termId)) words.push({ termId, pos: term.pos, segment: SEGMENT_LABEL_OUTSIDE_LIST });
   }
   return words;
 }
@@ -240,10 +240,10 @@ function printSchemes(schemes) {
 // The words of one language that are to hold forms, each with its entry and
 // its set, in the order of the word list. A word the language has no entry
 // for is passed over: it has nothing the forms could belong to.
-function collectWordsWithSets(words, entries, schemes, languageCode, levelId) {
+function collectWordsWithSets(words, entries, schemes, languageCode, segmentId) {
   const wordsWithSets = [];
   for (const word of words) {
-    if (levelId !== null && word.level !== levelId) continue;
+    if (segmentId !== null && word.segment !== segmentId) continue;
     const entry = entries[word.termId];
     if (!isPlainObject(entry)) continue;
     const formSet = findSetOfEntry(schemes, languageCode, word.pos, entry);
@@ -256,9 +256,9 @@ function printReport(words, schemes, options) {
   const languageCodes = options.languageCode === null ? Object.keys(schemes) : [options.languageCode];
   for (const languageCode of languageCodes) {
     const entries = readEntriesOfLanguage(options.dataDirectory, languageCode);
-    const wordsWithSets = collectWordsWithSets(words, entries, schemes, languageCode, options.levelId);
+    const wordsWithSets = collectWordsWithSets(words, entries, schemes, languageCode, options.segmentId);
     const lackingTermIds = wordsWithSets.filter((word) => !(EntryKey.forms in word.entry)).map((word) => word.termId);
-    const place = options.levelId === null ? languageCode : `${languageCode} ${options.levelId}`;
+    const place = options.segmentId === null ? languageCode : `${languageCode} ${options.segmentId}`;
     const heldCount = wordsWithSets.length - lackingTermIds.length;
     if (lackingTermIds.length === 0) {
       console.log(`${place}: all ${wordsWithSets.length} words hold their forms`);
@@ -273,15 +273,15 @@ function printReport(words, schemes, options) {
 }
 
 // The next words of a language that lack their forms, one line for each:
-// term id, type, level, the word, and the groups it is to hold.
+// term id, type, segment, the word, and the groups it is to hold.
 function printTodo(words, schemes, options) {
   const entries = readEntriesOfLanguage(options.dataDirectory, options.languageCode);
-  const lackingWords = collectWordsWithSets(words, entries, schemes, options.languageCode, options.levelId)
+  const lackingWords = collectWordsWithSets(words, entries, schemes, options.languageCode, options.segmentId)
     .filter((word) => !(EntryKey.forms in word.entry));
   for (const word of lackingWords.slice(0, options.todoCount)) {
     const groupsText = describeGroups(word.formSet.groups);
     const setText = word.formSet.kind === SetKind.pair ? `for each verb: ${groupsText}` : groupsText;
-    console.log(`${word.termId} | ${word.pos} | ${word.level} | ${describeWordOfEntry(word.entry)} | ${setText}`);
+    console.log(`${word.termId} | ${word.pos} | ${word.segment} | ${describeWordOfEntry(word.entry)} | ${setText}`);
   }
   console.log(`shown ${Math.min(options.todoCount, lackingWords.length)} of ${lackingWords.length} words that lack their forms`);
 }
@@ -355,7 +355,7 @@ function parseCommandLineOptions(argumentList) {
   const options = {
     mode: null,
     languageCode: null,
-    levelId: null,
+    segmentId: null,
     batchPath: null,
     todoCount: 0,
     isCheckOnly: false,
@@ -364,7 +364,7 @@ function parseCommandLineOptions(argumentList) {
   };
   const valueKeyByFlag = {
     '--language': 'languageCode',
-    '--level': 'levelId',
+    '--segment': 'segmentId',
     '--batch': 'batchPath',
     '--data': 'dataDirectory',
     '--lists': 'listsDirectory',

@@ -20867,86 +20867,6 @@
     "note": "Questa sedia è *rotta*."
   },
   "meta": {
-    "levels": {
-      "top100": {
-        "name": "Top 100"
-      },
-      "top200": {
-        "name": "Top 200"
-      },
-      "top300": {
-        "name": "Top 300"
-      },
-      "top400": {
-        "name": "Top 400"
-      },
-      "top500": {
-        "name": "Top 500"
-      },
-      "top600": {
-        "name": "Top 600"
-      },
-      "top700": {
-        "name": "Top 700"
-      },
-      "top800": {
-        "name": "Top 800"
-      },
-      "top900": {
-        "name": "Top 900"
-      },
-      "top1000": {
-        "name": "Top 1000"
-      },
-      "top1100": {
-        "name": "Top 1100"
-      },
-      "top1200": {
-        "name": "Top 1200"
-      },
-      "top1300": {
-        "name": "Top 1300"
-      },
-      "top1400": {
-        "name": "Top 1400"
-      },
-      "top1500": {
-        "name": "Top 1500"
-      },
-      "top1600": {
-        "name": "Top 1600"
-      },
-      "top1700": {
-        "name": "Top 1700"
-      },
-      "top1800": {
-        "name": "Top 1800"
-      },
-      "top1900": {
-        "name": "Top 1900"
-      },
-      "top2000": {
-        "name": "Top 2000"
-      },
-      "top2100": {
-        "name": "Top 2100"
-      },
-      "top2200": {
-        "name": "Top 2200"
-      },
-      "top2300": {
-        "name": "Top 2300"
-      },
-      "top2400": {
-        "name": "Top 2400"
-      },
-      "top2500": {
-        "name": "Top 2500"
-      },
-      "specialized": {
-        "name": "Specializzato"
-      }
-    },
     "decks": {
       "first_contact": {
         "name": "Primo contatto"
@@ -21502,21 +21422,108 @@
       }
     },
     "segments": {
-      "survival": {
-        "name": "Sopravvivenza",
+      "top100": {
+        "name": "Top 100",
         "intro": "IO PARLARE. TU CAPIRE."
       },
-      "baby": {
-        "name": "Neonato",
+      "top200": {
+        "name": "Top 200",
+        "intro": "MADRE FARE CENA. FAMIGLIA MANGIARE. BAMBINO DORMIRE."
+      },
+      "top300": {
+        "name": "Top 300",
+        "intro": "PORTA CHIUSO. CHIAVE DOVE? FINESTRA APERTO."
+      },
+      "top400": {
+        "name": "Top 400",
         "intro": "QUANTO MELA ROSSO? MOLTO CARO. SCONTO?"
       },
-      "kid": {
-        "name": "Bambino",
+      "top500": {
+        "name": "Top 500",
+        "intro": "VESTITO NUOVO? FORSE. SCARPE NUOVO? SEMPRE."
+      },
+      "top600": {
+        "name": "Top 600",
+        "intro": "CAPO INVIARE EMAIL. DOMENICA. NO WI-FI. NO RISPOSTA."
+      },
+      "top700": {
+        "name": "Top 700",
+        "intro": "APPARTAMENTO SCURO. SCALE SPORCO. PADRONE DI CASA RICCO."
+      },
+      "top800": {
+        "name": "Top 800",
+        "intro": "PIOGGIA. NO OMBRELLO. BAGNATO, STANCO, AFFAMATO. FELICE."
+      },
+      "top900": {
+        "name": "Top 900",
+        "intro": "RICORDARE VISO. DIMENTICARE NOME. SCUSA."
+      },
+      "top1000": {
+        "name": "Top 1000",
+        "intro": "TRAGHETTO TARDIVO. PASSEGGERO ARRABBIATO. AUTISTA RILASSARSI."
+      },
+      "top1100": {
+        "name": "Top 1100",
         "intro": "BAGAGLIO PESANTE. PASSAPORTO PERSO. TURISTA PIANGERE. VACANZA PERFETTO."
       },
-      "adult": {
-        "name": "Adulto",
+      "top1200": {
+        "name": "Top 1200",
+        "intro": "GATTO VEDE TOPO. TOPO VEDE GATTO. TOPO CORRE."
+      },
+      "top1300": {
+        "name": "Top 1300",
+        "intro": "RICETTA DICE AGLIO. NONNA DICE PIÙ AGLIO."
+      },
+      "top1400": {
+        "name": "Top 1400",
+        "intro": "DOTTORE SCRIVE RICETTA. PAZIENTE NON LEGGE NIENTE."
+      },
+      "top1500": {
+        "name": "Top 1500",
+        "intro": "CAPO HA STRATEGIA. DIPENDENTE HA MARTELLO."
+      },
+      "top1600": {
+        "name": "Top 1600",
+        "intro": "L'ESPERTO RACCOMANDA. IL BILANCIO DECIDE."
+      },
+      "top1700": {
+        "name": "Top 1700",
+        "intro": "IL FILM HA BISOGNO DI UN EROE. L'EROE HA BISOGNO DI UN NEMICO."
+      },
+      "top1800": {
+        "name": "Top 1800",
+        "intro": "LA BAND SUONA UNA CANZONE. LA FOLLA CONOSCE OGNI PAROLA."
+      },
+      "top1900": {
+        "name": "Top 1900",
+        "intro": "L'AQUILA È ORGOGLIOSA. LA TARTARUGA È ATTENTA. ENTRAMBE ARRIVANO."
+      },
+      "top2000": {
+        "name": "Top 2000",
+        "intro": "IL TALENTO APRE LA PORTA. IL CARATTERE LA TIENE APERTA."
+      },
+      "top2100": {
+        "name": "Top 2100",
+        "intro": "CIÒ CHE POSSIEDI APPARTIENE A TE. CIÒ CHE SCOPRI APPARTIENE A TUTTI."
+      },
+      "top2200": {
+        "name": "Top 2200",
+        "intro": "IGNORA IL PROBLEMA E CRESCE. RISOLVILO E SCOMPARE."
+      },
+      "top2300": {
+        "name": "Top 2300",
+        "intro": "OGNI DECISIONE HA UNA CONSEGUENZA, E OGNI REGOLA HA UNA RAGIONE."
+      },
+      "top2400": {
+        "name": "Top 2400",
+        "intro": "LA SCIENZA CHIEDE PROVE, LA FEDE CHIEDE FIDUCIA, ED ENTRAMBE CHIEDONO TEMPO."
+      },
+      "top2500": {
+        "name": "Top 2500",
         "intro": "UN SORRISO CONNETTE LE ANIME. LA CONVERSAZIONE CONNETTE LE COMUNITÀ."
+      },
+      "specialized": {
+        "name": "Specializzato"
       }
     }
   }

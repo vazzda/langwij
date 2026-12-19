@@ -37,8 +37,8 @@ class LangwijVocabDeckCard extends StatelessWidget {
   final VoidCallback onTap;
 
   /// A transparent deck card paints no surface of its own and is hosted on
-  /// the card surface, inside a level block. A deck card that is not
-  /// transparent paints the card surface itself.
+  /// the card surface, inside the block of a segment's decks. A deck card
+  /// that is not transparent paints the card surface itself.
   final bool transparent;
 
   /// A text that stands where the term count and the names stand: what an
@@ -84,8 +84,7 @@ class LangwijVocabDeckCard extends StatelessWidget {
     );
   }
 
-  /// The chevron at the end of the row, at the middle of the row's height;
-  /// the same caret the level headers carry.
+  /// The chevron at the end of the row, at the middle of the row's height.
   Widget _buildChevron(BuildContext context) {
     final t = FlesselThemes.of(context);
 

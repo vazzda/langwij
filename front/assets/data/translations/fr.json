@@ -20908,86 +20908,6 @@
     "note": "Cette chaise est *cassée*."
   },
   "meta": {
-    "levels": {
-      "top100": {
-        "name": "Top 100"
-      },
-      "top200": {
-        "name": "Top 200"
-      },
-      "top300": {
-        "name": "Top 300"
-      },
-      "top400": {
-        "name": "Top 400"
-      },
-      "top500": {
-        "name": "Top 500"
-      },
-      "top600": {
-        "name": "Top 600"
-      },
-      "top700": {
-        "name": "Top 700"
-      },
-      "top800": {
-        "name": "Top 800"
-      },
-      "top900": {
-        "name": "Top 900"
-      },
-      "top1000": {
-        "name": "Top 1000"
-      },
-      "top1100": {
-        "name": "Top 1100"
-      },
-      "top1200": {
-        "name": "Top 1200"
-      },
-      "top1300": {
-        "name": "Top 1300"
-      },
-      "top1400": {
-        "name": "Top 1400"
-      },
-      "top1500": {
-        "name": "Top 1500"
-      },
-      "top1600": {
-        "name": "Top 1600"
-      },
-      "top1700": {
-        "name": "Top 1700"
-      },
-      "top1800": {
-        "name": "Top 1800"
-      },
-      "top1900": {
-        "name": "Top 1900"
-      },
-      "top2000": {
-        "name": "Top 2000"
-      },
-      "top2100": {
-        "name": "Top 2100"
-      },
-      "top2200": {
-        "name": "Top 2200"
-      },
-      "top2300": {
-        "name": "Top 2300"
-      },
-      "top2400": {
-        "name": "Top 2400"
-      },
-      "top2500": {
-        "name": "Top 2500"
-      },
-      "specialized": {
-        "name": "Spécialisé"
-      }
-    },
     "decks": {
       "first_contact": {
         "name": "Premier contact"
@@ -21543,21 +21463,108 @@
       }
     },
     "segments": {
-      "survival": {
-        "name": "Survie",
+      "top100": {
+        "name": "Top 100",
         "intro": "JE PARLER. VOUS COMPRENDRE."
       },
-      "baby": {
-        "name": "Bébé",
+      "top200": {
+        "name": "Top 200",
+        "intro": "MÈRE FAIRE DÎNER. FAMILLE MANGER. BÉBÉ DORMIR."
+      },
+      "top300": {
+        "name": "Top 300",
+        "intro": "PORTE FERMÉ. CLÉ OÙ? FENÊTRE OUVERT."
+      },
+      "top400": {
+        "name": "Top 400",
         "intro": "COMBIEN POMME ROUGE? TRÈS CHER. RÉDUCTION?"
       },
-      "kid": {
-        "name": "Enfant",
+      "top500": {
+        "name": "Top 500",
+        "intro": "NOUVEAU ROBE? PEUT-ÊTRE. NOUVEAU CHAUSSURES? TOUJOURS."
+      },
+      "top600": {
+        "name": "Top 600",
+        "intro": "PATRON ENVOYER E-MAIL. DIMANCHE. NON WIFI. NON RÉPONSE."
+      },
+      "top700": {
+        "name": "Top 700",
+        "intro": "APPARTEMENT SOMBRE. ESCALIERS SALE. PROPRIÉTAIRE RICHE."
+      },
+      "top800": {
+        "name": "Top 800",
+        "intro": "PLUIE. NON PARAPLUIE. MOUILLÉ, FATIGUÉ, AFFAMÉ. HEUREUX."
+      },
+      "top900": {
+        "name": "Top 900",
+        "intro": "SE SOUVENIR VISAGE. OUBLIER NOM. PARDON."
+      },
+      "top1000": {
+        "name": "Top 1000",
+        "intro": "FERRY TARDIF. PASSAGER FÂCHÉ. CONDUCTEUR SE DÉTENDRE."
+      },
+      "top1100": {
+        "name": "Top 1100",
         "intro": "BAGAGES LOURD. PASSEPORT PERDU. TOURISTE PLEURER. VACANCES PARFAIT."
       },
-      "adult": {
-        "name": "Adulte",
+      "top1200": {
+        "name": "Top 1200",
+        "intro": "CHAT VOIT SOURIS. SOURIS VOIT CHAT. SOURIS COURT."
+      },
+      "top1300": {
+        "name": "Top 1300",
+        "intro": "RECETTE DIT AIL. GRAND-MÈRE DIT PLUS D'AIL."
+      },
+      "top1400": {
+        "name": "Top 1400",
+        "intro": "DOCTEUR ÉCRIT ORDONNANCE. PATIENT NE LIT RIEN."
+      },
+      "top1500": {
+        "name": "Top 1500",
+        "intro": "PATRON A STRATÉGIE. EMPLOYÉ A MARTEAU."
+      },
+      "top1600": {
+        "name": "Top 1600",
+        "intro": "L'EXPERT RECOMMANDE. LE BUDGET DÉCIDE."
+      },
+      "top1700": {
+        "name": "Top 1700",
+        "intro": "LE FILM A BESOIN D'UN HÉROS. LE HÉROS A BESOIN D'UN ENNEMI."
+      },
+      "top1800": {
+        "name": "Top 1800",
+        "intro": "LE GROUPE JOUE UNE CHANSON. LA FOULE CONNAÎT CHAQUE MOT."
+      },
+      "top1900": {
+        "name": "Top 1900",
+        "intro": "L'AIGLE EST FIER. LA TORTUE EST PRUDENTE. LES DEUX ARRIVENT."
+      },
+      "top2000": {
+        "name": "Top 2000",
+        "intro": "LE TALENT OUVRE LA PORTE. LE CARACTÈRE LA GARDE OUVERTE."
+      },
+      "top2100": {
+        "name": "Top 2100",
+        "intro": "CE QUE VOUS POSSÉDEZ VOUS APPARTIENT. CE QUE VOUS DÉCOUVREZ APPARTIENT À TOUS."
+      },
+      "top2200": {
+        "name": "Top 2200",
+        "intro": "IGNOREZ LE PROBLÈME ET IL GRANDIT. RÉSOLVEZ-LE ET IL DISPARAÎT."
+      },
+      "top2300": {
+        "name": "Top 2300",
+        "intro": "CHAQUE DÉCISION A UNE CONSÉQUENCE, ET CHAQUE RÈGLE A UNE RAISON."
+      },
+      "top2400": {
+        "name": "Top 2400",
+        "intro": "LA SCIENCE DEMANDE DES PREUVES, LA FOI DEMANDE DE LA CONFIANCE, ET LES DEUX DEMANDENT DU TEMPS."
+      },
+      "top2500": {
+        "name": "Top 2500",
         "intro": "UN SOURIRE CONNECTE LES ÂMES. LA CONVERSATION CONNECTE LES COMMUNAUTÉS."
+      },
+      "specialized": {
+        "name": "Spécialisé"
       }
     }
   }

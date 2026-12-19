@@ -4,12 +4,15 @@ import 'package:flessel/flessel.dart';
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/shared/app/layout/layout.dart';
 import 'package:langwij/shared/keep_in_view/ui/keep_unfolded_in_view.dart';
+import 'package:langwij/shared/promo_headed_card/ui/promo_headed_card.dart';
 import '../../deck_card/model/vocab_deck_card_data.dart';
 import '../model/vocab_segment_section_data.dart';
 
-/// A vocabulary segment: a header card with the segment name and the studied
-/// share of its levels as a percent and, while expanded, the segment's intro
-/// in the card and the content of the segment (its levels) under it.
+/// A vocabulary segment as one card of two grounds. On the promo ground
+/// stands the header: the segment name and the studied share of its decks
+/// as a percent, that share as a bar under them and, while expanded, the
+/// segment's intro, buttons and counts. On the card ground under it stands,
+/// while expanded, the content of the segment (its decks).
 class LangwijVocabSegmentSection extends StatelessWidget {
   const LangwijVocabSegmentSection({
     super.key,
@@ -32,20 +35,30 @@ class LangwijVocabSegmentSection extends StatelessWidget {
   /// Called when the refresh button is tapped.
   final VoidCallback onRefreshTap;
 
-  /// Shown under the header while the segment is expanded.
+  /// Shown on the card ground under the header while the segment is
+  /// expanded.
   final Widget expandedContent;
+
+  /// The margin under the segment's card. A folded segment keeps the margin
+  /// its header had as a card of its own, an unfolded one the margin the
+  /// card of its decks had.
+  static const FlesselSize _marginBelowFoldedCard = FlesselSize.xs;
+  static const FlesselSize _marginBelowUnfoldedCard = FlesselSize.m;
+
+  static const double _fullPercent = 100.0;
 
   @override
   Widget build(BuildContext context) {
     return LangwijKeepUnfoldedInView(
       isUnfolded: isExpanded,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildHeader(context),
-          if (isExpanded) expandedContent,
-        ],
+      child: LangwijPromoHeadedCard(
+        // The header pads its content itself.
+        paddingOfPromoGround: FlesselSize.none,
+        marginBelowCard: isExpanded
+            ? _marginBelowUnfoldedCard
+            : _marginBelowFoldedCard,
+        contentOnPromoGround: _buildHeader(context),
+        contentOnCardGround: isExpanded ? expandedContent : null,
       ),
     );
   }
@@ -55,53 +68,62 @@ class LangwijVocabSegmentSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final cardPadding = FlesselLayout.cardPadding(FlesselSize.m);
 
-    // The card's own padding is taken off and given here instead, so that
-    // the unfolded card can end close under its last row, with only the
-    // smallest padding beneath it; the folded card keeps the same padding on
-    // all four sides.
+    // The padding of the promo ground is taken off and given here instead,
+    // so that the unfolded header can end close under its last row, with
+    // only the smallest padding beneath it; the folded header keeps the same
+    // padding on all four sides. The padding lies inside the tap area, so
+    // the whole promo ground takes the tap.
     return GestureDetector(
       onTap: onHeaderTap,
       behavior: HitTestBehavior.opaque,
-      child: FlesselCard(
-        surface: FlesselSurface.s21,
-        padding: FlesselSize.none,
-        margin: FlesselSize.xs,
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(
-            start: cardPadding,
-            top: cardPadding,
-            end: cardPadding,
-            bottom: isExpanded
-                ? FlesselLayout.cardPadding(FlesselSize.xxs)
-                : cardPadding,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.name.toUpperCase(),
-                      style: FlesselFonts.displayL.copyWith(color: t.fg),
-                    ),
-                  ),
-                  Text(
-                    '${item.studiedPercent.round()}%',
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          start: cardPadding,
+          top: cardPadding,
+          end: cardPadding,
+          bottom: isExpanded
+              ? FlesselLayout.cardPadding(FlesselSize.xxs)
+              : cardPadding,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    item.name.toUpperCase(),
                     style: FlesselFonts.displayL.copyWith(color: t.fg),
                   ),
-                ],
-              ),
-              if (isExpanded) ...[
-                ..._buildIntro(t),
-                ..._buildActionButtons(l10n),
-                ..._buildFinishedCounts(t, l10n),
+                ),
+                Text(
+                  '${item.studiedPercent.round()}%',
+                  style: FlesselFonts.displayL.copyWith(color: t.fg),
+                ),
               ],
+            ),
+            const FlesselGap.xs(),
+            _buildStudiedBar(),
+            if (isExpanded) ...[
+              ..._buildIntro(t),
+              ..._buildActionButtons(l10n),
+              ..._buildFinishedCounts(t, l10n),
             ],
-          ),
+          ],
         ),
       ),
+    );
+  }
+
+  /// The studied share of the segment as a bar, filled to the share the
+  /// percent beside the name shows. It is the studied bar of the app, as
+  /// the sheet of a deck shows it.
+  Widget _buildStudiedBar() {
+    return FlesselProgressBar(
+      value: (item.studiedPercent / _fullPercent).clamp(0.0, 1.0),
+      mode: FlesselProgressBarMode.detailed,
+      variant: FlesselProgressBarVariant.accent,
     );
   }
 
@@ -229,8 +251,8 @@ class LangwijVocabSegmentSection extends StatelessWidget {
   }
 
   /// What the learner has finished of the segment, each count beside the
-  /// size it is measured against: the terms studied to the full, the decks
-  /// fully studied, and the levels whose every deck is fully studied.
+  /// size it is measured against: the terms studied to the full at the
+  /// start side, the decks fully studied at the end side.
   List<Widget> _buildFinishedCounts(
     FlesselThemeData t,
     AppLocalizations l10n,
@@ -256,16 +278,6 @@ class LangwijVocabSegmentSection extends StatelessWidget {
               l10n.vocab_segmentDecksDone(
                 item.fullyStudiedDeckCount,
                 item.deckCount,
-              ),
-              style: countStyle,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              l10n.vocab_segmentLevelsDone(
-                item.fullyStudiedLevelCount,
-                item.levelCount,
               ),
               style: countStyle,
               textAlign: TextAlign.end,

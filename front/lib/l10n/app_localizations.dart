@@ -962,12 +962,6 @@ abstract class AppLocalizations {
   /// **'Decks {done}/{total}'**
   String vocab_segmentDecksDone(int done, int total);
 
-  /// No description provided for @vocab_segmentLevelsDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Levels {done}/{total}'**
-  String vocab_segmentLevelsDone(int done, int total);
-
   /// No description provided for @vocab_studiedLabel.
   ///
   /// In en, this message translates to:

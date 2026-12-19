@@ -1,25 +1,30 @@
-import 'level.dart';
 import 'term.dart';
 import 'vocab_deck_model.dart';
-import 'vocabulary_level_segment.dart';
+import 'vocabulary_deck_segment.dart';
 
 class Dictionary {
   const Dictionary({
     required this.terms,
     required this.decks,
-    required this.levels,
-    required this.vocabularyLevelSegments,
+    required this.vocabularyDeckSegments,
+    required this.specializedDeckSegment,
   });
 
   static const String _termsJsonKey = 'terms';
   static const String _decksJsonKey = 'decks';
-  static const String _levelsJsonKey = 'levels';
-  static const String _vocabularyLevelSegmentsJsonKey = 'segments';
+  static const String _vocabularyDeckSegmentsJsonKey = 'segments';
+  static const String _specializedDeckSegmentJsonKey = 'specializedSegment';
 
   final Map<String, Term> terms;
   final List<VocabDeckModel> decks;
-  final List<Level> levels;
-  final List<VocabularyLevelSegment> vocabularyLevelSegments;
+
+  /// The segments of the general vocabulary, in the order the learner meets
+  /// them.
+  final List<VocabularyDeckSegment> vocabularyDeckSegments;
+
+  /// The segment of the Specialized decks, which stands apart from the
+  /// general ones.
+  final VocabularyDeckSegment specializedDeckSegment;
 
   Set<String> get termIds => terms.keys.toSet();
 
@@ -27,16 +32,18 @@ class Dictionary {
       {for (final deck in decks) deck.id: deck};
 
   /// Builds the dictionary from its two bundled documents: dictionary.json
-  /// (terms) and levels.json (decks, levels, segments).
-  factory Dictionary.fromDictionaryAndLevelsJson({
+  /// (terms) and segments.json (decks and segments).
+  factory Dictionary.fromDictionaryAndSegmentsJson({
     required Map<String, dynamic> dictionaryJson,
-    required Map<String, dynamic> levelsJson,
+    required Map<String, dynamic> segmentsJson,
   }) {
     return Dictionary(
       terms: _parseTermsByTermId(dictionaryJson),
-      decks: _parseDecks(levelsJson),
-      levels: _parseLevels(levelsJson),
-      vocabularyLevelSegments: _parseVocabularyLevelSegments(levelsJson),
+      decks: _parseDecks(segmentsJson),
+      vocabularyDeckSegments: _parseVocabularyDeckSegments(segmentsJson),
+      specializedDeckSegment: VocabularyDeckSegment.fromJson(
+        segmentsJson[_specializedDeckSegmentJsonKey] as Map<String, dynamic>,
+      ),
     );
   }
 
@@ -52,8 +59,8 @@ class Dictionary {
     );
   }
 
-  static List<VocabDeckModel> _parseDecks(Map<String, dynamic> levelsJson) {
-    final decksJson = levelsJson[_decksJsonKey] as List<dynamic>;
+  static List<VocabDeckModel> _parseDecks(Map<String, dynamic> segmentsJson) {
+    final decksJson = segmentsJson[_decksJsonKey] as List<dynamic>;
     return decksJson
         .map(
           (deckJson) =>
@@ -62,21 +69,14 @@ class Dictionary {
         .toList();
   }
 
-  static List<Level> _parseLevels(Map<String, dynamic> levelsJson) {
-    final levelListJson = levelsJson[_levelsJsonKey] as List<dynamic>;
-    return levelListJson
-        .map((levelJson) => Level.fromJson(levelJson as Map<String, dynamic>))
-        .toList();
-  }
-
-  static List<VocabularyLevelSegment> _parseVocabularyLevelSegments(
-    Map<String, dynamic> levelsJson,
+  static List<VocabularyDeckSegment> _parseVocabularyDeckSegments(
+    Map<String, dynamic> segmentsJson,
   ) {
-    final segmentsJson =
-        levelsJson[_vocabularyLevelSegmentsJsonKey] as List<dynamic>;
-    return segmentsJson
+    final segmentListJson =
+        segmentsJson[_vocabularyDeckSegmentsJsonKey] as List<dynamic>;
+    return segmentListJson
         .map(
-          (segmentJson) => VocabularyLevelSegment.fromJson(
+          (segmentJson) => VocabularyDeckSegment.fromJson(
             segmentJson as Map<String, dynamic>,
           ),
         )

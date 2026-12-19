@@ -8,7 +8,7 @@ import 'config_validation_service.dart';
 class StartupValidationService {
   static const String _planPath = 'assets/data/plan.json';
   static const String _dictionaryPath = 'assets/data/dictionary.json';
-  static const String _levelsPath = 'assets/data/levels.json';
+  static const String _segmentsPath = 'assets/data/segments.json';
   static const String _formSchemesPath = 'assets/data/form_schemes.json';
   static const String _translationsDir = 'assets/data/translations';
 
@@ -20,13 +20,13 @@ class StartupValidationService {
     final planData = jsonDecode(planRaw) as Map<String, dynamic>;
 
     final dictRaw = await rootBundle.loadString(_dictionaryPath);
-    final levelsRaw = await rootBundle.loadString(_levelsPath);
+    final segmentsRaw = await rootBundle.loadString(_segmentsPath);
     final formSchemesData = await _loadFormSchemesData();
 
     final ids = ConfigValidationService.validateCore(
       planData: planData,
       dictionaryData: jsonDecode(dictRaw) as Map<String, dynamic>,
-      levelsData: jsonDecode(levelsRaw) as Map<String, dynamic>,
+      segmentsData: jsonDecode(segmentsRaw) as Map<String, dynamic>,
     );
 
     final codesToValidate = {targetLang, nativeLang};
@@ -79,7 +79,7 @@ class StartupValidationService {
     }
 
     final dictRaw = await rootBundle.loadString(_dictionaryPath);
-    final levelsRaw = await rootBundle.loadString(_levelsPath);
+    final segmentsRaw = await rootBundle.loadString(_segmentsPath);
 
     final translationsByCode = <String, Map<String, dynamic>>{};
     for (final code in langCodes) {
@@ -97,7 +97,7 @@ class StartupValidationService {
     ConfigValidationService.validateAll(
       planData: planData,
       dictionaryData: jsonDecode(dictRaw) as Map<String, dynamic>,
-      levelsData: jsonDecode(levelsRaw) as Map<String, dynamic>,
+      segmentsData: jsonDecode(segmentsRaw) as Map<String, dynamic>,
       formSchemesData: await _loadFormSchemesData(),
       translationsByCode: translationsByCode,
     );

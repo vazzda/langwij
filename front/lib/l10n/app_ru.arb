@@ -149,7 +149,6 @@
   "vocab_decksCount": "{count, plural, one{{count} колода} few{{count} колоды} many{{count} колод} other{{count} колоды}}",
   "vocab_segmentTermsDone": "Термины {done}/{total}",
   "vocab_segmentDecksDone": "Колоды {done}/{total}",
-  "vocab_segmentLevelsDone": "Уровни {done}/{total}",
   "vocab_studiedLabel": "Изучено:",
   "vocab_masteryLabel": "Мастерство:",
   "vocab_nextStarIn": "до следующей звезды {percent}%",

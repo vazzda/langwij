@@ -149,7 +149,6 @@
   "vocab_decksCount": "{count, plural, one{{count} baralho} other{{count} baralhos}}",
   "vocab_segmentTermsDone": "Termos {done}/{total}",
   "vocab_segmentDecksDone": "Baralhos {done}/{total}",
-  "vocab_segmentLevelsDone": "Níveis {done}/{total}",
   "vocab_studiedLabel": "Estudado:",
   "vocab_masteryLabel": "Domínio:",
   "vocab_nextStarIn": "próxima estrela em {percent}%",

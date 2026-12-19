@@ -1,1 +1,0 @@
-enum LevelTier { free, premium }

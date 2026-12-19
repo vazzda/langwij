@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../model/language_entry.dart';
-import '../model/level_tier.dart';
 import '../model/plan_note.dart';
+import '../model/vocabulary_deck_segment_tier.dart';
 
 class PlanRepository {
   static const String _planPath = 'assets/data/plan.json';
@@ -69,11 +69,16 @@ class PlanRepository {
     }
   }
 
-  Future<LevelTier> getTier(String courseId, String levelId) async {
+  Future<VocabularyDeckSegmentTier> getTier(
+    String courseId,
+    String segmentId,
+  ) async {
     await _load();
     final freeList = _cachedCourses![courseId];
-    if (freeList == null) return LevelTier.premium;
-    return freeList.contains(levelId) ? LevelTier.free : LevelTier.premium;
+    if (freeList == null) return VocabularyDeckSegmentTier.premium;
+    return freeList.contains(segmentId)
+        ? VocabularyDeckSegmentTier.free
+        : VocabularyDeckSegmentTier.premium;
   }
 
   Future<List<String>> getPublicLanguages() async {
@@ -98,15 +103,17 @@ class PlanRepository {
     return _cachedCourseNotes![courseId];
   }
 
-  Future<Map<String, LevelTier>> getTiers(
+  Future<Map<String, VocabularyDeckSegmentTier>> getTiers(
     String courseId,
-    List<String> levelIds,
+    List<String> segmentIds,
   ) async {
     await _load();
     final freeList = _cachedCourses![courseId] ?? const [];
     return {
-      for (final id in levelIds)
-        id: freeList.contains(id) ? LevelTier.free : LevelTier.premium,
+      for (final segmentId in segmentIds)
+        segmentId: freeList.contains(segmentId)
+            ? VocabularyDeckSegmentTier.free
+            : VocabularyDeckSegmentTier.premium,
     };
   }
 }

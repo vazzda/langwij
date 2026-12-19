@@ -196,61 +196,31 @@ main {
 
 /* ── Structure page ── */
 
-/* ── Level columns ── */
+/* ── Segment columns ── */
 
-/* The width of a level column and the gap between two columns. The segment
-   lines above the columns are measured with the same two values. */
+/* The width of a segment column and the gap between two columns. */
 :root {
-  --level-column-width: 275px;
-  --level-column-gap: 8px;
+  --segment-column-width: 275px;
+  --segment-column-gap: 8px;
 }
 
-.level-rows-wrapper {
+.segment-rows-wrapper {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.level-columns-container {
+.segment-columns-container {
   display: flex;
-  gap: var(--level-column-gap);
+  gap: var(--segment-column-gap);
   align-items: flex-start;
 }
 
-/* ── Segment markers ── */
+/* ── Segments ── */
 
-.segment-marker-row {
-  display: flex;
-  gap: var(--level-column-gap);
-}
-
-/* One line per segment, as wide as the level columns it stands over; the
-   script sets the count of those columns. */
-.segment-marker {
-  --segment-column-count: 1;
-  flex-shrink: 0;
-  width: calc(
-    var(--segment-column-count) * var(--level-column-width)
-    + (var(--segment-column-count) - 1) * var(--level-column-gap)
-  );
-  padding: 0 2px 3px;
-  border-bottom: 2px solid #333;
-  font-weight: 700;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #333;
-}
-
-.segment-marker.without-segment {
-  border-bottom-color: transparent;
-}
-
-/* ── Levels ── */
-
-.level-section {
-  width: var(--level-column-width);
-  min-width: var(--level-column-width);
+.segment-section {
+  width: var(--segment-column-width);
+  min-width: var(--segment-column-width);
   flex-shrink: 0;
   border: 1px solid #ddd;
   border-radius: 6px;
@@ -259,7 +229,7 @@ main {
 }
 
 
-.level-header {
+.segment-header {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -270,7 +240,7 @@ main {
   border-bottom: 1px solid transparent;
 }
 
-.level-header:hover {
+.segment-header:hover {
   background: #f0f0f0;
 }
 
@@ -281,7 +251,7 @@ main {
   color: #888;
 }
 
-.level-name {
+.segment-name {
   font-weight: 700;
   font-size: 13px;
   text-transform: uppercase;
@@ -289,28 +259,28 @@ main {
   color: #333;
 }
 
-.level-count {
+.segment-count {
   margin-left: auto;
   font-size: 12px;
   color: #999;
 }
 
-.level-body {
+.segment-body {
   display: none;
   padding: 4px 8px 8px;
 }
 
-.level-body.expanded {
+.segment-body.expanded {
   display: block;
   border-top: 1px solid #eee;
 }
 
-.level-section.columned {
+.segment-section.columned {
   width: auto;
   min-width: auto;
 }
 
-.level-section.columned .level-body.expanded {
+.segment-section.columned .segment-body.expanded {
   display: grid;
   grid-template-rows: repeat(3, auto);
   grid-auto-flow: column;

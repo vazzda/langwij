@@ -7,7 +7,7 @@ import 'package:langwij/shared/app/validators/validators.dart';
 const String _dataDirectoryPath = 'assets/data';
 const String _planFileName = 'plan.json';
 const String _dictionaryFileName = 'dictionary.json';
-const String _levelsFileName = 'levels.json';
+const String _segmentsFileName = 'segments.json';
 const String _formSchemesFileName = 'form_schemes.json';
 const String _translationsDirectoryName = 'translations';
 const String _jsonFileNameSuffix = '.json';
@@ -18,7 +18,7 @@ void main() {
       () => ConfigValidationService.validateAll(
         planData: _readJsonFileOfDataDirectory(_planFileName),
         dictionaryData: _readJsonFileOfDataDirectory(_dictionaryFileName),
-        levelsData: _readJsonFileOfDataDirectory(_levelsFileName),
+        segmentsData: _readJsonFileOfDataDirectory(_segmentsFileName),
         formSchemesData: _readJsonFileOfDataDirectory(_formSchemesFileName),
         translationsByCode: _readTranslationsByLanguageCode(),
       ),

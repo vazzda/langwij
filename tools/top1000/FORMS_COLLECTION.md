@@ -1,7 +1,7 @@
 # Collecting the forms of words
 
 An instruction for the agent that fills in the forms of every word of the
-dictionary, in all eight languages. The first level (`top100`) is done and
+dictionary, in all eight languages. The first segment (`top100`) is done and
 serves as the model; everything after it is the job.
 
 ## 1. The goal
@@ -96,7 +96,7 @@ A batch is one JSON object for one language: term id → forms.
 - Null always means "looked at, has none". A word that is not done yet is
   simply left out of the batch.
 
-The eight batches of the first level are the model. Their content is now in
+The eight batches of the first segment are the model. Their content is now in
 the entries of the `top100` words of every `translations/<lang>.json`.
 
 ## 6. Hard cases
@@ -136,17 +136,17 @@ is left out of the batch and named in the final report as doubtful.
 
 ## 7. The working loop
 
-Work level by level, in the order of the word list (`top200`, `top300`, ...),
-one language at a time within a level; the terms outside the word list come
+Work segment by segment, in the order of the word list (`top200`, `top300`, ...),
+one language at a time within a segment; the terms outside the word list come
 last. Keep a batch at 25 words or fewer.
 
 1. See what is left:
    `node tools/top1000/write-word-forms.js --report`
-   or for one language and level:
-   `node tools/top1000/write-word-forms.js --report --language sr --level top200`
+   or for one language and segment:
+   `node tools/top1000/write-word-forms.js --report --language sr --segment top200`
 2. Take the next words of one language:
    `node tools/top1000/write-word-forms.js --todo 25 --language sr`
-   Each line reads: term id | type | level | the word | the groups to fill.
+   Each line reads: term id | type | segment | the word | the groups to fill.
 3. Write the batch file for exactly those words.
 4. Check it; nothing is written:
    `node tools/top1000/write-word-forms.js --language sr --batch <file> --check-only`
@@ -154,7 +154,7 @@ last. Keep a batch at 25 words or fewer.
    `all <n> words of the batch are right`.
 6. Write it:
    `node tools/top1000/write-word-forms.js --language sr --batch <file>`
-7. After the last batch of a language in a level, confirm the drafts still
+7. After the last batch of a language in a segment, confirm the drafts still
    stand:
    `node tools/top1000/write-app-data.js --check-only`
    It must print `nothing is missing, and every drafted entry has the right shape`.

@@ -1,24 +1,20 @@
 kind,id,en,sr,ru,it,fr,es,pt,de
-segment,survival,Survival,Preživljavanje,Выживание,Sopravvivenza,Survie,Supervivencia,Sobrevivência,Überleben
-segment,baby,Baby,Beba,Малыш,Neonato,Bébé,Bebé,Bebê,Baby
-segment,kid,Kid,Dete,Ребёнок,Bambino,Enfant,Niño,Criança,Kind
-segment,adult,Adult,Odrasli,Взрослый,Adulto,Adulte,Adulto,Adulto,Erwachsener
-level,top1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000
-level,top1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100
-level,top1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200
-level,top1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300
-level,top1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400
-level,top1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500
-level,top1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600
-level,top1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700
-level,top1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800
-level,top1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900
-level,top2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000
-level,top2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100
-level,top2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200
-level,top2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300
-level,top2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400
-level,top2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500
+segment,top1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000,Top 1000
+segment,top1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100,Top 1100
+segment,top1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200,Top 1200
+segment,top1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300,Top 1300
+segment,top1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400,Top 1400
+segment,top1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500,Top 1500
+segment,top1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600,Top 1600
+segment,top1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700,Top 1700
+segment,top1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800,Top 1800
+segment,top1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900,Top 1900
+segment,top2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000,Top 2000
+segment,top2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100,Top 2100
+segment,top2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200,Top 2200
+segment,top2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300,Top 2300
+segment,top2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400,Top 2400
+segment,top2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500,Top 2500
 deck,nuts_and_bolts,,Sitni delovi,Винтики и гайки,Viti e bulloni,Petits mots utiles,Tuercas y tornillos,Porcas e parafusos,Kleinteile
 deck,one_to_ten,,Od jedan do deset,От одного до десяти,Da uno a dieci,De un à dix,Del uno al diez,De um a dez,Von eins bis zehn
 deck,folks_and_friends,,Ljudi i prijatelji,Люди и друзья,Gente e amici,Gens et amis,Gente y amigos,Gente e amigos,Leute und Freunde

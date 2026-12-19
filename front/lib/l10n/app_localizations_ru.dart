@@ -493,11 +493,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String vocab_segmentLevelsDone(int done, int total) {
-    return 'Уровни $done/$total';
-  }
-
-  @override
   String get vocab_studiedLabel => 'Изучено:';
 
   @override

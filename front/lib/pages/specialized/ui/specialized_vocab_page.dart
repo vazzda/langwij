@@ -66,7 +66,6 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
     final asyncTarget = ref.watch(DictionaryService.targetPack);
     final asyncNative = ref.watch(DictionaryService.nativePack);
     final asyncProgress = ref.watch(ProgressService.allDeckProgress);
-    final levelTiers = ref.watch(DictionaryService.levelTiers).valueOrNull ?? {};
 
     if (asyncDict.hasValue &&
         _pendingScrollOffset != null &&
@@ -94,28 +93,20 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
       );
     }
 
-    final specializedLevel = _findSpecializedLevel(dictionary);
-    if (specializedLevel == null) {
-      return LangwijScaffold(
-        title: l10n.navSpecialized,
-        child: Center(child: Text(l10n.loadError)),
-      );
-    }
+    final specializedSegment = dictionary.specializedDeckSegment;
+    final title =
+        nativePack.vocabularyDeckSegmentMeta[specializedSegment.id]?.name ??
+            l10n.navSpecialized;
 
-    final levelData = VocabLevelDataBuilderService.buildVocabLevelData(
-      level: specializedLevel,
+    final decks =
+        VocabDeckCardDataBuilderService.buildVocabDeckCardDataOfSegment(
+      segment: specializedSegment,
       decksByDeckId: dictionary.decksById,
       targetPack: targetPack,
       nativePack: nativePack,
       deckProgressByDeckId: allProgress,
       deckNumberByDeckId: const {},
-      levelTier: levelTiers[specializedLevel.id] ?? LevelTier.premium,
     );
-
-    final title = nativePack.levelMeta[specializedLevel.id]?.name
-        ?? l10n.navSpecialized;
-
-    final decks = levelData.decks;
     final studiedDecks = [
       for (final deck in decks)
         if (deck.studyPhase != VocabDeckStudyPhase.notStarted) deck,
@@ -211,13 +202,6 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
         ),
       ],
     ];
-  }
-
-  Level? _findSpecializedLevel(Dictionary dictionary) {
-    for (final level in dictionary.levels) {
-      if (level.id == Level.specializedLevelId) return level;
-    }
-    return null;
   }
 
   Future<void> _onDeckTap(

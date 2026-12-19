@@ -3,24 +3,25 @@ import 'package:langwij/entities/progress/progress.dart';
 
 import '../model/vocab_deck_card_data.dart';
 import '../model/vocab_deck_study_phase.dart';
-import '../model/vocab_level_data.dart';
 
-/// Builds the display data of one vocabulary level and of its decks from the
-/// dictionary, the two language packs and the stored deck progress.
-class VocabLevelDataBuilderService {
-  VocabLevelDataBuilderService._();
+/// Builds the display data of vocabulary decks from the dictionary, the two
+/// language packs and the stored deck progress.
+class VocabDeckCardDataBuilderService {
+  VocabDeckCardDataBuilderService._();
 
-  static VocabLevelData buildVocabLevelData({
-    required Level level,
+  /// The display data of the decks of one segment, in the order the segment
+  /// lists them. A deck the dictionary does not hold is passed over. A deck
+  /// [deckNumberByDeckId] gives no number shows none.
+  static List<VocabDeckCardData> buildVocabDeckCardDataOfSegment({
+    required VocabularyDeckSegment segment,
     required Map<String, VocabDeckModel> decksByDeckId,
     required LanguagePack targetPack,
     required LanguagePack nativePack,
     required Map<String, DeckProgress> deckProgressByDeckId,
     required Map<String, int> deckNumberByDeckId,
-    required LevelTier levelTier,
   }) {
     final deckCards = <VocabDeckCardData>[];
-    for (final deckId in level.deckIds) {
+    for (final deckId in segment.deckIds) {
       final deck = decksByDeckId[deckId];
       if (deck == null) continue;
       deckCards.add(
@@ -34,19 +35,7 @@ class VocabLevelDataBuilderService {
         ),
       );
     }
-
-    final levelMeta = nativePack.levelMeta[level.id];
-    return VocabLevelData(
-      level: level,
-      name: levelMeta?.name ?? level.id,
-      description: levelMeta?.description,
-      tier: levelTier,
-      levelProgress: _averageStudiedPercentOfDecks(deckCards),
-      decks: deckCards,
-      latestDate: _latestRoundDateOfDecks(deckCards),
-      totalCardCount: _totalCardCountOfDecks(deckCards),
-      isEveryDeckFullyStudied: _isEveryDeckFullyStudied(deckCards),
-    );
+    return deckCards;
   }
 
   /// The display data of the deck of the learner's saved terms, [deck],
@@ -140,41 +129,5 @@ class VocabLevelDataBuilderService {
       previewWords.add(targetEntry.headword);
     }
     return previewWords;
-  }
-
-  static double _averageStudiedPercentOfDecks(
-    List<VocabDeckCardData> deckCards,
-  ) {
-    if (deckCards.isEmpty) return 0.0;
-    final studiedPercentSum = deckCards.fold(
-      0.0,
-      (sum, deckCard) => sum + (deckCard.progress?.totalProgress ?? 0.0),
-    );
-    return studiedPercentSum / deckCards.length;
-  }
-
-  static DateTime? _latestRoundDateOfDecks(List<VocabDeckCardData> deckCards) {
-    DateTime? latestRoundDate;
-    for (final deckCard in deckCards) {
-      final lastRoundDate = deckCard.progress?.lastRoundDate;
-      if (lastRoundDate == null) continue;
-      if (latestRoundDate == null || lastRoundDate.isAfter(latestRoundDate)) {
-        latestRoundDate = lastRoundDate;
-      }
-    }
-    return latestRoundDate;
-  }
-
-  static int _totalCardCountOfDecks(List<VocabDeckCardData> deckCards) {
-    return deckCards.fold(0, (sum, deckCard) => sum + deckCard.cardCount);
-  }
-
-  static bool _isEveryDeckFullyStudied(List<VocabDeckCardData> deckCards) {
-    return deckCards.isNotEmpty &&
-        deckCards.every(
-          (deckCard) =>
-              deckCard.coverage != null &&
-              deckCard.coverage! >= ProgressConstants.coverageMax,
-        );
   }
 }

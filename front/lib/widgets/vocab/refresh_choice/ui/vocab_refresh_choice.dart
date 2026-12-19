@@ -10,8 +10,8 @@ import '../service/vocab_refresh_deck_picker_service.dart';
 
 /// What the learner can pick to train when refreshing a segment: a card
 /// with a mix of terms from finished decks and, under it, a card with a few
-/// of the segment's fully studied decks, joined as the decks of a level are
-/// joined on the main page. A row at the top of that card chooses what the
+/// of the segment's fully studied decks, joined as the decks of a segment
+/// are joined on the main page. A row at the top of that card chooses what the
 /// decks are sorted by and in which direction; the first few in that order
 /// are shown, and a tap on one is reported. A tap on the mix card or on its
 /// button is reported too, and so is a tap on the cancel button under the

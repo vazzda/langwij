@@ -149,7 +149,6 @@
   "vocab_decksCount": "{count, plural, one{{count} Stapel} other{{count} Stapel}}",
   "vocab_segmentTermsDone": "Begriffe {done}/{total}",
   "vocab_segmentDecksDone": "Stapel {done}/{total}",
-  "vocab_segmentLevelsDone": "Stufen {done}/{total}",
   "vocab_studiedLabel": "Gelernt:",
   "vocab_masteryLabel": "Beherrschung:",
   "vocab_nextStarIn": "nächster Stern in {percent}%",

@@ -256,7 +256,7 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
     required LanguagePack nativePack,
     required AppLocalizations l10n,
   }) {
-    return VocabLevelDataBuilderService.buildVocabDeckCardDataOfSavedTerms(
+    return VocabDeckCardDataBuilderService.buildVocabDeckCardDataOfSavedTerms(
       deck: savedDeck,
       name: l10n.savedTerms_title,
       targetPack: targetPack,

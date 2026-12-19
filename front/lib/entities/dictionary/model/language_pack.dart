@@ -1,10 +1,9 @@
 import 'deck_meta.dart';
 import 'form_scheme.dart';
 import 'lang_entry.dart';
-import 'level_meta.dart';
 import 'part_of_speech.dart';
 import 'plan_note.dart';
-import 'vocabulary_level_segment_meta.dart';
+import 'vocabulary_deck_segment_meta.dart';
 
 class LanguagePack {
   const LanguagePack({
@@ -14,9 +13,8 @@ class LanguagePack {
     required this.translations,
     required this.totalTerms,
     this.formSchemesByPos = const {},
-    this.levelMeta = const {},
     this.deckMeta = const {},
-    this.vocabularyLevelSegmentMeta = const {},
+    this.vocabularyDeckSegmentMeta = const {},
     required this.humanVerified,
     required this.isAiGenerated,
     this.nativeNote,
@@ -31,9 +29,11 @@ class LanguagePack {
   /// as a line. A type that holds no forms is absent.
   final Map<PartOfSpeech, WordFormScheme> formSchemesByPos;
   final int totalTerms;
-  final Map<String, LevelMeta> levelMeta;
   final Map<String, DeckMeta> deckMeta;
-  final Map<String, VocabularyLevelSegmentMeta> vocabularyLevelSegmentMeta;
+
+  /// The name and the intro of every vocabulary deck segment, the
+  /// Specialized one among them, by the segment's id.
+  final Map<String, VocabularyDeckSegmentMeta> vocabularyDeckSegmentMeta;
 
   /// The note for those who speak this language, or none.
   final PlanNote? nativeNote;

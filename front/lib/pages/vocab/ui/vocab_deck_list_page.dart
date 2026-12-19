@@ -11,7 +11,7 @@ import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
 import 'package:langwij/features/quiz/ui/mode_selection_sheet.dart';
-import 'package:langwij/widgets/vocab/level_accordion/ui/vocab_level_accordion.dart';
+import 'package:langwij/widgets/vocab/deck_card/ui/vocab_deck_list.dart';
 import 'package:langwij/widgets/vocab/refresh_choice/service/vocab_refresh_deck_picker_service.dart';
 import 'package:langwij/widgets/vocab/refresh_choice/ui/vocab_refresh_choice.dart';
 import 'package:langwij/widgets/vocab/segment_section/ui/vocab_segment_section.dart';
@@ -75,7 +75,6 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       ProgressService.fullyStudiedTermCountByDeckId,
     );
     final asyncFoldState = ref.watch(VocabPageService.foldState);
-    final levelTiers = ref.watch(DictionaryService.levelTiers).valueOrNull ?? {};
 
     if (asyncDict.hasValue &&
         _pendingScrollOffset != null &&
@@ -113,9 +112,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
         deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
         fullyStudiedTermCountByDeckId:
             asyncFullyStudiedTermCounts.valueOrNull ?? {},
-        levelTierByLevelId: levelTiers,
         unfoldedSegmentId: foldState.unfoldedSegmentId,
-        unfoldedLevelId: foldState.unfoldedLevelId,
       ),
     );
   }
@@ -139,9 +136,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     required LanguagePack nativePack,
     required Map<String, DeckProgress> deckProgressByDeckId,
     required Map<String, int> fullyStudiedTermCountByDeckId,
-    required Map<String, LevelTier> levelTierByLevelId,
     required String? unfoldedSegmentId,
-    required String? unfoldedLevelId,
   }) {
     final segmentSections = VocabPageService.buildVocabSegmentSections(
       dictionary: dictionary,
@@ -149,7 +144,6 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       nativePack: nativePack,
       deckProgressByDeckId: deckProgressByDeckId,
       fullyStudiedTermCountByDeckId: fullyStudiedTermCountByDeckId,
-      levelTierByLevelId: levelTierByLevelId,
     );
 
     return ListView.separated(
@@ -183,9 +177,8 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
             nativePack,
             l10n,
           ),
-          expandedContent: _buildLevelAccordion(
-            levels: segmentSection.levels,
-            unfoldedLevelId: unfoldedLevelId,
+          expandedContent: _buildSegmentDeckList(
+            decks: segmentSection.decks,
             l10n: l10n,
             dictionary: dictionary,
             targetPack: targetPack,
@@ -247,21 +240,16 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
     );
   }
 
-  Widget _buildLevelAccordion({
-    required List<VocabLevelData> levels,
-    required String? unfoldedLevelId,
+  Widget _buildSegmentDeckList({
+    required List<VocabDeckCardData> decks,
     required AppLocalizations l10n,
     required Dictionary dictionary,
     required LanguagePack targetPack,
     required LanguagePack nativePack,
   }) {
-    return LangwijVocabLevelAccordion(
-      levels: levels,
-      unfoldedLevelId: unfoldedLevelId,
+    return LangwijVocabDeckList(
+      decks: decks,
       l10n: l10n,
-      onLevelHeaderTap: (level) => ref
-          .read(VocabPageService.foldState.notifier)
-          .toggleLevelFold(level.level.id),
       onDeckTap: (deckCard) => _onDeckTap(
         context,
         deckCard,

@@ -25013,86 +25013,6 @@
     "note": "Dieser Stuhl ist *kaputt*."
   },
   "meta": {
-    "levels": {
-      "top100": {
-        "name": "Top 100"
-      },
-      "top200": {
-        "name": "Top 200"
-      },
-      "top300": {
-        "name": "Top 300"
-      },
-      "top400": {
-        "name": "Top 400"
-      },
-      "top500": {
-        "name": "Top 500"
-      },
-      "top600": {
-        "name": "Top 600"
-      },
-      "top700": {
-        "name": "Top 700"
-      },
-      "top800": {
-        "name": "Top 800"
-      },
-      "top900": {
-        "name": "Top 900"
-      },
-      "top1000": {
-        "name": "Top 1000"
-      },
-      "top1100": {
-        "name": "Top 1100"
-      },
-      "top1200": {
-        "name": "Top 1200"
-      },
-      "top1300": {
-        "name": "Top 1300"
-      },
-      "top1400": {
-        "name": "Top 1400"
-      },
-      "top1500": {
-        "name": "Top 1500"
-      },
-      "top1600": {
-        "name": "Top 1600"
-      },
-      "top1700": {
-        "name": "Top 1700"
-      },
-      "top1800": {
-        "name": "Top 1800"
-      },
-      "top1900": {
-        "name": "Top 1900"
-      },
-      "top2000": {
-        "name": "Top 2000"
-      },
-      "top2100": {
-        "name": "Top 2100"
-      },
-      "top2200": {
-        "name": "Top 2200"
-      },
-      "top2300": {
-        "name": "Top 2300"
-      },
-      "top2400": {
-        "name": "Top 2400"
-      },
-      "top2500": {
-        "name": "Top 2500"
-      },
-      "specialized": {
-        "name": "Spezialisiert"
-      }
-    },
     "decks": {
       "first_contact": {
         "name": "Erster Kontakt"
@@ -25648,21 +25568,108 @@
       }
     },
     "segments": {
-      "survival": {
-        "name": "Überleben",
+      "top100": {
+        "name": "Top 100",
         "intro": "ICH SPRECHEN. DU VERSTEHEN."
       },
-      "baby": {
-        "name": "Baby",
+      "top200": {
+        "name": "Top 200",
+        "intro": "MUTTER MACHEN ABENDESSEN. FAMILIE ESSEN. BABY SCHLAFEN."
+      },
+      "top300": {
+        "name": "Top 300",
+        "intro": "TÜR GESCHLOSSEN. SCHLÜSSEL WO? FENSTER OFFEN."
+      },
+      "top400": {
+        "name": "Top 400",
         "intro": "WIE VIEL ROT APFEL? SEHR TEUER. RABATT?"
       },
-      "kid": {
-        "name": "Kind",
+      "top500": {
+        "name": "Top 500",
+        "intro": "NEU KLEID? VIELLEICHT. NEU SCHUHE? IMMER."
+      },
+      "top600": {
+        "name": "Top 600",
+        "intro": "CHEF SENDEN E-MAIL. SONNTAG. NEIN WLAN. NEIN ANTWORT."
+      },
+      "top700": {
+        "name": "Top 700",
+        "intro": "WOHNUNG DUNKEL. TREPPEN SCHMUTZIG. VERMIETER REICH."
+      },
+      "top800": {
+        "name": "Top 800",
+        "intro": "REGEN. NEIN REGENSCHIRM. NASS, MÜDE, HUNGRIG. GLÜCKLICH."
+      },
+      "top900": {
+        "name": "Top 900",
+        "intro": "ERINNERN GESICHT. VERGESSEN NAME. ENTSCHULDIGUNG."
+      },
+      "top1000": {
+        "name": "Top 1000",
+        "intro": "FÄHRE SPÄT. PASSAGIER WÜTEND. FAHRER SICH ENTSPANNEN."
+      },
+      "top1100": {
+        "name": "Top 1100",
         "intro": "GEPÄCK SCHWER. REISEPASS VERLOREN. TOURIST WEINEN. URLAUB PERFEKT."
       },
-      "adult": {
-        "name": "Erwachsener",
+      "top1200": {
+        "name": "Top 1200",
+        "intro": "KATZE SIEHT MAUS. MAUS SIEHT KATZE. MAUS LÄUFT."
+      },
+      "top1300": {
+        "name": "Top 1300",
+        "intro": "REZEPT SAGT KNOBLAUCH. GROSSMUTTER SAGT MEHR KNOBLAUCH."
+      },
+      "top1400": {
+        "name": "Top 1400",
+        "intro": "ARZT SCHREIBT REZEPT. PATIENT LIEST NICHTS."
+      },
+      "top1500": {
+        "name": "Top 1500",
+        "intro": "CHEF HAT STRATEGIE. ANGESTELLTER HAT HAMMER."
+      },
+      "top1600": {
+        "name": "Top 1600",
+        "intro": "DER EXPERTE EMPFIEHLT. DAS BUDGET ENTSCHEIDET."
+      },
+      "top1700": {
+        "name": "Top 1700",
+        "intro": "DER FILM BRAUCHT EINEN HELDEN. DER HELD BRAUCHT EINEN FEIND."
+      },
+      "top1800": {
+        "name": "Top 1800",
+        "intro": "DIE BAND SPIELT EIN LIED. DIE MENGE KENNT JEDES WORT."
+      },
+      "top1900": {
+        "name": "Top 1900",
+        "intro": "DER ADLER IST STOLZ. DIE SCHILDKRÖTE IST VORSICHTIG. BEIDE KOMMEN AN."
+      },
+      "top2000": {
+        "name": "Top 2000",
+        "intro": "TALENT ÖFFNET DIE TÜR. CHARAKTER HÄLT SIE OFFEN."
+      },
+      "top2100": {
+        "name": "Top 2100",
+        "intro": "WAS DU BESITZT, GEHÖRT DIR. WAS DU ENTDECKST, GEHÖRT ALLEN."
+      },
+      "top2200": {
+        "name": "Top 2200",
+        "intro": "IGNORIERE DAS PROBLEM, UND ES WÄCHST. LÖSE ES, UND ES VERSCHWINDET."
+      },
+      "top2300": {
+        "name": "Top 2300",
+        "intro": "JEDE ENTSCHEIDUNG HAT EINE KONSEQUENZ, UND JEDE REGEL HAT EINEN GRUND."
+      },
+      "top2400": {
+        "name": "Top 2400",
+        "intro": "DIE WISSENSCHAFT VERLANGT BEWEISE, DER GLAUBE VERLANGT VERTRAUEN, UND BEIDE VERLANGEN ZEIT."
+      },
+      "top2500": {
+        "name": "Top 2500",
         "intro": "EIN LÄCHELN VERBINDET SEELEN. EINE UNTERHALTUNG VERBINDET GEMEINSCHAFTEN."
+      },
+      "specialized": {
+        "name": "Spezialisiert"
       }
     }
   }

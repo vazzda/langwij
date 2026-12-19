@@ -1,5 +1,5 @@
 {
-  "levels": [
+  "segments": [
     {
       "id": "top100",
       "decks": [
@@ -88,32 +88,32 @@
         "however_therefore",
         "after_dark"
       ]
-    },
-    {
-      "id": "specialized",
-      "decks": [
-        "medical_anatomy",
-        "extended_animals",
-        "extended_food",
-        "extended_colors_art",
-        "business",
-        "legal",
-        "tech_it",
-        "science",
-        "furniture_utensils",
-        "philosophy",
-        "sports_fitness",
-        "hygiene",
-        "entertainment",
-        "education",
-        "geography",
-        "automotive",
-        "tools_repair",
-        "relationships",
-        "romance_intimacy"
-      ]
     }
   ],
+  "specializedSegment": {
+    "id": "specialized",
+    "decks": [
+      "medical_anatomy",
+      "extended_animals",
+      "extended_food",
+      "extended_colors_art",
+      "business",
+      "legal",
+      "tech_it",
+      "science",
+      "furniture_utensils",
+      "philosophy",
+      "sports_fitness",
+      "hygiene",
+      "entertainment",
+      "education",
+      "geography",
+      "automotive",
+      "tools_repair",
+      "relationships",
+      "romance_intimacy"
+    ]
+  },
   "decks": [
     {
       "id": "first_contact",

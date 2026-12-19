@@ -10,14 +10,14 @@
 // Usage: node check-word-list-rules.js [earlierAppDirectory] [listsDirectory]
 
 const path = require('path');
-const inventory = require('./print-level-inventory.js');
+const inventory = require('./print-segment-inventory.js');
 const join = require('./join-coca-with-dictionary.js');
 
 const { ListColumn, RowMark, WordStatus, AdditionDecision } = join;
 
-const FIRST_LEVEL_DECK_COUNT = 5;
-const FIRST_LEVEL_DECK_WORD_COUNT = 20;
-const LATER_LEVEL_DECK_COUNT_RANGE = Object.freeze({ min: 5, max: 10 });
+const FIRST_SEGMENT_DECK_COUNT = 5;
+const FIRST_SEGMENT_DECK_WORD_COUNT = 20;
+const LATER_SEGMENT_DECK_COUNT_RANGE = Object.freeze({ min: 5, max: 10 });
 const DECK_WORD_COUNT_RANGE = Object.freeze({ min: 10, max: 20 });
 const AGREED_REPEAT_COUNT = 24;
 const FAILED_RULE_EXIT_CODE = 1;
@@ -69,26 +69,26 @@ function collectTermIdsOfWordList(wordListRecords) {
   return new Set(wordListRecords.map((record) => record.term_id));
 }
 
-// ------------------------------------------------------------ shape of levels
+// ------------------------------------------------------------ shape of segments
 
-function checkCardCountOfEveryLevel(wordListRecords, generalLevelIds) {
+function checkCardCountOfEverySegment(wordListRecords, generalSegmentIds) {
   const failureMessages = [];
-  const recordsByLevel = groupRecordsByColumn(wordListRecords, ListColumn.level);
-  for (const levelId of generalLevelIds) {
-    const levelCardCount = (recordsByLevel.get(levelId) || []).length;
-    if (levelCardCount !== join.LEVEL_WORD_COUNT) {
-      failureMessages.push(`${levelId} holds ${levelCardCount} cards`);
+  const recordsBySegment = groupRecordsByColumn(wordListRecords, ListColumn.segment);
+  for (const segmentId of generalSegmentIds) {
+    const segmentCardCount = (recordsBySegment.get(segmentId) || []).length;
+    if (segmentCardCount !== join.SEGMENT_WORD_COUNT) {
+      failureMessages.push(`${segmentId} holds ${segmentCardCount} cards`);
     }
   }
-  for (const levelId of recordsByLevel.keys()) {
-    if (!generalLevelIds.includes(levelId)) failureMessages.push(`unknown level "${levelId}"`);
+  for (const segmentId of recordsBySegment.keys()) {
+    if (!generalSegmentIds.includes(segmentId)) failureMessages.push(`unknown segment "${segmentId}"`);
   }
   return failureMessages;
 }
 
 // A word has one row. A Top 100 word repeated inside a set has a second one,
-// in a later level.
-function checkEveryWordIsUsedOnceOrRepeated(wordListRecords, firstLevelId) {
+// in a later segment.
+function checkEveryWordIsUsedOnceOrRepeated(wordListRecords, firstSegmentId) {
   const failureMessages = [];
   for (const [termId, termRecords] of groupRecordsByColumn(wordListRecords, ListColumn.termId)) {
     const homeRecords = termRecords.filter((record) => !isRepeatRow(record));
@@ -101,10 +101,10 @@ function checkEveryWordIsUsedOnceOrRepeated(wordListRecords, firstLevelId) {
       failureMessages.push(`"${termId}" is repeated ${repeatRecords.length} times`);
     }
     for (const repeatRecord of repeatRecords) {
-      const isRepeatOfFirstLevelWord =
-        homeRecords[0].level === firstLevelId && repeatRecord.level !== firstLevelId;
-      if (!isRepeatOfFirstLevelWord) {
-        failureMessages.push(`"${termId}" is repeated, but not from ${firstLevelId} into a later level`);
+      const isRepeatOfFirstSegmentWord =
+        homeRecords[0].segment === firstSegmentId && repeatRecord.segment !== firstSegmentId;
+      if (!isRepeatOfFirstSegmentWord) {
+        failureMessages.push(`"${termId}" is repeated, but not from ${firstSegmentId} into a later segment`);
       }
       if (!isSetRow(repeatRecord)) failureMessages.push(`"${termId}" is repeated outside a set`);
     }
@@ -118,35 +118,35 @@ function checkEveryWordHasDeck(wordListRecords) {
     .map((record) => `"${record.term_id}" has no deck`);
 }
 
-function checkEveryDeckHasOneNameAndOneLevel(wordListRecords) {
+function checkEveryDeckHasOneNameAndOneSegment(wordListRecords) {
   const failureMessages = [];
   for (const [deckId, deckRecords] of groupRecordsByColumn(wordListRecords, ListColumn.deckId)) {
     if (deckId === '') continue;
     const deckNames = new Set(deckRecords.map((record) => record.deck_name));
-    const deckLevels = new Set(deckRecords.map((record) => record.level));
+    const deckSegments = new Set(deckRecords.map((record) => record.segment));
     if (deckNames.size > 1) failureMessages.push(`deck "${deckId}" has ${deckNames.size} names`);
-    if (deckLevels.size > 1) failureMessages.push(`deck "${deckId}" sits in ${deckLevels.size} levels`);
+    if (deckSegments.size > 1) failureMessages.push(`deck "${deckId}" sits in ${deckSegments.size} segments`);
   }
   return failureMessages;
 }
 
-function checkDeckSizesOfEveryLevel(wordListRecords, generalLevelIds) {
+function checkDeckSizesOfEverySegment(wordListRecords, generalSegmentIds) {
   const failureMessages = [];
-  const recordsByLevel = groupRecordsByColumn(wordListRecords, ListColumn.level);
-  generalLevelIds.forEach((levelId, levelIndex) => {
-    const recordsByDeck = groupRecordsByColumn(recordsByLevel.get(levelId) || [], ListColumn.deckId);
+  const recordsBySegment = groupRecordsByColumn(wordListRecords, ListColumn.segment);
+  generalSegmentIds.forEach((segmentId, segmentIndex) => {
+    const recordsByDeck = groupRecordsByColumn(recordsBySegment.get(segmentId) || [], ListColumn.deckId);
     recordsByDeck.delete('');
-    const isFirstLevel = levelIndex === 0;
-    const hasAllowedDeckCount = isFirstLevel
-      ? recordsByDeck.size === FIRST_LEVEL_DECK_COUNT
-      : isWithinRange(recordsByDeck.size, LATER_LEVEL_DECK_COUNT_RANGE);
-    if (!hasAllowedDeckCount) failureMessages.push(`${levelId} has ${recordsByDeck.size} decks`);
+    const isFirstSegment = segmentIndex === 0;
+    const hasAllowedDeckCount = isFirstSegment
+      ? recordsByDeck.size === FIRST_SEGMENT_DECK_COUNT
+      : isWithinRange(recordsByDeck.size, LATER_SEGMENT_DECK_COUNT_RANGE);
+    if (!hasAllowedDeckCount) failureMessages.push(`${segmentId} has ${recordsByDeck.size} decks`);
     for (const [deckId, deckRecords] of recordsByDeck) {
-      const hasAllowedWordCount = isFirstLevel
-        ? deckRecords.length === FIRST_LEVEL_DECK_WORD_COUNT
+      const hasAllowedWordCount = isFirstSegment
+        ? deckRecords.length === FIRST_SEGMENT_DECK_WORD_COUNT
         : isWithinRange(deckRecords.length, DECK_WORD_COUNT_RANGE);
       if (!hasAllowedWordCount) {
-        failureMessages.push(`${levelId} deck "${deckId}" holds ${deckRecords.length} words`);
+        failureMessages.push(`${segmentId} deck "${deckId}" holds ${deckRecords.length} words`);
       }
     }
   });
@@ -154,7 +154,7 @@ function checkDeckSizesOfEveryLevel(wordListRecords, generalLevelIds) {
 }
 
 // A word that holds a frequency row is the card of that row in the ranking
-// list, in the same level; and the ranking list places no word the word list lacks.
+// list, in the same segment; and the ranking list places no word the word list lacks.
 function checkAgreementWithRankingList(wordListRecords, rankingRecords) {
   const failureMessages = [];
   const cardRecordsByTermId = new Map(
@@ -166,23 +166,23 @@ function checkAgreementWithRankingList(wordListRecords, rankingRecords) {
     const cardRecord = cardRecordsByTermId.get(record.term_id);
     if (cardRecord === undefined || cardRecord.rank !== record.rank) {
       failureMessages.push(`"${record.term_id}" is not the card of row ${record.rank} in the ranking list`);
-    } else if (cardRecord.level !== record.level) {
+    } else if (cardRecord.segment !== record.segment) {
       failureMessages.push(
-        `"${record.term_id}" sits in ${record.level} here, in "${cardRecord.level}" in the ranking list`,
+        `"${record.term_id}" sits in ${record.segment} here, in "${cardRecord.segment}" in the ranking list`,
       );
     }
   }
-  const homeLevelByTermId = new Map(homeRecords.map((record) => [record.term_id, record.level]));
+  const homeSegmentByTermId = new Map(homeRecords.map((record) => [record.term_id, record.segment]));
   for (const cardRecord of cardRecordsByTermId.values()) {
-    if (cardRecord.level !== '' && homeLevelByTermId.get(cardRecord.term_id) !== cardRecord.level) {
+    if (cardRecord.segment !== '' && homeSegmentByTermId.get(cardRecord.term_id) !== cardRecord.segment) {
       failureMessages.push(`"${cardRecord.term_id}" is placed by the ranking list only`);
     }
   }
   return failureMessages;
 }
 
-// A set is gathered into one deck of a later level.
-function checkRowsOfEverySetShareOneDeck(wordListRecords, firstLevelId) {
+// A set is gathered into one deck of a later segment.
+function checkRowsOfEverySetShareOneDeck(wordListRecords, firstSegmentId) {
   const failureMessages = [];
   const setRecordsBySetName = groupRecordsByColumn(wordListRecords.filter(isSetRow), ListColumn.setName);
   for (const [setName, setRecords] of setRecordsBySetName) {
@@ -191,8 +191,8 @@ function checkRowsOfEverySetShareOneDeck(wordListRecords, firstLevelId) {
       const deckLabels = [...deckIds].map((deckId) => deckId || MISSING_DECK_LABEL);
       failureMessages.push(`set "${setName}" is spread over ${deckLabels.join(', ')}`);
     }
-    if (setRecords.some((record) => record.level === firstLevelId)) {
-      failureMessages.push(`set "${setName}" has rows in ${firstLevelId}`);
+    if (setRecords.some((record) => record.segment === firstSegmentId)) {
+      failureMessages.push(`set "${setName}" has rows in ${firstSegmentId}`);
     }
   }
   return failureMessages;
@@ -201,24 +201,24 @@ function checkRowsOfEverySetShareOneDeck(wordListRecords, firstLevelId) {
 // --------------------------------------------------------- the three sources
 
 // No present general word may fall out, and a present Top 100 word stays in Top 100.
-function checkEveryPresentWordIsKept(wordListRecords, levelTermMembership, firstLevelId) {
+function checkEveryPresentWordIsKept(wordListRecords, segmentTermMembership, firstSegmentId) {
   const failureMessages = [];
   const termIdsOfWordList = collectTermIdsOfWordList(wordListRecords);
-  const termIdsOfFirstLevel = collectTermIdsOfWordList(
-    wordListRecords.filter((record) => record.level === firstLevelId),
+  const termIdsOfFirstSegment = collectTermIdsOfWordList(
+    wordListRecords.filter((record) => record.segment === firstSegmentId),
   );
-  for (const termId of levelTermMembership.generalDeckIdsByTermId.keys()) {
+  for (const termId of segmentTermMembership.generalDeckIdsByTermId.keys()) {
     if (!termIdsOfWordList.has(termId)) failureMessages.push(`"${termId}" fell out of the word list`);
   }
-  for (const termId of levelTermMembership.firstLevelTermIds) {
-    if (termIdsOfWordList.has(termId) && !termIdsOfFirstLevel.has(termId)) {
-      failureMessages.push(`"${termId}" left ${firstLevelId}`);
+  for (const termId of segmentTermMembership.firstSegmentTermIds) {
+    if (termIdsOfWordList.has(termId) && !termIdsOfFirstSegment.has(termId)) {
+      failureMessages.push(`"${termId}" left ${firstSegmentId}`);
     }
   }
   return failureMessages;
 }
 
-// A word that the app's general levels do not hold must be named by the additions list.
+// A word that the app's general segments do not hold must be named by the additions list.
 function checkEveryOtherWordIsNamedByAdditions(wordListRecords, presentGeneralTermIds, additionRecords) {
   const additionTermIds = new Set(additionRecords.map((additionRecord) => additionRecord.termId));
   return [...collectTermIdsOfWordList(wordListRecords)]
@@ -275,10 +275,10 @@ function findDecksKeepingPresentId(termIdsByDeckId, presentDecksById) {
 
 // -------------------------------------------------------------------- summary
 
-// A present word shows its present level as its source; counts those that now sit elsewhere.
-function countPresentWordsThatChangedLevel(wordListRecords) {
+// A present word shows its present segment as its source; counts those that now sit elsewhere.
+function countPresentWordsThatChangedSegment(wordListRecords) {
   return wordListRecords.filter(
-    (record) => record.status === WordStatus.kept && record.source !== record.level,
+    (record) => record.status === WordStatus.kept && record.source !== record.segment,
   ).length;
 }
 
@@ -299,7 +299,7 @@ function printListSummary(wordListRecords, keptDeckIds) {
       `words gathered by sets: ${gatheredWordCount}`,
   );
   console.log(
-    `present words that changed level: ${countPresentWordsThatChangedLevel(wordListRecords)} of ` +
+    `present words that changed segment: ${countPresentWordsThatChangedSegment(wordListRecords)} of ` +
       `${countByStatus.get(WordStatus.kept) || 0}`,
   );
   console.log(`decks: ${deckCount}`);
@@ -307,50 +307,50 @@ function printListSummary(wordListRecords, keptDeckIds) {
 }
 
 function checkWordListRules(earlierAppDirectory, listsDirectory) {
-  const levelDeckStructure = inventory.loadLevelDeckStructure(earlierAppDirectory);
-  const levelTermMembership = inventory.collectLevelTermMembership(levelDeckStructure);
-  const presentGeneralTermIds = new Set(levelTermMembership.generalDeckIdsByTermId.keys());
-  const generalLevelIds = join.buildGeneralLevelIds();
-  const firstLevelId = generalLevelIds[0];
+  const segmentDeckStructure = inventory.loadSegmentDeckStructure(earlierAppDirectory);
+  const segmentTermMembership = inventory.collectSegmentTermMembership(segmentDeckStructure);
+  const presentGeneralTermIds = new Set(segmentTermMembership.generalDeckIdsByTermId.keys());
+  const generalSegmentIds = join.buildGeneralSegmentIds();
+  const firstSegmentId = generalSegmentIds[0];
   const wordListRecords = join.readCsvRecords(path.join(listsDirectory, join.WORD_LIST_FILE_NAME));
   const rankingRecords = join.readCsvRecords(path.join(listsDirectory, join.RANKING_LIST_FILE_NAME));
   const additionRecords = join.loadAdditionRecords(path.join(listsDirectory, join.ADDITIONS_LIST_FILE_NAME));
   const keptDeckFindings = findDecksKeepingPresentId(
     collectTermIdsByDeckId(wordListRecords),
-    levelDeckStructure.decksById,
+    segmentDeckStructure.decksById,
   );
 
   const report = new RuleCheckReport();
   report.recordRuleResult(
-    `every level holds ${join.LEVEL_WORD_COUNT} cards`,
-    checkCardCountOfEveryLevel(wordListRecords, generalLevelIds),
+    `every segment holds ${join.SEGMENT_WORD_COUNT} cards`,
+    checkCardCountOfEverySegment(wordListRecords, generalSegmentIds),
   );
   report.recordRuleResult(
     'every word is used once, or twice when a set repeats a Top 100 word',
-    checkEveryWordIsUsedOnceOrRepeated(wordListRecords, firstLevelId),
+    checkEveryWordIsUsedOnceOrRepeated(wordListRecords, firstSegmentId),
   );
   report.recordRuleResult('every word has a deck', checkEveryWordHasDeck(wordListRecords));
   report.recordRuleResult(
-    'every deck has one name and one level',
-    checkEveryDeckHasOneNameAndOneLevel(wordListRecords),
+    'every deck has one name and one segment',
+    checkEveryDeckHasOneNameAndOneSegment(wordListRecords),
   );
   report.recordRuleResult(
-    `Top 100 is ${FIRST_LEVEL_DECK_COUNT} decks of ${FIRST_LEVEL_DECK_WORD_COUNT}; other levels are ` +
-      `${LATER_LEVEL_DECK_COUNT_RANGE.min}-${LATER_LEVEL_DECK_COUNT_RANGE.max} decks of ` +
+    `Top 100 is ${FIRST_SEGMENT_DECK_COUNT} decks of ${FIRST_SEGMENT_DECK_WORD_COUNT}; other segments are ` +
+      `${LATER_SEGMENT_DECK_COUNT_RANGE.min}-${LATER_SEGMENT_DECK_COUNT_RANGE.max} decks of ` +
       `${DECK_WORD_COUNT_RANGE.min}-${DECK_WORD_COUNT_RANGE.max}`,
-    checkDeckSizesOfEveryLevel(wordListRecords, generalLevelIds),
+    checkDeckSizesOfEverySegment(wordListRecords, generalSegmentIds),
   );
   report.recordRuleResult(
     'the word list agrees with the ranking list',
     checkAgreementWithRankingList(wordListRecords, rankingRecords),
   );
   report.recordRuleResult(
-    'the rows of every set share one deck of a later level',
-    checkRowsOfEverySetShareOneDeck(wordListRecords, firstLevelId),
+    'the rows of every set share one deck of a later segment',
+    checkRowsOfEverySetShareOneDeck(wordListRecords, firstSegmentId),
   );
   report.recordRuleResult(
     'every present general word is in the word list, the present Top 100 words in Top 100',
-    checkEveryPresentWordIsKept(wordListRecords, levelTermMembership, firstLevelId),
+    checkEveryPresentWordIsKept(wordListRecords, segmentTermMembership, firstSegmentId),
   );
   report.recordRuleResult(
     'every other word is named by the additions list',
