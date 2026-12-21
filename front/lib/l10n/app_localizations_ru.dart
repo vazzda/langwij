@@ -412,6 +412,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tools_emptyState => 'Для этого языка инструментов нет';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Требуется: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Здесь встретятся слова из колод вплоть до $segmentName. Рекомендуем выучить их, прежде чем начинать.';
+  }
+
+  @override
   String get settingsHide => 'Скрыть';
 
   @override

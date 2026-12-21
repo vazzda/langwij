@@ -402,6 +402,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tools_emptyState => 'No tools available for this language';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Required: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'You will meet words from the decks up to $segmentName here. We recommend learning them before you start.';
+  }
+
+  @override
   String get settingsHide => 'Hide';
 
   @override

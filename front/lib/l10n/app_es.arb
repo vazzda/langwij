@@ -122,6 +122,8 @@
   "tools_conjugations": "Conjugaciones",
   "tools_agreement": "Concordancia de género",
   "tools_emptyState": "No hay herramientas para este idioma",
+  "tools_requiredSegment": "Se requiere: {segmentName}",
+  "tools_requiredSegmentNote": "Aquí encontrarás palabras de los mazos hasta {segmentName}. Te recomendamos aprenderlas antes de empezar.",
 
   "settingsHide": "Ocultar",
   "settingsDeveloper": "Desarrollador",

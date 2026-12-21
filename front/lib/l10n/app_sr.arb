@@ -122,6 +122,8 @@
   "tools_conjugations": "Konjugacije",
   "tools_agreement": "Slaganje u rodu",
   "tools_emptyState": "Za ovaj jezik nema alata",
+  "tools_requiredSegment": "Potrebno: {segmentName}",
+  "tools_requiredSegmentNote": "Ovde ćeš sresti reči iz špilova do {segmentName}. Preporučujemo da ih naučiš pre nego što počneš.",
 
   "settingsHide": "Sakrij",
   "settingsDeveloper": "Programer",

@@ -415,6 +415,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tools_emptyState => 'Aucun outil disponible pour cette langue';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Requis : $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Tu rencontreras ici des mots des paquets jusqu\'à $segmentName. Nous recommandons de les apprendre avant de commencer.';
+  }
+
+  @override
   String get settingsHide => 'Masquer';
 
   @override

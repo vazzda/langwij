@@ -1,7 +1,9 @@
 export 'model/adjective_card.dart';
 export 'model/card_model.dart';
+export 'model/drill_tool_kind.dart';
 export 'model/ending_card.dart';
 export 'model/group_model.dart';
+export 'model/language_drill_catalog.dart';
 export 'model/noun_card.dart';
 export 'model/phrase_card.dart';
 export 'model/test_result.dart';

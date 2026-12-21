@@ -16,4 +16,8 @@ class ConfigInternalService {
   });
 
   static final revision = StateProvider<int>((_) => 0);
+
+  /// Bumped when the fold state of a level is stored, so that the fold
+  /// states are read anew and nothing else is.
+  static final levelFoldRevision = StateProvider<int>((_) => 0);
 }

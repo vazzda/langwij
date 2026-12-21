@@ -34,7 +34,6 @@ class VocabPageService {
 
     final segmentSections = <VocabSegmentSectionData>[];
     for (final segment in segments) {
-      final segmentMeta = nativePack.vocabularyDeckSegmentMeta[segment.id];
       final decks =
           VocabDeckCardDataBuilderService.buildVocabDeckCardDataOfSegment(
         segment: segment,
@@ -47,8 +46,8 @@ class VocabPageService {
       segmentSections.add(
         VocabSegmentSectionData(
           segmentId: segment.id,
-          name: segmentMeta?.name ?? segment.id,
-          intro: segmentMeta?.intro,
+          name: nativePack.nameOfVocabularyDeckSegment(segment.id),
+          intro: nativePack.vocabularyDeckSegmentMeta[segment.id]?.intro,
           decks: decks,
           fullyStudiedTermCount: _countFullyStudiedTermsOfDecks(
             decks: decks,

@@ -410,6 +410,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuno strumento disponibile per questa lingua';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Richiesto: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Qui incontrerai parole dei mazzi fino a $segmentName. Ti consigliamo di impararle prima di iniziare.';
+  }
+
+  @override
   String get settingsHide => 'Nascondi';
 
   @override

@@ -73,11 +73,19 @@ class ConfigService {
     return repo.getSettings();
   });
 
+  /// The fold states the learner has given to levels, by the level's id,
+  /// in the language being learned. They are read anew when a fold state
+  /// is stored and when the learned language changes, and at no other
+  /// change of the settings.
   static final levelFoldOverrides = FutureProvider<Map<String, bool>>((ref) async {
-    ref.watch(ConfigInternalService.revision);
-    final langSettings = await ref.watch(ConfigService.languageSettings.future);
+    ref.watch(ConfigInternalService.levelFoldRevision);
+    final targetLang = await ref.watch(
+      ConfigService.languageSettings.selectAsync(
+        (languageSettings) => languageSettings.targetLang,
+      ),
+    );
     final repo = await ref.read(ConfigInternalService.appSettingsRepository.future);
-    return repo.getLevelFoldOverrides(langSettings.targetLang);
+    return repo.getLevelFoldOverrides(targetLang);
   });
 
   Future<void> setLanguagePair({
@@ -98,7 +106,7 @@ class ConfigService {
     final langSettings = await _ref.read(ConfigService.languageSettings.future);
     final repo = await _ref.read(ConfigInternalService.appSettingsRepository.future);
     await repo.setLevelFoldOverride(langSettings.targetLang, levelId, !currentlyExpanded);
-    _ref.read(ConfigInternalService.revision.notifier).state++;
+    _ref.read(ConfigInternalService.levelFoldRevision.notifier).state++;
   }
 
   /// Stores whether rounds skip the card of a correct answer, and makes the

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:langwij/shared/app/config/config.dart';
 import '../model/group_model.dart';
+import '../model/language_drill_catalog.dart';
 import '../model/test_result.dart';
 import 'group_internal_service.dart';
 
@@ -10,9 +12,18 @@ class GroupService {
 
   static final instance = Provider((ref) => GroupService(ref));
 
-  static final groups = FutureProvider<List<GroupModel>>((ref) async {
+  /// The drills of the language being learned: its drill groups and the
+  /// segments its tools require; the empty catalog for a language that has
+  /// no drills. They are read anew when the learned language changes, and
+  /// at no other change of the settings.
+  static final drillCatalog = FutureProvider<LanguageDrillCatalog>((ref) async {
+    final targetLang = await ref.watch(
+      ConfigService.languageSettings.selectAsync(
+        (languageSettings) => languageSettings.targetLang,
+      ),
+    );
     final repo = ref.watch(GroupInternalService.groupRepository);
-    return repo.loadGroups();
+    return repo.loadDrillCatalog(targetLang);
   });
 
   static final testResults = FutureProvider<Map<String, TestResult>>((ref) async {

@@ -122,6 +122,8 @@
   "tools_conjugations": "Conjugaisons",
   "tools_agreement": "Accord en genre",
   "tools_emptyState": "Aucun outil disponible pour cette langue",
+  "tools_requiredSegment": "Requis : {segmentName}",
+  "tools_requiredSegmentNote": "Tu rencontreras ici des mots des paquets jusqu'à {segmentName}. Nous recommandons de les apprendre avant de commencer.",
 
   "settingsHide": "Masquer",
   "settingsDeveloper": "Développeur",

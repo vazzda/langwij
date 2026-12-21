@@ -43,6 +43,11 @@ class LanguagePack {
   /// the languages offered without that warning.
   final bool isAiGenerated;
 
+  /// The name of the vocabulary deck segment [segmentId] in this language;
+  /// the segment's id where the language gives the segment no name.
+  String nameOfVocabularyDeckSegment(String segmentId) =>
+      vocabularyDeckSegmentMeta[segmentId]?.name ?? segmentId;
+
   int get translatedCount => translations.length;
   int get missingCount => totalTerms - translatedCount;
   bool get isComplete => translatedCount >= totalTerms;

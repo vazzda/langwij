@@ -409,6 +409,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tools_emptyState => 'No hay herramientas para este idioma';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Se requiere: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Aquí encontrarás palabras de los mazos hasta $segmentName. Te recomendamos aprenderlas antes de empezar.';
+  }
+
+  @override
   String get settingsHide => 'Ocultar';
 
   @override

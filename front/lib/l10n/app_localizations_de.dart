@@ -410,6 +410,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tools_emptyState => 'Für diese Sprache gibt es keine Werkzeuge';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Erforderlich: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Hier begegnen dir Wörter aus den Stapeln bis $segmentName. Wir empfehlen, sie zu lernen, bevor du anfängst.';
+  }
+
+  @override
   String get settingsHide => 'Ausblenden';
 
   @override

@@ -5,19 +5,18 @@ import 'package:flessel/flessel.dart';
 
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/l10n/app_localizations_ext.dart';
+import 'package:langwij/entities/dictionary/dictionary.dart';
 import 'package:langwij/entities/group/group.dart';
 import 'package:langwij/entities/progress/progress.dart';
 import 'package:langwij/features/quiz/quiz.dart';
 import 'package:langwij/features/quiz/ui/mode_selection_sheet.dart';
-import 'package:langwij/shared/app/config/config.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
+import 'package:langwij/shared/danger_note/ui/danger_note.dart';
 import 'package:langwij/shared/nav_bar/ui/langwij_scaffold.dart';
-import 'package:langwij/widgets/drill/group_card/model/drill_group_card_data.dart';
-import 'package:langwij/widgets/drill/group_card/model/drill_level_data.dart';
+import 'package:langwij/widgets/drill/drill.dart';
 import 'package:langwij/widgets/drill/level_card/ui/drill_level_card.dart';
 
-const _conjugationsLevelId = 'tool_conjugations';
-const _agreementLevelId = 'tool_agreement';
+import '../service/tools_page_service.dart';
 
 class ToolsPage extends ConsumerStatefulWidget {
   const ToolsPage({super.key});
@@ -64,22 +63,33 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final t = FlesselThemes.of(context);
-    final asyncGroups = ref.watch(GroupService.groups);
+    final asyncDrillCatalog = ref.watch(GroupService.drillCatalog);
     final asyncProgress = ref.watch(ProgressService.allDeckProgress);
-    final asyncLangSettings = ref.watch(ConfigService.languageSettings);
-    final langSettings = asyncLangSettings.valueOrNull;
-    final foldOverrides =
-        ref.watch(ConfigService.levelFoldOverrides).valueOrNull ?? {};
+    final asyncIdsOfLeadingFullyStudiedSegments = ref.watch(
+      ProgressService.idsOfLeadingFullyStudiedVocabularySegments,
+    );
+    final asyncNativePack = ref.watch(DictionaryService.nativePack);
+    final unfoldedToolKinds = ref.watch(ToolsPageService.unfoldedToolKinds);
 
-    if (langSettings == null) {
-      return LangwijScaffold(
-        title: l10n.navTools,
-        child: const Center(child: FlesselSpinner()),
+    final drillCatalog = asyncDrillCatalog.valueOrNull;
+    final idsOfLeadingFullyStudiedSegments =
+        asyncIdsOfLeadingFullyStudiedSegments.valueOrNull;
+    final nativePack = asyncNativePack.valueOrNull;
+
+    // Whether a tool shows the notice of its required segment is known only
+    // once the studied segments and the names of the segments are read.
+    if (drillCatalog == null ||
+        idsOfLeadingFullyStudiedSegments == null ||
+        nativePack == null) {
+      return _buildLoadingScaffold(
+        l10n,
+        hasError: asyncDrillCatalog.hasError ||
+            asyncIdsOfLeadingFullyStudiedSegments.hasError ||
+            asyncNativePack.hasError,
       );
     }
 
-    if (asyncGroups.hasValue &&
+    if (asyncDrillCatalog.hasValue &&
         _pendingScrollOffset != null &&
         !_scrollRestored) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -87,143 +97,107 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
       });
     }
 
-    final allProgress = asyncProgress.valueOrNull ?? {};
-
     return LangwijScaffold(
       title: l10n.navTools,
-      child: asyncGroups.when(
-        data: (groups) {
-          final levels = _buildLevels(
-            groups: groups,
-            allProgress: allProgress,
-            l10n: l10n,
-          );
-
-          if (levels.isEmpty) {
-            return Center(
-              child: Text(
-                l10n.tools_emptyState,
-                style: FlesselFonts.contentM.copyWith(color: t.fgSecondary),
-              ),
-            );
-          }
-
-          return ListView.separated(
-            controller: _scrollController,
-            padding: FlesselLayout.screenPaddingInsets(context).copyWith(
-              bottom: FlesselLayout.screenPaddingInsets(context).bottom +
-                  LangwijScaffold.navbarSpacer(context),
-            ),
-            itemCount: levels.length,
-            separatorBuilder: (_, _) => const FlesselGap.m(),
-            itemBuilder: (context, index) {
-              final level = levels[index];
-              final isExpanded = foldOverrides[level.id] ?? false;
-              return LangwijDrillLevelCard(
-                item: level,
-                l10n: l10n,
-                isExpanded: isExpanded,
-                onToggle: () =>
-                    ref.read(ConfigService.instance).toggleLevelFold(
-                          level.id,
-                          currentlyExpanded: isExpanded,
-                        ),
-                onGroupTap: (groupData) => _onGroupTap(
-                  context,
-                  groupData,
-                  groups,
-                  level.id,
-                  l10n,
-                ),
-              );
-            },
-          );
-        },
-        loading: () => const Center(child: FlesselSpinner()),
-        error: (e, st) => Center(child: Text(l10n.loadError)),
+      child: _buildLevelList(
+        l10n: l10n,
+        drillCatalog: drillCatalog,
+        deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
+        idsOfLeadingFullyStudiedSegments: idsOfLeadingFullyStudiedSegments,
+        nativePack: nativePack,
+        unfoldedToolKinds: unfoldedToolKinds,
       ),
     );
   }
 
-  List<DrillLevelData> _buildLevels({
-    required List<GroupModel> groups,
-    required Map<String, DeckProgress> allProgress,
-    required AppLocalizations l10n,
+  Widget _buildLoadingScaffold(
+    AppLocalizations l10n, {
+    required bool hasError,
   }) {
-    final levels = <DrillLevelData>[];
-
-    final conjugationGroups =
-        groups.where((g) => g.type == GroupType.endings).toList();
-    if (conjugationGroups.isNotEmpty) {
-      levels.add(_buildLevel(
-        id: _conjugationsLevelId,
-        name: l10n.tools_conjugations,
-        groups: conjugationGroups,
-        allProgress: allProgress,
-        isAgreement: false,
-        l10n: l10n,
-      ));
-    }
-
-    final adjectiveGroups = GroupService.adjectiveGroups(groups);
-    if (adjectiveGroups.isNotEmpty) {
-      levels.add(_buildLevel(
-        id: _agreementLevelId,
-        name: l10n.tools_agreement,
-        groups: adjectiveGroups,
-        allProgress: allProgress,
-        isAgreement: true,
-        l10n: l10n,
-      ));
-    }
-
-    return levels;
+    return LangwijScaffold(
+      title: l10n.navTools,
+      child: Center(
+        child: hasError ? Text(l10n.loadError) : const FlesselSpinner(),
+      ),
+    );
   }
 
-  DrillLevelData _buildLevel({
-    required String id,
-    required String name,
-    required List<GroupModel> groups,
-    required Map<String, DeckProgress> allProgress,
-    required bool isAgreement,
+  /// The levels of the tools as a list; for a language that has no tools,
+  /// the note that says so.
+  Widget _buildLevelList({
     required AppLocalizations l10n,
+    required LanguageDrillCatalog drillCatalog,
+    required Map<String, DeckProgress> deckProgressByDeckId,
+    required Set<String> idsOfLeadingFullyStudiedSegments,
+    required LanguagePack nativePack,
+    required Set<DrillToolKind> unfoldedToolKinds,
   }) {
-    final groupCards = <DrillGroupCardData>[];
+    final levels = ToolsPageService.buildDrillLevels(
+      drillCatalog: drillCatalog,
+      deckProgressByDeckId: deckProgressByDeckId,
+      idsOfLeadingFullyStudiedSegments: idsOfLeadingFullyStudiedSegments,
+      nativePack: nativePack,
+      nameOfToolKind: (toolKind) => _nameOfToolKind(l10n, toolKind),
+      nameOfGroup: (group) => l10n.groupLabel(group.labelKey),
+    );
+    final listPadding = _listPaddingClearOfNavigationBar();
 
-    for (final group in groups) {
-      final progressId = isAgreement
-          ? AgreementRound.progressIdOfAdjectiveGroup(group.id)
-          : group.id;
-      final progress = allProgress[progressId];
-      final count = wordCount(group);
-      final preview = GroupService.groupPreviewText(group);
-      final words = preview.isNotEmpty ? [preview] : <String>[];
-      final coverage = progress != null && progress.totalProgress > 0
-          ? progress.totalProgress.round()
-          : null;
-
-      groupCards.add(DrillGroupCardData(
-        group: group,
-        name: l10n.groupLabel(group.labelKey),
-        cardCount: count,
-        words: words,
-        coverage: coverage,
-        progress: progress,
-      ));
+    if (levels.isEmpty) {
+      return ListView(
+        padding: listPadding,
+        children: [LangwijDangerNote(text: l10n.tools_emptyState)],
+      );
     }
 
-    return DrillLevelData(
-      id: id,
-      name: name,
-      groups: groupCards,
+    // Every level brings the gap under it as its own margin.
+    return ListView.builder(
+      controller: _scrollController,
+      padding: listPadding,
+      itemCount: levels.length,
+      itemBuilder: (context, index) {
+        final level = levels[index];
+        return LangwijDrillLevelCard(
+          item: level,
+          l10n: l10n,
+          isExpanded: unfoldedToolKinds.contains(level.toolKind),
+          onToggle: () => ref
+              .read(ToolsPageService.instance)
+              .toggleFoldOfTool(level.toolKind),
+          onGroupTap: (groupData) => _onGroupTap(
+            context,
+            groupData,
+            drillCatalog.groups,
+            level.toolKind,
+            l10n,
+          ),
+        );
+      },
     );
+  }
+
+  EdgeInsets _listPaddingClearOfNavigationBar() {
+    final screenPadding = FlesselLayout.screenPaddingInsets(context);
+    return screenPadding.copyWith(
+      bottom: screenPadding.bottom + LangwijScaffold.navbarSpacer(context),
+    );
+  }
+
+  /// The name the level of the tool [toolKind] shows.
+  static String _nameOfToolKind(
+    AppLocalizations l10n,
+    DrillToolKind toolKind,
+  ) {
+    return switch (toolKind) {
+      DrillToolKind.conjugations => l10n.tools_conjugations,
+      DrillToolKind.agreement => l10n.tools_agreement,
+    };
   }
 
   Future<void> _onGroupTap(
     BuildContext context,
     DrillGroupCardData groupData,
     List<GroupModel> allGroups,
-    String levelId,
+    DrillToolKind toolKind,
     AppLocalizations l10n,
   ) async {
     final group = groupData.group;
@@ -241,26 +215,27 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
         ? _scrollController.offset
         : 0.0;
 
-    if (levelId == _agreementLevelId) {
-      ref.read(QuizService.round.notifier).startAgreement(
-            adjectiveGroup: group,
-            allGroups: allGroups,
-            mode: QuizMode.write,
-            questionCount: selectedCount,
-            roundName: l10n.parentAgreement,
-            originRoute: AppRoutes.tools,
-            originScrollOffset: scrollOffset,
-          );
-    } else {
-      ref.read(QuizService.instance).selectGroup(group);
-      ref.read(QuizService.round.notifier).startConjugation(
-            group: group,
-            mode: QuizMode.write,
-            questionCount: selectedCount,
-            roundName: groupData.name,
-            originRoute: AppRoutes.tools,
-            originScrollOffset: scrollOffset,
-          );
+    switch (toolKind) {
+      case DrillToolKind.agreement:
+        ref.read(QuizService.round.notifier).startAgreement(
+              adjectiveGroup: group,
+              allGroups: allGroups,
+              mode: QuizMode.write,
+              questionCount: selectedCount,
+              roundName: l10n.parentAgreement,
+              originRoute: AppRoutes.tools,
+              originScrollOffset: scrollOffset,
+            );
+      case DrillToolKind.conjugations:
+        ref.read(QuizService.instance).selectGroup(group);
+        ref.read(QuizService.round.notifier).startConjugation(
+              group: group,
+              mode: QuizMode.write,
+              questionCount: selectedCount,
+              roundName: groupData.name,
+              originRoute: AppRoutes.tools,
+              originScrollOffset: scrollOffset,
+            );
     }
     if (context.mounted) context.go(AppRoutes.round);
   }

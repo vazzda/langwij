@@ -122,6 +122,8 @@
   "tools_conjugations": "Coniugazioni",
   "tools_agreement": "Accordo di genere",
   "tools_emptyState": "Nessuno strumento disponibile per questa lingua",
+  "tools_requiredSegment": "Richiesto: {segmentName}",
+  "tools_requiredSegmentNote": "Qui incontrerai parole dei mazzi fino a {segmentName}. Ti consigliamo di impararle prima di iniziare.",
 
   "settingsHide": "Nascondi",
   "settingsDeveloper": "Sviluppatore",

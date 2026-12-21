@@ -222,6 +222,18 @@
   "tools_conjugations": "Conjugations",
   "tools_agreement": "Gender agreement",
   "tools_emptyState": "No tools available for this language",
+  "tools_requiredSegment": "Required: {segmentName}",
+  "@tools_requiredSegment": {
+    "placeholders": {
+      "segmentName": { "type": "String" }
+    }
+  },
+  "tools_requiredSegmentNote": "You will meet words from the decks up to {segmentName} here. We recommend learning them before you start.",
+  "@tools_requiredSegmentNote": {
+    "placeholders": {
+      "segmentName": { "type": "String" }
+    }
+  },
 
   "settingsHide": "Hide",
   "settingsDeveloper": "Developer",

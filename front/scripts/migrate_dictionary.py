@@ -368,7 +368,7 @@ def generate_ru_stub(en_translations, fraction=0.75):
 def main():
     print(f"Reading {INPUT_FILE}...")
     with open(INPUT_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
+        data = json.load(f)["groups"]
 
     print(f"Found {len(data)} groups total")
     word_groups = [g for g in data if g["type"] == "words"]

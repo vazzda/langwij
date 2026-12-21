@@ -3,8 +3,8 @@ import 'package:flessel/flessel.dart';
 
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/shared/app/layout/layout.dart';
-import 'package:langwij/shared/date_format/date_format.dart';
 import 'package:langwij/shared/deck_icons/deck_icons.dart';
+import 'package:langwij/shared/last_trained_row/ui/last_trained_row.dart';
 import '../model/vocab_deck_card_data.dart';
 import '../model/vocab_deck_study_phase.dart';
 import '../../elements/ui/vocab_counted_name_list.dart';
@@ -29,7 +29,6 @@ class LangwijVocabDeckCard extends StatelessWidget {
   /// How many lines the info in place of the names takes at most: as many
   /// as the preview of the names stands on, so the card keeps its height.
   static const int _infoLineCount = 2;
-  static const int _daysSinceLastRoundCountedAsYesterday = 1;
 
   /// Three quarter turns clockwise stand a left-to-right bar upright with
   /// its start at the bottom, so it fills from the bottom up.
@@ -211,7 +210,7 @@ class LangwijVocabDeckCard extends StatelessWidget {
             length: VocabCountedNameListLength.preview,
           ),
         if (lastRoundDate != null)
-          _buildLastTrainedRow(context, lastRoundDate),
+          LangwijLastTrainedRow(lastRoundDate: lastRoundDate, l10n: l10n),
       ],
     );
   }
@@ -238,49 +237,5 @@ class LangwijVocabDeckCard extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: FlesselFonts.displayL.copyWith(color: t.fg),
     );
-  }
-
-  Widget _buildLastTrainedRow(BuildContext context, DateTime lastRoundDate) {
-    final t = FlesselThemes.of(context);
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Text(
-          l10n.vocab_lastTrained,
-          style: FlesselFonts.contentXs.copyWith(color: t.fgSecondary),
-        ),
-        const FlesselGap.xxs(),
-        Icon(
-          PhosphorIconsFill.circle,
-          size: FlesselLayout.iconXxxs,
-          color: _freshnessColorOfLastRound(t, lastRoundDate),
-        ),
-        const FlesselGap.xxs(),
-        Text(
-          RelativeDateFormat.format(lastRoundDate, l10n).toUpperCase(),
-          style: FlesselFonts.contentXsAccent.copyWith(color: t.fg),
-        ),
-      ],
-    );
-  }
-
-  /// Today reads as fresh, yesterday as a warning, anything older as stale.
-  Color _freshnessColorOfLastRound(
-    FlesselThemeData t,
-    DateTime lastRoundDate,
-  ) {
-    final now = DateTime.now();
-    final daysSinceLastRound = DateTime(now.year, now.month, now.day)
-        .difference(
-          DateTime(lastRoundDate.year, lastRoundDate.month, lastRoundDate.day),
-        )
-        .inDays;
-
-    if (daysSinceLastRound <= 0) return t.surface21.regular.bg.colorValue;
-    if (daysSinceLastRound == _daysSinceLastRoundCountedAsYesterday) {
-      return t.surface21.accent.bg.colorValue;
-    }
-    return t.dangerColor;
   }
 }

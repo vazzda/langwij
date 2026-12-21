@@ -410,6 +410,16 @@ class AppLocalizationsSr extends AppLocalizations {
   String get tools_emptyState => 'Za ovaj jezik nema alata';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Potrebno: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Ovde ćeš sresti reči iz špilova do $segmentName. Preporučujemo da ih naučiš pre nego što počneš.';
+  }
+
+  @override
   String get settingsHide => 'Sakrij';
 
   @override

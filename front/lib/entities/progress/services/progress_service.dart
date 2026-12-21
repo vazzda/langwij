@@ -6,7 +6,6 @@ import '../model/card_result.dart';
 import '../model/quiz_mode.dart';
 import '../model/deck_progress.dart';
 import '../model/progress_calculator.dart';
-import '../model/progress_constants.dart';
 import 'progress_internal_service.dart';
 
 class ProgressService {
@@ -14,6 +13,10 @@ class ProgressService {
   final Ref _ref;
 
   static const double _fullPercent = 100.0;
+
+  /// The studied share of a deck that has no entry among the progress of
+  /// the decks: nothing of it is studied.
+  static const double _studiedPercentOfDeckWithoutProgress = 0.0;
 
   static final instance = Provider((ref) => ProgressService(ref));
 
@@ -52,6 +55,40 @@ class ProgressService {
     }
     return progressByDeckId;
   });
+
+  /// The ids of the general vocabulary segments studied without a gap from
+  /// the first, in the language being learned: going through the segments
+  /// in their order, every segment each deck of which is fully studied, up
+  /// to the first segment that holds a deck not fully studied. That segment
+  /// and every segment after it are not among them, however far they are
+  /// studied.
+  static final idsOfLeadingFullyStudiedVocabularySegments =
+      FutureProvider<Set<String>>((ref) async {
+    final dictionary = await ref.watch(DictionaryService.dictionary.future);
+    final progressByDeckId = await ref.watch(allDeckProgress.future);
+    return _collectIdsOfLeadingFullyStudiedSegments(
+      dictionary: dictionary,
+      progressByDeckId: progressByDeckId,
+    );
+  });
+
+  static Set<String> _collectIdsOfLeadingFullyStudiedSegments({
+    required Dictionary dictionary,
+    required Map<String, DeckProgress> progressByDeckId,
+  }) {
+    final idsOfLeadingFullyStudiedSegments = <String>{};
+    for (final segment in dictionary.vocabularyDeckSegments) {
+      final isSegmentFullyStudied = segment.deckIds.every(
+        (deckId) => ProgressCalculator.isDeckFullyStudied(
+          studiedPercentOfDeck: progressByDeckId[deckId]?.progress ??
+              _studiedPercentOfDeckWithoutProgress,
+        ),
+      );
+      if (!isSegmentFullyStudied) break;
+      idsOfLeadingFullyStudiedSegments.add(segment.id);
+    }
+    return idsOfLeadingFullyStudiedSegments;
+  }
 
   /// How many terms of each deck are studied to the full in the language
   /// being learned, by deck id. A deck without such a term has no entry.
@@ -151,7 +188,8 @@ class ProgressService {
     final langSettings = await _ref.read(ConfigService.languageSettings.future);
     final repo = await _ref.read(ProgressInternalService.deckProgressRepository.future);
     final progressByDeckId = await _ref.read(allDeckProgress.future);
-    final studiedPercentOfDeck = progressByDeckId[deckId]?.progress ?? 0.0;
+    final studiedPercentOfDeck = progressByDeckId[deckId]?.progress ??
+        _studiedPercentOfDeckWithoutProgress;
 
     await repo.recordVocabRound(
       targetLang: langSettings.targetLang,
@@ -159,8 +197,9 @@ class ProgressService {
       mode: mode,
       cardResults: cardResults,
       termCountOfDeck: termCountOfDeck,
-      isDeckFullyStudied:
-          studiedPercentOfDeck >= ProgressConstants.coverageMax,
+      isDeckFullyStudied: ProgressCalculator.isDeckFullyStudied(
+        studiedPercentOfDeck: studiedPercentOfDeck,
+      ),
     );
     _ref.read(ProgressInternalService.revision.notifier).state++;
   }

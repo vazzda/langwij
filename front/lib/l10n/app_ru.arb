@@ -122,6 +122,8 @@
   "tools_conjugations": "Спряжения",
   "tools_agreement": "Согласование по роду",
   "tools_emptyState": "Для этого языка инструментов нет",
+  "tools_requiredSegment": "Требуется: {segmentName}",
+  "tools_requiredSegmentNote": "Здесь встретятся слова из колод вплоть до {segmentName}. Рекомендуем выучить их, прежде чем начинать.",
 
   "settingsHide": "Скрыть",
   "settingsDeveloper": "Разработчик",

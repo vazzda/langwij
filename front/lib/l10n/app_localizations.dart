@@ -824,6 +824,18 @@ abstract class AppLocalizations {
   /// **'No tools available for this language'**
   String get tools_emptyState;
 
+  /// No description provided for @tools_requiredSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Required: {segmentName}'**
+  String tools_requiredSegment(String segmentName);
+
+  /// No description provided for @tools_requiredSegmentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will meet words from the decks up to {segmentName} here. We recommend learning them before you start.'**
+  String tools_requiredSegmentNote(String segmentName);
+
   /// No description provided for @settingsHide.
   ///
   /// In en, this message translates to:

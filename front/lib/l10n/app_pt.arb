@@ -122,6 +122,8 @@
   "tools_conjugations": "Conjugações",
   "tools_agreement": "Concordância de género",
   "tools_emptyState": "Não há ferramentas para este idioma",
+  "tools_requiredSegment": "Necessário: {segmentName}",
+  "tools_requiredSegmentNote": "Aqui vais encontrar palavras dos baralhos até {segmentName}. Recomendamos que as aprendas antes de começar.",
 
   "settingsHide": "Ocultar",
   "settingsDeveloper": "Programador",

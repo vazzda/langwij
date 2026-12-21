@@ -409,6 +409,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tools_emptyState => 'Não há ferramentas para este idioma';
 
   @override
+  String tools_requiredSegment(String segmentName) {
+    return 'Necessário: $segmentName';
+  }
+
+  @override
+  String tools_requiredSegmentNote(String segmentName) {
+    return 'Aqui vais encontrar palavras dos baralhos até $segmentName. Recomendamos que as aprendas antes de começar.';
+  }
+
+  @override
   String get settingsHide => 'Ocultar';
 
   @override

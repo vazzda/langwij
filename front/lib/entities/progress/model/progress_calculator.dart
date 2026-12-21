@@ -98,6 +98,12 @@ class ProgressCalculator {
     return studiedValueSum / termIdsOfDeck.length;
   }
 
+  /// Whether a deck with the studied share [studiedPercentOfDeck] is fully
+  /// studied: each of its terms stands at the full value.
+  static bool isDeckFullyStudied({required double studiedPercentOfDeck}) {
+    return studiedPercentOfDeck >= ProgressConstants.coverageMax;
+  }
+
   /// How many of the terms [termIds] are not studied to the full yet: each
   /// term whose studied value stands below the full one. A term without a
   /// value counts as not studied at all.

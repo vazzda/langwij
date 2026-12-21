@@ -36,7 +36,7 @@ lib/
 │   │   │   ├── grammatical_gender.dart              GrammaticalGender enum (gender of a noun)
 │   │   │   ├── lang_entry.dart                      LangEntry
 │   │   │   ├── language_entry.dart                   LanguageEntry
-│   │   │   ├── language_pack.dart                    LanguagePack (per-language asset data)
+│   │   │   ├── language_pack.dart                    LanguagePack (per-language asset data; the name of a vocabulary deck segment in the language, the segment's id where it has none)
 │   │   │   ├── part_of_speech.dart                  PartOfSpeech enum (type of a word)
 │   │   │   ├── plan_note.dart                       PlanNote (title and text of a note of plan.json)
 │   │   │   ├── term.dart                            Term data class
@@ -59,24 +59,26 @@ lib/
 │   │   ├── model/
 │   │   │   ├── adjective_card.dart                  AdjectiveCard implements CardModel
 │   │   │   ├── card_model.dart                      CardModel interface
+│   │   │   ├── drill_tool_kind.dart                 DrillToolKind enum (the tools of the drills: conjugations, agreement; the drills file names a tool by the name of its value)
 │   │   │   ├── ending_card.dart                     EndingCard implements CardModel
 │   │   │   ├── group_model.dart                     GroupModel, GroupType, GroupCategory enums
+│   │   │   ├── language_drill_catalog.dart          LanguageDrillCatalog (the drills of one language as its file holds them: the drill groups and, by tool, the id of the vocabulary segment the tool requires; which drill groups each tool is built from)
 │   │   │   ├── noun_card.dart                       NounCard implements CardModel
 │   │   │   ├── phrase_card.dart                     PhraseCard implements CardModel
 │   │   │   ├── test_result.dart                     TestResult data class
 │   │   │   └── word_card.dart                       WordCard implements CardModel
 │   │   ├── repository/
-│   │   │   ├── group_repository.dart                group loading from dictionary data
+│   │   │   ├── group_repository.dart                the drills of a language (its groups and the segments its tools require), read from its file assets/data/drills_<code>.json; the empty catalog where the bundle holds no such file
 │   │   │   └── test_result_repository.dart           test score persistence (SQLite)
 │   │   ├── services/
 │   │   │   ├── group_internal_service.dart           revision signal, internal providers
-│   │   │   └── group_service.dart                    public reads + writes
+│   │   │   └── group_service.dart                    public reads + writes; the drills of the language being learned (its drill groups and the segments its tools require), read anew only when the learned language changes
 │   │   └── group.dart                               barrel
 │   │
 │   ├── progress/                                  per-deck progress + retention tracking
 │   │   ├── model/
 │   │   │   ├── deck_progress.dart                   DeckProgress data class
-│   │   │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; how many of given terms are not studied to the full yet; the practice raise of a round (the terms' points counted by the practice factor)
+│   │   │   ├── progress_calculator.dart             practice decay; the points of a term in a round (by mode, halved for a wrong answer); a term's studied value after a round; the studied share of a deck from its terms; whether a deck with a given studied share is fully studied; how many of given terms are not studied to the full yet; the practice raise of a round (the terms' points counted by the practice factor)
 │   │   │   ├── progress_constants.dart              term points by mode, how much practice a term point gives, the share of a wrong answer, caps, thresholds, the studied value of a term never asked, base contribution
 │   │   │   ├── quiz_mode.dart                       QuizMode enum (targetShown, nativeShown, write)
 │   │   │   ├── retention_level.dart                 RetentionLevel enum
@@ -86,7 +88,7 @@ lib/
 │   │   │   └── language_stats_repository.dart        aggregate stats across languages
 │   │   ├── services/
 │   │   │   ├── progress_internal_service.dart        revision signal, internal providers
-│   │   │   └── progress_service.dart                 public reads + writes; works out the studied share of each vocabulary deck from its terms (never stored); gives the studied value of the terms of one deck, and of every term of the language by term id
+│   │   │   └── progress_service.dart                 public reads + writes; works out the studied share of each vocabulary deck from its terms (never stored); gives the ids of the general segments studied without a gap from the first; gives the studied value of the terms of one deck, and of every term of the language by term id
 │   │   └── progress.dart                            barrel
 │   │
 │   └── saved_term/                                the terms a learner saved to the deck of their own
@@ -188,10 +190,12 @@ lib/
 │   │   └── ui/
 │   │       └── settings_page.dart                   settings screen
 │   │
-│   ├── tools/                                     tools — the deck of saved terms + drill levels for conjugations + agreement
+│   ├── tools/                                     tools — the drill levels of the learned language: conjugations + agreement
 │   │   └── home/                                    tools page subslice
+│   │       ├── service/
+│   │       │   └── tools_page_service.dart             ToolsPageService (which tools stand unfolded, from the stored fold states, and the folding of a tool; the levels of the tools with their groups, each level with the name of its required segment while the vocabulary is not studied through it)
 │   │       └── ui/
-│   │           └── tools_page.dart                     tools page: the foldable drill levels
+│   │           └── tools_page.dart                     tools page: the foldable drill levels of the learned language as a list, the localized names of the tools and of their groups, the start of a round from a group; for a language without tools, the danger note that says so
 │   │
 │   ├── specialized/                               specialized vocabulary
 │   │   └── ui/
@@ -210,15 +214,17 @@ lib/
 │   ├── drill/                                     drill practice display widgets (subslices)
 │   │   ├── group_card/                              drill group card subslice
 │   │   │   ├── model/
-│   │   │   │   ├── drill_group_card_data.dart           DrillGroupCardData
-│   │   │   │   └── drill_level_data.dart                DrillLevelData
+│   │   │   │   └── drill_group_card_data.dart           DrillGroupCardData (what the row of a drill group shows: name, count of words, preview, the stored record for the date of the last round)
 │   │   │   ├── ui/
-│   │   │   │   └── drill_group_card.dart                LangwijDrillGroupCard widget
+│   │   │   │   └── drill_group_card.dart                LangwijDrillGroupCard widget (one drill group as a row in the look of a deck, without icon and progress: name, count of words with preview, last round, chevron; the gap between rows as a margin the level turns on)
 │   │   │   └── group_card.dart                        barrel (exports model/)
 │   │   ├── level_card/                              drill level card subslice
-│   │   │   └── ui/
-│   │   │       └── drill_level_card.dart               LangwijDrillLevelCard widget
-│   │   └── drill.dart                               slice barrel (re-exports group_card)
+│   │   │   ├── model/
+│   │   │   │   └── drill_level_data.dart                DrillLevelData (what the card of a drill level shows: the tool it is, its name, its groups and, while the vocabulary segment it requires is not studied, the name of that segment)
+│   │   │   ├── ui/
+│   │   │   │   └── drill_level_card.dart               LangwijDrillLevelCard widget (one level as a card of two grounds: on the promo ground, where a tap folds it, its name in capitals, a caret and, between the two, the notice of its required vocabulary segment while that segment is not studied; under that row, while the level is unfolded and the segment not studied, a paragraph that recommends learning the decks up to it first; its groups as rows on the card ground while unfolded)
+│   │   │   └── level_card.dart                        barrel (exports model/)
+│   │   └── drill.dart                               slice barrel (re-exports group_card and level_card)
 │   ├── term/                                      term display widgets
 │   │   ├── service/
 │   │   │   └── term_bug_report_subject_builder_service.dart  TermBugReportSubjectBuilderService (builds what a report says about the term of a card, from the card and the pair of languages: a term of the dictionary is filed under its id and the pair, with word, meaning, examples and id; a card of a drill of the tools under its word and meaning, with those two alone)
@@ -280,7 +286,7 @@ lib/
 │   │   │   │   ├── app_settings_repository.dart          app_settings table CRUD
 │   │   │   │   └── language_settings_repository.dart     language_settings table CRUD
 │   │   │   ├── services/
-│   │   │   │   ├── config_internal_service.dart          revision signal, DB + repo providers
+│   │   │   │   ├── config_internal_service.dart          revision signal of the settings, revision signal of the fold states of levels, DB + repo providers
 │   │   │   │   └── config_service.dart                   public reads + mutations
 │   │   │   └── config.dart                              barrel
 │   │   │
@@ -333,6 +339,10 @@ lib/
 │   │   │   └── bug_report_sheet.dart                showLangwijBugReportSheet (opens the report sheet with the form its opener builds; says so after a report was sent)
 │   │   └── bug_report.dart                          barrel (exports the two subject models and BugReportService)
 │   │
+│   ├── danger_note/                               a note in the danger mood
+│   │   └── ui/
+│   │       └── danger_note.dart                     LangwijDangerNote widget (a text on the promo surface in its danger variant, without a margin of its own; the limit note of the result page and the note of a language without tools take their look from it)
+│   │
 │   ├── date_format/                               date formatting utilities
 │   │   ├── model/
 │   │   │   └── relative_date.dart                   RelativeDate helper
@@ -358,6 +368,10 @@ lib/
 │   ├── keep_in_view/                              scroll-into-view for unfolded items
 │   │   └── ui/
 │   │       └── keep_unfolded_in_view.dart           LangwijKeepUnfoldedInView (keeps a newly unfolded item's top on screen)
+│   │
+│   ├── last_trained_row/                          the line on when something was last trained
+│   │   └── ui/
+│   │       └── last_trained_row.dart                LangwijLastTrainedRow widget (the label, a mark coloured by how fresh the last round is, and the date of that round told from today; the deck card and the row of a drill group show it)
 │   │
 │   ├── nav_bar/                                   bottom navigation bar
 │   │   ├── model/
