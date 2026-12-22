@@ -90,20 +90,14 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
     if (dictionary == null || targetPack == null || nativePack == null) {
       final hasError =
           asyncDict.hasError || asyncTarget.hasError || asyncNative.hasError;
-      return LangwijScaffold(
-        title: l10n.navSpecialized,
-        child: Center(
-          child: hasError
-              ? Text(l10n.loadError)
-              : const FlesselSpinner(),
-        ),
+      return Center(
+        child: hasError
+            ? Text(l10n.loadError)
+            : const FlesselSpinner(),
       );
     }
 
     final specializedSegment = dictionary.specializedDeckSegment;
-    final title =
-        nativePack.vocabularyDeckSegmentMeta[specializedSegment.id]?.name ??
-            l10n.navSpecialized;
 
     final decks =
         VocabDeckCardDataBuilderService.buildVocabDeckCardDataOfSegment(
@@ -123,69 +117,66 @@ class _SpecializedVocabPageState extends ConsumerState<SpecializedVocabPage> {
         if (deck.studyPhase == VocabDeckStudyPhase.notStarted) deck,
     ];
 
-    return LangwijScaffold(
-      title: title,
-      child: ListView(
-        controller: _scrollController,
-        padding: FlesselLayout.screenPaddingInsets(context).copyWith(
-          bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
-        ),
-        children: [
-          // The learner's own decks stand first, once the deck of saved
-          // terms is read.
-          if (savedDeck != null)
-            _buildDeckSection(
-              context,
-              title: l10n.vocab_myDecks,
-              decks: [
-                _buildSavedDeckCardData(
-                  savedDeck,
-                  targetPack: targetPack,
-                  nativePack: nativePack,
-                  l10n: l10n,
-                ),
-              ],
-              l10n: l10n,
-              onDeckTap: (_) => _onSavedDeckTap(
-                context,
-                dictionary: dictionary,
+    return ListView(
+      controller: _scrollController,
+      padding: FlesselLayout.screenPaddingInsets(context).copyWith(
+        bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
+      ),
+      children: [
+        // The learner's own decks stand first, once the deck of saved
+        // terms is read.
+        if (savedDeck != null)
+          _buildDeckSection(
+            context,
+            title: l10n.vocab_myDecks,
+            decks: [
+              _buildSavedDeckCardData(
+                savedDeck,
                 targetPack: targetPack,
                 nativePack: nativePack,
                 l10n: l10n,
               ),
-            ),
-          if (decksInProgress.isNotEmpty)
-            _buildDeckSection(
+            ],
+            l10n: l10n,
+            onDeckTap: (_) => _onSavedDeckTap(
               context,
-              title: l10n.vocab_inProgress,
-              decks: decksInProgress,
+              dictionary: dictionary,
+              targetPack: targetPack,
+              nativePack: nativePack,
               l10n: l10n,
-              onDeckTap: (deck) => _onDeckTap(
-                context,
-                deck,
-                dictionary,
-                targetPack,
-                nativePack,
-                l10n,
-              ),
             ),
-          if (availableDecks.isNotEmpty)
-            _buildDeckSection(
+          ),
+        if (decksInProgress.isNotEmpty)
+          _buildDeckSection(
+            context,
+            title: l10n.vocab_inProgress,
+            decks: decksInProgress,
+            l10n: l10n,
+            onDeckTap: (deck) => _onDeckTap(
               context,
-              title: l10n.vocab_available,
-              decks: availableDecks,
-              l10n: l10n,
-              onDeckTap: (deck) => _onDeckTap(
-                context,
-                deck,
-                dictionary,
-                targetPack,
-                nativePack,
-                l10n,
-              ),
+              deck,
+              dictionary,
+              targetPack,
+              nativePack,
+              l10n,
             ),
-        ],
-      ),
+          ),
+        if (availableDecks.isNotEmpty)
+          _buildDeckSection(
+            context,
+            title: l10n.vocab_available,
+            decks: availableDecks,
+            l10n: l10n,
+            onDeckTap: (deck) => _onDeckTap(
+              context,
+              deck,
+              dictionary,
+              targetPack,
+              nativePack,
+              l10n,
+            ),
+          ),
+      ],
     );
   }
 

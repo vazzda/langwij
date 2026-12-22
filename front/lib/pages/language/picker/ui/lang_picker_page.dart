@@ -20,7 +20,8 @@ class LangPickerPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final asyncAllPacks = ref.watch(DictionaryService.allPacks);
+    final asyncListedLanguageEntries =
+        ref.watch(DictionaryService.listedLanguageEntries);
 
     final title = switch (mode) {
       LangPickerMode.native => l10n.language_iSpeak,
@@ -30,20 +31,27 @@ class LangPickerPage extends ConsumerWidget {
     return LangwijScaffold(
       title: title,
       onBackPressed: () => context.pop(),
-      child: asyncAllPacks.when(
+      child: asyncListedLanguageEntries.when(
         loading: () => const Center(child: FlesselSpinner()),
         error: (_, _) => Center(child: Text(l10n.loadError)),
-        data: (packs) {
-          final publicPacksWithoutWarning = packs
-              .where((pack) => pack.isPublic && !pack.isAiGenerated)
+        data: (listedLanguageEntries) {
+          final publicLanguageEntriesWithoutWarning = listedLanguageEntries
+              .where(
+                (languageEntry) =>
+                    languageEntry.isPublic && !languageEntry.isAiGenerated,
+              )
               .toList();
-          final publicAiGeneratedPacks = packs
-              .where((pack) => pack.isPublic && pack.isAiGenerated)
+          final publicAiGeneratedLanguageEntries = listedLanguageEntries
+              .where(
+                (languageEntry) =>
+                    languageEntry.isPublic && languageEntry.isAiGenerated,
+              )
               .toList();
-          // Languages that are not public are among the packs only while
-          // developer mode is on.
-          final packsInDevelopment =
-              packs.where((pack) => !pack.isPublic).toList();
+          // Languages that are not public are among the listed ones only
+          // while developer mode is on.
+          final languageEntriesInDevelopment = listedLanguageEntries
+              .where((languageEntry) => !languageEntry.isPublic)
+              .toList();
 
           return ListView(
             padding: FlesselLayout.screenPaddingInsets(context).copyWith(
@@ -53,7 +61,7 @@ class LangPickerPage extends ConsumerWidget {
               ..._buildTilesOfLanguages(
                 context,
                 l10n,
-                publicPacksWithoutWarning,
+                publicLanguageEntriesWithoutWarning,
               ),
               ..._buildTitledSection(
                 context,
@@ -61,14 +69,14 @@ class LangPickerPage extends ConsumerWidget {
                 icon: PhosphorIconsBold.robot,
                 title: l10n.language_aiGeneratedTitle,
                 note: l10n.language_aiGeneratedNote,
-                packs: publicAiGeneratedPacks,
+                languageEntries: publicAiGeneratedLanguageEntries,
               ),
               ..._buildTitledSection(
                 context,
                 l10n,
                 icon: PhosphorIconsBold.hammer,
                 title: l10n.language_inDevelopmentTitle,
-                packs: packsInDevelopment,
+                languageEntries: languageEntriesInDevelopment,
               ),
             ],
           );
@@ -85,14 +93,14 @@ class LangPickerPage extends ConsumerWidget {
     required IconData icon,
     required String title,
     String? note,
-    required List<LanguagePack> packs,
+    required List<LanguageEntry> languageEntries,
   }) {
-    if (packs.isEmpty) return const [];
+    if (languageEntries.isEmpty) return const [];
     return [
       const FlesselGap.xl(),
       _SectionHeading(icon: icon, title: title, note: note),
       const FlesselGap.s(),
-      ..._buildTilesOfLanguages(context, l10n, packs),
+      ..._buildTilesOfLanguages(context, l10n, languageEntries),
     ];
   }
 
@@ -100,15 +108,16 @@ class LangPickerPage extends ConsumerWidget {
   List<Widget> _buildTilesOfLanguages(
     BuildContext context,
     AppLocalizations l10n,
-    List<LanguagePack> packs,
+    List<LanguageEntry> languageEntries,
   ) {
     return [
-      for (final (packIndex, pack) in packs.indexed) ...[
-        if (packIndex > 0) const FlesselGap.s(),
+      for (final (languageEntryIndex, languageEntry)
+          in languageEntries.indexed) ...[
+        if (languageEntryIndex > 0) const FlesselGap.s(),
         _LangPickerTile(
-          pack: pack,
-          label: l10n.langLabel(pack.labelKey),
-          onTap: () => context.pop(pack.code),
+          languageEntry: languageEntry,
+          label: l10n.langLabel(languageEntry.labelKey),
+          onTap: () => context.pop(languageEntry.code),
         ),
       ],
     ];
@@ -169,19 +178,19 @@ class _SectionHeading extends StatelessWidget {
 
 class _LangPickerTile extends StatelessWidget {
   const _LangPickerTile({
-    required this.pack,
+    required this.languageEntry,
     required this.label,
     required this.onTap,
   });
 
-  final LanguagePack pack;
+  final LanguageEntry languageEntry;
   final String label;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = FlesselThemes.of(context);
-    final countryCode = LangCodes.flagCountryCode(pack.code);
+    final countryCode = LangCodes.flagCountryCode(languageEntry.code);
 
     return GestureDetector(
       onTap: onTap,
@@ -209,11 +218,11 @@ class _LangPickerTile extends StatelessWidget {
                 style: FlesselFonts.contentLAccent.copyWith(color: t.fg),
               ),
             ),
-            if (pack.code == LangCodes.serbian) ...[
+            if (languageEntry.code == LangCodes.serbian) ...[
               const FlesselGap.s(),
               const Text('❤️'),
             ],
-            if (pack.isAiGenerated) ...[
+            if (languageEntry.isAiGenerated) ...[
               const FlesselGap.s(),
               Icon(
                 PhosphorIconsBold.robot,

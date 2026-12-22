@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flessel/flessel.dart';
@@ -20,10 +21,7 @@ class AppInitialization {
 
     savedLanguageSettings = await ConfigService.loadEagerly(db);
 
-    await StartupValidationService.validate(
-      targetLang: savedLanguageSettings.targetLang,
-      nativeLang: savedLanguageSettings.nativeLang,
-    );
+    await _validateBundledDataInDebugBuild();
 
     FlutterNativeSplash.preserve(widgetsBinding: WidgetsBinding.instance);
 
@@ -31,6 +29,18 @@ class AppInitialization {
     await FlesselDevGate.init(
       load: DevSectionService.load,
       save: DevSectionService.save,
+    );
+  }
+
+  /// Checks the data files of the chosen languages at launch, in debug
+  /// builds only. The files are bundled with the app and cannot change once
+  /// it is built, so a built app has nothing new to check.
+  static Future<void> _validateBundledDataInDebugBuild() async {
+    if (!kDebugMode) return;
+
+    await StartupValidationService.validate(
+      targetLang: savedLanguageSettings.targetLang,
+      nativeLang: savedLanguageSettings.nativeLang,
     );
   }
 

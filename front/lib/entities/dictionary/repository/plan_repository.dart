@@ -18,7 +18,6 @@ class PlanRepository {
 
   Map<String, List<String>>? _cachedCourses;
   Map<String, PlanNote>? _cachedCourseNotes;
-  List<String>? _cachedPublicLanguages;
   List<LanguageEntry>? _cachedLanguages;
   List<String>? _cachedLanguageCardTermIds;
 
@@ -27,12 +26,17 @@ class PlanRepository {
     final json = await rootBundle.loadString(_planPath);
     final data = jsonDecode(json) as Map<String, dynamic>;
 
+    final publicLanguageCodes =
+        (data['public_languages'] as List<dynamic>).cast<String>().toSet();
+
     _cachedLanguages = (data['languages'] as List<dynamic>)
         .map((e) {
           final map = e as Map<String, dynamic>;
+          final languageCode = map['code'] as String;
           return LanguageEntry(
-            code: map['code'] as String,
+            code: languageCode,
             labelKey: map['labelKey'] as String,
+            isPublic: publicLanguageCodes.contains(languageCode),
             humanVerified: map['humanVerified'] as int,
             isAiGenerated: map[_aiGeneratedLanguageKey] as bool? ??
                 _isAiGeneratedWhenNotStated,
@@ -44,9 +48,6 @@ class PlanRepository {
           );
         })
         .toList();
-
-    _cachedPublicLanguages =
-        (data['public_languages'] as List<dynamic>).cast<String>();
 
     _cachedLanguageCardTermIds =
         (data[_languageCardTermsKey] as List<dynamic>).cast<String>();
@@ -79,11 +80,6 @@ class PlanRepository {
     return freeList.contains(segmentId)
         ? VocabularyDeckSegmentTier.free
         : VocabularyDeckSegmentTier.premium;
-  }
-
-  Future<List<String>> getPublicLanguages() async {
-    await _load();
-    return _cachedPublicLanguages!;
   }
 
   Future<List<LanguageEntry>> getLanguages() async {

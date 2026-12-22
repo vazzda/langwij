@@ -236,6 +236,48 @@ abstract class AppLocalizations {
   /// **'Irregular'**
   String get groupIrregular;
 
+  /// No description provided for @groupAdjectivesConsonantAO.
+  ///
+  /// In en, this message translates to:
+  /// **'CRVEN (CRVENA|CRVENO)'**
+  String get groupAdjectivesConsonantAO;
+
+  /// No description provided for @groupAdjectivesFleetingA.
+  ///
+  /// In en, this message translates to:
+  /// **'DOBAR (DOBRA|DOBRO)'**
+  String get groupAdjectivesFleetingA;
+
+  /// No description provided for @groupAdjectivesOLaLo.
+  ///
+  /// In en, this message translates to:
+  /// **'BEO (BELA|BELO)'**
+  String get groupAdjectivesOLaLo;
+
+  /// No description provided for @groupAdjectivesConsonantAE.
+  ///
+  /// In en, this message translates to:
+  /// **'LOŠ (LOŠA|LOŠE)'**
+  String get groupAdjectivesConsonantAE;
+
+  /// No description provided for @groupAdjectivesIAO.
+  ///
+  /// In en, this message translates to:
+  /// **'VELIKI (VELIKA|VELIKO)'**
+  String get groupAdjectivesIAO;
+
+  /// No description provided for @groupAdjectivesIAE.
+  ///
+  /// In en, this message translates to:
+  /// **'BOLJI (BOLJA|BOLJE)'**
+  String get groupAdjectivesIAE;
+
+  /// No description provided for @groupAdjectivesUnchanging.
+  ///
+  /// In en, this message translates to:
+  /// **'BRAON (BRAON|BRAON)'**
+  String get groupAdjectivesUnchanging;
+
   /// No description provided for @chooseQuestionsCount.
   ///
   /// In en, this message translates to:

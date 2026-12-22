@@ -8,8 +8,10 @@ Generated from actual filesystem + import analysis.
 ```
 lib/
 ├── boot/                                        — app-level wiring, no domain
-│   ├── initialization.dart                        AppInitialization: DB open, config load, splash, dev gate
-│   └── router.dart                                GoRouter route table
+│   ├── initialization.dart                        AppInitialization: DB open, config load, the check of the bundled data files (debug builds only), splash, dev gate
+│   ├── main_screen.dart                           MainScreen enum (the six main screens: the four of the navigation bar, Progress and Settings)
+│   ├── main_screens_host.dart                     LangwijMainScreensHost (the one header and navigation bar of the main screens over a stack of them: a screen is built when first shown and kept, with a scroll controller of its own; the title of the shown screen; the kept screens that are not shown are dropped when the pair of languages changes)
+│   └── router.dart                                GoRouter route table; the six main routes hand over one page key with the host of the main screens
 │
 ├── main.dart                                    — entry point: ProviderScope + runApp
 │
@@ -35,7 +37,7 @@ lib/
 │   │   │   ├── form_scheme.dart                     WordFormScheme + FormGroupScheme (the forms a type of word holds in a language, and how they read as a line)
 │   │   │   ├── grammatical_gender.dart              GrammaticalGender enum (gender of a noun)
 │   │   │   ├── lang_entry.dart                      LangEntry
-│   │   │   ├── language_entry.dart                   LanguageEntry
+│   │   │   ├── language_entry.dart                   LanguageEntry (what plan.json states about a language: its code, its label key, whether it is public, its verified share, whether it is AI generated, the note for its speakers)
 │   │   │   ├── language_pack.dart                    LanguagePack (per-language asset data; the name of a vocabulary deck segment in the language, the segment's id where it has none)
 │   │   │   ├── part_of_speech.dart                  PartOfSpeech enum (type of a word)
 │   │   │   ├── plan_note.dart                       PlanNote (title and text of a note of plan.json)
@@ -48,11 +50,11 @@ lib/
 │   │   │   ├── vocabulary_deck_segment_tier.dart    VocabularyDeckSegmentTier enum
 │   │   │   └── word_forms.dart                      WordForms + FormGroup (the forms a word holds beside itself, by group)
 │   │   ├── repository/
-│   │   │   ├── dictionary_repository.dart            JSON asset loading
+│   │   │   ├── dictionary_repository.dart            JSON asset loading: every file is read and decoded once, callers that arrive together share the one load, and the text of a file is not kept
 │   │   │   └── plan_repository.dart                  learning plan persistence
 │   │   ├── services/
 │   │   │   ├── dictionary_internal_service.dart      revision signal, internal providers
-│   │   │   └── dictionary_service.dart               public reads
+│   │   │   └── dictionary_service.dart               public reads: the dictionary, the packs of the two chosen languages, the listed languages of the plan (the public ones; every language in developer mode), the packs of the languages in development for the developer section, the name of the Specialized segment in the spoken language
 │   │   └── dictionary.dart                          barrel
 │   │
 │   ├── group/                                     card groups: vocab decks + conjugation tables

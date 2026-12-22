@@ -59,6 +59,20 @@ extension AppLocalizationsLangLabel on AppLocalizations {
         return groupEndingsEmEju;
       case 'groupIrregular':
         return groupIrregular;
+      case 'groupAdjectivesConsonantAO':
+        return groupAdjectivesConsonantAO;
+      case 'groupAdjectivesFleetingA':
+        return groupAdjectivesFleetingA;
+      case 'groupAdjectivesOLaLo':
+        return groupAdjectivesOLaLo;
+      case 'groupAdjectivesConsonantAE':
+        return groupAdjectivesConsonantAE;
+      case 'groupAdjectivesIAO':
+        return groupAdjectivesIAO;
+      case 'groupAdjectivesIAE':
+        return groupAdjectivesIAE;
+      case 'groupAdjectivesUnchanging':
+        return groupAdjectivesUnchanging;
       default:
         return labelKey;
     }

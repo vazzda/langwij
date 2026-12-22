@@ -41,14 +41,12 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final asyncLangSettings = ref.watch(ConfigService.languageSettings);
-    final asyncAllPacks = ref.watch(DictionaryService.allPacks);
+    final asyncListedLanguageEntries =
+        ref.watch(DictionaryService.listedLanguageEntries);
     final langSettings = asyncLangSettings.valueOrNull;
 
     if (langSettings == null) {
-      return LangwijScaffold(
-        title: l10n.navLanguage,
-        child: const Center(child: FlesselSpinner()),
-      );
+      return const Center(child: FlesselSpinner());
     }
 
     final nativeCode = langSettings.nativeLang;
@@ -57,61 +55,83 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
     final cardTermIds =
         ref.watch(DictionaryService.languageCardTermIds).valueOrNull ??
             const <String>[];
+    final loadedPacksOfChosenLanguages = [
+      ref.watch(DictionaryService.nativePack).valueOrNull,
+      ref.watch(DictionaryService.targetPack).valueOrNull,
+    ];
 
-    return LangwijScaffold(
-      title: l10n.navLanguage,
-      child: asyncAllPacks.when(
-        loading: () => const Center(child: FlesselSpinner()),
-        error: (_, _) => Center(child: Text(l10n.loadError)),
-        data: (packs) {
-          final packByCode = {for (final p in packs) p.code: p};
+    return asyncListedLanguageEntries.when(
+      loading: () => const Center(child: FlesselSpinner()),
+      error: (_, _) => Center(child: Text(l10n.loadError)),
+      data: (listedLanguageEntries) {
+        final listedLanguageEntryByCode = {
+          for (final languageEntry in listedLanguageEntries)
+            languageEntry.code: languageEntry,
+        };
 
-          return ListView(
-            padding: FlesselLayout.screenPaddingInsets(context).copyWith(
-              bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
+        return ListView(
+          padding: FlesselLayout.screenPaddingInsets(context).copyWith(
+            bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
+          ),
+          children: [
+            _LangPairSelector(
+              nativeCode: nativeCode,
+              targetCode: targetCode,
+              nativeName: _languageNameOf(
+                nativeCode,
+                listedLanguageEntryByCode,
+                l10n,
+              ),
+              targetName: _languageNameOf(
+                targetCode,
+                listedLanguageEntryByCode,
+                l10n,
+              ),
+              nativeDictionaryWords: _dictionaryWordsOf(
+                nativeCode,
+                listedLanguageEntryByCode,
+                loadedPacksOfChosenLanguages,
+                cardTermIds,
+              ),
+              targetDictionaryWords: _dictionaryWordsOf(
+                targetCode,
+                listedLanguageEntryByCode,
+                loadedPacksOfChosenLanguages,
+                cardTermIds,
+              ),
+              l10n: l10n,
+              onNativeSelected: (code) => _storeLanguagePair(
+                langSettings.withNativeLangPicked(code),
+              ),
+              onTargetSelected: (code) => _storeLanguagePair(
+                langSettings.withTargetLangPicked(code),
+              ),
             ),
-            children: [
-              _LangPairSelector(
-                nativeCode: nativeCode,
-                targetCode: targetCode,
-                nativeName: _languageNameOf(nativeCode, packByCode, l10n),
-                targetName: _languageNameOf(targetCode, packByCode, l10n),
-                nativeDictionaryWords:
-                    _dictionaryWordsOf(nativeCode, packByCode, cardTermIds),
-                targetDictionaryWords:
-                    _dictionaryWordsOf(targetCode, packByCode, cardTermIds),
-                l10n: l10n,
-                onNativeSelected: (code) => _storeLanguagePair(
-                  langSettings.withNativeLangPicked(code),
-                ),
-                onTargetSelected: (code) => _storeLanguagePair(
-                  langSettings.withTargetLangPicked(code),
-                ),
-              ),
-              ..._buildLanguageNotes(
-                packByCode: packByCode,
-                nativeCode: nativeCode,
-                targetCode: targetCode,
-                courseNote: courseNote,
-                l10n: l10n,
-              ),
-            ],
-          );
-        },
-      ),
+            ..._buildLanguageNotes(
+              listedLanguageEntryByCode: listedLanguageEntryByCode,
+              nativeCode: nativeCode,
+              targetCode: targetCode,
+              courseNote: courseNote,
+              l10n: l10n,
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
 /// The name of a language in the interface language, or its code when the
-/// language is not among the listed packs.
+/// language is not among the listed ones.
 String _languageNameOf(
   String languageCode,
-  Map<String, LanguagePack> packByCode,
+  Map<String, LanguageEntry> listedLanguageEntryByCode,
   AppLocalizations l10n,
 ) {
-  final pack = packByCode[languageCode];
-  return pack != null ? l10n.langLabel(pack.labelKey) : languageCode;
+  final languageEntry = listedLanguageEntryByCode[languageCode];
+  return languageEntry != null
+      ? l10n.langLabel(languageEntry.labelKey)
+      : languageCode;
 }
 
 /// How many words the card of a chosen language is given. The words listed
@@ -122,13 +142,20 @@ const int _wordCountGivenToCard = 120;
 /// The words of the card of a chosen language as one text: the terms listed
 /// for the card, each in the language's own word, repeated to fill the rows.
 /// A term the language lacks is left out. Empty when the language is not
-/// among the listed packs.
+/// among the listed ones, and while its pack is not among the loaded packs
+/// of the chosen languages yet.
 String _dictionaryWordsOf(
   String languageCode,
-  Map<String, LanguagePack> packByCode,
+  Map<String, LanguageEntry> listedLanguageEntryByCode,
+  List<LanguagePack?> loadedPacksOfChosenLanguages,
   List<String> cardTermIds,
 ) {
-  final pack = packByCode[languageCode];
+  if (!listedLanguageEntryByCode.containsKey(languageCode)) return '';
+
+  final pack = _findLoadedPackOfLanguage(
+    languageCode,
+    loadedPacksOfChosenLanguages,
+  );
   if (pack == null) return '';
 
   final listedWords = [
@@ -143,24 +170,43 @@ String _dictionaryWordsOf(
   ).join(' ');
 }
 
+/// The pack of the language [languageCode] among the loaded packs of the
+/// chosen languages. None while the pack of a language picked a moment ago
+/// is still being read: the pack that stands in its place until then is the
+/// pack of another language.
+LanguagePack? _findLoadedPackOfLanguage(
+  String languageCode,
+  List<LanguagePack?> loadedPacksOfChosenLanguages,
+) {
+  for (final loadedPack in loadedPacksOfChosenLanguages) {
+    if (loadedPack != null && loadedPack.code == languageCode) {
+      return loadedPack;
+    }
+  }
+  return null;
+}
+
 /// The messages under the pair of chosen languages, in their order: the note
 /// for those who speak the language spoken, the note of the course, and the
 /// warning that a language of the pair is AI generated. A pair with none of
 /// them gets no message.
 List<Widget> _buildLanguageNotes({
-  required Map<String, LanguagePack> packByCode,
+  required Map<String, LanguageEntry> listedLanguageEntryByCode,
   required String nativeCode,
   required String targetCode,
   required PlanNote? courseNote,
   required AppLocalizations l10n,
 }) {
-  final nativePack = packByCode[nativeCode];
-  final targetPack = packByCode[targetCode];
-  final isAnyLanguageAiGenerated = [nativePack, targetPack]
-      .any((pack) => pack != null && pack.isAiGenerated);
+  final nativeLanguageEntry = listedLanguageEntryByCode[nativeCode];
+  final targetLanguageEntry = listedLanguageEntryByCode[targetCode];
+  final isAnyLanguageAiGenerated = [nativeLanguageEntry, targetLanguageEntry]
+      .any(
+        (languageEntry) =>
+            languageEntry != null && languageEntry.isAiGenerated,
+      );
 
   final notes = <Widget>[
-    if (nativePack?.nativeNote case final nativeNote?)
+    if (nativeLanguageEntry?.nativeNote case final nativeNote?)
       _LanguageMessageCard(
         title: nativeNote.title,
         text: nativeNote.text,

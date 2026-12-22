@@ -1,6 +1,7 @@
 {
   "requiredSegmentByTool": {
-    "conjugations": "top500"
+    "conjugations": "top500",
+    "agreement": "top500"
   },
   "groups": [
     {
@@ -1276,11 +1277,116 @@
       ]
     },
     {
-      "id": "people",
-      "labelKey": "groupPeople",
+      "id": "nouns",
+      "labelKey": "groupNouns",
       "type": "words",
       "category": "noun",
       "cards": [
+        {
+          "serbian": "hotel",
+          "english": "hotel",
+          "gender": "m"
+        },
+        {
+          "serbian": "aerodrom",
+          "english": "airport",
+          "gender": "m"
+        },
+        {
+          "serbian": "bolnica",
+          "english": "hospital",
+          "gender": "f"
+        },
+        {
+          "serbian": "toalet",
+          "english": "bathroom",
+          "gender": "m"
+        },
+        {
+          "serbian": "voda",
+          "english": "water",
+          "gender": "f"
+        },
+        {
+          "serbian": "hrana",
+          "english": "food",
+          "gender": "f"
+        },
+        {
+          "serbian": "kafa",
+          "english": "coffee",
+          "gender": "f"
+        },
+        {
+          "serbian": "hleb",
+          "english": "bread",
+          "gender": "m"
+        },
+        {
+          "serbian": "meso",
+          "english": "meat",
+          "gender": "n"
+        },
+        {
+          "serbian": "voće",
+          "english": "fruit",
+          "gender": "n"
+        },
+        {
+          "serbian": "povrće",
+          "english": "vegetable",
+          "gender": "n"
+        },
+        {
+          "serbian": "doktor",
+          "english": "doctor",
+          "gender": "m"
+        },
+        {
+          "serbian": "policija",
+          "english": "police",
+          "gender": "f"
+        },
+        {
+          "serbian": "opasnost",
+          "english": "danger",
+          "gender": "f"
+        },
+        {
+          "serbian": "novac",
+          "english": "money",
+          "gender": "m"
+        },
+        {
+          "serbian": "gotovina",
+          "english": "cash",
+          "gender": "f"
+        },
+        {
+          "serbian": "lek",
+          "english": "medicine",
+          "gender": "m"
+        },
+        {
+          "serbian": "karta",
+          "english": "ticket",
+          "gender": "f"
+        },
+        {
+          "serbian": "restoran",
+          "english": "restaurant",
+          "gender": "m"
+        },
+        {
+          "serbian": "prijatelj",
+          "english": "friend",
+          "gender": "m"
+        },
+        {
+          "serbian": "telefon",
+          "english": "phone",
+          "gender": "m"
+        },
         {
           "serbian": "osoba",
           "english": "person",
@@ -1297,11 +1403,6 @@
           "gender": "f"
         },
         {
-          "serbian": "dete",
-          "english": "child",
-          "gender": "n"
-        },
-        {
           "serbian": "dečak",
           "english": "boy",
           "gender": "m"
@@ -1312,13 +1413,28 @@
           "gender": "f"
         },
         {
-          "serbian": "prijatelj",
-          "english": "friend",
+          "serbian": "dete",
+          "english": "child",
+          "gender": "n"
+        },
+        {
+          "serbian": "klinac",
+          "english": "kid",
           "gender": "m"
+        },
+        {
+          "serbian": "beba",
+          "english": "baby",
+          "gender": "f"
         },
         {
           "serbian": "porodica",
           "english": "family",
+          "gender": "f"
+        },
+        {
+          "serbian": "majka",
+          "english": "mother",
           "gender": "f"
         },
         {
@@ -1327,8 +1443,28 @@
           "gender": "m"
         },
         {
-          "serbian": "majka",
-          "english": "mother",
+          "serbian": "mama",
+          "english": "mom",
+          "gender": "f"
+        },
+        {
+          "serbian": "tata",
+          "english": "dad",
+          "gender": "m"
+        },
+        {
+          "serbian": "roditelj",
+          "english": "parent",
+          "gender": "m"
+        },
+        {
+          "serbian": "sin",
+          "english": "son",
+          "gender": "m"
+        },
+        {
+          "serbian": "ćerka",
+          "english": "daughter",
           "gender": "f"
         },
         {
@@ -1352,76 +1488,198 @@
           "gender": "f"
         },
         {
-          "serbian": "doktor",
-          "english": "doctor",
+          "serbian": "baka",
+          "english": "grandmother",
+          "gender": "f"
+        },
+        {
+          "serbian": "deda",
+          "english": "grandfather",
           "gender": "m"
         },
         {
-          "serbian": "policija",
-          "english": "police",
+          "serbian": "ujak",
+          "english": "uncle",
+          "gender": "m"
+        },
+        {
+          "serbian": "tetka",
+          "english": "aunt",
           "gender": "f"
-        }
-      ]
-    },
-    {
-      "id": "places",
-      "labelKey": "groupPlaces",
-      "type": "words",
-      "category": "noun",
-      "cards": [
+        },
+        {
+          "serbian": "rođak",
+          "english": "cousin",
+          "gender": "m"
+        },
+        {
+          "serbian": "dan",
+          "english": "day",
+          "gender": "m"
+        },
+        {
+          "serbian": "jutro",
+          "english": "morning",
+          "gender": "n"
+        },
+        {
+          "serbian": "podne",
+          "english": "noon",
+          "gender": "n"
+        },
+        {
+          "serbian": "popodne",
+          "english": "afternoon",
+          "gender": "n"
+        },
+        {
+          "serbian": "veče",
+          "english": "evening",
+          "gender": "n"
+        },
+        {
+          "serbian": "noć",
+          "english": "night",
+          "gender": "f"
+        },
+        {
+          "serbian": "ponoć",
+          "english": "midnight",
+          "gender": "f"
+        },
+        {
+          "serbian": "vreme",
+          "english": "time",
+          "gender": "n"
+        },
+        {
+          "serbian": "sat",
+          "english": "hour",
+          "gender": "m"
+        },
+        {
+          "serbian": "minut",
+          "english": "minute",
+          "gender": "m"
+        },
+        {
+          "serbian": "sekunda",
+          "english": "second",
+          "gender": "f"
+        },
+        {
+          "serbian": "nedelja",
+          "english": "week",
+          "gender": "f"
+        },
+        {
+          "serbian": "vikend",
+          "english": "weekend",
+          "gender": "m"
+        },
+        {
+          "serbian": "mesec",
+          "english": "month",
+          "gender": "m"
+        },
+        {
+          "serbian": "godina",
+          "english": "year",
+          "gender": "f"
+        },
+        {
+          "serbian": "obrok",
+          "english": "meal",
+          "gender": "m"
+        },
+        {
+          "serbian": "doručak",
+          "english": "breakfast",
+          "gender": "m"
+        },
+        {
+          "serbian": "ručak",
+          "english": "lunch",
+          "gender": "m"
+        },
+        {
+          "serbian": "večera",
+          "english": "dinner",
+          "gender": "f"
+        },
+        {
+          "serbian": "mleko",
+          "english": "milk",
+          "gender": "n"
+        },
+        {
+          "serbian": "jaje",
+          "english": "egg",
+          "gender": "n"
+        },
+        {
+          "serbian": "sir",
+          "english": "cheese",
+          "gender": "m"
+        },
+        {
+          "serbian": "pirinač",
+          "english": "rice",
+          "gender": "m"
+        },
+        {
+          "serbian": "riba",
+          "english": "fish",
+          "gender": "f"
+        },
+        {
+          "serbian": "piletina",
+          "english": "chicken",
+          "gender": "f"
+        },
+        {
+          "serbian": "jabuka",
+          "english": "apple",
+          "gender": "f"
+        },
+        {
+          "serbian": "krompir",
+          "english": "potato",
+          "gender": "m"
+        },
+        {
+          "serbian": "so",
+          "english": "salt",
+          "gender": "f"
+        },
+        {
+          "serbian": "šećer",
+          "english": "sugar",
+          "gender": "m"
+        },
+        {
+          "serbian": "testenina",
+          "english": "pasta",
+          "gender": "f"
+        },
+        {
+          "serbian": "salata",
+          "english": "salad",
+          "gender": "f"
+        },
+        {
+          "serbian": "boja",
+          "english": "color",
+          "gender": "f"
+        },
         {
           "serbian": "kuća",
           "english": "home",
           "gender": "f"
         },
         {
-          "serbian": "grad",
-          "english": "city",
-          "gender": "m"
-        },
-        {
-          "serbian": "ulica",
-          "english": "street",
-          "gender": "f"
-        },
-        {
-          "serbian": "škola",
-          "english": "school",
-          "gender": "f"
-        },
-        {
-          "serbian": "prodavnica",
-          "english": "store",
-          "gender": "f"
-        },
-        {
-          "serbian": "bolnica",
-          "english": "hospital",
-          "gender": "f"
-        },
-        {
-          "serbian": "park",
-          "english": "park",
-          "gender": "m"
-        },
-        {
-          "serbian": "zemlja",
-          "english": "country",
-          "gender": "f"
-        },
-        {
-          "serbian": "zemljište",
-          "english": "land",
-          "gender": "n"
-        },
-        {
-          "serbian": "svet",
-          "english": "world",
-          "gender": "m"
-        },
-        {
-          "serbian": "kancelarija",
-          "english": "office",
+          "serbian": "kuća",
+          "english": "house",
           "gender": "f"
         },
         {
@@ -1430,96 +1688,33 @@
           "gender": "f"
         },
         {
-          "serbian": "stanica",
-          "english": "station",
+          "serbian": "kuhinja",
+          "english": "kitchen",
           "gender": "f"
         },
         {
-          "serbian": "aerodrom",
-          "english": "airport",
-          "gender": "m"
-        }
-      ]
-    },
-    {
-      "id": "daily_items_objects",
-      "labelKey": "groupDailyItemsAndObjects",
-      "type": "words",
-      "category": "noun",
-      "cards": [
-        {
-          "serbian": "stvar",
-          "english": "thing",
+          "serbian": "spavaća soba",
+          "english": "bedroom",
           "gender": "f"
         },
         {
-          "serbian": "auto",
-          "english": "car",
-          "gender": "n"
-        },
-        {
-          "serbian": "autobus",
-          "english": "bus",
+          "serbian": "prozor",
+          "english": "window",
           "gender": "m"
         },
         {
-          "serbian": "knjiga",
-          "english": "book",
-          "gender": "f"
-        },
-        {
-          "serbian": "novac",
-          "english": "money",
+          "serbian": "zid",
+          "english": "wall",
           "gender": "m"
         },
         {
-          "serbian": "pare",
-          "english": "money (slang, closer to cash)",
-          "gender": "f"
-        },
-        {
-          "serbian": "voda",
-          "english": "water",
-          "gender": "f"
-        },
-        {
-          "serbian": "hrana",
-          "english": "food",
-          "gender": "f"
-        },
-        {
-          "serbian": "hleb",
-          "english": "bread",
-          "gender": "m"
-        },
-        {
-          "serbian": "kafa",
-          "english": "coffee",
-          "gender": "f"
-        },
-        {
-          "serbian": "telefon",
-          "english": "phone",
-          "gender": "m"
-        },
-        {
-          "serbian": "računar",
-          "english": "computer",
+          "serbian": "pod",
+          "english": "floor",
           "gender": "m"
         },
         {
           "serbian": "krevet",
           "english": "bed",
-          "gender": "m"
-        },
-        {
-          "serbian": "vrata",
-          "english": "door",
-          "gender": "n"
-        },
-        {
-          "serbian": "prozor",
-          "english": "window",
           "gender": "m"
         },
         {
@@ -1533,500 +1728,449 @@
           "gender": "f"
         },
         {
-          "serbian": "torba",
-          "english": "bag",
+          "serbian": "ključ",
+          "english": "key",
+          "gender": "m"
+        },
+        {
+          "serbian": "lampa",
+          "english": "lamp",
           "gender": "f"
+        },
+        {
+          "serbian": "toalet",
+          "english": "toilet",
+          "gender": "m"
+        },
+        {
+          "serbian": "piće",
+          "english": "drink",
+          "gender": "n"
+        },
+        {
+          "serbian": "jelovnik",
+          "english": "menu",
+          "gender": "m"
+        },
+        {
+          "serbian": "račun",
+          "english": "bill",
+          "gender": "m"
+        },
+        {
+          "serbian": "napojnica",
+          "english": "tip",
+          "gender": "f"
+        },
+        {
+          "serbian": "šolja",
+          "english": "cup",
+          "gender": "f"
+        },
+        {
+          "serbian": "tanjir",
+          "english": "plate",
+          "gender": "m"
+        },
+        {
+          "serbian": "kašika",
+          "english": "spoon",
+          "gender": "f"
+        },
+        {
+          "serbian": "viljuška",
+          "english": "fork",
+          "gender": "f"
+        },
+        {
+          "serbian": "nož",
+          "english": "knife",
+          "gender": "m"
+        },
+        {
+          "serbian": "čaša",
+          "english": "glass",
+          "gender": "f"
+        },
+        {
+          "serbian": "kafić",
+          "english": "cafe",
+          "gender": "m"
+        },
+        {
+          "serbian": "pekara",
+          "english": "bakery",
+          "gender": "f"
+        },
+        {
+          "serbian": "ponedeljak",
+          "english": "Monday",
+          "gender": "m"
+        },
+        {
+          "serbian": "utorak",
+          "english": "Tuesday",
+          "gender": "m"
+        },
+        {
+          "serbian": "sreda",
+          "english": "Wednesday",
+          "gender": "f"
+        },
+        {
+          "serbian": "četvrtak",
+          "english": "Thursday",
+          "gender": "m"
+        },
+        {
+          "serbian": "petak",
+          "english": "Friday",
+          "gender": "m"
+        },
+        {
+          "serbian": "subota",
+          "english": "Saturday",
+          "gender": "f"
+        },
+        {
+          "serbian": "nedelja",
+          "english": "Sunday",
+          "gender": "f"
+        },
+        {
+          "serbian": "datum",
+          "english": "date",
+          "gender": "m"
+        },
+        {
+          "serbian": "rođendan",
+          "english": "birthday",
+          "gender": "m"
+        },
+        {
+          "serbian": "praznik",
+          "english": "holiday",
+          "gender": "m"
+        },
+        {
+          "serbian": "varoš",
+          "english": "town",
+          "gender": "f"
+        },
+        {
+          "serbian": "grad",
+          "english": "city",
+          "gender": "m"
+        },
+        {
+          "serbian": "ulica",
+          "english": "street",
+          "gender": "f"
+        },
+        {
+          "serbian": "ugao",
+          "english": "corner",
+          "gender": "m"
+        },
+        {
+          "serbian": "trg",
+          "english": "square",
+          "gender": "m"
+        },
+        {
+          "serbian": "zgrada",
+          "english": "building",
+          "gender": "f"
+        },
+        {
+          "serbian": "prodavnica",
+          "english": "store",
+          "gender": "f"
+        },
+        {
+          "serbian": "radnja",
+          "english": "shop",
+          "gender": "f"
+        },
+        {
+          "serbian": "supermarket",
+          "english": "supermarket",
+          "gender": "m"
+        },
+        {
+          "serbian": "pijaca",
+          "english": "market",
+          "gender": "f"
+        },
+        {
+          "serbian": "apoteka",
+          "english": "pharmacy",
+          "gender": "f"
+        },
+        {
+          "serbian": "banka",
+          "english": "bank",
+          "gender": "f"
+        },
+        {
+          "serbian": "kancelarija",
+          "english": "office",
+          "gender": "f"
+        },
+        {
+          "serbian": "autobus",
+          "english": "bus",
+          "gender": "m"
+        },
+        {
+          "serbian": "voz",
+          "english": "train",
+          "gender": "m"
+        },
+        {
+          "serbian": "metro",
+          "english": "subway",
+          "gender": "m"
+        },
+        {
+          "serbian": "taksi",
+          "english": "taxi",
+          "gender": "m"
+        },
+        {
+          "serbian": "avion",
+          "english": "plane",
+          "gender": "m"
+        },
+        {
+          "serbian": "let",
+          "english": "flight",
+          "gender": "m"
+        },
+        {
+          "serbian": "stanica",
+          "english": "station",
+          "gender": "f"
+        },
+        {
+          "serbian": "peron",
+          "english": "platform",
+          "gender": "m"
+        },
+        {
+          "serbian": "sedište",
+          "english": "seat",
+          "gender": "n"
+        },
+        {
+          "serbian": "put",
+          "english": "road",
+          "gender": "m"
+        },
+        {
+          "serbian": "most",
+          "english": "bridge",
+          "gender": "m"
+        },
+        {
+          "serbian": "mapa",
+          "english": "map",
+          "gender": "f"
+        },
+        {
+          "serbian": "putovanje",
+          "english": "trip",
+          "gender": "n"
+        },
+        {
+          "serbian": "cena",
+          "english": "price",
+          "gender": "f"
+        },
+        {
+          "serbian": "novčić",
+          "english": "coin",
+          "gender": "m"
+        },
+        {
+          "serbian": "novčanik",
+          "english": "wallet",
+          "gender": "m"
+        },
+        {
+          "serbian": "kupac",
+          "english": "customer",
+          "gender": "m"
+        },
+        {
+          "serbian": "popust",
+          "english": "discount",
+          "gender": "m"
+        },
+        {
+          "serbian": "račun",
+          "english": "receipt",
+          "gender": "m"
+        },
+        {
+          "serbian": "razmena",
+          "english": "exchange",
+          "gender": "f"
+        },
+        {
+          "serbian": "plaćanje",
+          "english": "payment",
+          "gender": "n"
+        },
+        {
+          "serbian": "naknada",
+          "english": "fee",
+          "gender": "f"
+        },
+        {
+          "serbian": "telo",
+          "english": "body",
+          "gender": "n"
+        },
+        {
+          "serbian": "glava",
+          "english": "head",
+          "gender": "f"
+        },
+        {
+          "serbian": "lice",
+          "english": "face",
+          "gender": "n"
+        },
+        {
+          "serbian": "kosa",
+          "english": "hair",
+          "gender": "f"
+        },
+        {
+          "serbian": "oko",
+          "english": "eye",
+          "gender": "n"
+        },
+        {
+          "serbian": "uvo",
+          "english": "ear",
+          "gender": "n"
+        },
+        {
+          "serbian": "nos",
+          "english": "nose",
+          "gender": "m"
+        },
+        {
+          "serbian": "ruka",
+          "english": "hand",
+          "gender": "f"
+        },
+        {
+          "serbian": "ruka",
+          "english": "arm",
+          "gender": "f"
+        },
+        {
+          "serbian": "prst",
+          "english": "finger",
+          "gender": "m"
+        },
+        {
+          "serbian": "noga",
+          "english": "leg",
+          "gender": "f"
+        },
+        {
+          "serbian": "stopalo",
+          "english": "foot",
+          "gender": "n"
+        },
+        {
+          "serbian": "stomak",
+          "english": "stomach",
+          "gender": "m"
         },
         {
           "serbian": "odeća",
           "english": "clothing",
           "gender": "f"
-        }
-      ]
-    },
-    {
-      "id": "time_nature",
-      "labelKey": "groupTimeAndNature",
-      "type": "words",
-      "category": "noun",
-      "cards": [
-        {
-          "serbian": "vreme",
-          "english": "time",
-          "gender": "n"
         },
         {
-          "serbian": "godina",
-          "english": "year",
+          "serbian": "košulja",
+          "english": "shirt",
           "gender": "f"
         },
         {
-          "serbian": "mesec",
-          "english": "month",
-          "gender": "m"
-        },
-        {
-          "serbian": "nedelja",
-          "english": "week",
+          "serbian": "majica",
+          "english": "t-shirt",
           "gender": "f"
         },
         {
-          "serbian": "dan",
-          "english": "day",
-          "gender": "m"
-        },
-        {
-          "serbian": "noć",
-          "english": "night",
+          "serbian": "haljina",
+          "english": "dress",
           "gender": "f"
         },
         {
-          "serbian": "jutro",
-          "english": "morning",
-          "gender": "n"
-        },
-        {
-          "serbian": "veče",
-          "english": "evening",
-          "gender": "n"
-        },
-        {
-          "serbian": "sunce",
-          "english": "sun",
-          "gender": "n"
-        },
-        {
-          "serbian": "mesec",
-          "english": "moon",
-          "gender": "m"
-        },
-        {
-          "serbian": "nebo",
-          "english": "sky",
-          "gender": "n"
-        },
-        {
-          "serbian": "kiša",
-          "english": "rain",
+          "serbian": "suknja",
+          "english": "skirt",
           "gender": "f"
         },
         {
-          "serbian": "drvo",
-          "english": "tree",
-          "gender": "n"
-        },
-        {
-          "serbian": "cvet",
-          "english": "flower",
-          "gender": "m"
-        },
-        {
-          "serbian": "životinja",
-          "english": "animal",
+          "serbian": "jakna",
+          "english": "jacket",
           "gender": "f"
         },
         {
-          "serbian": "pas",
-          "english": "dog",
+          "serbian": "kaput",
+          "english": "coat",
           "gender": "m"
         },
         {
-          "serbian": "mačka",
-          "english": "cat",
+          "serbian": "džemper",
+          "english": "sweater",
+          "gender": "m"
+        },
+        {
+          "serbian": "cipela",
+          "english": "shoe",
+          "gender": "f"
+        },
+        {
+          "serbian": "čarapa",
+          "english": "sock",
+          "gender": "f"
+        },
+        {
+          "serbian": "šešir",
+          "english": "hat",
+          "gender": "m"
+        },
+        {
+          "serbian": "torba",
+          "english": "bag",
           "gender": "f"
         }
       ]
     },
     {
-      "id": "abstract_concepts",
-      "labelKey": "groupAbstractConcepts",
-      "type": "words",
-      "category": "noun",
-      "cards": [
-        {
-          "serbian": "život",
-          "english": "life",
-          "gender": "m"
-        },
-        {
-          "serbian": "ljubav",
-          "english": "love",
-          "gender": "f"
-        },
-        {
-          "serbian": "posao",
-          "english": "work",
-          "gender": "m"
-        },
-        {
-          "serbian": "rad",
-          "english": "job",
-          "gender": "m"
-        },
-        {
-          "serbian": "problem",
-          "english": "problem",
-          "gender": "m"
-        },
-        {
-          "serbian": "ideja",
-          "english": "idea",
-          "gender": "f"
-        },
-        {
-          "serbian": "reč",
-          "english": "word",
-          "gender": "f"
-        },
-        {
-          "serbian": "broj",
-          "english": "number",
-          "gender": "m"
-        },
-        {
-          "serbian": "ime",
-          "english": "name",
-          "gender": "n"
-        },
-        {
-          "serbian": "deo",
-          "english": "part",
-          "gender": "m"
-        },
-        {
-          "serbian": "pitanje",
-          "english": "question",
-          "gender": "n"
-        },
-        {
-          "serbian": "odgovor",
-          "english": "answer",
-          "gender": "m"
-        },
-        {
-          "serbian": "razlog",
-          "english": "reason",
-          "gender": "m"
-        }
-      ]
-    },
-    {
-      "id": "general_qualities",
-      "labelKey": "groupGeneralQualities",
+      "id": "adjectives_consonant_a_o",
+      "labelKey": "groupAdjectivesConsonantAO",
       "type": "words",
       "category": "adjective",
       "cards": [
         {
-          "serbian": "dobar",
-          "english": "good",
-          "feminine": "dobra",
-          "neuter": "dobro"
+          "serbian": "otvoren",
+          "english": "open",
+          "feminine": "otvorena",
+          "neuter": "otvoreno"
         },
         {
-          "serbian": "loš",
-          "english": "bad",
-          "feminine": "loša",
-          "neuter": "loše"
-        },
-        {
-          "serbian": "lep",
-          "english": "beautiful / nice",
-          "feminine": "lepa",
-          "neuter": "lepo"
-        },
-        {
-          "serbian": "ružan",
-          "english": "ugly",
-          "feminine": "ružna",
-          "neuter": "ružno"
-        },
-        {
-          "serbian": "veliki",
-          "english": "big / large",
-          "feminine": "velika",
-          "neuter": "veliko"
-        },
-        {
-          "serbian": "mali",
-          "english": "small / little",
-          "feminine": "mala",
-          "neuter": "malo"
-        },
-        {
-          "serbian": "nov",
-          "english": "new",
-          "feminine": "nova",
-          "neuter": "novo"
-        },
-        {
-          "serbian": "star",
-          "english": "old",
-          "feminine": "stara",
-          "neuter": "staro"
-        },
-        {
-          "serbian": "jeftin",
-          "english": "cheap",
-          "feminine": "jeftina",
-          "neuter": "jeftino"
-        },
-        {
-          "serbian": "skup",
-          "english": "expensive",
-          "feminine": "skupa",
-          "neuter": "skupo"
-        },
-        {
-          "serbian": "lak",
-          "english": "easy",
-          "feminine": "laka",
-          "neuter": "lako"
-        },
-        {
-          "serbian": "težak",
-          "english": "difficult / heavy",
-          "feminine": "teška",
-          "neuter": "teško"
-        },
-        {
-          "serbian": "tačan",
-          "english": "correct / right",
-          "feminine": "tačna",
-          "neuter": "tačno"
-        },
-        {
-          "serbian": "pogrešan",
-          "english": "wrong / incorrect",
-          "feminine": "pogrešna",
-          "neuter": "pogrešno"
-        },
-        {
-          "serbian": "čist",
-          "english": "clean",
-          "feminine": "čista",
-          "neuter": "čisto"
-        },
-        {
-          "serbian": "prljav",
-          "english": "dirty",
-          "feminine": "prljava",
-          "neuter": "prljavo"
-        }
-      ]
-    },
-    {
-      "id": "people_emotions",
-      "labelKey": "groupPeopleAndEmotions",
-      "type": "words",
-      "category": "adjective",
-      "cards": [
-        {
-          "serbian": "srećan",
-          "english": "happy",
-          "feminine": "srećna",
-          "neuter": "srećno"
-        },
-        {
-          "serbian": "tužan",
-          "english": "sad",
-          "feminine": "tužna",
-          "neuter": "tužno"
-        },
-        {
-          "serbian": "gladan",
-          "english": "hungry",
-          "feminine": "gladna",
-          "neuter": "gladno"
-        },
-        {
-          "serbian": "žedan",
-          "english": "thirsty",
-          "feminine": "žedna",
-          "neuter": "žedno"
-        },
-        {
-          "serbian": "umoran",
-          "english": "tired",
-          "feminine": "umorna",
-          "neuter": "umorno"
-        },
-        {
-          "serbian": "mlad",
-          "english": "young",
-          "feminine": "mlada",
-          "neuter": "mlado"
-        },
-        {
-          "serbian": "bogat",
-          "english": "rich",
-          "feminine": "bogata",
-          "neuter": "bogato"
-        },
-        {
-          "serbian": "siromašan",
-          "english": "poor",
-          "feminine": "siromašna",
-          "neuter": "siromašno"
-        },
-        {
-          "serbian": "jak",
-          "english": "strong",
-          "feminine": "jaka",
-          "neuter": "jako"
-        },
-        {
-          "serbian": "slab",
-          "english": "weak",
-          "feminine": "slaba",
-          "neuter": "slabo"
-        },
-        {
-          "serbian": "pametan",
-          "english": "smart",
-          "feminine": "pametna",
-          "neuter": "pametno"
-        },
-        {
-          "serbian": "hrabar",
-          "english": "brave",
-          "feminine": "hrabra",
-          "neuter": "hrabro"
-        },
-        {
-          "serbian": "iskren",
-          "english": "honest",
-          "feminine": "iskrena",
-          "neuter": "iskreno"
-        },
-        {
-          "serbian": "ljut",
-          "english": "angry",
-          "feminine": "ljuta",
-          "neuter": "ljuto"
-        },
-        {
-          "serbian": "besan",
-          "english": "furious",
-          "feminine": "besna",
-          "neuter": "besno"
-        }
-      ]
-    },
-    {
-      "id": "senses_feelings",
-      "labelKey": "groupSensesAndFeelings",
-      "type": "words",
-      "category": "adjective",
-      "cards": [
-        {
-          "serbian": "vruć",
-          "english": "hot (temperature)",
-          "feminine": "vruća",
-          "neuter": "vruće"
-        },
-        {
-          "serbian": "topao",
-          "english": "warm",
-          "feminine": "topla",
-          "neuter": "toplo"
-        },
-        {
-          "serbian": "hladan",
-          "english": "cold",
-          "feminine": "hladna",
-          "neuter": "hladno"
-        },
-        {
-          "serbian": "sladak",
-          "english": "sweet",
-          "feminine": "slatka",
-          "neuter": "slatko"
-        },
-        {
-          "serbian": "slan",
-          "english": "salty",
-          "feminine": "slana",
-          "neuter": "slano"
-        },
-        {
-          "serbian": "kiseo",
-          "english": "sour",
-          "feminine": "kisela",
-          "neuter": "kiselo"
-        },
-        {
-          "serbian": "gorak",
-          "english": "bitter",
-          "feminine": "gorka",
-          "neuter": "gorko"
-        },
-        {
-          "serbian": "ljut",
-          "english": "spicy / hot (taste)",
-          "feminine": "ljuta",
-          "neuter": "ljuto"
-        },
-        {
-          "serbian": "ukusan",
-          "english": "delicious / tasty",
-          "feminine": "ukusna",
-          "neuter": "ukusno"
-        },
-        {
-          "serbian": "mekan",
-          "english": "soft",
-          "feminine": "mekana",
-          "neuter": "mekano"
-        },
-        {
-          "serbian": "tvrd",
-          "english": "hard",
-          "feminine": "tvrda",
-          "neuter": "tvrdo"
-        },
-        {
-          "serbian": "suv",
-          "english": "dry",
-          "feminine": "suva",
-          "neuter": "suvo"
-        },
-        {
-          "serbian": "mokar",
-          "english": "wet",
-          "feminine": "mokra",
-          "neuter": "mokro"
-        },
-        {
-          "serbian": "brz",
-          "english": "fast",
-          "feminine": "brza",
-          "neuter": "brzo"
-        },
-        {
-          "serbian": "spor",
-          "english": "slow",
-          "feminine": "spora",
-          "neuter": "sporo"
-        }
-      ]
-    },
-    {
-      "id": "colors",
-      "labelKey": "groupColors",
-      "type": "words",
-      "category": "adjective",
-      "cards": [
-        {
-          "serbian": "beo",
-          "english": "white",
-          "feminine": "bela",
-          "neuter": "belo"
-        },
-        {
-          "serbian": "crn",
-          "english": "black",
-          "feminine": "crna",
-          "neuter": "crno"
+          "serbian": "zatvoren",
+          "english": "closed",
+          "feminine": "zatvorena",
+          "neuter": "zatvoreno"
         },
         {
           "serbian": "crven",
@@ -2053,16 +2197,16 @@
           "neuter": "žuto"
         },
         {
+          "serbian": "crn",
+          "english": "black",
+          "feminine": "crna",
+          "neuter": "crno"
+        },
+        {
           "serbian": "siv",
           "english": "grey",
           "feminine": "siva",
           "neuter": "sivo"
-        },
-        {
-          "serbian": "braon",
-          "english": "brown",
-          "feminine": "braon",
-          "neuter": "braon"
         },
         {
           "serbian": "narandžast",
@@ -2071,94 +2215,208 @@
           "neuter": "narandžasto"
         },
         {
+          "serbian": "ljubičast",
+          "english": "purple",
+          "feminine": "ljubičasta",
+          "neuter": "ljubičasto"
+        }
+      ]
+    },
+    {
+      "id": "adjectives_fleeting_a",
+      "labelKey": "groupAdjectivesFleetingA",
+      "type": "words",
+      "category": "adjective",
+      "cards": [
+        {
+          "serbian": "hladan",
+          "english": "cold",
+          "feminine": "hladna",
+          "neuter": "hladno"
+        },
+        {
+          "serbian": "dobar",
+          "english": "good",
+          "feminine": "dobra",
+          "neuter": "dobro"
+        },
+        {
+          "serbian": "tačan",
+          "english": "correct / right",
+          "feminine": "tačna",
+          "neuter": "tačno"
+        },
+        {
+          "serbian": "pogrešan",
+          "english": "wrong / incorrect",
+          "feminine": "pogrešna",
+          "neuter": "pogrešno"
+        },
+        {
+          "serbian": "dugačak",
+          "english": "long",
+          "feminine": "dugačka",
+          "neuter": "dugačko"
+        },
+        {
+          "serbian": "kratak",
+          "english": "short",
+          "feminine": "kratka",
+          "neuter": "kratko"
+        },
+        {
+          "serbian": "težak",
+          "english": "difficult / heavy",
+          "feminine": "teška",
+          "neuter": "teško"
+        },
+        {
+          "serbian": "izvestan",
+          "english": "certain",
+          "feminine": "izvesna",
+          "neuter": "izvesno"
+        },
+        {
+          "serbian": "siguran",
+          "english": "sure",
+          "feminine": "sigurna",
+          "neuter": "sigurno"
+        },
+        {
+          "serbian": "bolestan",
+          "english": "sick",
+          "feminine": "bolesna",
+          "neuter": "bolesno"
+        }
+      ]
+    },
+    {
+      "id": "adjectives_o_la_lo",
+      "labelKey": "groupAdjectivesOLaLo",
+      "type": "words",
+      "category": "adjective",
+      "cards": [
+        {
+          "serbian": "beo",
+          "english": "white",
+          "feminine": "bela",
+          "neuter": "belo"
+        },
+        {
+          "serbian": "kiseo",
+          "english": "sour",
+          "feminine": "kisela",
+          "neuter": "kiselo"
+        },
+        {
+          "serbian": "okrugao",
+          "english": "round",
+          "feminine": "okrugla",
+          "neuter": "okruglo"
+        }
+      ]
+    },
+    {
+      "id": "adjectives_consonant_a_e",
+      "labelKey": "groupAdjectivesConsonantAE",
+      "type": "words",
+      "category": "adjective",
+      "cards": [
+        {
+          "serbian": "vruć",
+          "english": "hot",
+          "feminine": "vruća",
+          "neuter": "vruće"
+        },
+        {
+          "serbian": "loš",
+          "english": "bad",
+          "feminine": "loša",
+          "neuter": "loše"
+        },
+        {
+          "serbian": "svež",
+          "english": "fresh",
+          "feminine": "sveža",
+          "neuter": "sveže"
+        }
+      ]
+    },
+    {
+      "id": "adjectives_i_a_o",
+      "labelKey": "groupAdjectivesIAO",
+      "type": "words",
+      "category": "adjective",
+      "cards": [
+        {
+          "serbian": "veliki",
+          "english": "big / large",
+          "feminine": "velika",
+          "neuter": "veliko"
+        },
+        {
+          "serbian": "mali",
+          "english": "small / little",
+          "feminine": "mala",
+          "neuter": "malo"
+        },
+        {
+          "serbian": "drugi",
+          "english": "other",
+          "feminine": "druga",
+          "neuter": "drugo"
+        }
+      ]
+    },
+    {
+      "id": "adjectives_i_a_e",
+      "labelKey": "groupAdjectivesIAE",
+      "type": "words",
+      "category": "adjective",
+      "cards": [
+        {
+          "serbian": "bolji",
+          "english": "better",
+          "feminine": "bolja",
+          "neuter": "bolje"
+        },
+        {
+          "serbian": "najbolji",
+          "english": "best",
+          "feminine": "najbolja",
+          "neuter": "najbolje"
+        },
+        {
+          "serbian": "najgori",
+          "english": "worst",
+          "feminine": "najgora",
+          "neuter": "najgore"
+        }
+      ]
+    },
+    {
+      "id": "adjectives_unchanging",
+      "labelKey": "groupAdjectivesUnchanging",
+      "type": "words",
+      "category": "adjective",
+      "cards": [
+        {
+          "serbian": "braon",
+          "english": "brown",
+          "feminine": "braon",
+          "neuter": "braon"
+        },
+        {
           "serbian": "roze",
           "english": "pink",
           "feminine": "roze",
           "neuter": "roze"
         },
         {
-          "serbian": "ljubičast",
-          "english": "purple",
-          "feminine": "ljubičasta",
-          "neuter": "ljubičasto"
-        },
-        {
-          "serbian": "zlatan",
-          "english": "gold",
-          "feminine": "zlatna",
-          "neuter": "zlatno"
-        },
-        {
-          "serbian": "srebran",
-          "english": "silver",
-          "feminine": "srebrna",
-          "neuter": "srebrno"
-        },
-        {
-          "serbian": "bež",
-          "english": "beige",
-          "feminine": "bež",
-          "neuter": "bež"
-        },
-        {
-          "serbian": "svetlo-",
-          "english": "light (-color)",
-          "feminine": "svetlo-",
-          "neuter": "svetlo-"
-        },
-        {
-          "serbian": "tamno-",
-          "english": "dark (-color)",
-          "feminine": "tamno-",
-          "neuter": "tamno-"
-        },
-        {
-          "serbian": "jark",
-          "english": "bright",
-          "feminine": "jarka",
-          "neuter": "jarko"
-        },
-        {
-          "serbian": "šaren",
-          "english": "colorful",
-          "feminine": "šarena",
-          "neuter": "šareno"
-        },
-        {
-          "serbian": "coloritan",
-          "english": "vibrant",
-          "feminine": "coloritna",
-          "neuter": "coloritno"
-        },
-        {
-          "serbian": "bled",
-          "english": "pale",
-          "feminine": "bleda",
-          "neuter": "bledo"
-        },
-        {
-          "serbian": "sjajan",
-          "english": "shiny",
-          "feminine": "sjajna",
-          "neuter": "sjajno"
-        },
-        {
-          "serbian": "mat",
-          "english": "matte",
-          "feminine": "mat",
-          "neuter": "mat"
-        },
-        {
-          "serbian": "providan",
-          "english": "transparent",
-          "feminine": "providna",
-          "neuter": "providno"
-        },
-        {
-          "serbian": "višebojan",
-          "english": "multicolor",
-          "feminine": "višebojna",
-          "neuter": "višebojno"
+          "serbian": "onlajn",
+          "english": "online",
+          "feminine": "onlajn",
+          "neuter": "onlajn"
         }
       ]
     },

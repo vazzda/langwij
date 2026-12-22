@@ -93,7 +93,7 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
         targetPack == null ||
         nativePack == null ||
         foldState == null) {
-      return _buildLoadingScaffold(
+      return _buildLoadingState(
         l10n,
         hasError: asyncDict.hasError ||
             asyncTarget.hasError ||
@@ -102,30 +102,26 @@ class _VocabDeckListPageState extends ConsumerState<VocabDeckListPage> {
       );
     }
 
-    return LangwijScaffold(
-      title: l10n.navVocabulary,
-      child: _buildSegmentSectionList(
-        l10n: l10n,
-        dictionary: dictionary,
-        targetPack: targetPack,
-        nativePack: nativePack,
-        deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
-        fullyStudiedTermCountByDeckId:
-            asyncFullyStudiedTermCounts.valueOrNull ?? {},
-        unfoldedSegmentId: foldState.unfoldedSegmentId,
-      ),
+    return _buildSegmentSectionList(
+      l10n: l10n,
+      dictionary: dictionary,
+      targetPack: targetPack,
+      nativePack: nativePack,
+      deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
+      fullyStudiedTermCountByDeckId:
+          asyncFullyStudiedTermCounts.valueOrNull ?? {},
+      unfoldedSegmentId: foldState.unfoldedSegmentId,
     );
   }
 
-  Widget _buildLoadingScaffold(
+  /// What the screen shows until its data is read: the spinner, or the
+  /// load error once a read has failed.
+  Widget _buildLoadingState(
     AppLocalizations l10n, {
     required bool hasError,
   }) {
-    return LangwijScaffold(
-      title: l10n.navVocabulary,
-      child: Center(
-        child: hasError ? Text(l10n.loadError) : const FlesselSpinner(),
-      ),
+    return Center(
+      child: hasError ? Text(l10n.loadError) : const FlesselSpinner(),
     );
   }
 

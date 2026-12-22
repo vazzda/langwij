@@ -22,66 +22,71 @@ class ProgressPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final t = FlesselThemes.of(context);
     final asyncStats = ref.watch(ActivityService.todayStats);
-    final asyncAllPacks = ref.watch(DictionaryService.allPacks);
+    final asyncListedLanguageEntries =
+        ref.watch(DictionaryService.listedLanguageEntries);
     final asyncAllLangProgress =
         ref.watch(ProgressService.allLanguagesProgress);
     final showDevSection = FlesselDevGate.enabled.value;
+    // The whole packs of the languages in development are read only for the
+    // developer section; until they are there, its card shows none.
+    final languagePacksInDevelopment = showDevSection
+        ? ref.watch(DictionaryService.languagePacksInDevelopment).valueOrNull ??
+            const <LanguagePack>[]
+        : const <LanguagePack>[];
 
-    return LangwijScaffold(
-      title: l10n.navProgress,
-      child: asyncAllPacks.when(
-        loading: () => const Center(child: FlesselSpinner()),
-        error: (_, _) => Center(child: Text(l10n.loadError)),
-        data: (packs) {
-          final packByCode = {for (final p in packs) p.code: p};
+    return asyncListedLanguageEntries.when(
+      loading: () => const Center(child: FlesselSpinner()),
+      error: (_, _) => Center(child: Text(l10n.loadError)),
+      data: (listedLanguageEntries) {
+        final listedLanguageEntryByCode = {
+          for (final languageEntry in listedLanguageEntries)
+            languageEntry.code: languageEntry,
+        };
 
-          return ListView(
-            padding: FlesselLayout.screenPaddingInsets(context).copyWith(
-              bottom: FlesselLayout.screenPaddingInsets(context).bottom +
-                  LangwijScaffold.navbarSpacer(context),
+        return ListView(
+          padding: FlesselLayout.screenPaddingInsets(context).copyWith(
+            bottom: FlesselLayout.screenPaddingInsets(context).bottom +
+                LangwijScaffold.navbarSpacer(context),
+          ),
+          children: [
+            LangwijVocabDailyActivityCard(
+              asyncStats: asyncStats,
+              l10n: l10n,
             ),
-            children: [
-              LangwijVocabDailyActivityCard(
-                asyncStats: asyncStats,
-                l10n: l10n,
+            const FlesselGap.xl(),
+            Padding(
+              padding:
+                  const EdgeInsets.only(bottom: FlesselLayout.listItemGap),
+              child: Text(
+                l10n.language_progression,
+                style: FlesselFonts.contentXxlAccent.copyWith(color: t.fg),
               ),
+            ),
+            _LanguageProgressionCard(
+              asyncProgress: asyncAllLangProgress,
+              listedLanguageEntryByCode: listedLanguageEntryByCode,
+              l10n: l10n,
+              onReset: (langCode) => _confirmResetLanguageProgress(
+                  context, ref, langCode, listedLanguageEntryByCode, l10n),
+            ),
+            if (showDevSection) ...[
               const FlesselGap.xl(),
               Padding(
                 padding:
                     const EdgeInsets.only(bottom: FlesselLayout.listItemGap),
                 child: Text(
-                  l10n.language_progression,
-                  style:
-                      FlesselFonts.contentXxlAccent.copyWith(color: t.fg),
+                  l10n.language_incompleteDictionaries,
+                  style: FlesselFonts.contentXxlAccent.copyWith(color: t.fg),
                 ),
               ),
-              _LanguageProgressionCard(
-                asyncProgress: asyncAllLangProgress,
-                packByCode: packByCode,
+              _IncompleteDictionariesCard(
+                packs: languagePacksInDevelopment,
                 l10n: l10n,
-                onReset: (langCode) => _confirmResetLanguageProgress(
-                    context, ref, langCode, packByCode, l10n),
               ),
-              if (showDevSection) ...[
-                const FlesselGap.xl(),
-                Padding(
-                  padding: const EdgeInsets.only(
-                      bottom: FlesselLayout.listItemGap),
-                  child: Text(
-                    l10n.language_incompleteDictionaries,
-                    style: FlesselFonts.contentXxlAccent
-                        .copyWith(color: t.fg),
-                  ),
-                ),
-                _IncompleteDictionariesCard(
-                  packs: packs.where((p) => !p.isPublic).toList(),
-                  l10n: l10n,
-                ),
-              ],
             ],
-          );
-        },
-      ),
+          ],
+        );
+      },
     );
   }
 }
@@ -90,11 +95,12 @@ void _confirmResetLanguageProgress(
   BuildContext context,
   WidgetRef ref,
   String langCode,
-  Map<String, LanguagePack> packByCode,
+  Map<String, LanguageEntry> listedLanguageEntryByCode,
   AppLocalizations l10n,
 ) {
-  final langName = packByCode[langCode] != null
-      ? l10n.langLabel(packByCode[langCode]!.labelKey)
+  final languageEntry = listedLanguageEntryByCode[langCode];
+  final langName = languageEntry != null
+      ? l10n.langLabel(languageEntry.labelKey)
       : langCode;
   showFlesselBottomSheet<void>(
     context: context,
@@ -139,13 +145,13 @@ void _confirmResetLanguageProgress(
 class _LanguageProgressionCard extends StatelessWidget {
   const _LanguageProgressionCard({
     required this.asyncProgress,
-    required this.packByCode,
+    required this.listedLanguageEntryByCode,
     required this.l10n,
     required this.onReset,
   });
 
   final AsyncValue<Map<String, double>> asyncProgress;
-  final Map<String, LanguagePack> packByCode;
+  final Map<String, LanguageEntry> listedLanguageEntryByCode;
   final AppLocalizations l10n;
   final ValueChanged<String> onReset;
 
@@ -160,7 +166,11 @@ class _LanguageProgressionCard extends StatelessWidget {
           asyncProgress.when(
             data: (langProgress) {
               final entries = langProgress.entries
-                  .where((e) => e.value > 0 && packByCode.containsKey(e.key))
+                  .where(
+                    (e) =>
+                        e.value > 0 &&
+                        listedLanguageEntryByCode.containsKey(e.key),
+                  )
                   .toList();
               if (entries.isEmpty) {
                 return FlesselNote(text: l10n.language_progressionEmpty);
@@ -170,8 +180,8 @@ class _LanguageProgressionCard extends StatelessWidget {
                 children: [
                   ...List.generate(entries.length, (i) {
                     final e = entries[i];
-                    final pack = packByCode[e.key]!;
-                    final label = l10n.langLabel(pack.labelKey);
+                    final languageEntry = listedLanguageEntryByCode[e.key]!;
+                    final label = l10n.langLabel(languageEntry.labelKey);
                     final pct = (e.value * 100).round();
                     final countryCode = LangCodes.flagCountryCode(e.key);
                     return Padding(

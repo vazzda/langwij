@@ -2,23 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flessel/flessel.dart';
 
+import 'package:langwij/boot/main_screen.dart';
+import 'package:langwij/boot/main_screens_host.dart';
 import 'package:langwij/l10n/app_localizations.dart';
 import 'package:langwij/shared/app/routing/routing.dart';
 import 'package:langwij/pages/deck_terms/ui/deck_terms_page.dart';
-import 'package:langwij/pages/language/language/ui/language_page.dart';
 import 'package:langwij/pages/language/picker/ui/lang_picker_page.dart';
-import 'package:langwij/pages/progress/ui/progress_page.dart';
 import 'package:langwij/pages/quiz/result/ui/result_page.dart';
 import 'package:langwij/pages/quiz/round/ui/round_page.dart';
-import 'package:langwij/pages/settings/ui/settings_page.dart';
-import 'package:langwij/pages/tools/home/ui/tools_page.dart';
-import 'package:langwij/pages/specialized/ui/specialized_vocab_page.dart';
-import 'package:langwij/pages/vocab/ui/vocab_deck_list_page.dart';
 
-Page<void> _noTransitionPage(Widget child, GoRouterState state) {
+/// The key of the one page that holds the main screens.
+const ValueKey<String> _keyOfMainScreensPage = ValueKey<String>('main_screens');
+
+/// The page of a main route. Every main route hands the router a page under
+/// the same key, so that a move between main screens updates the one page
+/// in place: its host lives on and is only told which screen to show.
+Page<void> _mainScreensPage(MainScreen shownMainScreen) {
   return NoTransitionPage<void>(
-    key: state.pageKey,
-    child: child,
+    key: _keyOfMainScreensPage,
+    child: LangwijMainScreensHost(shownMainScreen: shownMainScreen),
   );
 }
 
@@ -58,45 +60,32 @@ GoRouter createAppRouter({required bool isLanguageConfigured}) {
     routes: [
       GoRoute(
         path: AppRoutes.home,
-        pageBuilder: (context, state) => _noTransitionPage(
-          const VocabDeckListPage(),
-          state,
-        ),
+        pageBuilder: (context, state) =>
+            _mainScreensPage(MainScreen.vocabulary),
       ),
       GoRoute(
         path: AppRoutes.language,
-        pageBuilder: (context, state) => _noTransitionPage(
-          const LanguagePage(),
-          state,
-        ),
+        pageBuilder: (context, state) =>
+            _mainScreensPage(MainScreen.language),
       ),
       GoRoute(
         path: AppRoutes.progress,
-        pageBuilder: (context, state) => _noTransitionPage(
-          const ProgressPage(),
-          state,
-        ),
+        pageBuilder: (context, state) =>
+            _mainScreensPage(MainScreen.progress),
       ),
       GoRoute(
         path: AppRoutes.tools,
-        pageBuilder: (context, state) => _noTransitionPage(
-          const ToolsPage(),
-          state,
-        ),
+        pageBuilder: (context, state) => _mainScreensPage(MainScreen.tools),
       ),
       GoRoute(
         path: AppRoutes.specialized,
-        pageBuilder: (context, state) => _noTransitionPage(
-          const SpecializedVocabPage(),
-          state,
-        ),
+        pageBuilder: (context, state) =>
+            _mainScreensPage(MainScreen.specialized),
       ),
       GoRoute(
         path: AppRoutes.settings,
-        pageBuilder: (context, state) => _noTransitionPage(
-          const SettingsPage(),
-          state,
-        ),
+        pageBuilder: (context, state) =>
+            _mainScreensPage(MainScreen.settings),
       ),
 GoRoute(
         path: AppRoutes.langPicker,

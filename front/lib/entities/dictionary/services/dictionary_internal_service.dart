@@ -17,9 +17,4 @@ class DictionaryInternalService {
     final repo = ref.watch(planRepository);
     return repo.getLanguages();
   });
-
-  static final publicLanguageCodes = FutureProvider<Set<String>>((ref) async {
-    final repo = ref.watch(planRepository);
-    return (await repo.getPublicLanguages()).toSet();
-  });
 }

@@ -90,6 +90,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get groupIrregular => 'Irregulares';
 
   @override
+  String get groupAdjectivesConsonantAO => 'CRVEN (CRVENA|CRVENO)';
+
+  @override
+  String get groupAdjectivesFleetingA => 'DOBAR (DOBRA|DOBRO)';
+
+  @override
+  String get groupAdjectivesOLaLo => 'BEO (BELA|BELO)';
+
+  @override
+  String get groupAdjectivesConsonantAE => 'LOŠ (LOŠA|LOŠE)';
+
+  @override
+  String get groupAdjectivesIAO => 'VELIKI (VELIKA|VELIKO)';
+
+  @override
+  String get groupAdjectivesIAE => 'BOLJI (BOLJA|BOLJE)';
+
+  @override
+  String get groupAdjectivesUnchanging => 'BRAON (BRAON|BRAON)';
+
+  @override
   String get chooseQuestionsCount => '¿Cuántos términos?';
 
   @override

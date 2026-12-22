@@ -100,23 +100,18 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return LangwijScaffold(
-      title: l10n.settingsTitle,
-      child: ListView(
-        padding: FlesselLayout.screenPaddingInsets(context).copyWith(
-          bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
-        ),
-        children: [
-          ValueListenableBuilder<bool>(
-            valueListenable: FlesselDevGate.enabled,
-            builder: (_, isDeveloperSectionShown, _) => isDeveloperSectionShown
-                ? _buildDeveloperToolsSection(context)
-                : const SizedBox.shrink(),
-          ),
-        ],
+    return ListView(
+      padding: FlesselLayout.screenPaddingInsets(context).copyWith(
+        bottom: FlesselLayout.screenPaddingInsets(context).bottom + LangwijScaffold.navbarSpacer(context),
       ),
+      children: [
+        ValueListenableBuilder<bool>(
+          valueListenable: FlesselDevGate.enabled,
+          builder: (_, isDeveloperSectionShown, _) => isDeveloperSectionShown
+              ? _buildDeveloperToolsSection(context)
+              : const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 

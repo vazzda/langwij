@@ -81,7 +81,7 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
     if (drillCatalog == null ||
         idsOfLeadingFullyStudiedSegments == null ||
         nativePack == null) {
-      return _buildLoadingScaffold(
+      return _buildLoadingState(
         l10n,
         hasError: asyncDrillCatalog.hasError ||
             asyncIdsOfLeadingFullyStudiedSegments.hasError ||
@@ -97,28 +97,24 @@ class _ToolsPageState extends ConsumerState<ToolsPage> {
       });
     }
 
-    return LangwijScaffold(
-      title: l10n.navTools,
-      child: _buildLevelList(
-        l10n: l10n,
-        drillCatalog: drillCatalog,
-        deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
-        idsOfLeadingFullyStudiedSegments: idsOfLeadingFullyStudiedSegments,
-        nativePack: nativePack,
-        unfoldedToolKinds: unfoldedToolKinds,
-      ),
+    return _buildLevelList(
+      l10n: l10n,
+      drillCatalog: drillCatalog,
+      deckProgressByDeckId: asyncProgress.valueOrNull ?? {},
+      idsOfLeadingFullyStudiedSegments: idsOfLeadingFullyStudiedSegments,
+      nativePack: nativePack,
+      unfoldedToolKinds: unfoldedToolKinds,
     );
   }
 
-  Widget _buildLoadingScaffold(
+  /// What the screen shows until its data is read: the spinner, or the
+  /// load error once a read has failed.
+  Widget _buildLoadingState(
     AppLocalizations l10n, {
     required bool hasError,
   }) {
-    return LangwijScaffold(
-      title: l10n.navTools,
-      child: Center(
-        child: hasError ? Text(l10n.loadError) : const FlesselSpinner(),
-      ),
+    return Center(
+      child: hasError ? Text(l10n.loadError) : const FlesselSpinner(),
     );
   }
 

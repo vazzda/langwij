@@ -22,38 +22,42 @@ class DictionaryRepository {
   static const String _vocabularyDeckSegmentMetaJsonKey = 'segments';
   static const String _formSchemeLanguagesJsonKey = 'languages';
 
-  Dictionary? _cachedDictionary;
-  Map<String, dynamic>? _cachedFormSchemeLanguagesJson;
-  final Map<String, LanguagePack> _cachedPacks = {};
+  /// The loads of this repository, each kept from the moment it begins.
+  /// Callers that ask for the same thing while it is still being read share
+  /// the one load, so every file is read and decoded once.
+  Future<Dictionary>? _dictionaryLoad;
+  Future<Map<String, dynamic>>? _formSchemeLanguagesJsonLoad;
+  final Map<String, Future<LanguagePack>> _languagePackLoadByLangCode = {};
 
-  Future<Dictionary> loadDictionary() async {
-    if (_cachedDictionary != null) return _cachedDictionary!;
-    _cachedDictionary = Dictionary.fromDictionaryAndSegmentsJson(
+  Future<Dictionary> loadDictionary() {
+    return _dictionaryLoad ??= _readDictionary();
+  }
+
+  Future<Dictionary> _readDictionary() async {
+    return Dictionary.fromDictionaryAndSegmentsJson(
       dictionaryJson: await _loadJsonAsset(_dictionaryPath),
       segmentsJson: await _loadJsonAsset(_segmentsPath),
     );
-    return _cachedDictionary!;
   }
 
-  /// Loads the pack of one language of plan.json: its translations and
-  /// names, with what the plan states about the language.
-  Future<LanguagePack> loadLanguagePack(
-    LanguageEntry languageEntry, {
-    required bool isPublic,
-  }) async {
-    final langCode = languageEntry.code;
-    if (_cachedPacks.containsKey(langCode)) return _cachedPacks[langCode]!;
+  /// Loads the pack of one language of plan.json: its translations, its
+  /// names and its sets of forms.
+  Future<LanguagePack> loadLanguagePack(LanguageEntry languageEntry) {
+    return _languagePackLoadByLangCode[languageEntry.code] ??=
+        _readLanguagePack(languageEntry);
+  }
 
+  Future<LanguagePack> _readLanguagePack(LanguageEntry languageEntry) async {
+    final langCode = languageEntry.code;
     final dictionary = await loadDictionary();
     final translationDocument =
         await _loadJsonAsset('$_translationsDir/$langCode.json');
     final metaJson =
         translationDocument[_metaJsonKey] as Map<String, dynamic>? ?? const {};
 
-    final pack = LanguagePack(
+    return LanguagePack(
       code: langCode,
       labelKey: languageEntry.labelKey,
-      isPublic: isPublic,
       translations: _parseTranslationsByTermId(translationDocument),
       totalTerms: dictionary.terms.length,
       formSchemesByPos: await _loadFormSchemesByPos(langCode),
@@ -67,27 +71,14 @@ class DictionaryRepository {
         _vocabularyDeckSegmentMetaJsonKey,
         VocabularyDeckSegmentMeta.fromJson,
       ),
-      nativeNote: languageEntry.nativeNote,
       humanVerified: languageEntry.humanVerified,
-      isAiGenerated: languageEntry.isAiGenerated,
     );
-
-    _cachedPacks[langCode] = pack;
-    return pack;
   }
 
-  Future<List<LanguagePack>> loadPacks(
-    Iterable<LanguageEntry> entries,
-    Set<String> publicCodes,
-  ) async {
+  Future<List<LanguagePack>> loadPacks(Iterable<LanguageEntry> entries) async {
     final packs = <LanguagePack>[];
     for (final entry in entries) {
-      packs.add(
-        await loadLanguagePack(
-          entry,
-          isPublic: publicCodes.contains(entry.code),
-        ),
-      );
+      packs.add(await loadLanguagePack(entry));
     }
     return packs;
   }
@@ -97,17 +88,25 @@ class DictionaryRepository {
   Future<Map<PartOfSpeech, WordFormScheme>> _loadFormSchemesByPos(
     String langCode,
   ) async {
-    final languagesJson = _cachedFormSchemeLanguagesJson ??=
-        (await _loadJsonAsset(_formSchemesPath))[_formSchemeLanguagesJsonKey]
-            as Map<String, dynamic>;
+    final languagesJson = await (_formSchemeLanguagesJsonLoad ??=
+        _readFormSchemeLanguagesJson());
     final languageJson = languagesJson[langCode] as Map<String, dynamic>?;
     if (languageJson == null) return const {};
 
     return WordFormScheme.schemesByPosFromJson(languageJson);
   }
 
+  Future<Map<String, dynamic>> _readFormSchemeLanguagesJson() async {
+    final formSchemesDocument = await _loadJsonAsset(_formSchemesPath);
+    return formSchemesDocument[_formSchemeLanguagesJsonKey]
+        as Map<String, dynamic>;
+  }
+
+  /// Reads and decodes one data file. The bundle does not keep the text of
+  /// the file: what is built from it is kept by the loads of this
+  /// repository.
   static Future<Map<String, dynamic>> _loadJsonAsset(String assetPath) async {
-    final assetText = await rootBundle.loadString(assetPath);
+    final assetText = await rootBundle.loadString(assetPath, cache: false);
     return jsonDecode(assetText) as Map<String, dynamic>;
   }
 
